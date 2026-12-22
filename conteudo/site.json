@@ -1,0 +1,573 @@
+{
+ "slug": "armadillo-ts",
+ "nome": "Armadillo.ts",
+ "base": "Armadillo",
+ "sufixo": ".ts",
+ "slogan": "Shape it. Trust it.",
+ "num": 35,
+ "linha": "Code Fauna Core",
+ "versao_css": 1,
+ "esquema": "dark",
+ "cores": {
+  "fundo": "#14172f"
+ },
+ "fontes": {
+  "google": "family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600"
+ },
+ "seo": {
+  "titulo": {
+   "pt": "Curso de TypeScript e React grátis · Armadillo.ts",
+   "en": "Free TypeScript and React course · Armadillo.ts"
+  },
+  "desc": {
+   "pt": "Curso grátis de TypeScript e React, jogando: 10 mundos de tipos, interfaces, funções tipadas, uniões, genéricos, componentes, estado, formulários acessíveis e dados assíncronos validados. Em breve, em português e inglês.",
+   "en": "Free TypeScript and React course, played as a game: 10 worlds of types, interfaces, typed functions, unions, generics, components, state, accessible forms and validated async data. Coming soon, in Portuguese and English."
+  },
+  "ensina": [
+   "TypeScript",
+   "React",
+   "tipagem estática",
+   "interfaces",
+   "genéricos",
+   "componentes React",
+   "formulários acessíveis",
+   "validação de dados"
+  ]
+ },
+ "hero": {
+  "kicker": {
+   "pt": "TypeScript e React",
+   "en": "TypeScript and React"
+  },
+  "lead": {
+   "pt": "A catedral de vitrais perdeu peças das janelas. Com o tatu-bola Armadillo, artesão do atelier, você molda cada peça com o tipo certo e só encaixa o que cumpre o contrato.",
+   "en": "The stained-glass cathedral has lost pieces from its windows. With Armadillo the three-banded armadillo, the workshop's craftsman, you shape every piece with the right type and only fit what keeps the contract."
+  }
+ },
+ "widget": {
+  "tipo": "terminal",
+  "titulo": {
+   "pt": "Catálogo de peças · simulado",
+   "en": "Piece catalogue · simulated"
+  },
+  "linhas": [
+   {
+    "t": "tsc",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "compilou sem erros",
+    "en": "compiled with no errors"
+   },
+   {
+    "t": "run",
+    "rotulo": "DADO",
+    "nivel": "alerta",
+    "pt": "peça 7 chegou sem preço",
+    "en": "piece 7 arrived with no price"
+   },
+   {
+    "t": "run",
+    "rotulo": "DADO",
+    "nivel": "alerta",
+    "pt": "peça 9: cor = 42 (esperava texto)",
+    "en": "piece 9: colour = 42 (expected text)"
+   },
+   {
+    "t": "fix",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "resposta validada na entrada",
+    "en": "response validated on arrival"
+   },
+   {
+    "t": "ui",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "aviso legível · nada inventado",
+    "en": "readable notice · nothing invented"
+   }
+  ]
+ },
+ "sobre": {
+  "texto": {
+   "pt": "Armadillo.ts continua de onde o Silk.web parou: você já sabe JavaScript e agora aprende a modelar dados com tipos, entender o que o compilador garante e o que não garante, e construir um app React pequeno, acessível e testado.",
+   "en": "Armadillo.ts picks up where Silk.web left off: you already know JavaScript and now learn to model data with types, understand what the compiler does and doesn't guarantee, and build a small, accessible, tested React app."
+  },
+  "publico": {
+   "pt": "Quem domina os fundamentos de JavaScript (variáveis, objetos, funções, eventos e DOM). Um diagnóstico indica os mundos do Silk.web para revisar, sem impedir a exploração.",
+   "en": "People who know JavaScript fundamentals (variables, objects, functions, events and the DOM). A diagnostic points to Silk.web worlds to review, without blocking exploration."
+  },
+  "lugar": {
+   "pt": "Code Fauna Core, continuação do Silk.web. Combina com Ant.api, Gecko.test, Morpho.ux e Weaver.hub.",
+   "en": "Code Fauna Core, a follow-up to Silk.web. Pairs with Ant.api, Gecko.test, Morpho.ux and Weaver.hub."
+  }
+ },
+ "jornada": {
+  "titulo": {
+   "pt": "Quatro atos, da primeira peça à janela viva",
+   "en": "Four acts, from the first piece to the living window"
+  },
+  "texto": {
+   "pt": "Cada mundo começa com peças para escolher e ajustar e termina com código escrito por você, com ajuda gradual. A primeira tentativa não define a nota.",
+   "en": "Each world starts with pieces to pick and adjust and ends with code you write yourself, with gradual help. The first try never sets the grade."
+  }
+ },
+ "atos": [
+  {
+   "nome": {
+    "pt": "Moldar",
+    "en": "Shape"
+   },
+   "desc": {
+    "pt": "Tipos básicos, objetos, interfaces e funções tipadas.",
+    "en": "Basic types, objects, interfaces and typed functions."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Encaixar",
+    "en": "Fit"
+   },
+   "desc": {
+    "pt": "Uniões, valores ausentes, narrowing e genéricos.",
+    "en": "Unions, missing values, narrowing and generics."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Iluminar",
+    "en": "Light up"
+   },
+   "desc": {
+    "pt": "Componentes React, props, estado, eventos e formulários acessíveis.",
+    "en": "React components, props, state, events and accessible forms."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Restaurar",
+    "en": "Restore"
+   },
+   "desc": {
+    "pt": "Dados assíncronos validados e o app completo da catedral.",
+    "en": "Validated async data and the cathedral's complete app."
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Shell",
+   "ato": 1,
+   "icone": "escudo-ok",
+   "comp": {
+    "pt": "Tipos básicos, inferência e por que usar TypeScript",
+    "en": "Basic types, inference and why TypeScript"
+   },
+   "missao": {
+    "pt": "Corrigir as etiquetas dos vitrais que misturam valores e tipos.",
+    "en": "Fix the window labels that mix up values and types."
+   },
+   "sabe": {
+    "pt": "Ler um erro de tipo e corrigir a causa, sem esconder o problema com any.",
+    "en": "Read a type error and fix the cause, without hiding it behind any."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Shapes",
+   "ato": 1,
+   "icone": "estrela-esquema",
+   "comp": {
+    "pt": "Objetos, arrays, interfaces e contratos",
+    "en": "Objects, arrays, interfaces and contracts"
+   },
+   "missao": {
+    "pt": "Modelar o catálogo de peças com propriedades obrigatórias e opcionais.",
+    "en": "Model the piece catalogue with required and optional properties."
+   },
+   "sabe": {
+    "pt": "Escrever um contrato de dados coerente e manipular coleções com segurança.",
+    "en": "Write a consistent data contract and handle collections safely."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Joints",
+   "ato": 1,
+   "icone": "engrenagem",
+   "comp": {
+    "pt": "Parâmetros, retornos e funções tipadas",
+    "en": "Parameters, return values and typed functions"
+   },
+   "missao": {
+    "pt": "Criar a função que calcula se uma peça encaixa na moldura.",
+    "en": "Create the function that works out whether a piece fits the frame."
+   },
+   "sabe": {
+    "pt": "Tipar entradas e saídas de funções e provar o comportamento com casos de teste.",
+    "en": "Type function inputs and outputs and prove behaviour with test cases."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Choices",
+   "ato": 2,
+   "icone": "bifurca",
+   "comp": {
+    "pt": "Uniões, null e undefined, narrowing e casos discriminados",
+    "en": "Unions, null and undefined, narrowing and discriminated cases"
+   },
+   "missao": {
+    "pt": "Tratar peças disponíveis, quebradas e desconhecidas.",
+    "en": "Handle available, broken and unknown pieces."
+   },
+   "sabe": {
+    "pt": "Cobrir todos os estados de um dado e tratar valores ausentes sem surpresa.",
+    "en": "Cover every state of a value and handle missing values without surprises."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Molds",
+   "ato": 2,
+   "icone": "camadas",
+   "comp": {
+    "pt": "Genéricos, restrições e reuso",
+    "en": "Generics, constraints and reuse"
+   },
+   "missao": {
+    "pt": "Construir um molde reaproveitável para listas de qualquer peça.",
+    "en": "Build a reusable mould for lists of any piece."
+   },
+   "sabe": {
+    "pt": "Usar genéricos que preservam o tipo, sem abstração que ninguém precisa.",
+    "en": "Use generics that keep type information, without abstraction nobody needs."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Panes",
+   "ato": 3,
+   "icone": "painel",
+   "comp": {
+    "pt": "Componentes React, props e composição",
+    "en": "React components, props and composition"
+   },
+   "missao": {
+    "pt": "Montar uma janela com componentes que se reaproveitam.",
+    "en": "Build a window from reusable components."
+   },
+   "sabe": {
+    "pt": "Criar componentes com props claras e compor a tela esperada.",
+    "en": "Create components with clear props and compose the expected screen."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "Light",
+   "ato": 3,
+   "icone": "lampada",
+   "comp": {
+    "pt": "Estado, eventos e atualização previsível",
+    "en": "State, events and predictable updates"
+   },
+   "missao": {
+    "pt": "Acender e apagar a luz e selecionar peças sem bagunçar o estado.",
+    "en": "Turn the light on and off and select pieces without corrupting state."
+   },
+   "sabe": {
+    "pt": "Controlar estado e eventos para a tela mudar só do jeito esperado.",
+    "en": "Control state and events so the screen only changes the way you expect."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Frames",
+   "ato": 3,
+   "icone": "lista",
+   "comp": {
+    "pt": "Listas, chaves, formulários e acessibilidade",
+    "en": "Lists, keys, forms and accessibility"
+   },
+   "missao": {
+    "pt": "Montar o formulário de encomendas com mensagens de erro legíveis.",
+    "en": "Build the order form with readable error messages."
+   },
+   "sabe": {
+    "pt": "Fazer formulário com rótulos, teclado, validação e lista consistente.",
+    "en": "Build forms with labels, keyboard use, validation and a consistent list."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Window",
+   "ato": 4,
+   "icone": "nuvem",
+   "comp": {
+    "pt": "Busca assíncrona, carregamento, erro e validação de resposta",
+    "en": "Async fetching, loading, errors and response validation"
+   },
+   "missao": {
+    "pt": "Consultar o catálogo fictício e lidar com erro e dado inválido.",
+    "en": "Query the fictional catalogue and handle errors and invalid data."
+   },
+   "sabe": {
+    "pt": "Mostrar estados distintos e validar o que vem de fora antes de confiar.",
+    "en": "Show distinct states and validate outside data before trusting it."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "Cathedral",
+   "ato": 4,
+   "icone": "foguete",
+   "comp": {
+    "pt": "Projeto final: app React tipado",
+    "en": "Final project: a typed React app"
+   },
+   "missao": {
+    "pt": "Montar o painel de encomendas ou o inventário da catedral, do começo ao fim.",
+    "en": "Build the cathedral's order panel or inventory, start to finish."
+   },
+   "sabe": {
+    "pt": "Entregar um app que compila, funciona, é acessível, tem testes e README.",
+    "en": "Ship an app that compiles, works, is accessible and has tests and a README."
+   }
+  }
+ ],
+ "ciclo": [
+  {
+   "nome": {
+    "pt": "Ler",
+    "en": "Read"
+   },
+   "desc": {
+    "pt": "Entender entradas, saídas e estados da peça.",
+    "en": "Understand the piece's inputs, outputs and states."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Modelar",
+    "en": "Model"
+   },
+   "desc": {
+    "pt": "Escrever o contrato e o código em passos pequenos.",
+    "en": "Write the contract and the code in small steps."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Diagnosticar",
+    "en": "Diagnose"
+   },
+   "desc": {
+    "pt": "Ler o compilador sem mascarar o erro.",
+    "en": "Read the compiler without masking the error."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Testar",
+    "en": "Test"
+   },
+   "desc": {
+    "pt": "Rodar testes de comportamento e conferir o visual.",
+    "en": "Run behaviour tests and check the visuals."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Encaixar",
+    "en": "Fit"
+   },
+   "desc": {
+    "pt": "Integrar a peça e explicar por que o contrato importa.",
+    "en": "Fit the piece and explain why the contract matters."
+   }
+  }
+ ],
+ "missao_demo": {
+  "titulo": {
+   "pt": "O catálogo que compila e ainda falha",
+   "en": "The catalogue that compiles and still fails"
+  },
+  "cena": {
+   "pt": "O catálogo recebe um JSON de uma fonte simulada. O código compila porque declarou que todo item é válido, mas uma peça chegou sem preço e outra com um campo do tipo errado.",
+   "en": "The catalogue receives JSON from a simulated source. The code compiles because it declared every item valid, but one piece arrived without a price and another with a field of the wrong type."
+  },
+  "acao": {
+   "pt": "Você define o contrato e os estados da tela, trata o JSON como entrada não confiável, valida de verdade e mostra carregando, sucesso, vazio e falha de um jeito acessível.",
+   "en": "You define the contract and the screen states, treat the JSON as untrusted input, actually validate it and show loading, success, empty and failure in an accessible way."
+  },
+  "criterio": {
+   "pt": "O app trata respostas boas e ruins sem dizer que a tipagem garante o que vem de fora, e nenhum erro some por conversão de tipo sem justificativa.",
+   "en": "The app handles good and bad responses without claiming typing guarantees outside data, and no error disappears through an unjustified type cast."
+  },
+  "transferencia": {
+   "pt": "E se a fonte mudar o nome de um campo amanhã? Onde o seu código percebe isso primeiro?",
+   "en": "What if the source renames a field tomorrow? Where does your code notice it first?"
+  }
+ },
+ "personagens_titulo": {
+  "pt": "Quem está com você na catedral",
+  "en": "Who is with you in the cathedral"
+ },
+ "personagens": [
+  {
+   "nome": "Armadillo",
+   "arte": "p-armadillo",
+   "cor": "#e3a13a",
+   "papel": {
+    "pt": "Guia · tatu-bola, artesão do atelier",
+    "en": "Guide · three-banded armadillo, workshop craftsman"
+   },
+   "desc": {
+    "pt": "Enrola, desenrola e confere cada encaixe. Mostra o contrato da peça e deixa você decidir como moldar.",
+    "en": "Rolls up, unrolls and checks every fit. Shows you the piece's contract and lets you decide how to shape it."
+   }
+  },
+  {
+   "nome": "Rosa",
+   "arte": "p-aprendiz",
+   "cor": "#d07a44",
+   "papel": {
+    "pt": "Aprendiz · rolinha-roxa, aprendiz de vitralista",
+    "en": "Apprentice · ruddy ground dove, glazier's apprentice"
+   },
+   "desc": {
+    "pt": "Cola qualquer vidro onde couber e põe any quando o erro incomoda. As peças forçadas dela são o ponto de partida das missões.",
+    "en": "Glues any glass wherever it fits and reaches for any when an error bothers her. Her forced pieces are where missions start."
+   }
+  },
+  {
+   "nome": "Madre Lúmen",
+   "arte": "p-mentor",
+   "cor": "#d9a24a",
+   "papel": {
+    "pt": "Mentora de campo · suindara, guardiã da torre",
+    "en": "Field mentor · barn owl, keeper of the tower"
+   },
+   "desc": {
+    "pt": "Mora na torre e enxerga cada janela no escuro. Questiona cada peça: e se esse dado vier vazio? Quem usa teclado consegue? Tem teste?",
+    "en": "Lives in the tower and sees every window in the dark. She questions every piece: what if this data comes empty? Can keyboard users manage it? Is there a test?"
+   }
+  }
+ ],
+ "projeto": {
+  "titulo": {
+   "pt": "A janela viva",
+   "en": "The living window"
+  },
+  "texto": {
+   "pt": "Construir um catálogo, agenda, painel de tarefas ou inventário em React tipado, com componentes, formulários acessíveis, filtros, dados simulados, estados assíncronos, pelo menos três testes e instruções de uso.",
+   "en": "Build a typed React catalogue, schedule, task board or inventory, with components, accessible forms, filters, simulated data, async states, at least three tests and usage instructions."
+  }
+ },
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Contratos",
+    "en": "Contracts"
+   },
+   "ev": {
+    "pt": "Modelagem de dados e contratos (25%).",
+    "en": "Data modelling and contracts (25%)."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Componentes",
+    "en": "Components"
+   },
+   "ev": {
+    "pt": "Componentização e comportamento (30%).",
+    "en": "Componentisation and behaviour (30%)."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Validação",
+    "en": "Validation"
+   },
+   "ev": {
+    "pt": "Validação, estados de erro e testes (25%).",
+    "en": "Validation, error states and tests (25%)."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Clareza",
+    "en": "Clarity"
+   },
+   "ev": {
+    "pt": "Acessibilidade, documentação e clareza (20%).",
+    "en": "Accessibility, documentation and clarity (20%)."
+   }
+  }
+ ],
+ "rubrica_nota": {
+  "pt": "Para o certificado: missões essenciais dos dez mundos e projeto final com pelo menos 75% na rubrica, sem falha crítica. É um certificado de conclusão de curso livre.",
+  "en": "For the certificate: the essential missions of all ten worlds and the final project with at least 75% on the rubric, with no critical failure. It's a free-course completion certificate."
+ },
+ "mvp": {
+  "texto": {
+   "pt": "O primeiro recorte traz os mundos 1 a 5, com editor, compilação, testes, o vitral com peças e as missões de modelagem de dados, mais um protótipo de componente do mundo 6.",
+   "en": "The first slice brings worlds 1 to 5, with an editor, compiling, tests, the stained glass with pieces and the data-modelling missions, plus a component prototype from world 6."
+  },
+  "mundos": [
+   "Shell",
+   "Shapes",
+   "Joints",
+   "Choices",
+   "Molds"
+  ]
+ },
+ "principios_titulo": {
+  "pt": "Peça que encaixa, e não só que compila",
+  "en": "A piece that fits, not just one that compiles"
+ },
+ "principios": [
+  {
+   "t": {
+    "pt": "Tipo não é validação",
+    "en": "Types aren't validation"
+   },
+   "d": {
+    "pt": "O jogo mostra o que o compilador garante e o que só um teste ou uma validação de verdade pegam.",
+    "en": "The game shows what the compiler guarantees and what only a test or real validation catches."
+   }
+  },
+  {
+   "t": {
+    "pt": "Sem mascarar erro",
+    "en": "No masking errors"
+   },
+   "d": {
+    "pt": "Tirar a mensagem de erro com any ou conversão forçada não conta como resolver.",
+    "en": "Silencing an error with any or a forced cast doesn't count as solving it."
+   }
+  },
+  {
+   "t": {
+    "pt": "Errar faz parte",
+    "en": "Mistakes are part of it"
+   },
+   "d": {
+    "pt": "Sem vidas, sem prazo, sem bloqueio permanente. A explicação vem com um exemplo pequeno e você tenta de novo.",
+    "en": "No lives, no deadlines, no permanent lockout. The explanation comes with a small example and you try again."
+   }
+  },
+  {
+   "t": {
+    "pt": "Acessível de verdade",
+    "en": "Truly accessible"
+   },
+   "d": {
+    "pt": "Diagnósticos lidos por leitor de tela, foco visível, teclado em tudo e movimento reduzido.",
+    "en": "Screen-reader-friendly diagnostics, visible focus, full keyboard use and reduced motion."
+   }
+  }
+ ]
+}
