@@ -1,0 +1,16 @@
+{
+  "name": "Armadillo.ts · Code Fauna",
+  "short_name": "Armadillo.ts",
+  "start_url": "/armadillo-ts/",
+  "scope": "/armadillo-ts/",
+  "display": "standalone",
+  "background_color": "#14172f",
+  "theme_color": "#14172f",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
