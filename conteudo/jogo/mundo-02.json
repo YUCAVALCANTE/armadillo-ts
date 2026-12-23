@@ -21,8 +21,8 @@
       "en": "`type Piece = { name: string; height: number }` describes the **shape** a value must have. TypeScript does not ask where the object came from or what its class is called: if it has the fields, with the right types, it fits. This is **structural typing**."
      },
      {
-      "pt": "Quem vem de Java ou C# estranha: lá, `Cliente` e `Fornecedor` com os mesmos campos são incompatíveis. Aqui são intercambiáveis, e isso também é um risco que você vai aprender a fechar.",
-      "en": "People coming from Java or C# find it odd: there, `Customer` and `Supplier` with the same fields are incompatible. Here they are interchangeable, and that is also a risk you will learn to close."
+      "pt": "Quem vem de Java ou C# estranha: lá, `Cliente` e `Fornecedor` com os mesmos campos são incompatíveis. Aqui são intercambiáveis, e isso também é um risco: no mundo 3 você aprende a fechá-lo com um tipo de marca.",
+      "en": "People coming from Java or C# find it odd: there, `Customer` and `Supplier` with the same fields are incompatible. Here they are interchangeable, and that is also a risk: in world 3 you learn to close it with a branded type."
      }
     ],
     "termo": {
@@ -54,7 +54,7 @@
     "quem": "rosa",
     "trecho": {
      "pt": "type Peca = { nome: string; borda?: string };\n\nconst vinda = { nome: 'folha', peso: 2 };\nconst a: Peca = vinda;                           // cabe: sobra um campo\nconst b: Peca = { nome: 'folha', borde: 'fina' }; // erro: digitação",
-     "en": "type Piece = { name: string; border?: string };\n\nconst vinda = { name: 'leaf', weight: 2 };\nconst a: Piece = vinda;                           // fits: one field to spare\nconst b: Piece = { name: 'leaf', bordr: 'fina' }; // error: typo"
+     "en": "type Piece = { name: string; border?: string };\n\nconst incoming = { name: 'leaf', weight: 2 };\nconst a: Piece = incoming;                           // fits: one field to spare\nconst b: Piece = { name: 'leaf', bordr: 'fina' }; // error: typo"
     }
    },
    {
@@ -419,7 +419,7 @@
     "quem": "lumen",
     "trecho": {
      "pt": "const pecas = ['folha', 'lua', 'sol'];\n\nconst quarta = pecas[3];        // string | undefined\nquarta.toUpperCase();           // erro: pode não existir\nfor (const p of pecas) p.toUpperCase(); // aqui existe sempre",
-     "en": "const pieces = ['leaf', 'moon', 'sun'];\n\nconst quarta = pieces[3];        // string | undefined\nquarta.toUpperCase();           // error: may not exist\nfor (const p of pieces) p.toUpperCase(); // always exists here"
+     "en": "const pieces = ['leaf', 'moon', 'sun'];\n\nconst fourth = pieces[3];        // string | undefined\nfourth.toUpperCase();           // error: may not exist\nfor (const p of pieces) p.toUpperCase(); // always exists here"
     }
    },
    {
@@ -562,6 +562,17 @@
      },
      {
       "texto": {
+       "pt": "Trate a busca vazia: o `!` só cala o aviso",
+       "en": "Handle the empty search: `!` only hides the warning"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Uma busca pode não achar nada, e aí `pecas[0]!.nome` quebra na frente do cliente. O aviso apontava um caso real.",
+       "en": "Yes. A search may find nothing, and then `pieces[0]!.name` breaks in front of the customer. The warning pointed at a real case."
+      }
+     },
+     {
+      "texto": {
        "pt": "Desligue a opção, que só atrapalha com listas filtradas",
        "en": "Turn the option off, it only gets in the way with filtered lists"
       },
@@ -580,17 +591,6 @@
       "fb": {
        "pt": "`at` também devolve `T | undefined`. Diz a verdade, mas o caso vazio continua por tratar.",
        "en": "`at` also returns `T | undefined`. It tells the truth, but the empty case still needs handling."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Trate a busca vazia: o `!` só cala o aviso",
-       "en": "Handle the empty search: `!` only hides the warning"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Uma busca pode não achar nada, e aí `pecas[0]!.nome` quebra na frente do cliente. O aviso apontava um caso real.",
-       "en": "Yes. A search may find nothing, and then `pieces[0]!.name` breaks in front of the customer. The warning pointed at a real case."
       }
      }
     ],
@@ -776,7 +776,7 @@
     ],
     "trecho": {
      "pt": "interface Peca { codigo: string; altura: number }\ninterface PecaRedonda extends Peca { raio: number }\n\nconst rosacea: PecaRedonda = { codigo: 'R-1', altura: 90, raio: 45 };",
-     "en": "interface Piece { code: string; height: number }\ninterface PieceRound extends Piece { radius: number }\n\nconst rosacea: PieceRound = { code: 'R-1', height: 90, radius: 45 };"
+     "en": "interface Piece { code: string; height: number }\ninterface RoundPiece extends Piece { radius: number }\n\nconst roseWindow: RoundPiece = { code: 'R-1', height: 90, radius: 45 };"
     }
    },
    {
@@ -812,12 +812,12 @@
      "tipo": "linha",
      "codigo": {
       "pt": "interface Peca {\n  codigo: string;\n  altura: number;\n}\n\ninterface PecaRedonda extends Peca {\n  raio: number;\n}\n\nconst redonda: PecaRedonda = { codigo: 'R-1', altura: 90, raio: 45 };\nconst comum: Peca = redonda;\nconst outra: PecaRedonda = comum;",
-      "en": "interface Piece {\n  code: string;\n  height: number;\n}\n\ninterface PieceRound extends Piece {\n  radius: number;\n}\n\nconst round: PieceRound = { code: 'R-1', height: 90, radius: 45 };\nconst comum: Piece = round;\nconst outra: PieceRound = comum;"
+      "en": "interface Piece {\n  code: string;\n  height: number;\n}\n\ninterface RoundPiece extends Piece {\n  radius: number;\n}\n\nconst round: RoundPiece = { code: 'R-1', height: 90, radius: 45 };\nconst common: Piece = round;\nconst other: RoundPiece = common;"
      },
      "certa": 12,
      "erro": {
       "pt": "Property 'raio' is missing in type 'Peca' but required in type 'PecaRedonda'.",
-      "en": "Property 'radius' is missing in type 'Piece' but required in type 'PieceRound'."
+      "en": "Property 'radius' is missing in type 'Piece' but required in type 'RoundPiece'."
      },
      "fbs": {
       "11": {
@@ -841,7 +841,7 @@
      },
      {
       "pt": "Na linha 12, `comum` só promete `codigo` e `altura`; falta `raio`.",
-      "en": "On line 12, `comum` only promises `code` and `height`; `radius` is missing."
+      "en": "On line 12, `common` only promises `code` and `height`; `radius` is missing."
      }
     ],
     "explicacao": {
@@ -853,8 +853,8 @@
    {
     "tipo": "escolha",
     "pergunta": {
-     "pt": "O depósito guarda peças por código, vindas de um arquivo que muda toda semana. Qual contrato conta a verdade sobre a busca `porCodigo[codigo]`?",
-     "en": "The storeroom keeps pieces by code, from a file that changes weekly. Which contract tells the truth about the lookup `byCode[code]`?"
+     "pt": "O depósito guarda peças por código, vindas de um arquivo que muda toda semana. O projeto **não** liga `noUncheckedIndexedAccess`. Qual contrato conta a verdade sobre a busca `porCodigo[codigo]`?",
+     "en": "The storeroom keeps pieces by code, from a file that changes weekly. The project does **not** turn on `noUncheckedIndexedAccess`. Which contract tells the truth about the lookup `byCode[code]`?"
     },
     "opcoes": [
      {
@@ -881,17 +881,6 @@
      },
      {
       "texto": {
-       "pt": "`Record<string, Peca | undefined>`",
-       "en": "`Record<string, Piece | undefined>`"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Um código pode não existir, e agora quem busca é obrigado a tratar. `Map` ou `noUncheckedIndexedAccess` dão o mesmo efeito.",
-       "en": "Yes. A code may not exist, and now whoever looks it up must handle that. `Map` or `noUncheckedIndexedAccess` give the same effect."
-      }
-     },
-     {
-      "texto": {
        "pt": "Uma `interface` com um campo opcional para cada código do arquivo",
        "en": "An `interface` with one optional field for each code in the file"
       },
@@ -899,6 +888,17 @@
       "fb": {
        "pt": "Você reescreveria o tipo toda semana. Chave que é dado não vira campo.",
        "en": "You would rewrite the type every week. A key that is data should not become a field."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`Record<string, Peca | undefined>`",
+       "en": "`Record<string, Piece | undefined>`"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Um código pode não existir, e agora quem busca é obrigado a tratar. Um `Map`, ou ligar `noUncheckedIndexedAccess`, daria o mesmo efeito.",
+       "en": "Yes. A code may not exist, and now whoever looks it up must handle that. A `Map`, or turning on `noUncheckedIndexedAccess`, would give the same effect."
       }
      }
     ],
@@ -933,7 +933,7 @@
       "/main.ts": "interface Peca { codigo: string; nome: string; altura: number }\n\nexport function indexar(pecas: readonly Peca[]) {\n  return {};\n}\n\nexport function buscar(indice: {}, codigo: string): string {\n  return '';\n}\n\nconst deposito = indexar([\n  { codigo: 'V-1', nome: 'folha', altura: 30 },\n  { codigo: 'V-2', nome: 'lua', altura: 25 },\n]);\nconsole.log(buscar(deposito, 'V-2'), buscar(deposito, 'V-9'));"
      },
      "en": {
-      "/main.ts": "interface Piece { code: string; name: string; height: number }\n\nexport function indexPieces(pieces: readonly Piece[]) {\n  return {};\n}\n\nexport function find(index: {}, code: string): string {\n  return '';\n}\n\nconst deposito = indexPieces([\n  { code: 'V-1', name: 'leaf', height: 30 },\n  { code: 'V-2', name: 'moon', height: 25 },\n]);\nconsole.log(find(deposito, 'V-2'), find(deposito, 'V-9'));"
+      "/main.ts": "interface Piece { code: string; name: string; height: number }\n\nexport function indexPieces(pieces: readonly Piece[]) {\n  return {};\n}\n\nexport function find(index: {}, code: string): string {\n  return '';\n}\n\nconst storeroom = indexPieces([\n  { code: 'V-1', name: 'leaf', height: 30 },\n  { code: 'V-2', name: 'moon', height: 25 },\n]);\nconsole.log(find(storeroom, 'V-2'), find(storeroom, 'V-9'));"
      }
     },
     "solucao": {
@@ -941,7 +941,7 @@
       "/main.ts": "interface Peca { codigo: string; nome: string; altura: number }\n\nexport function indexar(pecas: readonly Peca[]): Map<string, Peca> {\n  return new Map(pecas.map(p => [p.codigo, p]));\n}\n\nexport function buscar(indice: ReadonlyMap<string, Peca>, codigo: string): string {\n  return indice.get(codigo)?.nome ?? 'desconhecida';\n}\n\nconst deposito = indexar([\n  { codigo: 'V-1', nome: 'folha', altura: 30 },\n  { codigo: 'V-2', nome: 'lua', altura: 25 },\n]);\nconsole.log(buscar(deposito, 'V-2'), buscar(deposito, 'V-9'));"
      },
      "en": {
-      "/main.ts": "interface Piece { code: string; name: string; height: number }\n\nexport function indexPieces(pieces: readonly Piece[]): Map<string, Piece> {\n  return new Map(pieces.map(p => [p.code, p]));\n}\n\nexport function find(index: ReadonlyMap<string, Piece>, code: string): string {\n  return index.get(code)?.name ?? 'unknown';\n}\n\nconst deposito = indexPieces([\n  { code: 'V-1', name: 'leaf', height: 30 },\n  { code: 'V-2', name: 'moon', height: 25 },\n]);\nconsole.log(find(deposito, 'V-2'), find(deposito, 'V-9'));"
+      "/main.ts": "interface Piece { code: string; name: string; height: number }\n\nexport function indexPieces(pieces: readonly Piece[]): Map<string, Piece> {\n  return new Map(pieces.map(p => [p.code, p]));\n}\n\nexport function find(index: ReadonlyMap<string, Piece>, code: string): string {\n  return index.get(code)?.name ?? 'unknown';\n}\n\nconst storeroom = indexPieces([\n  { code: 'V-1', name: 'leaf', height: 30 },\n  { code: 'V-2', name: 'moon', height: 25 },\n]);\nconsole.log(find(storeroom, 'V-2'), find(storeroom, 'V-9'));"
      }
     },
     "principal": {
@@ -966,6 +966,11 @@
        "fb": "Código repetido: fica a última peça."
       },
       {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\nbuscar(123, 'V-1');",
+       "fb": "`buscar` aceita qualquer coisa como índice, até um número. Diga que ele é um `ReadonlyMap<string, Peca>`."
+      },
+      {
        "tipo": "roda",
        "codigo": "buscar(deposito, 'V-2') === 'lua'",
        "fb": "O código V-2 é a lua."
@@ -984,7 +989,7 @@
       },
       {
        "tipo": "roda",
-       "codigo": "deposito.get('V-1')?.name === 'leaf' && deposito.size === 2",
+       "codigo": "storeroom.get('V-1')?.name === 'leaf' && storeroom.size === 2",
        "fb": "The index must find each piece by its code."
       },
       {
@@ -993,13 +998,18 @@
        "fb": "Repeated code: the last piece stays."
       },
       {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\nfind(123, 'V-1');",
+       "fb": "`find` accepts anything as the index, even a number. Say it is a `ReadonlyMap<string, Piece>`."
+      },
+      {
        "tipo": "roda",
-       "codigo": "find(deposito, 'V-2') === 'moon'",
+       "codigo": "find(storeroom, 'V-2') === 'moon'",
        "fb": "Code V-2 is the moon."
       },
       {
        "tipo": "roda",
-       "codigo": "find(deposito, 'V-9') === 'unknown'",
+       "codigo": "find(storeroom, 'V-9') === 'unknown'",
        "fb": "A code that does not exist returns `unknown`, without breaking."
       }
      ]
@@ -1101,7 +1111,28 @@
     "quem": "rosa",
     "trecho": {
      "pt": "const CORES = ['azul', 'ambar', 'verde'] as const;\ntype Cor = (typeof CORES)[number];      // 'azul' | 'ambar' | 'verde'\n\ntype Peca = { codigo: string; cor: Cor; altura: number };\ntype Campo = keyof Peca;                // 'codigo' | 'cor' | 'altura'\ntype Edicao = Partial<Omit<Peca, 'codigo'>>; // cor? e altura?",
-     "en": "const COLORS = ['blue', 'amber', 'green'] as const;\ntype Color = (typeof COLORS)[number];      // 'blue' | 'amber' | 'green'\n\ntype Piece = { code: string; color: Color; height: number };\ntype Field = keyof Piece;                // 'code' | 'color' | 'height'\ntype Edicao = Partial<Omit<Piece, 'code'>>; // color? and height?"
+     "en": "const COLORS = ['blue', 'amber', 'green'] as const;\ntype Color = (typeof COLORS)[number];      // 'blue' | 'amber' | 'green'\n\ntype Piece = { code: string; color: Color; height: number };\ntype Field = keyof Piece;                // 'code' | 'color' | 'height'\ntype Edit = Partial<Omit<Piece, 'code'>>; // color? and height?"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Object.keys não promete",
+     "en": "Object.keys does not promise"
+    },
+    "texto": [
+     {
+      "pt": "`Object.keys(peca)` devolve `string[]`, e não `(keyof Peca)[]`. Parece preguiça, mas é a tipagem estrutural sendo honesta: o objeto pode ter **campos a mais** que o tipo não conhece, como você viu na primeira lição.",
+      "en": "`Object.keys(piece)` returns `string[]`, not `(keyof Piece)[]`. It looks like laziness, but it is structural typing being honest: the object may have **extra fields** the type does not know about, as you saw in the first lesson."
+     },
+     {
+      "pt": "A saída não é um `as`: é percorrer a lista que você controla. Se `CORES` existe com `as const`, o laço sobre ela já entrega `Cor`, na ordem que você escolheu.",
+      "en": "The way out is not an `as`: it is to loop over the list you control. If `COLORS` exists with `as const`, looping over it already hands you a `Color`, in the order you chose."
+     }
+    ],
+    "quem": "lumen",
+    "trecho": {
+     "pt": "const CORES = ['azul', 'ambar', 'verde'] as const;\ntype Cor = (typeof CORES)[number];\nconst estoque: Record<Cor, number> = { azul: 4, ambar: 0, verde: 7 };\n\nfor (const cor of Object.keys(estoque)) estoque[cor]; // erro: cor é string\nfor (const cor of CORES) estoque[cor];                // number",
+     "en": "const COLORS = ['blue', 'amber', 'green'] as const;\ntype Color = (typeof COLORS)[number];\nconst stock: Record<Color, number> = { blue: 4, amber: 0, green: 7 };\n\nfor (const color of Object.keys(stock)) stock[color]; // error: color is a string\nfor (const color of COLORS) stock[color];                // number"
     }
    }
   ],
@@ -1216,17 +1247,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "O tipo escrito à mão, e o menu gerado percorrendo o tipo com um laço",
-       "en": "A hand-written type, and a menu generated by looping over the type"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Tipo não existe quando roda. Não dá para percorrer.",
-       "en": "Types do not exist at run time. You cannot loop over one."
-      }
-     },
-     {
-      "texto": {
        "pt": "Lista com `as const`, e o tipo tirado dela com `typeof`",
        "en": "A list with `as const`, and the type taken from it with `typeof`"
       },
@@ -1234,6 +1254,17 @@
       "fb": {
        "pt": "Exato: o valor existe quando o programa roda, então o tipo sai dele. O contrário é impossível, porque o tipo some.",
        "en": "Exactly: the value exists at run time, so the type comes from it. The reverse is impossible, because the type vanishes."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O tipo escrito à mão, e o menu gerado percorrendo o tipo com um laço",
+       "en": "A hand-written type, and a menu generated by looping over the type"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Tipo não existe quando roda. Não dá para percorrer.",
+       "en": "Types do not exist at run time. You cannot loop over one."
       }
      },
      {
@@ -1274,8 +1305,8 @@
      }
     ],
     "explicacao": {
-     "pt": "A fonte da verdade é o valor; o tipo é derivado. Com esquema de validação (mundo 9) a ideia é a mesma.",
-     "en": "The value is the source of truth; the type is derived. With a validation schema (world 9) the idea is the same."
+     "pt": "A fonte da verdade é o valor; o tipo é derivado. Com esquema de validação (mundo 9) a ideia é a mesma. Projetos antigos usam `enum` para isso; a lista com `as const` faz o mesmo trabalho sem gerar nada além da própria lista.",
+     "en": "The value is the source of truth; the type is derived. With a validation schema (world 9) the idea is the same. Older projects use an `enum` for this; the `as const` list does the same job and generates nothing beyond the list itself."
     },
     "id": "m02-4.2"
    },
@@ -1426,8 +1457,8 @@
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "Encomenda: modelar o catálogo a partir dos registros de verdade. Leia os quatro registros e escreva `Peca` para que **todos** entrem. Regras: `cor` só pode ser uma das cores de `CORES` (e o tipo sai da lista); `restauro` nem sempre existe, mas quando existe tem `ano` e `autor`.",
-     "en": "The order: model the catalog from the real records. Read the four records and write `Piece` so that **all** of them fit. Rules: `color` can only be one of `COLORS` (and the type comes from the list); `restoration` is not always there, but when it is it has `year` and `author`."
+     "pt": "Encomenda: modelar o catálogo a partir dos registros de verdade. Leia os quatro registros e escreva `Peca` para que **todos** entrem. Regras: `cor` só pode ser uma das cores de `CORES` (e o tipo sai da lista); `restauro` nem sempre existe, mas quando existe tem `ano` e `autor`; `medidas` é sempre largura e altura, nessa ordem.",
+     "en": "The order: model the catalog from the real records. Read the four records and write `Piece` so that **all** of them fit. Rules: `color` can only be one of `COLORS` (and the type comes from the list); `restoration` is not always there, but when it is it has `year` and `author`; `measures` is always width and height, in that order."
     },
     "base": {
      "pt": {
@@ -1473,7 +1504,12 @@
       },
       {
        "tipo": "tipo",
-       "codigo": "type _a = Vale<Igual<Peca['tags'], string[]>>;",
+       "codigo": "type _a = Vale<Igual<Peca['nome'], string>>; type _b = Vale<Igual<Peca['codigo'], string>>;",
+       "fb": "`codigo` e `nome` são textos, e aparecem em todos os registros."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "type _a = Vale<Igual<Peca['tags'][number], string>>; declare const _p: Peca; const _t: readonly string[] = _p.tags;",
        "fb": "`tags` é uma lista de textos que pode estar vazia. Vazia não é o mesmo que faltar."
       }
      ],
@@ -1500,7 +1536,12 @@
       },
       {
        "tipo": "tipo",
-       "codigo": "type _a = Vale<Igual<Piece['tags'], string[]>>;",
+       "codigo": "type _a = Vale<Igual<Piece['name'], string>>; type _b = Vale<Igual<Piece['code'], string>>;",
+       "fb": "`code` and `name` are text, and appear in every record."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "type _a = Vale<Igual<Piece['tags'][number], string>>; declare const _p: Piece; const _t: readonly string[] = _p.tags;",
        "fb": "`tags` is a list of text that may be empty. Empty is not the same as missing."
       }
      ]
@@ -1628,17 +1669,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Converte `null` em ausência na entrada, e o miolo só conhece uma forma",
-       "en": "Turn `null` into absence on the way in, so the core knows a single form"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Uma só ideia de “não tem” dentro do sistema. A borda traduz as manias de cada parceiro.",
-       "en": "Yes. A single idea of “none” inside the system. The edge translates each partner's quirks."
-      }
-     },
-     {
-      "texto": {
        "pt": "Muda o contrato para `restauro?: Restauro | null | undefined` e cada tela trata os três",
        "en": "Change the contract to `restoration?: Restoration | null | undefined` and each screen handles all three"
       },
@@ -1657,6 +1687,17 @@
       "fb": {
        "pt": "Não cabe. Opcional admite `undefined`, e com `strict` os dois são tipos diferentes.",
        "en": "It does not. Optional admits `undefined`, and under `strict` the two are different types."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Converte `null` em ausência na entrada, e o miolo só conhece uma forma",
+       "en": "Turn `null` into absence on the way in, so the core knows a single form"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Uma só ideia de “não tem” dentro do sistema. A borda traduz as manias de cada parceiro.",
+       "en": "Yes. A single idea of “none” inside the system. The edge translates each partner's quirks."
       }
      },
      {

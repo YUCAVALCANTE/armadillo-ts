@@ -38,6 +38,27 @@
    },
    {
     "titulo": {
+     "pt": "O JavaScript que você traz",
+     "en": "The JavaScript you bring"
+    },
+    "texto": [
+     {
+      "pt": "Esta oficina começa onde o básico de JavaScript termina. Se você lê as linhas abaixo sem susto, está pronto. Se alguma for novidade, o [Silk.web](https://yucavalcante.com/silk-web/) ensina do zero, e esta catedral espera.",
+      "en": "This workshop starts where basic JavaScript ends. If the lines below hold no surprise, you are ready. If any is new, [Silk.web](https://yucavalcante.com/silk-web/) teaches them from scratch, and this cathedral will wait."
+     },
+     {
+      "pt": "Seta, desestruturação, espalhamento, ternário e os métodos de lista aparecem em quase todo código React. Volte a este cartão quando precisar: ele é a sua cola.",
+      "en": "Arrows, destructuring, spreading, ternaries and list methods show up in nearly all React code. Come back to this card whenever you need it: it is your cheat sheet."
+     }
+    ],
+    "quem": "rosa",
+    "trecho": {
+     "pt": "const dobro = (n: number) => n * 2;              // função em seta\nconst vidro = { nome: 'lua', altura: 25 };\nconst { nome, altura } = vidro;                  // tira os campos para variáveis\nconst maior = { ...vidro, altura: 30 };          // cópia com um campo trocado\nconst rotulo = altura > 40 ? 'A' : 'B';          // se, senão, numa linha só\n\nconst alturas = [30, 25, 45];\nconst grandes = alturas.filter(a => a > 28).map(dobro);    // [60, 90]\nconst soma = alturas.reduce((total, a) => total + a, 0);   // 100, começando de 0",
+     "en": "const double = (n: number) => n * 2;              // arrow function\nconst glass = { name: 'lua', height: 25 };\nconst { name, height } = glass;                  // takes the fields out into variables\nconst bigger = { ...glass, height: 30 };          // a copy with one field replaced\nconst caption = height > 40 ? 'A' : 'B';          // if, else, on a single line\n\nconst heights = [30, 25, 45];\nconst tall = heights.filter(a => a > 28).map(double);    // [60, 90]\nconst sum = heights.reduce((total, a) => total + a, 0);   // 100, starting from 0"
+    }
+   },
+   {
+    "titulo": {
      "pt": "Ler o diagnóstico",
      "en": "Reading the diagnostic"
     },
@@ -270,8 +291,8 @@
      }
     ],
     "certo": {
-     "pt": "Reparou? O `'250'` funcionava em JavaScript, porque `*` e `-` convertem texto sozinhos. Foi sorte: com `+` teria virado 12010. O contrato tira a sorte da conta.",
-     "en": "Notice? The `'250'` worked in JavaScript, because `*` and `-` convert text on their own. That was luck: with `+` it would have been 12010. The contract takes luck out of it."
+     "pt": "Reparou? O `'250'` funcionava em JavaScript, porque `*` e `-` convertem texto sozinhos. Foi sorte: com `+`, `'250' + 10` teria virado `25010`. O contrato tira a sorte da conta.",
+     "en": "Notice? The `'250'` worked in JavaScript, because `*` and `-` convert text on their own. That was luck: with `+`, `'250' + 10` would have become `25010`. The contract takes luck out of it."
     },
     "pecas": {
      "pt": [
@@ -348,7 +369,7 @@
     "quem": "rosa",
     "trecho": {
      "pt": "const cor = 'azul';            // tipo: 'azul'\nlet outra = 'azul';            // tipo: string\nconst vidro = { cor: 'azul' }; // tipo: { cor: string }\nconst fixo = { cor: 'azul' } as const; // tipo: { readonly cor: 'azul' }",
-     "en": "const color = 'blue';            // type: 'blue'\nlet outra = 'blue';            // type: string\nconst glass = { color: 'blue' }; // type: { color: string }\nconst fixo = { color: 'blue' } as const; // type: { readonly color: 'blue' }"
+     "en": "const color = 'blue';            // type: 'blue'\nlet other = 'blue';            // type: string\nconst glass = { color: 'blue' }; // type: { color: string }\nconst fixed = { color: 'blue' } as const; // type: { readonly color: 'blue' }"
     }
    },
    {
@@ -362,8 +383,8 @@
       "en": "Annotating `const palette: Record<string, string>` checks the object but **forgets** which keys exist: `palette.xyz` would pass. Not annotating keeps the keys but checks nothing."
      },
      {
-      "pt": "`satisfies` faz os dois: confere contra o tipo e mantém o que foi inferido. É a escolha comum para configuração, tema e tabela de rotas.",
-      "en": "`satisfies` does both: it checks against the type and keeps what was inferred. It is the usual choice for config, themes and route tables."
+      "pt": "`satisfies` faz os dois: confere contra o tipo e mantém o que foi inferido. É a escolha comum para configuração, tema e tabela de rotas. No exemplo, `` `#${string}` `` é um tipo também: um texto que **começa com `#`**.",
+      "en": "`satisfies` does both: it checks against the type and keeps what was inferred. It is the usual choice for config, themes and route tables. In the example, `` `#${string}` `` is a type too: text that **starts with `#`**."
      }
     ],
     "trecho": {
@@ -452,8 +473,8 @@
    {
     "tipo": "bancada",
     "pergunta": {
-     "pt": "A moldura aceita só três cores. Quais valores cabem?",
-     "en": "The frame takes only three colors. Which values fit?"
+     "pt": "`type Moldura = ...` dá nome a um tipo: aqui, só três cores (o `|` se lê “ou”). Quais valores cabem?",
+     "en": "`type Frame = ...` names a type: here, only three colors (read `|` as “or”). Which values fit?"
     },
     "bancada": {
      "tipo": "encaixe",
@@ -498,7 +519,7 @@
       {
        "codigo": {
         "pt": "escolhida",
-        "en": "escolhida"
+        "en": "chosen"
        },
        "cabe": false,
        "fb": {
@@ -520,7 +541,7 @@
       {
        "codigo": {
         "pt": "fixo.cor",
-        "en": "fixo.color"
+        "en": "fixed.color"
        },
        "cabe": true,
        "fb": {
@@ -550,15 +571,15 @@
     },
     "trecho": {
      "pt": "const corPadrao = 'ambar';\nlet escolhida = 'azul';\nconst vidro = { cor: 'azul' };\nconst fixo = { cor: 'verde' } as const;",
-     "en": "const defaultColor = 'amber';\nlet escolhida = 'blue';\nconst glass = { color: 'blue' };\nconst fixo = { color: 'green' } as const;"
+     "en": "const defaultColor = 'amber';\nlet chosen = 'blue';\nconst glass = { color: 'blue' };\nconst fixed = { color: 'green' } as const;"
     },
     "id": "m01-2.2"
    },
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "O tema da catedral tem um erro de digitação que ninguém viu. Faça o compilador conferir que **toda** cor é um código `#...`, sem perder os nomes: `tema.borda` tem de continuar existindo e `tema.xyz` tem de dar erro.",
-     "en": "The cathedral theme has a typo nobody saw. Make the compiler check that **every** color is a `#...` code, without losing the names: `theme.border` must still exist and `theme.xyz` must be an error."
+     "pt": "O tema da catedral tem um erro de digitação que ninguém viu. Faça o compilador conferir que **toda** cor é um código `#...`, sem perder os nomes: `tema.borda` tem de continuar existindo e `tema.xyz` tem de dar erro. Para ler o código: `type Cor` dá um nome ao tipo, e `keyof typeof tema` quer dizer “um dos nomes de `tema`” (você estuda os dois no mundo 2).",
+     "en": "The cathedral theme has a typo nobody saw. Make the compiler check that **every** color is a `#...` code, without losing the names: `theme.border` must still exist and `theme.xyz` must be an error. To read the code: `type Color` names a type, and `keyof typeof theme` means “one of the names in `theme`” (you study both in world 2)."
     },
     "base": {
      "pt": {
@@ -713,7 +734,7 @@
     },
     "trecho": {
      "pt": "const dado: unknown = JSON.parse('\"azul\"');\n\nif (typeof dado === 'string') {\n  dado.toUpperCase(); // aqui dentro é string\n}",
-     "en": "const dado: unknown = JSON.parse('\"blue\"');\n\nif (typeof dado === 'string') {\n  dado.toUpperCase(); // in here it is a string\n}"
+     "en": "const incoming: unknown = JSON.parse('\"blue\"');\n\nif (typeof incoming === 'string') {\n  incoming.toUpperCase(); // in here it is a string\n}"
     }
    }
   ],
@@ -848,8 +869,8 @@
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "O leitor de preços usa `any` e devolve lixo quando a etiqueta vem errada. Troque por `unknown` e devolva **sempre** um número: o próprio número, o texto convertido, ou `0` para qualquer outra coisa.",
-     "en": "The price reader uses `any` and returns garbage when a label comes in wrong. Switch to `unknown` and **always** return a number: the number itself, the converted text, or `0` for anything else."
+     "pt": "O leitor de preços usa `any` e devolve lixo quando a etiqueta vem errada. Troque por `unknown` e devolva **sempre** um número de verdade: o próprio número, o texto convertido, ou `0` para qualquer outra coisa. `NaN` e `Infinity` não são preço.",
+     "en": "The price reader uses `any` and returns garbage when a label comes in wrong. Switch to `unknown` and **always** return a real number: the number itself, the converted text, or `0` for anything else. `NaN` and `Infinity` are not prices."
     },
     "base": {
      "pt": {
@@ -861,10 +882,10 @@
     },
     "solucao": {
      "pt": {
-      "/main.ts": "export function lerPreco(bruto: unknown): number {\n  if (typeof bruto === 'number') return bruto;\n  if (typeof bruto === 'string') {\n    const valor = Number(bruto);\n    return Number.isNaN(valor) ? 0 : valor;\n  }\n  return 0;\n}\n\nfor (const x of [120, ' 80 ', null, { preco: 5 }]) {\n  console.log(lerPreco(x));\n}"
+      "/main.ts": "export function lerPreco(bruto: unknown): number {\n  if (typeof bruto === 'number') return Number.isFinite(bruto) ? bruto : 0;\n  if (typeof bruto === 'string') {\n    const valor = Number(bruto);\n    return Number.isFinite(valor) ? valor : 0;\n  }\n  return 0;\n}\n\nfor (const x of [120, ' 80 ', null, { preco: 5 }]) {\n  console.log(lerPreco(x));\n}"
      },
      "en": {
-      "/main.ts": "export function readPrice(raw: unknown): number {\n  if (typeof raw === 'number') return raw;\n  if (typeof raw === 'string') {\n    const value = Number(raw);\n    return Number.isNaN(value) ? 0 : value;\n  }\n  return 0;\n}\n\nfor (const x of [120, ' 80 ', null, { price: 5 }]) {\n  console.log(readPrice(x));\n}"
+      "/main.ts": "export function readPrice(raw: unknown): number {\n  if (typeof raw === 'number') return Number.isFinite(raw) ? raw : 0;\n  if (typeof raw === 'string') {\n    const value = Number(raw);\n    return Number.isFinite(value) ? value : 0;\n  }\n  return 0;\n}\n\nfor (const x of [120, ' 80 ', null, { price: 5 }]) {\n  console.log(readPrice(x));\n}"
      }
     },
     "principal": {
@@ -896,7 +917,12 @@
       {
        "tipo": "roda",
        "codigo": "lerPreco('caro') === 0",
-       "fb": "O texto `'caro'` virou `NaN`, e `NaN` é um `number` para o compilador. Confira com `Number.isNaN`."
+       "fb": "O texto `'caro'` virou `NaN`, e `NaN` é um `number` para o compilador. Confira com `Number.isFinite`."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "[NaN, Infinity, 'Infinity'].every(x => lerPreco(x) === 0)",
+       "fb": "`NaN` e `Infinity` têm tipo `number` e não são preço: devolva 0, venham como número ou como texto. `Number.isFinite` recusa os dois."
       }
      ],
      "en": [
@@ -923,7 +949,12 @@
       {
        "tipo": "roda",
        "codigo": "readPrice('pricey') === 0",
-       "fb": "The text `'pricey'` became `NaN`, and `NaN` is a `number` to the compiler. Check with `Number.isNaN`."
+       "fb": "The text `'pricey'` became `NaN`, and `NaN` is a `number` to the compiler. Check with `Number.isFinite`."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "[NaN, Infinity, 'Infinity'].every(x => readPrice(x) === 0)",
+       "fb": "`NaN` and `Infinity` have type `number` and are not prices: return 0, whether they come as a number or as text. `Number.isFinite` rejects both."
       }
      ]
     },
@@ -933,12 +964,12 @@
       "en": "What are the three situations in the request? Each becomes a path in the function."
      },
      {
-      "pt": "`if (typeof bruto === 'number') return bruto;` e o mesmo para `'string'`. O que sobrar é 0.",
-      "en": "`if (typeof raw === 'number') return raw;` and the same for `'string'`. Whatever is left is 0."
+      "pt": "`if (typeof bruto === 'number') ...` e o mesmo para `'string'`. O que sobrar é 0.",
+      "en": "`if (typeof raw === 'number') ...` and the same for `'string'`. Whatever is left is 0."
      },
      {
-      "pt": "No caso do texto: `const valor = Number(bruto); return Number.isNaN(valor) ? 0 : valor;`",
-      "en": "For the text case: `const value = Number(raw); return Number.isNaN(value) ? 0 : value;`"
+      "pt": "No caso do texto: `const valor = Number(bruto); return Number.isFinite(valor) ? valor : 0;` O número passa pelo mesmo teste.",
+      "en": "For the text case: `const value = Number(raw); return Number.isFinite(value) ? value : 0;` The number takes the same test."
      }
     ],
     "certo": {
@@ -951,14 +982,14 @@
       "typeof bruto",
       "=== 'number'",
       "=== 'string'",
-      "Number.isNaN("
+      "Number.isFinite("
      ],
      "en": [
       "unknown",
       "typeof raw",
       "=== 'number'",
       "=== 'string'",
-      "Number.isNaN("
+      "Number.isFinite("
      ]
     },
     "id": "m01-3.2"
@@ -1086,8 +1117,12 @@
     },
     "texto": [
      {
-      "pt": "Num projeto de hoje são **ferramentas diferentes**. O Vite e o próprio Node apagam os tipos para rodar depressa e **não conferem nada**. Quem confere é o `tsc --noEmit`. Se ele não roda na esteira de integração, o seu projeto “em TypeScript” vai ao ar com erro de tipo.",
-      "en": "In today's projects these are **different tools**. Vite and Node itself erase types to run fast and **check nothing**. The checker is `tsc --noEmit`. If it does not run in continuous integration, your “TypeScript” project ships with type errors."
+      "pt": "Num projeto de hoje são **ferramentas diferentes**. O Vite e o próprio Node apagam os tipos para rodar depressa e **não conferem nada**. Quem confere é o `tsc`. Se ele não roda na esteira de integração, o seu projeto “em TypeScript” vai ao ar com erro de tipo.",
+      "en": "In today's projects these are **different tools**. Vite and Node itself erase types to run fast and **check nothing**. The checker is `tsc`. If it does not run in continuous integration, your “TypeScript” project ships with type errors."
+     },
+     {
+      "pt": "Atenção a um verde falso. Num projeto com **um** `tsconfig`, use `tsc --noEmit`. O molde do Vite tem três: o `tsconfig.json` da raiz só aponta para os outros (`references`). Ali, `tsc --noEmit` termina bem **sem conferir arquivo nenhum**; o certo é `tsc -b`.",
+      "en": "Watch out for a false green. In a project with **one** `tsconfig`, use `tsc --noEmit`. The Vite template has three: the root `tsconfig.json` only points at the others (`references`). There, `tsc --noEmit` succeeds **without checking a single file**; use `tsc -b`."
      },
      {
       "pt": "O rigor mora no `tsconfig.json`. `strict` já vem ligado desde o TypeScript 6 e inclui `strictNullChecks` e `noImplicitAny`. Vale ligar também `noUncheckedIndexedAccess`: ele lembra que `lista[0]` pode não existir.",
@@ -1099,9 +1134,153 @@
      "pt": "{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"noUncheckedIndexedAccess\": true,\n    \"noEmit\": true\n  }\n}",
      "en": "{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"noUncheckedIndexedAccess\": true,\n    \"noEmit\": true\n  }\n}"
     }
+   },
+   {
+    "titulo": {
+     "pt": "O que não dá para só apagar",
+     "en": "What cannot simply be erased"
+    },
+    "texto": [
+     {
+      "pt": "Quase tudo do TypeScript some sem deixar rastro. As exceções **geram código**: `enum` vira um objeto, e `constructor(private nome: string)` vira uma atribuição. O Node, que só apaga, recusa os dois. Por isso projeto novo troca `enum` por uma união de literais, e liga `erasableSyntaxOnly` para barrar o resto.",
+      "en": "Almost everything in TypeScript vanishes without a trace. The exceptions **generate code**: an `enum` becomes an object, and `constructor(private name: string)` becomes an assignment. Node, which only erases, refuses both. So new projects swap `enum` for a union of literals and turn on `erasableSyntaxOnly` to block the rest."
+     },
+     {
+      "pt": "Em projeto antigo você vai encontrar `enum`, e não precisa sair apagando: ele funciona. Só saiba que `Cor.Azul` existe rodando, e um `type` não.",
+      "en": "In older projects you will meet `enum`, and there is no need to rush and delete it: it works. Just know that `Color.Blue` exists at run time, and a `type` does not."
+     }
+    ],
+    "quem": "rosa",
+    "trecho": {
+     "pt": "enum CorAntiga { Azul = 'azul', Rubi = 'rubi' }  // gera um objeto\ntype Cor = 'azul' | 'rubi';                      // some por inteiro\n\nconst a: CorAntiga = CorAntiga.Azul;\nconst b: Cor = 'azul';\nconst c: CorAntiga = 'azul'; // erro: enum de texto só aceita o próprio nome",
+     "en": "enum OldColor { Blue = 'blue', Ruby = 'ruby' }  // generates an object\ntype Color = 'blue' | 'ruby';                      // vanishes entirely\n\nconst a: OldColor = OldColor.Blue;\nconst b: Color = 'blue';\nconst c: OldColor = 'blue'; // error: a string enum only takes its own names"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "De onde vêm os tipos",
+     "en": "Where types come from"
+    },
+    "texto": [
+     {
+      "pt": "Cada arquivo é um **módulo**: `export` mostra, `import` traz. Quando você traz só um tipo, escreva `import type`: a linha inteira some, e quem apaga não precisa adivinhar se aquilo é tipo ou valor. O molde do Vite cobra isso com `verbatimModuleSyntax`.",
+      "en": "Each file is a **module**: `export` shows, `import` brings in. When you bring in only a type, write `import type`: the whole line vanishes, and the eraser does not have to guess whether it is a type or a value. The Vite template demands it with `verbatimModuleSyntax`."
+     },
+     {
+      "pt": "Biblioteca escrita em JavaScript pode trazer os tipos em arquivos `.d.ts`, que só **declaram**. Se não traz, a comunidade publica à parte: `npm i -D @types/react`. Esse arquivo é uma promessa escrita por alguém: se a versão dele não bate com a da biblioteca, o tipo mente.",
+      "en": "A library written in JavaScript may ship its types in `.d.ts` files, which only **declare**. If it does not, the community publishes them separately: `npm i -D @types/react`. That file is a promise someone wrote: if its version does not match the library's, the type lies."
+     }
+    ],
+    "quem": "lumen",
+    "trecho": {
+     "pt": "import type { ReactNode } from 'react';   // só o tipo: some ao rodar\nimport { useState } from 'react';         // valor: continua no programa\n\ndeclare const VERSAO: string;             // “existe, confie”: ninguém confere",
+     "en": "import type { ReactNode } from 'react';   // only the type: gone at run time\nimport { useState } from 'react';         // a value: stays in the program\n\ndeclare const VERSION: string;             // “it exists, trust me”: nobody checks"
+    }
    }
   ],
   "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "O programa foi montado e vai rodar no navegador. O que ainda existe lá?",
+     "en": "The program was built and is about to run in the browser. What is still there?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "some",
+       "texto": {
+        "pt": "Some inteiro",
+        "en": "Vanishes entirely"
+       }
+      },
+      {
+       "id": "fica",
+       "texto": {
+        "pt": "Deixa código",
+        "en": "Leaves code"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "`type Cor = 'azul' | 'rubi'`",
+        "en": "`type Color = 'blue' | 'ruby'`"
+       },
+       "certa": "some",
+       "fb": {
+        "pt": "Apelido de tipo não tem valor nenhum por trás.",
+        "en": "A type alias has no value behind it."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`const CORES = ['azul', 'rubi'] as const`",
+        "en": "`const COLORS = ['blue', 'ruby'] as const`"
+       },
+       "certa": "fica",
+       "fb": {
+        "pt": "A lista é um valor e continua. Só o `as const` some, e por isso ela **não** fica congelada rodando.",
+        "en": "The list is a value and stays. Only `as const` vanishes, which is why it is **not** frozen at run time."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`enum Cor { Azul, Rubi }`",
+        "en": "`enum Color { Blue, Ruby }`"
+       },
+       "certa": "fica",
+       "fb": {
+        "pt": "`enum` gera um objeto. É a exceção que as ferramentas que só apagam recusam.",
+        "en": "An `enum` generates an object. It is the exception that erase-only tools refuse."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`import type { ReactNode } from 'react'`",
+        "en": "`import type { ReactNode } from 'react'`"
+       },
+       "certa": "some",
+       "fb": {
+        "pt": "Com `type`, a importação inteira é apagada.",
+        "en": "With `type`, the whole import is erased."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`valor as number`",
+        "en": "`value as number`"
+       },
+       "certa": "some",
+       "fb": {
+        "pt": "Sobra só `valor`, sem conversão nenhuma. Quem converte é `Number(valor)`.",
+        "en": "Only `value` is left, with no conversion at all. `Number(value)` is what converts."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Pergunte: isto é um valor, que dá para imprimir, ou só uma afirmação sobre ele?",
+      "en": "Ask: is this a value you could print, or only a statement about one?"
+     },
+     {
+      "pt": "`as const` e `as number` são afirmações. A lista não é.",
+      "en": "`as const` and `as number` are statements. The list is not."
+     },
+     {
+      "pt": "Deixam código só a lista `CORES` e o `enum`.",
+      "en": "Only the `COLORS` list and the `enum` leave code."
+     }
+    ],
+    "explicacao": {
+     "pt": "Se some, não protege rodando e não pode ser percorrido num laço. Se fica, pesa no pacote e existe de verdade.",
+     "en": "If it vanishes, it does not protect at run time and cannot be looped over. If it stays, it weighs on the bundle and really exists."
+    },
+    "id": "m01-4.1"
+   },
    {
     "tipo": "bancada",
     "pergunta": {
@@ -1202,7 +1381,7 @@
      "pt": "Tipo confere forma. Conteúdo, regra e dado externo pedem teste e validação.",
      "en": "Types check shape. Content, rules and external data need tests and validation."
     },
-    "id": "m01-4.1"
+    "id": "m01-4.2"
    },
    {
     "tipo": "escolha",
@@ -1235,13 +1414,13 @@
      },
      {
       "texto": {
-       "pt": "Rodar `tsc --noEmit` antes do build, na esteira",
-       "en": "Running `tsc --noEmit` before the build, in CI"
+       "pt": "Rodar o `tsc` antes do build, na esteira",
+       "en": "Running `tsc` before the build, in CI"
       },
       "ok": true,
       "fb": {
-       "pt": "Exato. O Vite só apaga os tipos. Por isso o script comum é `\"build\": \"tsc --noEmit && vite build\"`, e a esteira barra o merge se falhar.",
-       "en": "Exactly. Vite only erases types. That is why the usual script is `\"build\": \"tsc --noEmit && vite build\"`, and CI blocks the merge if it fails."
+       "pt": "Exato. O Vite só apaga os tipos. No projeto criado pelo Vite o script é `\"build\": \"tsc -b && vite build\"`, e a esteira barra o merge se falhar. Alguém tirou o `tsc -b` daqui.",
+       "en": "Exactly. Vite only erases types. In a project created by Vite the script is `\"build\": \"tsc -b && vite build\"`, and CI blocks the merge if it fails. Someone removed the `tsc -b` here."
       }
      },
      {
@@ -1266,8 +1445,8 @@
       "en": "Erasing and checking are separate jobs."
      },
      {
-      "pt": "O `tsc` com `--noEmit` só confere e devolve falha se houver erro.",
-      "en": "`tsc` with `--noEmit` only checks and fails if there are errors."
+      "pt": "O `tsc` confere e termina com falha se houver erro. Quem precisa chamá-lo é o script.",
+      "en": "`tsc` checks and exits with a failure if there are errors. The script has to call it."
      }
     ],
     "explicacao": {
@@ -1275,7 +1454,7 @@
      "en": "The bundler erases, `tsc` checks. Without both in CI, the red in the editor is just advice."
     },
     "quem": "rosa",
-    "id": "m01-4.2"
+    "id": "m01-4.3"
    },
    {
     "tipo": "codigo",
@@ -1379,7 +1558,7 @@
       "return"
      ]
     },
-    "id": "m01-4.3"
+    "id": "m01-4.4"
    }
   ],
   "diario": {
@@ -1459,7 +1638,7 @@
       "/main.ts": "type Cor = 'azul' | 'rubi' | 'ambar' | 'verde';\ntype Etiqueta = { nome: string; cor: Cor; altura: number; pronta: boolean };\n\nconst etiquetas: Etiqueta[] = [\n  { nome: 'folha', cor: 'verde', altura: 30, pronta: true },\n  { nome: 'sol', cor: 'ambar', altura: '45', pronta: true },\n  { nome: 'lua', cor: 'Azul', altura: 25, pronta: false },\n  { nome: 7, cor: 'rubi', altura: 60, pronta: true },\n  { nome: 'pomba', cor: 'azul', altura: 35, pronta: 'não' },\n];\n\nconst total = etiquetas.reduce((soma, e) => soma + e.altura, 0);\nconsole.log(total);"
      },
      "en": {
-      "/main.ts": "type Color = 'blue' | 'ruby' | 'amber' | 'green';\ntype Label = { name: string; color: Color; height: number; ready: boolean };\n\nconst labels: Label[] = [\n  { name: 'leaf', color: 'green', height: 30, ready: true },\n  { name: 'sun', color: 'amber', height: '45', ready: true },\n  { name: 'moon', color: 'Blue', height: 25, ready: false },\n  { name: 7, color: 'ruby', height: 60, ready: true },\n  { name: 'dove', color: 'blue', height: 35, ready: 'no' },\n];\n\nconst total = labels.reduce((soma, e) => soma + e.height, 0);\nconsole.log(total);"
+      "/main.ts": "type Color = 'blue' | 'ruby' | 'amber' | 'green';\ntype Label = { name: string; color: Color; height: number; ready: boolean };\n\nconst labels: Label[] = [\n  { name: 'leaf', color: 'green', height: 30, ready: true },\n  { name: 'sun', color: 'amber', height: '45', ready: true },\n  { name: 'moon', color: 'Blue', height: 25, ready: false },\n  { name: 7, color: 'ruby', height: 60, ready: true },\n  { name: 'dove', color: 'blue', height: 35, ready: 'no' },\n];\n\nconst total = labels.reduce((sum, e) => sum + e.height, 0);\nconsole.log(total);"
      }
     },
     "solucao": {
@@ -1467,7 +1646,7 @@
       "/main.ts": "type Cor = 'azul' | 'rubi' | 'ambar' | 'verde';\ntype Etiqueta = { nome: string; cor: Cor; altura: number; pronta: boolean };\n\nconst etiquetas: Etiqueta[] = [\n  { nome: 'folha', cor: 'verde', altura: 30, pronta: true },\n  { nome: 'sol', cor: 'ambar', altura: 45, pronta: true },\n  { nome: 'lua', cor: 'azul', altura: 25, pronta: false },\n  { nome: '7', cor: 'rubi', altura: 60, pronta: true },\n  { nome: 'pomba', cor: 'azul', altura: 35, pronta: false },\n];\n\nconst total = etiquetas.reduce((soma, e) => soma + e.altura, 0);\nconsole.log(total);"
      },
      "en": {
-      "/main.ts": "type Color = 'blue' | 'ruby' | 'amber' | 'green';\ntype Label = { name: string; color: Color; height: number; ready: boolean };\n\nconst labels: Label[] = [\n  { name: 'leaf', color: 'green', height: 30, ready: true },\n  { name: 'sun', color: 'amber', height: 45, ready: true },\n  { name: 'moon', color: 'blue', height: 25, ready: false },\n  { name: '7', color: 'ruby', height: 60, ready: true },\n  { name: 'dove', color: 'blue', height: 35, ready: false },\n];\n\nconst total = labels.reduce((soma, e) => soma + e.height, 0);\nconsole.log(total);"
+      "/main.ts": "type Color = 'blue' | 'ruby' | 'amber' | 'green';\ntype Label = { name: string; color: Color; height: number; ready: boolean };\n\nconst labels: Label[] = [\n  { name: 'leaf', color: 'green', height: 30, ready: true },\n  { name: 'sun', color: 'amber', height: 45, ready: true },\n  { name: 'moon', color: 'blue', height: 25, ready: false },\n  { name: '7', color: 'ruby', height: 60, ready: true },\n  { name: 'dove', color: 'blue', height: 35, ready: false },\n];\n\nconst total = labels.reduce((sum, e) => sum + e.height, 0);\nconsole.log(total);"
      }
     },
     "principal": {
@@ -1500,6 +1679,17 @@
        "tipo": "roda",
        "codigo": "etiquetas[2]?.cor === 'azul'",
        "fb": "A lua é azul, escrita como o contrato pede."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "etiquetas.every(e => typeof e.nome === 'string')",
+       "fb": "Um nome continua sendo número, com o aviso calado. Escreva-o entre aspas: `'7'`."
+      },
+      {
+       "tipo": "texto",
+       "codigo": "\\bas\\b|\\bany\\b|!\\s*[,;})\\]]",
+       "fb": "Sem `any`, `as` ou `!`: eles calam o aviso e deixam o dado errado no depósito.",
+       "nega": true
       }
      ],
      "en": [
@@ -1527,6 +1717,17 @@
        "tipo": "roda",
        "codigo": "labels[2]?.color === 'blue'",
        "fb": "The moon is blue, spelled the way the contract asks."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "labels.every(e => typeof e.name === 'string')",
+       "fb": "One name is still a number, with the warning silenced. Write it in quotes: `'7'`."
+      },
+      {
+       "tipo": "texto",
+       "codigo": "\\bas\\b|\\bany\\b|!\\s*[,;})\\]]",
+       "fb": "No `any`, `as` or `!`: they silence the warning and leave the bad data in the storeroom.",
+       "nega": true
       }
      ]
     },

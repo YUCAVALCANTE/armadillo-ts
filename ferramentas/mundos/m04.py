@@ -4,7 +4,7 @@ from base import P, T, banca, classificar, codigo, encaixe, escolha, glossario, 
 glossario({"lerMedida": "readMeasure", "texto": "text", "contato": "contact", "telefone": "phone", "apelido": "nickname", "recado": "message", "saudacao": "greeting", "andar": "floor", "endereco": "address", "rua": "street",
            "encomenda": "job", "situacao": "stage", "aberta": "open", "emObra": "inProgress", "entregue": "delivered", "cancelada": "cancelled", "motivo": "reason", "dias": "days", "descricao": "description", "nunca": "never", "faltou": "missing",
            "disponivel": "available", "quebrada": "broken", "desconhecida": "unknownPiece", "trincas": "cracks", "local": "place", "vistaEm": "seenAt", "aviso": "notice", "avisos": "notices", "tipo": "kind", "ehPeca": "isPiece", "garantir": "ensure", "falha": "failure", "sucesso": "success", "certo": "ok",
-           "lerPreco": "readPrice", "resultado": "result", "forma": "shape", "circulo": "circle", "retangulo": "rectangle", "triangulo": "triangle", "raio": "radius", "area": "area", "base": "base", "porta": "door", "senha": "password", "prateleira": "shelf", "consertar": "repair", "etapa": "step", "entregueEm": "deliveredAt", "previsao": "forecast", "artesao": "artisan"})
+           "lerPreco": "readPrice", "resultado": "result", "forma": "shape", "circulo": "circle", "retangulo": "rectangle", "triangulo": "triangle", "raio": "radius", "area": "area", "base": "base", "porta": "door", "senha": "password", "prateleira": "shelf", "consertar": "repair", "etapa": "step", "entregueEm": "deliveredAt", "previsao": "forecast", "artesao": "artisan", "entrega": "delivery", "andarDe": "floorOf", "lote": "batch", "ligar": "call", "partes": "parts", "numero": "number"})
 
 MUNDO = {"numero": "04", "nome": "Choices", "lugar": "m04",
          "titulo": P("Escolhas", "Choices"),
@@ -21,8 +21,8 @@ type Encomenda =
 LICOES = [
     licao(("Ou isto, ou aquilo", "Either this or that"), 10, [
         ideia(("União e estreitamento", "Union and narrowing"), [
-            ("`number | string` diz que o valor é **um dos dois**. Enquanto você não souber qual, só pode usar o que os dois têm em comum. Depois de um `if (typeof x === 'string')`, o compilador **estreita**: dentro do bloco é texto, depois dele é número.",
-             "`number | string` says the value is **one of the two**. Until you know which, you may only use what both have in common. After an `if (typeof x === 'string')`, the compiler **narrows**: inside the block it is text, after it, a number."),
+            ("`number | string` diz que o valor é **um dos dois**. Enquanto você não souber qual, só pode usar o que os dois têm em comum. Depois de um `if (typeof x === 'string')`, o compilador **estreita**: dentro do bloco é texto; no `else`, ou depois dele **se o bloco terminar com `return`**, é número.",
+             "`number | string` says the value is **one of the two**. Until you know which, you may only use what both have in common. After an `if (typeof x === 'string')`, the compiler **narrows**: inside the block it is text; in the `else`, or after it **if the block ends with `return`**, it is a number."),
             ("Ele segue o fluxo do programa: `return`, `else`, `&&` e comparações contam. Não precisa de `as`: precisa de um teste de verdade.",
              "It follows the program's flow: `return`, `else`, `&&` and comparisons all count. You do not need `as`: you need a real test.")],
             termo=(("Estreitamento", "Narrowing"), ("O compilador reduz uma união ao tipo que sobrou depois de um teste.", "The compiler reduces a union to the type left after a test."))),
@@ -51,8 +51,8 @@ export function lerMedida(valor: string | number): number {
               [("Anote, linha a linha, o que `valor` ainda pode ser.", "Note, line by line, what `value` can still be."), ("Quem passa do `if` da linha 4 não era número.", "Whatever gets past the `if` on line 4 was not a number."), ("Na linha 7 só sobra `string`, e dividir texto por 10 não faz sentido.", "On line 7 only `string` is left, and dividing text by 10 makes no sense.")],
               ("O mesmo código, `valor / 10`, é certo na linha 5 e errado na 7. O tipo depende do lugar, não só da variável.", "The same code, `value / 10`, is right on line 5 and wrong on 7. The type depends on the place, not only on the variable."),
               fbs={2: ("`toString` existe em texto e em número: o que os dois têm em comum pode ser usado sem teste.", "`toString` exists on both text and numbers: what both share can be used with no test."), 5: ("Aqui dentro o teste já provou que é número.", "In here the test already proved it is a number."), 3: ("Comparar com `''` é permitido: `valor` pode ser texto.", "Comparing with `''` is allowed: `value` may be text.")}, erra=2362),
-        codigo(("O leitor de medidas recebe número (milímetros) ou texto como `'12 cm'` e `'120 mm'`. Devolva sempre **milímetros**. Texto que não segue o formato vira `undefined`, e `0` é uma medida válida.",
-                "The measure reader takes a number (millimetres) or text such as `'12 cm'` and `'120 mm'`. Always return **millimetres**. Text that does not follow the format becomes `undefined`, and `0` is a valid measure."), """
+        codigo(("O leitor de medidas recebe número (milímetros) ou texto como `'12 cm'` e `'120.5 mm'`: um número sem sinal, com ponto no decimal, **um** espaço e `cm` ou `mm`, e mais nada. Devolva sempre **milímetros**. Texto que não segue o formato vira `undefined`, e `0` é uma medida válida.",
+                "The measure reader takes a number (millimetres) or text such as `'12 cm'` and `'120.5 mm'`: an unsigned number with a decimal point, **one** space and `cm` or `mm`, and nothing else. Always return **millimetres**. Text that does not follow the format becomes `undefined`, and `0` is a valid measure."), """
 export function lerMedida(valor: number | string): number {
   return valor;
 }
@@ -73,9 +73,11 @@ console.log(lerMedida(35), lerMedida('12 cm'), lerMedida('120 mm'), lerMedida('0
       ("roda", "lerMedida('12 cm') === 120", "12 cm são 120 mm.", "12 cm is 120 mm."),
       ("roda", "lerMedida('120 mm') === 120", "`'120 mm'` já está em milímetros.", "`'120 mm'` is already in millimetres."),
       ("roda", "lerMedida('0 mm') === 0", "`'0 mm'` é uma medida: devolva 0, não `undefined`. Teste a leitura, não se o número é verdadeiro.", "`'0 mm'` is a measure: return 0, not `undefined`. Test the reading, not whether the number is truthy."),
-      ("roda", "['«palmo|span»', '12', '', 'cm', 'x cm', ' cm'].every(x => lerMedida(x) === undefined)", "Texto sem número, sem unidade ou vazio devolve `undefined`. Lembre que `Number('')` é 0.", "Text with no number, no unit or empty returns `undefined`. Remember that `Number('')` is 0.")],
-               [("Quantos formatos diferentes chegam? Um `if` para cada.", "How many different formats arrive? One `if` for each."), ("Separe o número da unidade: com `split(' ')` ou com uma expressão regular.", "Separate the number from the unit: with `split(' ')` or a regular expression."), (r"`const p = valor.match(/^(\d+(?:\.\d+)?) (cm|mm)$/); if (!p) return undefined;` e depois `p[2] === 'cm' ? Number(p[1]) * 10 : Number(p[1])`.", r"`const p = value.match(/^(\d+(?:\.\d+)?) (cm|mm)$/); if (!p) return undefined;` and then `p[2] === 'cm' ? Number(p[1]) * 10 : Number(p[1])`.")],
-               ("O tipo de retorno conta a história inteira, e o zero sobreviveu.", "The return type tells the whole story, and zero survived."), pecas=["typeof valor === 'number'", "| undefined", ".match(", ".split(' ')"]),
+      ("roda", "['«palmo|span»', '12', '', 'cm', 'x cm', ' cm'].every(x => lerMedida(x) === undefined)", "Texto sem número, sem unidade ou vazio devolve `undefined`. Lembre que `Number('')` é 0.", "Text with no number, no unit or empty returns `undefined`. Remember that `Number('')` is 0."),
+      ("roda", "['12 cm x', '12x cm', '-3 cm', '12  cm', '12 cm '].every(x => lerMedida(x) === undefined)", "Algo sobrando também quebra o formato: `'12 cm x'`, `'12x cm'` e `'-3 cm'` devolvem `undefined`. Numa expressão regular, `^` prende o começo e `$` prende o fim. `parseFloat` deixaria passar.", "Anything extra breaks the format too: `'12 cm x'`, `'12x cm'` and `'-3 cm'` return `undefined`. In a regular expression, `^` pins the start and `$` pins the end. `parseFloat` would let them through."),
+      ("roda", "lerMedida('2.5 cm') === 25", "`'2.5 cm'` são 25 mm: aceite o ponto decimal.", "`'2.5 cm'` is 25 mm: accept the decimal point.")],
+               [("Quantos formatos diferentes chegam? Um `if` para cada.", "How many different formats arrive? One `if` for each."), ("Uma expressão regular confere o formato inteiro e separa as partes: `(\\d+)` guarda o número, `(cm|mm)` guarda a unidade.", "A regular expression checks the whole format and separates the parts: `(\\d+)` keeps the number, `(cm|mm)` keeps the unit."), (r"`const p = valor.match(/^(\d+(?:\.\d+)?) (cm|mm)$/); if (!p) return undefined;` e depois `p[2] === 'cm' ? Number(p[1]) * 10 : Number(p[1])`.", r"`const p = value.match(/^(\d+(?:\.\d+)?) (cm|mm)$/); if (!p) return undefined;` and then `p[2] === 'cm' ? Number(p[1]) * 10 : Number(p[1])`.")],
+               ("O tipo de retorno conta a história inteira, e o zero sobreviveu.", "The return type tells the whole story, and zero survived."), pecas=["typeof valor === 'number'", "| undefined", ".match(", "Number("]),
         escolha(("O relatório mostra “sem estoque informado” para peças com estoque **0**. O código é `peca.estoque ? peca.estoque : 'sem estoque informado'`. O tipo é `estoque?: number`. Por que o compilador não avisou?", "The report shows “no stock given” for pieces with a stock of **0**. The code is `piece.stock ? piece.stock : 'no stock given'`. The type is `stock?: number`. Why did the compiler not warn?"), [
             op("Os tipos batem dos dois lados; a confusão é entre falso e ausente", "The types match on both sides; the mix-up is between falsy and missing", "Isso. `0` é `number`, e nos dois ramos o tipo está certo. Só um teste com estoque 0 mostra o defeito.", "Yes. `0` is a `number`, and both branches have the right type. Only a test with stock 0 shows the defect.", ok=True),
             op("Um campo opcional desliga a conferência dentro do operador ternário", "An optional field turns off checking inside the ternary operator", "Nada é desligado: o estreitamento funciona dentro do ternário.", "Nothing is turned off: narrowing works inside the ternary."),
@@ -87,8 +89,8 @@ console.log(lerMedida(35), lerMedida('12 cm'), lerMedida('120 mm'), lerMedida('0
 
     licao(("Quando não há nada", "When there is nothing"), 10, [
         ideia(("Dois jeitos de faltar", "Two ways of missing"), [
-            ("`undefined` aparece sozinho: campo que não existe, busca que não achou, função sem retorno. `null` alguém **escreveu**: “sabemos que não tem”. Com `strict`, nenhum dos dois cabe em `string` sem aviso.",
-             "`undefined` shows up on its own: a field that is not there, a search that found nothing, a function with no return. `null` was **written** by someone: “we know there is none”. With `strict`, neither fits into `string` unnoticed."),
+            ("`undefined` aparece sozinho: campo que não existe, busca que não achou, função sem retorno. `null` alguém **escreveu**: “sabemos que não tem”. Algumas funções do próprio JavaScript devolvem `null` quando não acham, como `match` e `document.querySelector`: o tipo diz qual. Com `strict`, nenhum dos dois cabe em `string` sem aviso.",
+             "`undefined` shows up on its own: a field that is not there, a search that found nothing, a function with no return. `null` was **written** by someone: “we know there is none”. Some of JavaScript's own functions return `null` when they find nothing, such as `match` and `document.querySelector`: the type tells you which. With `strict`, neither fits into `string` unnoticed."),
             ("Esse aviso é o motivo de muita gente adotar TypeScript. “Cannot read properties of undefined” é o erro mais comum de JavaScript em produção, e é ele que o `strictNullChecks` tira do caminho.",
              "That warning is why many people adopt TypeScript. “Cannot read properties of undefined” is the most common JavaScript error in production, and it is the one `strictNullChecks` clears away.")]),
         ideia(("?. e ??", "?. and ??"), [
@@ -172,8 +174,10 @@ console.log(saudacao({ nome: 'Lúmen', apelido: '' }));
         ideia(("O caso esquecido", "The forgotten case"), [
             ("Num `switch` pelo discriminante, cada `case` já sabe os campos do seu caso. Depois de cobrir todos, não sobra nada: o tipo vira `never`, que não aceita valor nenhum.",
              "In a `switch` on the discriminant, each `case` already knows its own fields. After covering them all, nothing is left: the type becomes `never`, which accepts no value at all."),
-            ("Use isso como alarme. `const faltou: never = encomenda` no fim só compila se **tudo** foi coberto. No dia em que alguém criar um caso novo, o compilador lista cada `switch` que precisa mudar.",
-             "Use it as an alarm. `const missing: never = job` at the end only compiles if **everything** was covered. The day someone adds a case, the compiler lists every `switch` that needs to change.")],
+            ("Use isso como alarme. `const faltou: never = encomenda` no fim só compila se **tudo** foi coberto. No dia em que alguém criar um caso novo, o compilador lista cada `switch` que precisa mudar. Depois do alarme, **lance um erro**: se um valor inesperado chegar rodando, a falha aparece ali.",
+             "Use it as an alarm. `const missing: never = job` at the end only compiles if **everything** was covered. The day someone adds a case, the compiler lists every `switch` that needs to change. After the alarm, **throw an error**: if an unexpected value arrives at run time, the failure shows up right there."),
+            ("Você vai encontrar outras duas grafias do mesmo alarme: dentro de um `default`, e com `satisfies never`. As três valem. O `default` perigoso é o que dá uma **resposta** em vez do alarme.",
+             "You will meet two other spellings of the same alarm: inside a `default`, and with `satisfies never`. All three work. The dangerous `default` is the one that gives an **answer** instead of the alarm.")],
             quem="lumen", **T(ENCOMENDA + """
 function descricao(e: Encomenda): string {
   switch (e.situacao) {
@@ -181,7 +185,7 @@ function descricao(e: Encomenda): string {
     case 'emObra': return e.artesao;
   }
   const faltou: never = e; // erro: falta 'entregue' || error: 'delivered' is missing
-  return faltou;
+  throw new Error(`«caso não tratado|unhandled case»: ${JSON.stringify(faltou)}`);
 }
 """, erra=[2322])),
     ], [
@@ -219,7 +223,7 @@ export function «instrucao|instruction»(entrega: «Entrega|Delivery»): string
     case '«obra|site»': return `«Entregar no andar|Deliver to floor» ${entrega.andar}`;
   }
   const faltou: never = entrega;
-  return faltou;
+  throw new Error(`«caso não tratado|unhandled case»: ${JSON.stringify(faltou)}`);
 }
 
 console.log(«instrucao|instruction»({ tipo: '«correio|mail»', codigo: 'BR-7' }));
@@ -230,8 +234,8 @@ console.log(«instrucao|instruction»({ tipo: '«correio|mail»', codigo: 'BR-7'
       ("roda", "«instrucao|instruction»({ tipo: '«retirada|pickup»' }) === '«Retire no balcão|Collect at the counter»'", "Retirada: `Retire no balcão`.", "Pickup: `Collect at the counter`."),
       ("roda", "«instrucao|instruction»({ tipo: '«obra|site»', andar: 0 }) === '«Entregar no andar|Deliver to floor» 0'", "Obra no andar 0: `Entregar no andar 0`.", "Site on floor 0: `Deliver to floor 0`."),
       ("roda", "«instrucao|instruction»({ tipo: '«correio|mail»', codigo: 'A1' }) === '«Rastreio|Tracking» A1'", "Correio: `Rastreio A1`.", "Mail: `Tracking A1`."),
-      ("texto", r":\s*never\b", "Falta o alarme: no fim da função, `const faltou: never = entrega;`.", "The alarm is missing: at the end of the function, `const missing: never = delivery;`.")],
-               [("Escreva cada caso como um objeto completo. Quais campos existem em cada um?", "Write each case as a complete object. Which fields exist in each?"), ("Una os três com `|`; em cada um, `tipo` é um literal diferente.", "Join the three with `|`; in each, `kind` is a different literal."), ("`| { tipo: 'correio'; codigo: string }` e, no fim do `switch`, `const faltou: never = entrega; return faltou;`", "`| { kind: 'mail'; code: string }` and, after the `switch`, `const missing: never = delivery; return missing;`")],
+      ("texto", r"(?::|\bsatisfies)\s*never\b", "Falta o alarme: no fim da função, `const faltou: never = entrega;`.", "The alarm is missing: at the end of the function, `const missing: never = delivery;`.")],
+               [("Escreva cada caso como um objeto completo. Quais campos existem em cada um?", "Write each case as a complete object. Which fields exist in each?"), ("Una os três com `|`; em cada um, `tipo` é um literal diferente.", "Join the three with `|`; in each, `kind` is a different literal."), ("`| { tipo: 'correio'; codigo: string }` e, no fim do `switch`, `const faltou: never = entrega;` seguido de `throw new Error(...)`.", "`| { kind: 'mail'; code: string }` and, after the `switch`, `const missing: never = delivery;` followed by `throw new Error(...)`.")],
                ("Nenhum `?`, nenhum `!`, e os campos certos em cada caso. No mundo 9 a tela inteira vai ser uma união dessas.", "No `?`, no `!`, and the right fields in each case. In world 9 the whole screen will be one of these unions."), pecas=["switch (entrega.tipo)", "case", "| {", "const faltou: never = entrega;"]),
         escolha(("A equipe criou a situação `'cancelada'` no tipo `Encomenda`. Uma das telas usa `default: return 'Entregue'`. O que acontece?", "The team added a `'cancelled'` stage to the `Job` type. One of the screens uses `default: return 'Delivered'`. What happens?"), [
             op("Compila, e a cancelada aparece como entregue", "It compiles, and the cancelled job shows as delivered", "Isso. O `default` com resposta engole casos futuros. Com `never`, o build pararia bem ali.", "Yes. A `default` with an answer swallows future cases. With `never`, the build would stop right there.", ok=True),
@@ -249,6 +253,17 @@ console.log(«instrucao|instruction»({ tipo: '«correio|mail»', codigo: 'BR-7'
             ("Nos casos simples o compilador já deduz o predicado sozinho: desde a versão 5.5, `lista.filter(x => x !== undefined)` devolve a lista sem `undefined` no tipo.",
              "In simple cases the compiler now infers the predicate by itself: since version 5.5, `list.filter(x => x !== undefined)` returns the list without `undefined` in its type.")],
             termo=(("Predicado de tipo", "Type predicate"), ("Um retorno `x is T`: o verdadeiro da função vale como prova para o compilador.", "A return of `x is T`: the function's true counts as proof to the compiler."))),
+        ideia(("O falso também é prova", "False is proof too"), [
+            ("Com `x: Peca | string`, o `else` de `if (ehPeca(x))` vira `string`: o compilador entende que falso quer dizer **não é `Peca`**. Se o predicado também recusa peça de nome vazio, o `else` mente, porque ali pode haver uma peça.",
+             "With `x: Piece | string`, the `else` of `if (isPiece(x))` becomes `string`: the compiler takes false to mean **it is not a `Piece`**. If the predicate also refuses pieces with an empty name, the `else` lies, because a piece may be there."),
+            ("Para dado que chega como `unknown` não há problema: o `else` continua `unknown`. Se `x` já pode ser `Peca`, separe: um predicado para a **forma** e uma função `boolean` comum para a **regra**.",
+             "For data arriving as `unknown` there is no problem: the `else` stays `unknown`. If `x` may already be a `Piece`, split it: a predicate for the **shape** and a plain `boolean` function for the **rule**.")],
+            quem="rosa"),
+        ideia(("Quando o as é aceitável", "When as is acceptable"), [
+            ("Há casos em que você sabe mais do que o compilador. Regras da oficina para escrever `as`: só **depois de uma prova** que ele não consegue ver, num lugar **só**, com um comentário dizendo por quê. A marca do mundo 3 é um bom exemplo.",
+             "Sometimes you know more than the compiler does. Workshop rules for writing `as`: only **after a proof** it cannot see, in **one** place, with a comment saying why. The brand from world 3 is a good example."),
+            ("E se precisar calar uma linha, use `@ts-expect-error`, nunca `@ts-ignore`. Os dois calam; mas o primeiro vira erro no dia em que o problema for resolvido, e o segundo fica lá para sempre, escondendo o próximo.",
+             "And if you must silence a line, use `@ts-expect-error`, never `@ts-ignore`. Both silence it; but the first becomes an error the day the problem is fixed, while the second stays forever, hiding the next one.")]),
         ideia(("O predicado pode mentir", "A predicate can lie"), [
             ("O compilador **não confere** se o corpo prova o que o retorno afirma. `function ehPeca(x: unknown): x is Peca { return true; }` compila. É um `as` com cara de teste, e merece o mesmo cuidado, com testes de verdade para ele.",
              "The compiler **does not check** whether the body proves what the return claims. `function isPiece(x: unknown): x is Piece { return true; }` compiles. It is an `as` dressed as a test, and deserves the same care, with real tests of its own."),
@@ -263,13 +278,12 @@ function ehPeca(x: unknown): x is Peca {
 """)),
     ], [
         ordenar(("Monte o teste de uma peça vinda de fora. A ordem importa: cada passo depende do anterior.", "Build the test for a piece from outside. Order matters: each step depends on the previous one."), [
-            ("`typeof x === 'object'`", "`typeof x === 'object'`", "Sem isso, `in` quebra com texto ou número.", "Without this, `in` breaks on text or numbers."),
-            ("`x !== null`", "`x !== null`", "`null` também responde `'object'`, e `'nome' in null` quebra.", "`null` also answers `'object'`, and `'name' in null` breaks."),
+            ("`typeof x === 'object' && x !== null`", "`typeof x === 'object' && x !== null`", "Sem isso, `in` quebra com texto, número ou `null`, que também responde `'object'`.", "Without this, `in` breaks on text, numbers or `null`, which also answers `'object'`."),
             ("`'altura' in x`", "`'height' in x`", "Só agora dá para perguntar pelo campo. Antes, o compilador nem deixa ler `x.altura`.", "Only now can you ask about the field. Before this, the compiler will not even let you read `x.height`."),
             ("`typeof x.altura === 'number'`", "`typeof x.height === 'number'`", "O campo existe; falta provar o tipo dele.", "The field exists; its type still needs proof."),
-            ("`Number.isFinite(x.altura)`", "`Number.isFinite(x.height)`", "`NaN` e `Infinity` são `number`. A regra do negócio vem por último.", "`NaN` and `Infinity` are `number`s. The business rule comes last.")],
-                [("O que quebraria se você começasse pelo campo?", "What would break if you started with the field?"), ("Do mais geral ao mais fino: é objeto? Não é nulo? Tem o campo? O campo presta?", "From general to fine: is it an object? Not null? Has the field? Is the field any good?"), ("objeto, não nulo, `in`, `typeof` do campo, `isFinite`.", "object, not null, `in`, `typeof` of the field, `isFinite`.")],
-                ("Com `&&`, cada prova abre a porta da próxima, para o programa e para o compilador.", "With `&&`, each proof opens the door to the next, for the program and for the compiler."), embaralho=[3, 0, 4, 2, 1]),
+            ("`x.altura > 0`", "`x.height > 0`", "A regra do negócio vem por último: comparar com 0 só compila depois que o tipo é `number`. De brinde, `NaN` cai aqui.", "The business rule comes last: comparing with 0 only compiles once the type is `number`. As a bonus, `NaN` fails here.")],
+                [("O que quebraria se você começasse pelo campo?", "What would break if you started with the field?"), ("Do mais geral ao mais fino: é objeto? Não é nulo? Tem o campo? O campo presta?", "From general to fine: is it an object? Not null? Has the field? Is the field any good?"), ("Objeto não nulo, `in`, `typeof` do campo, e a comparação no fim.", "Non-null object, `in`, `typeof` of the field, and the comparison at the end.")],
+                ("Com `&&`, cada prova abre a porta da próxima, para o programa e para o compilador.", "With `&&`, each proof opens the door to the next, for the program and for the compiler."), embaralho=[2, 0, 3, 1]),
         codigo(("Escreva `ehPeca`, um predicado que prova `Peca` a partir de `unknown`: `nome` é texto **não vazio**, `altura` é número finito, e `cor` é `'azul'` ou `'ambar'`. Depois use-o para que `aproveitar` devolva só as peças boas.",
                 "Write `isPiece`, a predicate that proves `Piece` from `unknown`: `name` is **non-empty** text, `height` is a finite number, and `color` is `'blue'` or `'amber'`. Then use it so that `keepGood` returns only the good pieces."), """
 export type Peca = { nome: string; altura: number; cor: 'azul' | 'ambar' };
@@ -324,8 +338,8 @@ export type Peca =
   | { estado: 'desconhecida'; bruto: string };
 """
 DESAFIO = licao(("Inteira, quebrada ou perdida", "Whole, broken or lost"), 18, [], [
-    codigo(("O inventário recebe cada peça como um registro solto. Escreva `classificar`: com prateleira vira **disponível**; com `trincas` maior que 0 vira **quebrada** (mesmo com prateleira); qualquer registro sem `codigo`, ou que não dê para decidir, vira **desconhecida**, guardando o texto do registro (`JSON.stringify`). Prateleira 0 existe.",
-            "The inventory gets each piece as a loose record. Write `classify`: with a shelf it becomes **available**; with `cracks` above 0 it becomes **broken** (even with a shelf); any record with no `code`, or that cannot be decided, becomes **unknownPiece**, keeping the record's text (`JSON.stringify`). Shelf 0 exists."), """
+    codigo(("O inventário recebe cada peça como um registro solto. Escreva `classificar`: com prateleira vira **disponível**; com `trincas` maior que 0 vira **quebrada** (mesmo com prateleira); qualquer registro sem `codigo`, **ou com ele vazio**, ou que não dê para decidir, vira **desconhecida**, guardando o texto do registro (`JSON.stringify`). Prateleira 0 existe.",
+            "The inventory gets each piece as a loose record. Write `classify`: with a shelf it becomes **available**; with `cracks` above 0 it becomes **broken** (even with a shelf); any record with no `code`, **or with an empty one**, or that cannot be decided, becomes **unknownPiece**, keeping the record's text (`JSON.stringify`). Shelf 0 exists."), """
 export type Registro = { codigo?: string | null; prateleira?: number | null; trincas?: number };
 """.replace("Registro", "«Registro|Entry»") + _situacao + """
 export function «classificar|classify»(r: «Registro|Entry»): Peca {
@@ -354,11 +368,11 @@ console.log(«classificar|classify»({ prateleira: 3 }));
       ("teste", "expect(«classificar|classify»({ codigo: 'a', prateleira: 0 })).toEqual({ estado: 'disponivel', codigo: 'a', prateleira: 0 });", "A prateleira 0 existe: a peça dela está disponível.", "Shelf 0 exists: its piece is available."),
       ("teste", "expect(«classificar|classify»({ codigo: 'a', prateleira: 3, trincas: 2 })).toEqual({ estado: 'quebrada', codigo: 'a', trincas: 2 });", "Peça com trinca é quebrada, mesmo estando na prateleira. Olhe as trincas primeiro.", "A piece with a crack is broken, even on a shelf. Look at the cracks first."),
       ("teste", "expect(«classificar|classify»({ codigo: 'a', prateleira: 1, trincas: 0 }).estado).toBe('disponivel');", "0 trincas é uma peça inteira.", "0 cracks is a whole piece."),
-      ("teste", "for (const r of [{}, { prateleira: 3 }, { codigo: null, trincas: 1 }, { codigo: 'a' }, { codigo: 'a', prateleira: null }]) expect(«classificar|classify»(r)).toEqual({ estado: 'desconhecida', bruto: JSON.stringify(r) });", "Sem código, ou sem prateleira e sem trinca, não dá para decidir: devolva desconhecida com o registro em texto.", "With no code, or with neither shelf nor cracks, it cannot be decided: return unknownPiece with the record as text.")],
+      ("teste", "for (const r of [{}, { prateleira: 3 }, { codigo: null, trincas: 1 }, { codigo: '', prateleira: 1 }, { codigo: 'a' }, { codigo: 'a', prateleira: null }]) expect(«classificar|classify»(r)).toEqual({ estado: 'desconhecida', bruto: JSON.stringify(r) });", "Sem código (ou com ele vazio), ou sem prateleira e sem trinca, não dá para decidir: devolva desconhecida com o registro em texto.", "With no code (or an empty one), or with neither shelf nor cracks, it cannot be decided: return unknownPiece with the record as text.")],
            [("Em que ordem decidir? Uma peça com trinca e prateleira é o quê?", "In what order should you decide? What is a piece with both a crack and a shelf?"), ("Primeiro o código. Depois trincas maiores que 0. Depois a prateleira, com `!= null` para o 0 passar.", "First the code. Then cracks above 0. Then the shelf, with `!= null` so that 0 gets through."), ("`if (codigo) { if (trincas > 0) return {...}; if (prateleira != null) return {...}; }` e, no fim, desconhecida.", "`if (code) { if (cracks > 0) return {...}; if (shelf != null) return {...}; }` and, at the end, unknownPiece.")],
            ("Cada registro virou um caso de verdade, e o que não dá para decidir ficou guardado, não jogado fora.", "Every record became a real case, and what cannot be decided was kept, not thrown away."), quem="lumen"),
-    codigo(("Agora `aviso(peca)`, a frase que o morador lê. Um `switch` sem `default`, com o alarme de `never`. Atenção ao plural das trincas.",
-            "Now `notice(piece)`, the sentence people read. A `switch` with no `default`, with the `never` alarm. Mind the plural of cracks."), _situacao + """
+    codigo(("Agora `aviso(peca)`, a frase que o morador lê. Um `switch` com o alarme de `never` (se usar `default`, é ali que ele fica). Atenção ao plural das trincas.",
+            "Now `notice(piece)`, the sentence people read. A `switch` with the `never` alarm (if you use a `default`, that is where it goes). Mind the plural of cracks."), _situacao + """
 export function aviso(peca: Peca): string {
   // disponivel   -> V-1: prateleira 3 || available    -> V-1: shelf 3
   // quebrada     -> V-2: 1 trinca / 2 trincas || broken       -> V-2: 1 crack / 2 cracks
@@ -375,7 +389,7 @@ export function aviso(peca: Peca): string {
     case 'desconhecida': return '«Peça não reconhecida|Piece not recognised»';
   }
   const faltou: never = peca;
-  return faltou;
+  throw new Error(`«caso não tratado|unhandled case»: ${JSON.stringify(faltou)}`);
 }
 
 console.log(aviso({ estado: 'quebrada', codigo: 'V-2', trincas: 1 }));
@@ -383,9 +397,9 @@ console.log(aviso({ estado: 'quebrada', codigo: 'V-2', trincas: 1 }));
       ("roda", "aviso({ estado: 'quebrada', codigo: 'V-2', trincas: 1 }) === 'V-2: 1 «trinca|crack»'", "Uma trinca só, no singular.", "A single crack, in the singular."),
       ("roda", "aviso({ estado: 'quebrada', codigo: 'V-2', trincas: 3 }) === 'V-2: 3 «trincas|cracks»'", "Três trincas, no plural.", "Three cracks, in the plural."),
       ("roda", "aviso({ estado: 'desconhecida', bruto: '{}' }) === '«Peça não reconhecida|Piece not recognised»'", "Desconhecida: `Peça não reconhecida`, sem mostrar o registro cru.", "Unknown: `Piece not recognised`, without showing the raw record."),
-      ("texto", r":\s*never\b", "Falta o alarme de `never` depois do `switch`.", "The `never` alarm after the `switch` is missing."),
-      ("!texto", r"\bdefault\s*:", "Tire o `default`: ele esconderia um caso novo.", "Remove the `default`: it would hide a new case.")],
-           [("Dentro de cada `case`, quais campos existem?", "Inside each `case`, which fields exist?"), ("`switch (peca.estado)` e um `return` por caso.", "`switch (piece.status)` and one `return` per case."), ("Depois do `switch`: `const faltou: never = peca; return faltou;`", "After the `switch`: `const missing: never = piece; return missing;`")],
+      ("texto", r"(?::|\bsatisfies)\s*never\b", "Falta o alarme de `never`, depois do `switch` ou dentro do `default`.", "The `never` alarm is missing, after the `switch` or inside the `default`."),
+      ("tipo", "type _a = Vale<Igual<typeof aviso, (peca: Peca) => string>>;", "A assinatura precisa continuar `(peca: Peca) => string`.", "The signature must stay `(piece: Piece) => string`.")],
+           [("Dentro de cada `case`, quais campos existem?", "Inside each `case`, which fields exist?"), ("`switch (peca.estado)` e um `return` por caso.", "`switch (piece.status)` and one `return` per case."), ("Depois do `switch`: `const faltou: never = peca;` e `throw new Error(...)`.", "After the `switch`: `const missing: never = piece;` and `throw new Error(...)`.")],
            ("Todos os estados cobertos. Se surgir `'emprestada'`, o compilador para aqui e mostra onde.", "Every state is covered. If `'onLoan'` appears, the compiler stops here and shows where."), quem="rosa"),
     codigo(("Volte ao mundo 1. O leitor de preços devolvia 0 para etiqueta ilegível, e vidro de graça foi para a rua. Refaça com um **resultado**: `{ certo: true, preco }` ou `{ certo: false, motivo }`. Motivos: `'vazio'`, `'ilegivel'` e `'negativo'`.",
             "Back to world 1. The price reader returned 0 for an unreadable label, and free glass went out the door. Redo it with a **result**: `{ ok: true, price }` or `{ ok: false, reason }`. Reasons: `'empty'`, `'unreadable'` and `'negative'`."), """

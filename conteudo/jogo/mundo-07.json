@@ -56,6 +56,37 @@
      "pt": "import { useState } from 'react';\n\nexport function App() {\n  const [brilho, setBrilho] = useState(0);\n  const duas = () => {\n    setBrilho(brilho + 1); // 0 + 1\n    setBrilho(brilho + 1); // 0 + 1 de novo: a foto não mudou\n  };\n  return <button type=\"button\" onClick={duas}>Brilho: {brilho}</button>;\n}",
      "en": "import { useState } from 'react';\n\nexport function App() {\n  const [brightness, setBrightness] = useState(0);\n  const twice = () => {\n    setBrightness(brightness + 1); // 0 + 1\n    setBrightness(brightness + 1); // 0 + 1 again: the snapshot did not change\n  };\n  return <button type=\"button\" onClick={twice}>Brightness: {brightness}</button>;\n}"
     }
+   },
+   {
+    "titulo": {
+     "pt": "As regras dos hooks",
+     "en": "The rules of hooks"
+    },
+    "texto": [
+     {
+      "pt": "Função que começa com `use` é um **hook**. O React não sabe o nome dos seus estados: ele os reconhece pela **ordem** das chamadas. Por isso a ordem precisa ser a mesma em todo render.",
+      "en": "A function starting with `use` is a **hook**. React does not know your states' names: it recognises them by the **order** of the calls. So the order must be the same on every render."
+     },
+     {
+      "pt": "Daí duas regras. Chame hooks só no **topo** do componente: nunca dentro de `if`, laço, função interna, ou depois de um `return`. E só em **componentes** ou em outros hooks. O ESLint confere com `rules-of-hooks`; o `tsc`, não. A exceção é `use`, do React 19, que pode ficar dentro de um `if`.",
+      "en": "Hence two rules. Call hooks only at the **top** of the component: never inside an `if`, a loop, an inner function, or after a `return`. And only in **components** or other hooks. ESLint checks this with `rules-of-hooks`; `tsc` does not. The exception is React 19's `use`, which may sit inside an `if`."
+     }
+    ],
+    "quem": "rosa",
+    "termo": {
+     "termo": {
+      "pt": "Hook",
+      "en": "Hook"
+     },
+     "def": {
+      "pt": "Uma função `use...` que liga o componente a algo do React, como estado ou efeito.",
+      "en": "A `use...` function that connects the component to something in React, such as state or an effect."
+     }
+    },
+    "trecho": {
+     "pt": "import { useState } from 'react';\n\nexport function Painel({ nome }: { nome: string | null }) {\n  const [aceso, setAceso] = useState(false); // antes de qualquer return\n  if (nome === null) return null;\n  return <button type=\"button\" onClick={() => setAceso(!aceso)}>{nome}: {aceso ? 'on' : 'off'}</button>;\n}",
+     "en": "import { useState } from 'react';\n\nexport function Pane({ name }: { name: string | null }) {\n  const [lit, setLit] = useState(false); // before any return\n  if (name === null) return null;\n  return <button type=\"button\" onClick={() => setLit(!lit)}>{name}: {lit ? 'on' : 'off'}</button>;\n}"
+    }
    }
   ],
   "exercicios": [
@@ -79,17 +110,6 @@
      },
      {
       "texto": {
-       "pt": "1",
-       "en": "1"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Seria assim se a função recebesse a foto. Ela recebe o valor da fila.",
-       "en": "It would be so if the function received the snapshot. It receives the queue's value."
-      }
-     },
-     {
-      "texto": {
        "pt": "6",
        "en": "6"
       },
@@ -97,6 +117,17 @@
       "fb": {
        "pt": "Isso. A fila é “troque por 5” e depois “some 1 ao que houver”: 0, 5, 6.",
        "en": "Yes. The queue is “replace with 5” and then “add 1 to whatever is there”: 0, 5, 6."
+      }
+     },
+     {
+      "texto": {
+       "pt": "1",
+       "en": "1"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Seria assim se a função recebesse a foto. Ela recebe o valor da fila.",
+       "en": "It would be so if the function received the snapshot. It receives the queue's value."
       }
      },
      {
@@ -133,6 +164,119 @@
     "id": "m07-1.1"
    },
    {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Todas estas chamadas compilam. Quais o React aguenta?",
+     "en": "All of these calls compile. Which can React handle?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "pode",
+       "texto": {
+        "pt": "Pode",
+        "en": "Fine"
+       }
+      },
+      {
+       "id": "quebra",
+       "texto": {
+        "pt": "Quebra a regra",
+        "en": "Breaks the rule"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "`const [busca, setBusca] = useState('')` na primeira linha do componente",
+        "en": "`const [query, setQuery] = useState('')` on the component's first line"
+       },
+       "certa": "pode",
+       "fb": {
+        "pt": "No topo, sempre na mesma ordem.",
+        "en": "At the top, always in the same order."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`if (admin) { const [x, setX] = useState(0); }`",
+        "en": "`if (admin) { const [x, setX] = useState(0); }`"
+       },
+       "certa": "quebra",
+       "fb": {
+        "pt": "Num render ele existe, no outro não: os estados seguintes trocam de lugar.",
+        "en": "It exists on one render and not on the next: the following states swap places."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`if (!peca) return null;` e, na linha seguinte, `useState(peca.nome)`",
+        "en": "`if (!piece) return null;` and, on the next line, `useState(piece.name)`"
+       },
+       "certa": "quebra",
+       "fb": {
+        "pt": "O `return` pula o hook em alguns renders. É o caso que mais aparece em revisão.",
+        "en": "The `return` skips the hook on some renders. This is the one that shows up most in review."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`useState` dentro de uma função sua chamada `useLampada`",
+        "en": "`useState` inside a function of yours called `useLamp`"
+       },
+       "certa": "pode",
+       "fb": {
+        "pt": "É um hook seu: vale enquanto ele também for chamado no topo.",
+        "en": "It is your own hook: fine as long as it too is called at the top."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`pecas.map(p => { const [aceso] = useState(false); ... })`",
+        "en": "`pieces.map(p => { const [lit] = useState(false); ... })`"
+       },
+       "certa": "quebra",
+       "fb": {
+        "pt": "A quantidade de hooks mudaria com a lista. Faça um componente por item, e cada um tem o seu estado.",
+        "en": "The number of hooks would change with the list. Make one component per item, and each has its own state."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`onClick={() => { const [n] = useState(0); }}`",
+        "en": "`onClick={() => { const [n] = useState(0); }}`"
+       },
+       "certa": "quebra",
+       "fb": {
+        "pt": "O clique acontece fora do render. O React lança “Invalid hook call”.",
+        "en": "The click happens outside rendering. React throws “Invalid hook call”."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Em todo render, quantas chamadas de hook acontecem, e em que ordem?",
+      "en": "On every render, how many hook calls happen, and in what order?"
+     },
+     {
+      "pt": "Se um `if`, um `return` ou uma lista pode mudar essa conta, quebra.",
+      "en": "If an `if`, a `return` or a list can change that count, it breaks."
+     },
+     {
+      "pt": "Podem só a primeira linha do componente e o hook próprio.",
+      "en": "Only the component's first line and the custom hook are fine."
+     }
+    ],
+    "explicacao": {
+     "pt": "O conserto quase nunca é um truque: suba o hook para o topo, ou crie um componente menor que só existe quando precisa.",
+     "en": "The fix is hardly ever a trick: move the hook to the top, or make a smaller component that only exists when needed."
+    },
+    "id": "m07-1.2"
+   },
+   {
     "tipo": "codigo",
     "pergunta": {
      "pt": "O botão `+3` soma só 1, e a peça escolhida nem compila. Conserte os dois: `+3` chama `subir` **três vezes** e tem de somar 3, e clicar numa peça mostra `Escolhida: V-2`. O brilho nunca passa de 10.",
@@ -143,7 +287,7 @@
       "/App.tsx": "import { useState } from 'react';\n\nexport function Painel() {\n  const [brilho, setBrilho] = useState(0);\n  const [escolhida, setEscolhida] = useState(null);\n\n  function subir() {\n    setBrilho(brilho + 1);\n  }\n\n  return (\n    <section>\n      <p>Brilho: {brilho}</p>\n      <button type=\"button\" onClick={() => { subir(); subir(); subir(); }}>+3</button>\n      {['V-1', 'V-2'].map((codigo) => (\n        <button type=\"button\" key={codigo} onClick={() => setEscolhida(codigo)}>{codigo}</button>\n      ))}\n      {escolhida && <p>Escolhida: {escolhida}</p>}\n    </section>\n  );\n}\n\nexport const Mostra = Painel;"
      },
      "en": {
-      "/App.tsx": "import { useState } from 'react';\n\nexport function Pane() {\n  const [brightness, setBrightness] = useState(0);\n  const [chosen, setChosen] = useState(null);\n\n  function raise() {\n    setBrightness(brightness + 1);\n  }\n\n  return (\n    <section>\n      <p>Brightness: {brightness}</p>\n      <button type=\"button\" onClick={() => { raise(); raise(); raise(); }}>+3</button>\n      {['V-1', 'V-2'].map((code) => (\n        <button type=\"button\" key={code} onClick={() => setChosen(code)}>{code}</button>\n      ))}\n      {chosen && <p>Chosen: {chosen}</p>}\n    </section>\n  );\n}\n\nexport const Mostra = Pane;"
+      "/App.tsx": "import { useState } from 'react';\n\nexport function Pane() {\n  const [brightness, setBrightness] = useState(0);\n  const [chosen, setChosen] = useState(null);\n\n  function raise() {\n    setBrightness(brightness + 1);\n  }\n\n  return (\n    <section>\n      <p>Brightness: {brightness}</p>\n      <button type=\"button\" onClick={() => { raise(); raise(); raise(); }}>+3</button>\n      {['V-1', 'V-2'].map((code) => (\n        <button type=\"button\" key={code} onClick={() => setChosen(code)}>{code}</button>\n      ))}\n      {chosen && <p>Chosen: {chosen}</p>}\n    </section>\n  );\n}\n\nexport const Demo = Pane;"
      }
     },
     "solucao": {
@@ -151,7 +295,7 @@
       "/App.tsx": "import { useState } from 'react';\n\nexport function Painel() {\n  const [brilho, setBrilho] = useState(0);\n  const [escolhida, setEscolhida] = useState<string | null>(null);\n\n  function subir() {\n    setBrilho((b) => Math.min(10, b + 1));\n  }\n\n  return (\n    <section>\n      <p>Brilho: {brilho}</p>\n      <button type=\"button\" onClick={() => { subir(); subir(); subir(); }}>+3</button>\n      {['V-1', 'V-2'].map((codigo) => (\n        <button type=\"button\" key={codigo} onClick={() => setEscolhida(codigo)}>{codigo}</button>\n      ))}\n      {escolhida && <p>Escolhida: {escolhida}</p>}\n    </section>\n  );\n}\n\nexport const Mostra = Painel;"
      },
      "en": {
-      "/App.tsx": "import { useState } from 'react';\n\nexport function Pane() {\n  const [brightness, setBrightness] = useState(0);\n  const [chosen, setChosen] = useState<string | null>(null);\n\n  function raise() {\n    setBrightness((b) => Math.min(10, b + 1));\n  }\n\n  return (\n    <section>\n      <p>Brightness: {brightness}</p>\n      <button type=\"button\" onClick={() => { raise(); raise(); raise(); }}>+3</button>\n      {['V-1', 'V-2'].map((code) => (\n        <button type=\"button\" key={code} onClick={() => setChosen(code)}>{code}</button>\n      ))}\n      {chosen && <p>Chosen: {chosen}</p>}\n    </section>\n  );\n}\n\nexport const Mostra = Pane;"
+      "/App.tsx": "import { useState } from 'react';\n\nexport function Pane() {\n  const [brightness, setBrightness] = useState(0);\n  const [chosen, setChosen] = useState<string | null>(null);\n\n  function raise() {\n    setBrightness((b) => Math.min(10, b + 1));\n  }\n\n  return (\n    <section>\n      <p>Brightness: {brightness}</p>\n      <button type=\"button\" onClick={() => { raise(); raise(); raise(); }}>+3</button>\n      {['V-1', 'V-2'].map((code) => (\n        <button type=\"button\" key={code} onClick={() => setChosen(code)}>{code}</button>\n      ))}\n      {chosen && <p>Chosen: {chosen}</p>}\n    </section>\n  );\n}\n\nexport const Demo = Pane;"
      }
     },
     "principal": {
@@ -226,7 +370,7 @@
     },
     "react": true,
     "mostra": true,
-    "id": "m07-1.2"
+    "id": "m07-1.3"
    },
    {
     "tipo": "bancada",
@@ -315,7 +459,7 @@
      "en": "That is why a `console.log(lit)` right after `setLit(true)` shows `false`."
     },
     "quem": "rosa",
-    "id": "m07-1.3"
+    "id": "m07-1.4"
    }
   ],
   "diario": {
@@ -342,11 +486,11 @@
     "texto": [
      {
       "pt": "`pecas.push(nova); setPecas(pecas)` entrega a **mesma** lista. O React compara com `Object.is`, vê que nada mudou e não desenha. Pior: a foto do render anterior foi alterada pelas costas.",
-      "en": "`pieces.push(updated); setPieces(pieces)` hands over the **same** list. React compares with `Object.is`, sees nothing changed and does not draw. Worse: the previous render's snapshot was altered behind its back."
+      "en": "`pieces.push(added); setPieces(pieces)` hands over the **same** list. React compares with `Object.is`, sees nothing changed and does not draw. Worse: the previous render's snapshot was altered behind its back."
      },
      {
       "pt": "Entregue sempre um valor novo: `[...pecas, nova]`, `pecas.filter(...)`, `pecas.map(...)`, `{ ...peca, aceso: true }`.",
-      "en": "Always hand over a new value: `[...pieces, updated]`, `pieces.filter(...)`, `pieces.map(...)`, `{ ...piece, lit: true }`."
+      "en": "Always hand over a new value: `[...pieces, added]`, `pieces.filter(...)`, `pieces.map(...)`, `{ ...piece, lit: true }`."
      }
     ],
     "termo": {
@@ -367,8 +511,8 @@
     },
     "texto": [
      {
-      "pt": "`{ ...pedido }` copia só o primeiro andar. `copia.endereco` ainda é o mesmo objeto. Para mudar a cidade, copie cada andar do caminho, e só ele:",
-      "en": "`{ ...order }` copies only the first level. `copy.address` is still the same object. To change the city, copy each level along the way, and only those:"
+      "pt": "`{ ...pedido }` copia só o primeiro andar. `copia.endereco` ainda é o mesmo objeto. Para mudar a cidade, copie cada andar do caminho, e só ele, como no exemplo.",
+      "en": "`{ ...order }` copies only the first level. `copy.address` is still the same object. To change the city, copy each level along the way, and only those, as in the example."
      },
      {
       "pt": "Com `Set` e `Map` é igual: crie outro, `new Set(antigo)`, e mude o novo. Se o caminho tem quatro andares, o problema costuma ser a forma do estado: achate-a.",
@@ -411,7 +555,7 @@
       {
        "texto": {
         "pt": "`setPecas([...pecas, nova])`",
-        "en": "`setPieces([...pieces, updated])`"
+        "en": "`setPieces([...pieces, added])`"
        },
        "certa": "novo",
        "fb": {
@@ -710,7 +854,7 @@
     "texto": [
      {
       "pt": "Se dá para **calcular** a partir das props ou de outro estado, não guarde. `filtradas`, `total` e `temErro` são contas. Guardar uma cópia é prometer atualizá-la em todo lugar, para sempre.",
-      "en": "If you can **compute** it from props or other state, do not store it. `filtered`, `total` and `hasError` are sums. Storing a copy means promising to update it everywhere, forever."
+      "en": "If you can **compute** it from props or other state, do not store it. `filtered`, `total` and `hasError` are calculations. Storing a copy means promising to update it everywhere, forever."
      },
      {
       "pt": "Sinal de alerta: um `useEffect` que só chama `setAlgo` quando outra coisa muda. Isso desenha a tela duas vezes, e na primeira ela mente. Calcule no render.",
@@ -871,7 +1015,7 @@
       "/App.tsx": "import { useState } from 'react';\n\ntype Peca = { id: string; nome: string };\n\nexport function Catalogo({ iniciais }: { iniciais: Peca[] }) {\n  const [pecas, setPecas] = useState(iniciais);\n  const [busca, setBusca] = useState('');\n  const [filtradas, setFiltradas] = useState(iniciais);\n  const [escolhida, setEscolhida] = useState<Peca | null>(null);\n\n  return (\n    <section>\n      <label>Buscar <input value={busca} onChange={(e) => {\n        setBusca(e.target.value);\n        setFiltradas(pecas.filter((p) => p.nome.includes(e.target.value)));\n      }} /></label>\n      <p role=\"status\">{filtradas.length} de {pecas.length} peças</p>\n      <ul>\n        {filtradas.map((p) => <li key={p.id}><button type=\"button\" onClick={() => setEscolhida(p)}>{p.nome}</button></li>)}\n      </ul>\n      <button type=\"button\" onClick={() => setPecas([...pecas, { id: `n${pecas.length}`, nome: 'Nova lua' }])}>Adicionar</button>\n      {escolhida && <p>Escolhida: {escolhida.nome}</p>}\n    </section>\n  );\n}\n\nexport const Mostra = () => <Catalogo iniciais={[{ id: 'a', nome: 'Lua' }, { id: 'b', nome: 'Sol' }]} />;"
      },
      "en": {
-      "/App.tsx": "import { useState } from 'react';\n\ntype Piece = { id: string; name: string };\n\nexport function Catalogue({ initial }: { initial: Piece[] }) {\n  const [pieces, setPieces] = useState(initial);\n  const [query, setQuery] = useState('');\n  const [filtered, setFiltered] = useState(initial);\n  const [chosen, setChosen] = useState<Piece | null>(null);\n\n  return (\n    <section>\n      <label>Search <input value={query} onChange={(e) => {\n        setQuery(e.target.value);\n        setFiltered(pieces.filter((p) => p.name.includes(e.target.value)));\n      }} /></label>\n      <p role=\"status\">{filtered.length} of {pieces.length} pieces</p>\n      <ul>\n        {filtered.map((p) => <li key={p.id}><button type=\"button\" onClick={() => setChosen(p)}>{p.name}</button></li>)}\n      </ul>\n      <button type=\"button\" onClick={() => setPieces([...pieces, { id: `n${pieces.length}`, name: 'New moon' }])}>Add</button>\n      {chosen && <p>Chosen: {chosen.name}</p>}\n    </section>\n  );\n}\n\nexport const Mostra = () => <Catalogue initial={[{ id: 'a', name: 'Moon' }, { id: 'b', name: 'Sun' }]} />;"
+      "/App.tsx": "import { useState } from 'react';\n\ntype Piece = { id: string; name: string };\n\nexport function Catalogue({ initial }: { initial: Piece[] }) {\n  const [pieces, setPieces] = useState(initial);\n  const [query, setQuery] = useState('');\n  const [filtered, setFiltered] = useState(initial);\n  const [chosen, setChosen] = useState<Piece | null>(null);\n\n  return (\n    <section>\n      <label>Search <input value={query} onChange={(e) => {\n        setQuery(e.target.value);\n        setFiltered(pieces.filter((p) => p.name.includes(e.target.value)));\n      }} /></label>\n      <p role=\"status\">{filtered.length} of {pieces.length} pieces</p>\n      <ul>\n        {filtered.map((p) => <li key={p.id}><button type=\"button\" onClick={() => setChosen(p)}>{p.name}</button></li>)}\n      </ul>\n      <button type=\"button\" onClick={() => setPieces([...pieces, { id: `n${pieces.length}`, name: 'New moon' }])}>Add</button>\n      {chosen && <p>Chosen: {chosen.name}</p>}\n    </section>\n  );\n}\n\nexport const Demo = () => <Catalogue initial={[{ id: 'a', name: 'Moon' }, { id: 'b', name: 'Sun' }]} />;"
      }
     },
     "solucao": {
@@ -879,7 +1023,7 @@
       "/App.tsx": "import { useState } from 'react';\n\ntype Peca = { id: string; nome: string };\n\nexport function Catalogo({ iniciais }: { iniciais: Peca[] }) {\n  const [pecas, setPecas] = useState(iniciais);\n  const [busca, setBusca] = useState('');\n  const [escolhidaId, setEscolhidaId] = useState<string | null>(null);\n\n  const filtradas = pecas.filter((p) => p.nome.toLowerCase().includes(busca.toLowerCase()));\n  const escolhida = filtradas.find((p) => p.id === escolhidaId);\n\n  return (\n    <section>\n      <label>Buscar <input value={busca} onChange={(e) => setBusca(e.target.value)} /></label>\n      <p role=\"status\">{filtradas.length} de {pecas.length} peças</p>\n      <ul>\n        {filtradas.map((p) => <li key={p.id}><button type=\"button\" onClick={() => setEscolhidaId(p.id)}>{p.nome}</button></li>)}\n      </ul>\n      <button type=\"button\" onClick={() => setPecas([...pecas, { id: `n${pecas.length}`, nome: 'Nova lua' }])}>Adicionar</button>\n      {escolhida && <p>Escolhida: {escolhida.nome}</p>}\n    </section>\n  );\n}\n\nexport const Mostra = () => <Catalogo iniciais={[{ id: 'a', nome: 'Lua' }, { id: 'b', nome: 'Sol' }]} />;"
      },
      "en": {
-      "/App.tsx": "import { useState } from 'react';\n\ntype Piece = { id: string; name: string };\n\nexport function Catalogue({ initial }: { initial: Piece[] }) {\n  const [pieces, setPieces] = useState(initial);\n  const [query, setQuery] = useState('');\n  const [chosenId, setChosenId] = useState<string | null>(null);\n\n  const filtered = pieces.filter((p) => p.name.toLowerCase().includes(query.toLowerCase()));\n  const chosen = filtered.find((p) => p.id === chosenId);\n\n  return (\n    <section>\n      <label>Search <input value={query} onChange={(e) => setQuery(e.target.value)} /></label>\n      <p role=\"status\">{filtered.length} of {pieces.length} pieces</p>\n      <ul>\n        {filtered.map((p) => <li key={p.id}><button type=\"button\" onClick={() => setChosenId(p.id)}>{p.name}</button></li>)}\n      </ul>\n      <button type=\"button\" onClick={() => setPieces([...pieces, { id: `n${pieces.length}`, name: 'New moon' }])}>Add</button>\n      {chosen && <p>Chosen: {chosen.name}</p>}\n    </section>\n  );\n}\n\nexport const Mostra = () => <Catalogue initial={[{ id: 'a', name: 'Moon' }, { id: 'b', name: 'Sun' }]} />;"
+      "/App.tsx": "import { useState } from 'react';\n\ntype Piece = { id: string; name: string };\n\nexport function Catalogue({ initial }: { initial: Piece[] }) {\n  const [pieces, setPieces] = useState(initial);\n  const [query, setQuery] = useState('');\n  const [chosenId, setChosenId] = useState<string | null>(null);\n\n  const filtered = pieces.filter((p) => p.name.toLowerCase().includes(query.toLowerCase()));\n  const chosen = filtered.find((p) => p.id === chosenId);\n\n  return (\n    <section>\n      <label>Search <input value={query} onChange={(e) => setQuery(e.target.value)} /></label>\n      <p role=\"status\">{filtered.length} of {pieces.length} pieces</p>\n      <ul>\n        {filtered.map((p) => <li key={p.id}><button type=\"button\" onClick={() => setChosenId(p.id)}>{p.name}</button></li>)}\n      </ul>\n      <button type=\"button\" onClick={() => setPieces([...pieces, { id: `n${pieces.length}`, name: 'New moon' }])}>Add</button>\n      {chosen && <p>Chosen: {chosen.name}</p>}\n    </section>\n  );\n}\n\nexport const Demo = () => <Catalogue initial={[{ id: 'a', name: 'Moon' }, { id: 'b', name: 'Sun' }]} />;"
      }
     },
     "principal": {
@@ -918,28 +1062,28 @@
      "en": [
       {
        "tipo": "teste",
-       "codigo": "render(<Mostra />); await user.click(screen.getByRole('button', { name: 'Add' })); expect(screen.getAllByRole('listitem')).toHaveLength(3); expect(screen.getByRole('status')).toHaveTextContent('3 of 3');",
+       "codigo": "render(<Demo />); await user.click(screen.getByRole('button', { name: 'Add' })); expect(screen.getAllByRole('listitem')).toHaveLength(3); expect(screen.getByRole('status')).toHaveTextContent('3 of 3');",
        "fb": "On adding, the new piece must appear in the list. Compute `filtered` while rendering instead of storing it."
       },
       {
        "tipo": "teste",
-       "codigo": "render(<Mostra />); await user.type(screen.getByRole('textbox'), 'MOO'); expect(screen.getAllByRole('listitem')).toHaveLength(1); expect(screen.getByRole('status')).toHaveTextContent('1 of 2');",
+       "codigo": "render(<Demo />); await user.type(screen.getByRole('textbox'), 'MOO'); expect(screen.getAllByRole('listitem')).toHaveLength(1); expect(screen.getByRole('status')).toHaveTextContent('1 of 2');",
        "fb": "Searching in upper case must find the Moon: compare everything in lower case."
       },
       {
        "tipo": "teste",
-       "codigo": "render(<Mostra />); await user.type(screen.getByRole('textbox'), 'moo'); await user.click(screen.getByRole('button', { name: 'Add' })); expect(screen.getByRole('status')).toHaveTextContent('2 of 3');",
+       "codigo": "render(<Demo />); await user.type(screen.getByRole('textbox'), 'moo'); await user.click(screen.getByRole('button', { name: 'Add' })); expect(screen.getByRole('status')).toHaveTextContent('2 of 3');",
        "fb": "With an active search, a new matching piece gets in too: `2 of 3`."
       },
       {
        "tipo": "teste",
-       "codigo": "const { container } = render(<Mostra />); await user.click(screen.getByRole('button', { name: 'Sun' })); expect(container).toHaveTextContent('Chosen: Sun'); await user.type(screen.getByRole('textbox'), 'moo'); expect(container).not.toHaveTextContent('Chosen:');",
+       "codigo": "const { container } = render(<Demo />); await user.click(screen.getByRole('button', { name: 'Sun' })); expect(container).toHaveTextContent('Chosen: Sun'); await user.type(screen.getByRole('textbox'), 'moo'); expect(container).not.toHaveTextContent('Chosen:');",
        "fb": "A chosen piece filtered out must leave the screen. Store the `id` and look it up in `filtered`."
       },
       {
        "tipo": "texto",
        "codigo": "useEffect",
-       "fb": "No `useEffect` needed: it is a sum, do it while rendering.",
+       "fb": "No `useEffect` needed: it is a calculation, do it while rendering.",
        "nega": true
       }
      ]
@@ -1079,8 +1223,8 @@
       "en": "When several changes touch the same state, gather the rules in a pure function: `(state, action) => new state`. The screen only says **what happened**; the reducer decides what changes."
      },
      {
-      "pt": "As ações são uma união discriminada. O compilador cobra o campo certo em cada `dispatch`, e o `never` cobra cada caso.",
-      "en": "Actions are a discriminated union. The compiler demands the right field in each `dispatch`, and `never` demands every case."
+      "pt": "As ações são uma união discriminada. O compilador cobra o campo certo em cada `dispatch`, e o retorno anotado cobra cada caso: se um ficar de fora, a função pode terminar sem devolver nada, e isso não compila.",
+      "en": "Actions are a discriminated union. The compiler demands the right field in each `dispatch`, and the annotated return demands every case: leave one out and the function may end without returning anything, which does not compile."
      }
     ],
     "termo": {
@@ -1092,6 +1236,27 @@
       "pt": "Uma função pura que recebe o estado e uma ação e devolve o próximo estado.",
       "en": "A pure function that takes the state and an action and returns the next state."
      }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "useReducer na tela",
+     "en": "useReducer on screen"
+    },
+    "texto": [
+     {
+      "pt": "No componente, `useReducer(reduzir, inicial)` toma o lugar do `useState`. Ele devolve o par **estado e `dispatch`**. `dispatch(acao)` põe a ação na fila; o React chama o seu reducer e, se voltar um estado diferente, desenha de novo.",
+      "en": "In the component, `useReducer(reducer, initial)` takes the place of `useState`. It returns the pair **state and `dispatch`**. `dispatch(action)` queues the action; React calls your reducer and, if a different state comes back, draws again."
+     },
+     {
+      "pt": "Os tipos saem todos do reducer: não precisa anotar nada na chamada.",
+      "en": "All the types come from the reducer: there is nothing to annotate in the call."
+     }
+    ],
+    "quem": "rosa",
+    "trecho": {
+     "pt": "import { useReducer } from 'react';\n\ntype Acao = { tipo: 'subir' } | { tipo: 'zerar' };\n\nfunction reduzir(brilho: number, acao: Acao): number {\n  switch (acao.tipo) {\n    case 'subir': return Math.min(10, brilho + 1);\n    case 'zerar': return 0;\n  }\n}\n\nexport function Lampada() {\n  const [brilho, dispatch] = useReducer(reduzir, 0);\n  return (\n    <p>\n      {brilho} <button type=\"button\" onClick={() => dispatch({ tipo: 'subir' })}>+</button>\n      <button type=\"button\" onClick={() => dispatch({ tipo: 'zerar' })}>Zerar</button>\n    </p>\n  );\n}",
+     "en": "import { useReducer } from 'react';\n\ntype Action = { kind: 'raise' } | { kind: 'reset' };\n\nfunction reducer(brightness: number, action: Action): number {\n  switch (action.kind) {\n    case 'raise': return Math.min(10, brightness + 1);\n    case 'reset': return 0;\n  }\n}\n\nexport function Lamp() {\n  const [brightness, dispatch] = useReducer(reducer, 0);\n  return (\n    <p>\n      {brightness} <button type=\"button\" onClick={() => dispatch({ kind: 'raise' })}>+</button>\n      <button type=\"button\" onClick={() => dispatch({ kind: 'reset' })}>Reset</button>\n    </p>\n  );\n}"
     }
    },
    {
@@ -1312,17 +1477,6 @@
      },
      {
       "texto": {
-       "pt": "Juntar os dois num objeto só, que é o meio do caminho entre eles",
-       "en": "Merge the two into one object, which is halfway between them"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Aí mudar um exige copiar o outro, sem ganhar nada.",
-       "en": "Then changing one means copying the other, for no gain."
-      }
-     },
-     {
-      "texto": {
        "pt": "Deixar como está: não há regra comum para juntar",
        "en": "Leave it as it is: there is no shared rule to gather"
       },
@@ -1330,6 +1484,17 @@
       "fb": {
        "pt": "Isso. Reducer paga o próprio custo quando várias ações mexem no mesmo estado.",
        "en": "Yes. A reducer pays for itself when several actions touch the same state."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Juntar os dois num objeto só, que é o meio do caminho entre eles",
+       "en": "Merge the two into one object, which is halfway between them"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aí mudar um exige copiar o outro, sem ganhar nada.",
+       "en": "Then changing one means copying the other, for no gain."
       }
      }
     ],
@@ -1477,7 +1642,7 @@
       "/vitral.ts": "export type Painel = { id: string; nome: string; aceso: boolean };\nexport type Vitral = { paineis: readonly Painel[]; selecionadas: ReadonlySet<string> };\n\nexport type Acao =\n  | { tipo: 'alternar'; id: string }\n  | { tipo: 'marcar'; id: string }\n  | { tipo: 'acender' }\n  | { tipo: 'apagar' };\n\nexport function reduzir(vitral: Vitral, acao: Acao): Vitral {\n  const luz = (aceso: boolean): Vitral => ({\n    paineis: vitral.paineis.map((p) => (vitral.selecionadas.has(p.id) && p.aceso !== aceso ? { ...p, aceso } : p)),\n    selecionadas: new Set(),\n  });\n  switch (acao.tipo) {\n    case 'alternar':\n      return { ...vitral, paineis: vitral.paineis.map((p) => (p.id === acao.id ? { ...p, aceso: !p.aceso } : p)) };\n    case 'marcar': {\n      const selecionadas = new Set(vitral.selecionadas);\n      if (!selecionadas.delete(acao.id)) selecionadas.add(acao.id);\n      return { ...vitral, selecionadas };\n    }\n    case 'acender':\n      return luz(true);\n    case 'apagar':\n      return luz(false);\n  }\n}"
      },
      "en": {
-      "/App.tsx": "import { useReducer } from 'react';\nimport { reducer, type Pane } from './glass';\n\nexport function RoseWindow({ initial }: { initial: readonly Pane[] }) {\n  const [glass, dispatch] = useReducer(reducer, { panes: initial, selected: new Set<string>() });\n  return <ul>{glass.panes.map((p) => <li key={p.id}>{p.name}</li>)}</ul>;\n}\n\nexport const Mostra = () => (\n  <RoseWindow initial={[{ id: 'a', name: 'Moon', lit: false }, { id: 'b', name: 'Sun', lit: true }, { id: 'c', name: 'Sea', lit: false }]} />\n);",
+      "/App.tsx": "import { useReducer } from 'react';\nimport { reducer, type Pane } from './glass';\n\nexport function RoseWindow({ initial }: { initial: readonly Pane[] }) {\n  const [glass, dispatch] = useReducer(reducer, { panes: initial, selected: new Set<string>() });\n  return <ul>{glass.panes.map((p) => <li key={p.id}>{p.name}</li>)}</ul>;\n}\n\nexport const Demo = () => (\n  <RoseWindow initial={[{ id: 'a', name: 'Moon', lit: false }, { id: 'b', name: 'Sun', lit: true }, { id: 'c', name: 'Sea', lit: false }]} />\n);",
       "/glass.ts": "export type Pane = { id: string; name: string; lit: boolean };\nexport type Glass = { panes: readonly Pane[]; selected: ReadonlySet<string> };\n\nexport type Action =\n  | { kind: 'toggle'; id: string }\n  | { kind: 'mark'; id: string }\n  | { kind: 'turnOn' }\n  | { kind: 'turnOff' };\n\nexport function reducer(glass: Glass, action: Action): Glass {\n  const light = (lit: boolean): Glass => ({\n    panes: glass.panes.map((p) => (glass.selected.has(p.id) && p.lit !== lit ? { ...p, lit } : p)),\n    selected: new Set(),\n  });\n  switch (action.kind) {\n    case 'toggle':\n      return { ...glass, panes: glass.panes.map((p) => (p.id === action.id ? { ...p, lit: !p.lit } : p)) };\n    case 'mark': {\n      const selected = new Set(glass.selected);\n      if (!selected.delete(action.id)) selected.add(action.id);\n      return { ...glass, selected };\n    }\n    case 'turnOn':\n      return light(true);\n    case 'turnOff':\n      return light(false);\n  }\n}"
      }
     },
@@ -1487,7 +1652,7 @@
       "/vitral.ts": "export type Painel = { id: string; nome: string; aceso: boolean };\nexport type Vitral = { paineis: readonly Painel[]; selecionadas: ReadonlySet<string> };\n\nexport type Acao =\n  | { tipo: 'alternar'; id: string }\n  | { tipo: 'marcar'; id: string }\n  | { tipo: 'acender' }\n  | { tipo: 'apagar' };\n\nexport function reduzir(vitral: Vitral, acao: Acao): Vitral {\n  const luz = (aceso: boolean): Vitral => ({\n    paineis: vitral.paineis.map((p) => (vitral.selecionadas.has(p.id) && p.aceso !== aceso ? { ...p, aceso } : p)),\n    selecionadas: new Set(),\n  });\n  switch (acao.tipo) {\n    case 'alternar':\n      return { ...vitral, paineis: vitral.paineis.map((p) => (p.id === acao.id ? { ...p, aceso: !p.aceso } : p)) };\n    case 'marcar': {\n      const selecionadas = new Set(vitral.selecionadas);\n      if (!selecionadas.delete(acao.id)) selecionadas.add(acao.id);\n      return { ...vitral, selecionadas };\n    }\n    case 'acender':\n      return luz(true);\n    case 'apagar':\n      return luz(false);\n  }\n}"
      },
      "en": {
-      "/App.tsx": "import { useReducer } from 'react';\nimport { reducer, type Pane } from './glass';\n\nexport function RoseWindow({ initial }: { initial: readonly Pane[] }) {\n  const [glass, dispatch] = useReducer(reducer, { panes: initial, selected: new Set<string>() });\n  const litCount = glass.panes.filter((p) => p.lit).length;\n  const nothingSelected = glass.selected.size === 0;\n  return (\n    <section>\n      <p role=\"status\">{litCount} of {glass.panes.length} lit</p>\n      <button type=\"button\" disabled={nothingSelected} onClick={() => dispatch({ kind: 'turnOn' })}>Turn on selected</button>\n      <button type=\"button\" disabled={nothingSelected} onClick={() => dispatch({ kind: 'turnOff' })}>Turn off selected</button>\n      <ul>\n        {glass.panes.map((p) => (\n          <li key={p.id}>\n            <button type=\"button\" aria-pressed={p.lit} onClick={() => dispatch({ kind: 'toggle', id: p.id })}>{p.name}</button>\n            <label>\n              <input type=\"checkbox\" checked={glass.selected.has(p.id)} onChange={() => dispatch({ kind: 'mark', id: p.id })} /> Select {p.name}\n            </label>\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n\nexport const Mostra = () => (\n  <RoseWindow initial={[{ id: 'a', name: 'Moon', lit: false }, { id: 'b', name: 'Sun', lit: true }, { id: 'c', name: 'Sea', lit: false }]} />\n);",
+      "/App.tsx": "import { useReducer } from 'react';\nimport { reducer, type Pane } from './glass';\n\nexport function RoseWindow({ initial }: { initial: readonly Pane[] }) {\n  const [glass, dispatch] = useReducer(reducer, { panes: initial, selected: new Set<string>() });\n  const litCount = glass.panes.filter((p) => p.lit).length;\n  const nothingSelected = glass.selected.size === 0;\n  return (\n    <section>\n      <p role=\"status\">{litCount} of {glass.panes.length} lit</p>\n      <button type=\"button\" disabled={nothingSelected} onClick={() => dispatch({ kind: 'turnOn' })}>Turn on selected</button>\n      <button type=\"button\" disabled={nothingSelected} onClick={() => dispatch({ kind: 'turnOff' })}>Turn off selected</button>\n      <ul>\n        {glass.panes.map((p) => (\n          <li key={p.id}>\n            <button type=\"button\" aria-pressed={p.lit} onClick={() => dispatch({ kind: 'toggle', id: p.id })}>{p.name}</button>\n            <label>\n              <input type=\"checkbox\" checked={glass.selected.has(p.id)} onChange={() => dispatch({ kind: 'mark', id: p.id })} /> Select {p.name}\n            </label>\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n\nexport const Demo = () => (\n  <RoseWindow initial={[{ id: 'a', name: 'Moon', lit: false }, { id: 'b', name: 'Sun', lit: true }, { id: 'c', name: 'Sea', lit: false }]} />\n);",
       "/glass.ts": "export type Pane = { id: string; name: string; lit: boolean };\nexport type Glass = { panes: readonly Pane[]; selected: ReadonlySet<string> };\n\nexport type Action =\n  | { kind: 'toggle'; id: string }\n  | { kind: 'mark'; id: string }\n  | { kind: 'turnOn' }\n  | { kind: 'turnOff' };\n\nexport function reducer(glass: Glass, action: Action): Glass {\n  const light = (lit: boolean): Glass => ({\n    panes: glass.panes.map((p) => (glass.selected.has(p.id) && p.lit !== lit ? { ...p, lit } : p)),\n    selected: new Set(),\n  });\n  switch (action.kind) {\n    case 'toggle':\n      return { ...glass, panes: glass.panes.map((p) => (p.id === action.id ? { ...p, lit: !p.lit } : p)) };\n    case 'mark': {\n      const selected = new Set(glass.selected);\n      if (!selected.delete(action.id)) selected.add(action.id);\n      return { ...glass, selected };\n    }\n    case 'turnOn':\n      return light(true);\n    case 'turnOff':\n      return light(false);\n  }\n}"
      }
     },
@@ -1529,22 +1694,22 @@
      "en": [
       {
        "tipo": "teste",
-       "codigo": "render(<Mostra />); const b = screen.getByRole('button', { name: 'Moon' }); expect(b).toHaveAttribute('aria-pressed', 'false'); await user.click(b); expect(b).toHaveAttribute('aria-pressed', 'true'); expect(screen.getByRole('status')).toHaveTextContent('2 of 3 lit');",
+       "codigo": "render(<Demo />); const b = screen.getByRole('button', { name: 'Moon' }); expect(b).toHaveAttribute('aria-pressed', 'false'); await user.click(b); expect(b).toHaveAttribute('aria-pressed', 'true'); expect(screen.getByRole('status')).toHaveTextContent('2 of 3 lit');",
        "fb": "Clicking `Moon` lights it: `aria-pressed=\"true\"`, and the status becomes `2 of 3 lit`."
       },
       {
        "tipo": "teste",
-       "codigo": "render(<Mostra />); const a = screen.getByRole('button', { name: 'Turn on selected' }); expect(a).toBeDisabled(); await user.click(screen.getByRole('checkbox', { name: 'Select Moon' })); expect(a).toBeEnabled(); expect(screen.getByRole('button', { name: 'Moon' })).toHaveAttribute('aria-pressed', 'false');",
+       "codigo": "render(<Demo />); const a = screen.getByRole('button', { name: 'Turn on selected' }); expect(a).toBeDisabled(); await user.click(screen.getByRole('checkbox', { name: 'Select Moon' })); expect(a).toBeEnabled(); expect(screen.getByRole('button', { name: 'Moon' })).toHaveAttribute('aria-pressed', 'false');",
        "fb": "Ticking `Select Moon` enables the buttons above, and lights nothing yet."
       },
       {
        "tipo": "teste",
-       "codigo": "render(<Mostra />); await user.click(screen.getByRole('checkbox', { name: 'Select Moon' })); await user.click(screen.getByRole('checkbox', { name: 'Select Sea' })); await user.click(screen.getByRole('button', { name: 'Turn on selected' })); expect(screen.getByRole('status')).toHaveTextContent('3 of 3'); expect(screen.getByRole('checkbox', { name: 'Select Moon' })).not.toBeChecked();",
+       "codigo": "render(<Demo />); await user.click(screen.getByRole('checkbox', { name: 'Select Moon' })); await user.click(screen.getByRole('checkbox', { name: 'Select Sea' })); await user.click(screen.getByRole('button', { name: 'Turn on selected' })); expect(screen.getByRole('status')).toHaveTextContent('3 of 3'); expect(screen.getByRole('checkbox', { name: 'Select Moon' })).not.toBeChecked();",
        "fb": "With Moon and Sea ticked, `Turn on selected` gives `3 of 3 lit` and unticks the boxes."
       },
       {
        "tipo": "teste",
-       "codigo": "const { container } = render(<Mostra />); expect(await _axe(container)).toEqual([]);",
+       "codigo": "const { container } = render(<Demo />); expect(await _axe(container)).toEqual([]);",
        "fb": "The accessibility check found a problem: each box needs a label, and each button a name."
       }
      ]
@@ -1552,7 +1717,7 @@
     "pistas": [
      {
       "pt": "Quais números da tela são contas? Não crie estado para eles.",
-      "en": "Which numbers on screen are sums? Do not create state for them."
+      "en": "Which numbers on screen are calculated? Do not create state for them."
      },
      {
       "pt": "Uma caixa controlada: `checked={vitral.selecionadas.has(p.id)}` e `onChange` com `dispatch`.",

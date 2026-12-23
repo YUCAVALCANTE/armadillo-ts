@@ -35,7 +35,7 @@
     if (!r.erro && p.mostra) {
       try {
         const m = await OFICINA.abrir({ ...p.js }, p.entrada, carrega);
-        const Mostra = m.Mostra || m.App || m.default;
+        const Mostra = m.Mostra || m.Demo || m.App || m.default;
         class Rede extends React.Component { state = { e: null }; static getDerivedStateFromError(x) { return { e: x }; } render() { return this.state.e ? React.createElement('p', { className: 'quebrou', role: 'alert' }, String(this.state.e?.message || this.state.e)) : this.props.children; } }
         if (Mostra) {
           createRoot(document.getElementById('palco'), { onCaughtError: x => erros.push(OFICINA.erroDe(x)) }).render(React.createElement(Rede, null, React.createElement(Mostra)));

@@ -15,7 +15,7 @@ GLOSSARIO = {
     "etiqueta": "label", "etiquetas": "labels", "janela": "window", "janelas": "windows", "vitral": "glass", "vidro": "glass", "total": "total",
     "azul": "blue", "vermelho": "red", "verde": "green", "ambar": "amber", "violeta": "violet", "rubi": "ruby", "quantidade": "quantity",
     "pedido": "order", "pedidos": "orders", "cliente": "customer", "texto": "text", "valor": "value", "valores": "values", "lista": "list", "itens": "items", "item": "item",
-    "codigo": "code", "estado": "status", "erro": "error", "erros": "errors", "dados": "data", "resultado": "result", "titulo": "title",
+    "codigo": "code", "estado": "status", "erro": "error", "erros": "errors", "dados": "data", "mostra": "demo", "resultado": "result", "titulo": "title",
 }
 
 

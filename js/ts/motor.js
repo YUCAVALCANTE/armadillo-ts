@@ -50,7 +50,7 @@
   };
   const parte = (a, b) => (b && typeof b === 'object' && !b.__casa && a && typeof a === 'object' ? (Array.isArray(b) ? Array.isArray(a) && a.length === b.length : true) && Object.keys(b).every(k => parte(a[k], b[k])) : igual(a, b));
   const m = (v, n) => mostra(v, 1);
-  const lancou = (f, e) => { let err; if (typeof f === 'function') { try { f(); return [false, 'não lançou erro / did not throw']; } catch (x) { err = x; } } else err = f; const t = String(err?.message ?? err); return [e == null || (e instanceof RegExp ? e.test(t) : t.includes(e)), `lançou / threw: ${t}`]; };
+  const lancou = (f, e) => { let err; if (typeof f === 'function') { try { f(); return [false, 'não lançou erro / did not throw']; } catch (x) { err = x; } } else err = f; const t = String(err?.message ?? err); return [e == null || (typeof e === 'function' ? err instanceof e : e instanceof RegExp ? e.test(t) : t.includes(e)), `lançou / threw: ${t}`]; };
   const casa = {
     toBe: (a, b) => Object.is(a, b), toEqual: (a, b) => igual(a, b), toStrictEqual: (a, b) => igual(a, b, true), toMatchObject: parte,
     toBeTruthy: a => !!a, toBeFalsy: a => !a, toBeNull: a => a === null, toBeUndefined: a => a === undefined, toBeDefined: a => a !== undefined, toBeNaN: a => Number.isNaN(a),

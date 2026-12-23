@@ -35,6 +35,20 @@ export function App() {
   return <button type="button" onClick={tres}>«Brilho|Brightness»: {brilho}</button>;
 }
 """.replace("tres", "«duas|twice»"), react=True)),
+        ideia(("As regras dos hooks", "The rules of hooks"), [
+            ("Função que começa com `use` é um **hook**. O React não sabe o nome dos seus estados: ele os reconhece pela **ordem** das chamadas. Por isso a ordem precisa ser a mesma em todo render.",
+             "A function starting with `use` is a **hook**. React does not know your states' names: it recognises them by the **order** of the calls. So the order must be the same on every render."),
+            ("Daí duas regras. Chame hooks só no **topo** do componente: nunca dentro de `if`, laço, função interna, ou depois de um `return`. E só em **componentes** ou em outros hooks. O ESLint confere com `rules-of-hooks`; o `tsc`, não. A exceção é `use`, do React 19, que pode ficar dentro de um `if`.",
+             "Hence two rules. Call hooks only at the **top** of the component: never inside an `if`, a loop, an inner function, or after a `return`. And only in **components** or other hooks. ESLint checks this with `rules-of-hooks`; `tsc` does not. The exception is React 19's `use`, which may sit inside an `if`.")],
+            quem="rosa", termo=(("Hook", "Hook"), ("Uma função `use...` que liga o componente a algo do React, como estado ou efeito.", "A `use...` function that connects the component to something in React, such as state or an effect.")), **T("""
+import { useState } from 'react';
+
+export function Painel({ nome }: { nome: string | null }) {
+  const [aceso, setAceso] = useState(false); // antes de qualquer return || before any return
+  if (nome === null) return null;
+  return <button type="button" onClick={() => setAceso(!aceso)}>{nome}: {aceso ? 'on' : 'off'}</button>;
+}
+""", react=True)),
     ], [
         escolha(("`brilho` vale 0. Num clique rodam `setBrilho(brilho + 5)` e depois `setBrilho(b => b + 1)`. O que aparece no próximo render?", "`brightness` is 0. One click runs `setBrightness(brightness + 5)` and then `setBrightness(b => b + 1)`. What appears on the next render?"), [
             op("6", "6", "Isso. A fila é “troque por 5” e depois “some 1 ao que houver”: 0, 5, 6.", "Yes. The queue is “replace with 5” and then “add 1 to whatever is there”: 0, 5, 6.", ok=True),
@@ -43,6 +57,16 @@ export function App() {
             op("5 e, logo depois, 6", "5 and, right after, 6", "O React junta as trocas de um mesmo evento num render só.", "React batches the changes from one event into a single render.")],
                 [("Escreva a fila de pedidos, na ordem.", "Write down the queue of requests, in order."), ("O primeiro pedido é um valor pronto. O segundo é uma função.", "The first request is a ready value. The second is a function."), ("A função recebe 5 e devolve 6.", "The function receives 5 and returns 6.")],
                 ("Valor substitui; função continua de onde a fila parou.", "A value replaces; a function carries on from where the queue stopped."), quem="armadillo"),
+        classificar(("Todas estas chamadas compilam. Quais o React aguenta?", "All of these calls compile. Which can React handle?"),
+                    [("pode", "Pode", "Fine"), ("quebra", "Quebra a regra", "Breaks the rule")], [
+            ("`const [busca, setBusca] = useState('')` na primeira linha do componente", "`const [query, setQuery] = useState('')` on the component's first line", "pode", "No topo, sempre na mesma ordem.", "At the top, always in the same order."),
+            ("`if (admin) { const [x, setX] = useState(0); }`", "`if (admin) { const [x, setX] = useState(0); }`", "quebra", "Num render ele existe, no outro não: os estados seguintes trocam de lugar.", "It exists on one render and not on the next: the following states swap places."),
+            ("`if (!peca) return null;` e, na linha seguinte, `useState(peca.nome)`", "`if (!piece) return null;` and, on the next line, `useState(piece.name)`", "quebra", "O `return` pula o hook em alguns renders. É o caso que mais aparece em revisão.", "The `return` skips the hook on some renders. This is the one that shows up most in review."),
+            ("`useState` dentro de uma função sua chamada `useLampada`", "`useState` inside a function of yours called `useLamp`", "pode", "É um hook seu: vale enquanto ele também for chamado no topo.", "It is your own hook: fine as long as it too is called at the top."),
+            ("`pecas.map(p => { const [aceso] = useState(false); ... })`", "`pieces.map(p => { const [lit] = useState(false); ... })`", "quebra", "A quantidade de hooks mudaria com a lista. Faça um componente por item, e cada um tem o seu estado.", "The number of hooks would change with the list. Make one component per item, and each has its own state."),
+            ("`onClick={() => { const [n] = useState(0); }}`", "`onClick={() => { const [n] = useState(0); }}`", "quebra", "O clique acontece fora do render. O React lança “Invalid hook call”.", "The click happens outside rendering. React throws “Invalid hook call”.")],
+                    [("Em todo render, quantas chamadas de hook acontecem, e em que ordem?", "On every render, how many hook calls happen, and in what order?"), ("Se um `if`, um `return` ou uma lista pode mudar essa conta, quebra.", "If an `if`, a `return` or a list can change that count, it breaks."), ("Podem só a primeira linha do componente e o hook próprio.", "Only the component's first line and the custom hook are fine.")],
+                    ("O conserto quase nunca é um truque: suba o hook para o topo, ou crie um componente menor que só existe quando precisa.", "The fix is hardly ever a trick: move the hook to the top, or make a smaller component that only exists when needed.")),
         codigo(("O botão `+3` soma só 1, e a peça escolhida nem compila. Conserte os dois: `+3` chama `subir` **três vezes** e tem de somar 3, e clicar numa peça mostra `Escolhida: V-2`. O brilho nunca passa de 10.",
                 "The `+3` button adds only 1, and the chosen piece does not even compile. Fix both: `+3` calls `raise` **three times** and must add 3, and clicking a piece shows `Chosen: V-2`. Brightness never goes above 10."), """
 import { useState } from 'react';
@@ -110,13 +134,13 @@ export const Mostra = Painel;
     licao(("Troque, não mexa", "Replace, do not touch"), 11, [
         ideia(("O React compara a referência", "React compares the reference"), [
             ("`pecas.push(nova); setPecas(pecas)` entrega a **mesma** lista. O React compara com `Object.is`, vê que nada mudou e não desenha. Pior: a foto do render anterior foi alterada pelas costas.",
-             "`pieces.push(updated); setPieces(pieces)` hands over the **same** list. React compares with `Object.is`, sees nothing changed and does not draw. Worse: the previous render's snapshot was altered behind its back."),
+             "`pieces.push(added); setPieces(pieces)` hands over the **same** list. React compares with `Object.is`, sees nothing changed and does not draw. Worse: the previous render's snapshot was altered behind its back."),
             ("Entregue sempre um valor novo: `[...pecas, nova]`, `pecas.filter(...)`, `pecas.map(...)`, `{ ...peca, aceso: true }`.",
-             "Always hand over a new value: `[...pieces, updated]`, `pieces.filter(...)`, `pieces.map(...)`, `{ ...piece, lit: true }`.")],
+             "Always hand over a new value: `[...pieces, added]`, `pieces.filter(...)`, `pieces.map(...)`, `{ ...piece, lit: true }`.")],
             termo=(("Imutabilidade", "Immutability"), ("Não alterar o que existe: criar uma versão nova com a mudança.", "Not altering what exists: creating a new version with the change."))),
         ideia(("Cópia rasa", "Shallow copy"), [
-            ("`{ ...pedido }` copia só o primeiro andar. `copia.endereco` ainda é o mesmo objeto. Para mudar a cidade, copie cada andar do caminho, e só ele:",
-             "`{ ...order }` copies only the first level. `copy.address` is still the same object. To change the city, copy each level along the way, and only those:"),
+            ("`{ ...pedido }` copia só o primeiro andar. `copia.endereco` ainda é o mesmo objeto. Para mudar a cidade, copie cada andar do caminho, e só ele, como no exemplo.",
+             "`{ ...order }` copies only the first level. `copy.address` is still the same object. To change the city, copy each level along the way, and only those, as in the example."),
             ("Com `Set` e `Map` é igual: crie outro, `new Set(antigo)`, e mude o novo. Se o caminho tem quatro andares, o problema costuma ser a forma do estado: achate-a.",
              "With `Set` and `Map` it is the same: create another, `new Set(old)`, and change the new one. If the path has four levels, the problem is usually the shape of the state: flatten it.")],
             quem="lumen", **T("""
@@ -130,7 +154,7 @@ const mudarCidade = (pedido: Pedido, cidade: string): Pedido => ({
     ], [
         classificar(("`pecas` é estado, uma lista de objetos. Cada troca está certa?", "`pieces` is state, a list of objects. Is each change right?"),
                     [("novo", "Entrega algo novo", "Hands over something new"), ("mexe", "Corrompe o estado", "Corrupts the state")], [
-            ("`setPecas([...pecas, nova])`", "`setPieces([...pieces, updated])`", "novo", "Lista nova, com os mesmos itens e mais um.", "A new list, with the same items plus one."),
+            ("`setPecas([...pecas, nova])`", "`setPieces([...pieces, added])`", "novo", "Lista nova, com os mesmos itens e mais um.", "A new list, with the same items plus one."),
             ("`const c = [...pecas]; c[0].aceso = true; setPecas(c)`", "`const c = [...pieces]; c[0].lit = true; setPieces(c)`", "mexe", "A lista é nova, mas `c[0]` é o mesmo objeto do estado antigo.", "The list is new, but `c[0]` is the same object as in the old state."),
             ("`setPecas(pecas.filter(p => p.id !== id))`", "`setPieces(pieces.filter(p => p.id !== id))`", "novo", "`filter` devolve uma lista nova.", "`filter` returns a new list."),
             ("`setPecas(pecas.reverse())`", "`setPieces(pieces.reverse())`", "mexe", "`reverse` vira a própria lista e devolve ela mesma: o React nem desenha.", "`reverse` flips the list itself and returns it: React does not even draw."),
@@ -191,7 +215,7 @@ export function marcar(ids: ReadonlySet<string>, id: string): Set<string> {
     licao(("Guarde só o essencial", "Keep only the essentials"), 11, [
         ideia(("Estado derivado", "Derived state"), [
             ("Se dá para **calcular** a partir das props ou de outro estado, não guarde. `filtradas`, `total` e `temErro` são contas. Guardar uma cópia é prometer atualizá-la em todo lugar, para sempre.",
-             "If you can **compute** it from props or other state, do not store it. `filtered`, `total` and `hasError` are sums. Storing a copy means promising to update it everywhere, forever."),
+             "If you can **compute** it from props or other state, do not store it. `filtered`, `total` and `hasError` are calculations. Storing a copy means promising to update it everywhere, forever."),
             ("Sinal de alerta: um `useEffect` que só chama `setAlgo` quando outra coisa muda. Isso desenha a tela duas vezes, e na primeira ela mente. Calcule no render.",
              "A warning sign: a `useEffect` that only calls `setSomething` when something else changes. That draws the screen twice, and the first time it lies. Compute it while rendering.")],
             termo=(("Estado derivado", "Derived state"), ("Um valor que se calcula do que já existe. Não precisa ser guardado.", "A value computed from what already exists. It need not be stored."))),
@@ -273,7 +297,7 @@ export const Mostra = () => <Catalogo iniciais={[{ id: 'a', nome: '«Lua|Moon»'
         ("teste", "render(<Mostra />); await user.type(screen.getByRole('textbox'), '«LU|MOO»'); expect(screen.getAllByRole('listitem')).toHaveLength(1); expect(screen.getByRole('status')).toHaveTextContent('1 «de|of» 2');", "Buscar em maiúsculas precisa achar a Lua: compare tudo em minúsculas.", "Searching in upper case must find the Moon: compare everything in lower case."),
         ("teste", "render(<Mostra />); await user.type(screen.getByRole('textbox'), '«lu|moo»'); await user.click(screen.getByRole('button', { name: '«Adicionar|Add»' })); expect(screen.getByRole('status')).toHaveTextContent('2 «de|of» 3');", "Com a busca ativa, a peça nova que combina também entra: `2 de 3`.", "With an active search, a new matching piece gets in too: `2 of 3`."),
         ("teste", "const { container } = render(<Mostra />); await user.click(screen.getByRole('button', { name: '«Sol|Sun»' })); expect(container).toHaveTextContent('«Escolhida: Sol|Chosen: Sun»'); await user.type(screen.getByRole('textbox'), '«lu|moo»'); expect(container).not.toHaveTextContent('«Escolhida|Chosen»:');", "A escolhida que saiu do filtro precisa sumir da tela. Guarde o `id` e procure em `filtradas`.", "A chosen piece filtered out must leave the screen. Store the `id` and look it up in `filtered`."),
-        ("!texto", r"useEffect", "Não precisa de `useEffect`: é uma conta, faça no render.", "No `useEffect` needed: it is a sum, do it while rendering.")],
+        ("!texto", r"useEffect", "Não precisa de `useEffect`: é uma conta, faça no render.", "No `useEffect` needed: it is a calculation, do it while rendering.")],
                [("Quais dos quatro estados saem dos outros por conta?", "Which of the four states can be computed from the others?"), ("`filtradas` vira uma `const` no meio do componente. A escolhida vira um `find`.", "`filtered` becomes a `const` in the middle of the component. The chosen one becomes a `find`."), ("`const filtradas = pecas.filter(p => p.nome.toLowerCase().includes(busca.toLowerCase())); const escolhida = filtradas.find(p => p.id === escolhidaId);`", "`const filtered = pieces.filter(p => p.name.toLowerCase().includes(query.toLowerCase())); const chosen = filtered.find(p => p.id === chosenId);`")],
                ("Menos um estado, menos um lugar para esquecer. E agora ela não tem como se contradizer.", "One state fewer, one place fewer to forget. And now it has no way to contradict itself."), pecas=["const filtradas = pecas.filter(", ".toLowerCase()", "filtradas.find("], react=True),
         escolha(("`<Editor peca={peca} />` faz `useState(peca.nome)`. Ao escolher outra peça, o campo continua com o nome da anterior. Qual é o conserto mais simples?", "`<Editor piece={piece} />` does `useState(piece.name)`. On choosing another piece, the field keeps the previous one's name. What is the simplest fix?"), [
@@ -289,9 +313,36 @@ export const Mostra = () => <Catalogo iniciais={[{ id: 'a', nome: '«Lua|Moon»'
         ideia(("Reducer", "Reducer"), [
             ("Quando várias trocas mexem no mesmo estado, junte as regras numa função pura: `(estado, acao) => estado novo`. A tela só diz **o que aconteceu**; o reducer decide o que muda.",
              "When several changes touch the same state, gather the rules in a pure function: `(state, action) => new state`. The screen only says **what happened**; the reducer decides what changes."),
-            ("As ações são uma união discriminada. O compilador cobra o campo certo em cada `dispatch`, e o `never` cobra cada caso.",
-             "Actions are a discriminated union. The compiler demands the right field in each `dispatch`, and `never` demands every case.")],
+            ("As ações são uma união discriminada. O compilador cobra o campo certo em cada `dispatch`, e o retorno anotado cobra cada caso: se um ficar de fora, a função pode terminar sem devolver nada, e isso não compila.",
+             "Actions are a discriminated union. The compiler demands the right field in each `dispatch`, and the annotated return demands every case: leave one out and the function may end without returning anything, which does not compile.")],
             termo=(("Reducer", "Reducer"), ("Uma função pura que recebe o estado e uma ação e devolve o próximo estado.", "A pure function that takes the state and an action and returns the next state."))),
+        ideia(("useReducer na tela", "useReducer on screen"), [
+            ("No componente, `useReducer(reduzir, inicial)` toma o lugar do `useState`. Ele devolve o par **estado e `dispatch`**. `dispatch(acao)` põe a ação na fila; o React chama o seu reducer e, se voltar um estado diferente, desenha de novo.",
+             "In the component, `useReducer(reducer, initial)` takes the place of `useState`. It returns the pair **state and `dispatch`**. `dispatch(action)` queues the action; React calls your reducer and, if a different state comes back, draws again."),
+            ("Os tipos saem todos do reducer: não precisa anotar nada na chamada.",
+             "All the types come from the reducer: there is nothing to annotate in the call.")],
+            quem="rosa", **T("""
+import { useReducer } from 'react';
+
+type Acao = { tipo: 'subir' } | { tipo: 'zerar' };
+
+function reduzir(brilho: number, acao: Acao): number {
+  switch (acao.tipo) {
+    case 'subir': return Math.min(10, brilho + 1);
+    case 'zerar': return 0;
+  }
+}
+
+export function Lampada() {
+  const [brilho, dispatch] = useReducer(reduzir, 0);
+  return (
+    <p>
+      {brilho} <button type="button" onClick={() => dispatch({ tipo: 'subir' })}>+</button>
+      <button type="button" onClick={() => dispatch({ tipo: 'zerar' })}>«Zerar|Reset»</button>
+    </p>
+  );
+}
+""".replace("subir", "«subir|raise»").replace("'zerar'", "'«zerar|reset»'").replace("Lampada", "«Lampada|Lamp»"), react=True)),
         ideia(("Testar sem tela", "Test without a screen"), [
             ("O reducer não sabe que o React existe. Você testa com um valor de entrada e um de saída, sem clicar em nada, em milésimos de segundo.",
              "The reducer does not know React exists. You test it with a value in and a value out, clicking nothing, in milliseconds."),
@@ -470,7 +521,7 @@ export const Mostra = () => (
         ("teste", "render(<Mostra />); const a = screen.getByRole('button', { name: '«Acender selecionadas|Turn on selected»' }); expect(a).toBeDisabled(); await user.click(screen.getByRole('checkbox', { name: '«Selecionar Lua|Select Moon»' })); expect(a).toBeEnabled(); expect(screen.getByRole('button', { name: '«Lua|Moon»' })).toHaveAttribute('aria-pressed', 'false');", "Marcar `Selecionar Lua` libera os botões de cima, e não acende nada ainda.", "Ticking `Select Moon` enables the buttons above, and lights nothing yet."),
         ("teste", "render(<Mostra />); await user.click(screen.getByRole('checkbox', { name: '«Selecionar Lua|Select Moon»' })); await user.click(screen.getByRole('checkbox', { name: '«Selecionar Mar|Select Sea»' })); await user.click(screen.getByRole('button', { name: '«Acender selecionadas|Turn on selected»' })); expect(screen.getByRole('status')).toHaveTextContent('3 «de|of» 3'); expect(screen.getByRole('checkbox', { name: '«Selecionar Lua|Select Moon»' })).not.toBeChecked();", "Com Lua e Mar marcadas, `Acender selecionadas` dá `3 de 3 acesos` e desmarca as caixas.", "With Moon and Sea ticked, `Turn on selected` gives `3 of 3 lit` and unticks the boxes."),
         ("teste", "const { container } = render(<Mostra />); expect(await _axe(container)).toEqual([]);", "A verificação de acessibilidade achou um problema: cada caixa precisa de rótulo, e cada botão, de nome.", "The accessibility check found a problem: each box needs a label, and each button a name.")],
-           [("Quais números da tela são contas? Não crie estado para eles.", "Which numbers on screen are sums? Do not create state for them."), ("Uma caixa controlada: `checked={vitral.selecionadas.has(p.id)}` e `onChange` com `dispatch`.", "A controlled checkbox: `checked={glass.selected.has(p.id)}` and `onChange` with `dispatch`."), ("`<button type=\"button\" aria-pressed={p.aceso} onClick={() => dispatch({ tipo: 'alternar', id: p.id })}>{p.nome}</button>`", "`<button type=\"button\" aria-pressed={p.lit} onClick={() => dispatch({ kind: 'toggle', id: p.id })}>{p.name}</button>`")],
+           [("Quais números da tela são contas? Não crie estado para eles.", "Which numbers on screen are calculated? Do not create state for them."), ("Uma caixa controlada: `checked={vitral.selecionadas.has(p.id)}` e `onChange` com `dispatch`.", "A controlled checkbox: `checked={glass.selected.has(p.id)}` and `onChange` with `dispatch`."), ("`<button type=\"button\" aria-pressed={p.aceso} onClick={() => dispatch({ tipo: 'alternar', id: p.id })}>{p.nome}</button>`", "`<button type=\"button\" aria-pressed={p.lit} onClick={() => dispatch({ kind: 'toggle', id: p.id })}>{p.name}</button>`")],
            ("A tela só conta o que aconteceu. Repare que você não precisou depurar nenhuma regra aqui.", "The screen only says what happened. Notice you did not have to debug a single rule here."), react=True, editaveis=["/App.tsx"], quem="rosa"),
     codigo(("Falta o “desfazer”. Escreva `comHistorico(reduzir)`: recebe qualquer reducer e devolve outro, cujo estado é `{ passado, presente, futuro }` e que entende também `desfazer` e `refazer`. Uma ação nova apaga o futuro. Se o presente não mudou, nada entra no passado.",
             "“Undo” is missing. Write `withHistory(reducer)`: it takes any reducer and returns another, whose state is `{ past, present, future }` and which also understands `undo` and `redo`. A new action clears the future. If the present did not change, nothing enters the past."), """

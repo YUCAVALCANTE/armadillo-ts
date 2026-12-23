@@ -56,6 +56,27 @@
      "pt": "type PecaProps = { nome: string; altura: number };\n\nfunction Peca({ nome, altura }: PecaProps) {\n  return (\n    <article>\n      <h3>{nome}</h3>\n      <p>{altura / 10} cm</p>\n    </article>\n  );\n}\n\nexport const App = () => <Peca nome=\"lua\" altura={250} />;",
      "en": "type PieceProps = { name: string; height: number };\n\nfunction Piece({ name, height }: PieceProps) {\n  return (\n    <article>\n      <h3>{name}</h3>\n      <p>{height / 10} cm</p>\n    </article>\n  );\n}\n\nexport const App = () => <Piece name=\"moon\" height={250} />;"
     }
+   },
+   {
+    "titulo": {
+     "pt": "Onde tudo começa",
+     "en": "Where it all starts"
+    },
+    "texto": [
+     {
+      "pt": "Num projeto de verdade há um `index.html` com um `<div id=\"root\">` vazio e um `main.tsx` que entrega essa caixa ao React. Dali para baixo, tudo é componente. Você escreve isto uma vez por projeto, e o molde do Vite já traz pronto.",
+      "en": "In a real project there is an `index.html` with an empty `<div id=\"root\">` and a `main.tsx` that hands that box to React. From there down, everything is a component. You write this once per project, and the Vite template ships it ready."
+     },
+     {
+      "pt": "Repare no `if`: `getElementById` pode devolver `null`, e muita gente cala isso com um `!`. Duas linhas dizem o que houve no dia em que alguém mudar o `id`.",
+      "en": "Notice the `if`: `getElementById` may return `null`, and many people silence that with a `!`. Two lines tell you what happened the day someone changes the `id`."
+     }
+    ],
+    "quem": "lumen",
+    "trecho": {
+     "pt": "import { StrictMode } from 'react';\nimport { createRoot } from 'react-dom/client';\nimport { App } from './App';\n\nconst raiz = document.getElementById('root');\nif (!raiz) throw new Error('Falta o #root no index.html');\n\ncreateRoot(raiz).render(<StrictMode><App /></StrictMode>);",
+     "en": "import { StrictMode } from 'react';\nimport { createRoot } from 'react-dom/client';\nimport { App } from './App';\n\nconst root = document.getElementById('root');\nif (!root) throw new Error('#root is missing from index.html');\n\ncreateRoot(root).render(<StrictMode><App /></StrictMode>);"
+    }
    }
   ],
   "exercicios": [
@@ -123,7 +144,7 @@
       "/App.tsx": "export function CartaoPeca() {\n  return <article></article>;\n}\n\nexport const Mostra = () => (\n  <>\n    <CartaoPeca />\n  </>\n);"
      },
      "en": {
-      "/App.tsx": "export function PieceCard() {\n  return <article></article>;\n}\n\nexport const Mostra = () => (\n  <>\n    <PieceCard />\n  </>\n);"
+      "/App.tsx": "export function PieceCard() {\n  return <article></article>;\n}\n\nexport const Demo = () => (\n  <>\n    <PieceCard />\n  </>\n);"
      }
     },
     "solucao": {
@@ -131,7 +152,7 @@
       "/App.tsx": "type Props = { nome: string; altura: number; prateleira?: number };\n\nexport function CartaoPeca({ nome, altura, prateleira }: Props) {\n  return (\n    <article>\n      <h3>{nome}</h3>\n      <p>{altura / 10} cm</p>\n      <p>{prateleira === undefined ? 'Sem lugar' : `Prateleira ${prateleira}`}</p>\n    </article>\n  );\n}\n\nexport const Mostra = () => (\n  <>\n    <CartaoPeca nome=\"Lua\" altura={250} prateleira={0} />\n  </>\n);"
      },
      "en": {
-      "/App.tsx": "type Props = { name: string; height: number; shelf?: number };\n\nexport function PieceCard({ name, height, shelf }: Props) {\n  return (\n    <article>\n      <h3>{name}</h3>\n      <p>{height / 10} cm</p>\n      <p>{shelf === undefined ? 'No place' : `Shelf ${shelf}`}</p>\n    </article>\n  );\n}\n\nexport const Mostra = () => (\n  <>\n    <PieceCard name=\"Moon\" height={250} shelf={0} />\n  </>\n);"
+      "/App.tsx": "type Props = { name: string; height: number; shelf?: number };\n\nexport function PieceCard({ name, height, shelf }: Props) {\n  return (\n    <article>\n      <h3>{name}</h3>\n      <p>{height / 10} cm</p>\n      <p>{shelf === undefined ? 'No place' : `Shelf ${shelf}`}</p>\n    </article>\n  );\n}\n\nexport const Demo = () => (\n  <>\n    <PieceCard name=\"Moon\" height={250} shelf={0} />\n  </>\n);"
      }
     },
     "principal": {
@@ -204,8 +225,8 @@
       "en": "An `if` does not fit inside JSX, but `condition ? a : b` between braces does."
      },
      {
-      "pt": "`<p>{prateleira === undefined ? 'Sem lugar' : `Prateleira ${prateleira}`}</p>`",
-      "en": "`<p>{shelf === undefined ? 'No place' : `Shelf ${shelf}`}</p>`"
+      "pt": "`` <p>{prateleira === undefined ? 'Sem lugar' : `Prateleira ${prateleira}`}</p> ``",
+      "en": "`` <p>{shelf === undefined ? 'No place' : `Shelf ${shelf}`}</p> ``"
      }
     ],
     "certo": {
@@ -239,17 +260,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Com minúscula, o JSX procura uma etiqueta HTML chamada `cartao`",
-       "en": "In lower case, JSX looks for an HTML tag called `card`"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. O TypeScript avisa que ela não existe em `JSX.IntrinsicElements`; a função nunca é chamada.",
-       "en": "Yes. TypeScript says it does not exist in `JSX.IntrinsicElements`; the function is never called."
-      }
-     },
-     {
-      "texto": {
        "pt": "A função precisa ser escrita como seta para o React reconhecer",
        "en": "The function must be an arrow function for React to recognise it"
       },
@@ -257,6 +267,17 @@
       "fb": {
        "pt": "Os dois jeitos funcionam igual.",
        "en": "Both ways work the same."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Com minúscula, o JSX procura uma etiqueta HTML chamada `cartao`",
+       "en": "In lower case, JSX looks for an HTML tag called `card`"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O TypeScript avisa que ela não existe em `JSX.IntrinsicElements`; a função nunca é chamada.",
+       "en": "Yes. TypeScript says it does not exist in `JSX.IntrinsicElements`; the function is never called."
       }
      },
      {
@@ -475,22 +496,22 @@
     "tipo": "codigo",
     "pergunta": {
      "pt": "`Moldura` acumulou booleanos. Refaça com composição: ela recebe `titulo`, `children` e um `rodape?` pronto. O título vai num `<h2>`; o rodapé, num `<footer>`, que **só existe** quando há rodapé. Depois monte `Mostra` com duas molduras: uma com rodapé, outra sem.",
-     "en": "`Frame` piled up booleans. Redo it with composition: it takes `title`, `children` and a ready-made `footer?`. The title goes in an `<h2>`; the footer in a `<footer>`, which **only exists** when there is one. Then build `Mostra` with two frames: one with a footer, one without."
+     "en": "`Frame` piled up booleans. Redo it with composition: it takes `title`, `children` and a ready-made `footer?`. The title goes in an `<h2>`; the footer in a `<footer>`, which **only exists** when there is one. Then build `Demo` with two frames: one with a footer, one without."
     },
     "base": {
      "pt": {
       "/App.tsx": "type Props = { titulo: string; texto: string; mostrarPreco?: boolean; preco?: number; semRodape?: boolean; esgotada?: boolean };\n\nexport function Moldura(props: Props) {\n  return (\n    <section>\n      <h2>{props.titulo}</h2>\n      <p>{props.texto}</p>\n      <footer>\n        {!props.semRodape && props.mostrarPreco && <span>R$ {props.preco}</span>}\n        {!props.semRodape && props.esgotada && <strong>Esgotada</strong>}\n      </footer>\n    </section>\n  );\n}\n\nexport const Mostra = () => <Moldura titulo=\"A-1\" texto=\"Vidro azul\" mostrarPreco preco={90} />;"
      },
      "en": {
-      "/App.tsx": "type Props = { title: string; text: string; showPrice?: boolean; price?: number; noFooter?: boolean; soldOut?: boolean };\n\nexport function Frame(props: Props) {\n  return (\n    <section>\n      <h2>{props.title}</h2>\n      <p>{props.text}</p>\n      <footer>\n        {!props.noFooter && props.showPrice && <span>R$ {props.price}</span>}\n        {!props.noFooter && props.soldOut && <strong>Sold out</strong>}\n      </footer>\n    </section>\n  );\n}\n\nexport const Mostra = () => <Frame title=\"A-1\" text=\"Blue glass\" showPrice price={90} />;"
+      "/App.tsx": "type Props = { title: string; text: string; showPrice?: boolean; price?: number; noFooter?: boolean; soldOut?: boolean };\n\nexport function Frame(props: Props) {\n  return (\n    <section>\n      <h2>{props.title}</h2>\n      <p>{props.text}</p>\n      <footer>\n        {!props.noFooter && props.showPrice && <span>R$ {props.price}</span>}\n        {!props.noFooter && props.soldOut && <strong>Sold out</strong>}\n      </footer>\n    </section>\n  );\n}\n\nexport const Demo = () => <Frame title=\"A-1\" text=\"Blue glass\" showPrice price={90} />;"
      }
     },
     "solucao": {
      "pt": {
-      "/App.tsx": "import type { ReactNode } from 'react';\n\ntype Props = { titulo: string; children: ReactNode; rodape?: ReactNode };\n\nexport function Moldura({ titulo, children, rodape }: Props) {\n  return (\n    <section>\n      <h2>{titulo}</h2>\n      {children}\n      {rodape != null && <footer>{rodape}</footer>}\n    </section>\n  );\n}\n\nexport const Mostra = () => (\n  <>\n    <Moldura titulo=\"A-1\" rodape={<span>R$ 90</span>}>\n      <p>Vidro azul</p>\n    </Moldura>\n    <Moldura titulo=\"B-2\">\n      <p>Vidro rubi</p>\n    </Moldura>\n  </>\n);"
+      "/App.tsx": "import type { ReactNode } from 'react';\n\ntype Props = { titulo: string; children: ReactNode; rodape?: ReactNode };\n\nexport function Moldura({ titulo, children, rodape }: Props) {\n  return (\n    <section>\n      <h2>{titulo}</h2>\n      {children}\n      {rodape != null && rodape !== false && <footer>{rodape}</footer>}\n    </section>\n  );\n}\n\nexport const Mostra = () => (\n  <>\n    <Moldura titulo=\"A-1\" rodape={<span>R$ 90</span>}>\n      <p>Vidro azul</p>\n    </Moldura>\n    <Moldura titulo=\"B-2\">\n      <p>Vidro rubi</p>\n    </Moldura>\n  </>\n);"
      },
      "en": {
-      "/App.tsx": "import type { ReactNode } from 'react';\n\ntype Props = { title: string; children: ReactNode; footer?: ReactNode };\n\nexport function Frame({ title, children, footer }: Props) {\n  return (\n    <section>\n      <h2>{title}</h2>\n      {children}\n      {footer != null && <footer>{footer}</footer>}\n    </section>\n  );\n}\n\nexport const Mostra = () => (\n  <>\n    <Frame title=\"A-1\" footer={<span>R$ 90</span>}>\n      <p>Blue glass</p>\n    </Frame>\n    <Frame title=\"B-2\">\n      <p>Ruby glass</p>\n    </Frame>\n  </>\n);"
+      "/App.tsx": "import type { ReactNode } from 'react';\n\ntype Props = { title: string; children: ReactNode; footer?: ReactNode };\n\nexport function Frame({ title, children, footer }: Props) {\n  return (\n    <section>\n      <h2>{title}</h2>\n      {children}\n      {footer != null && footer !== false && <footer>{footer}</footer>}\n    </section>\n  );\n}\n\nexport const Demo = () => (\n  <>\n    <Frame title=\"A-1\" footer={<span>R$ 90</span>}>\n      <p>Blue glass</p>\n    </Frame>\n    <Frame title=\"B-2\">\n      <p>Ruby glass</p>\n    </Frame>\n  </>\n);"
      }
     },
     "principal": {
@@ -521,6 +542,11 @@
       },
       {
        "tipo": "teste",
+       "codigo": "const { container } = render(<Moldura titulo='A' rodape={false}>x</Moldura>); expect(container.querySelector('footer')).toBeNull();",
+       "fb": "`rodape={esgotada && <b/>}` entrega `false` quando não está esgotada, e isso é muito comum. `false` também quer dizer “sem rodapé”."
+      },
+      {
+       "tipo": "teste",
        "codigo": "const { container } = render(<Mostra />); expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(2); expect(container.querySelectorAll('footer')).toHaveLength(1);",
        "fb": "`Mostra` precisa ter duas molduras, e só uma com rodapé."
       }
@@ -548,8 +574,13 @@
       },
       {
        "tipo": "teste",
-       "codigo": "const { container } = render(<Mostra />); expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(2); expect(container.querySelectorAll('footer')).toHaveLength(1);",
-       "fb": "`Mostra` must have two frames, and only one with a footer."
+       "codigo": "const { container } = render(<Frame title='A' footer={false}>x</Frame>); expect(container.querySelector('footer')).toBeNull();",
+       "fb": "`footer={soldOut && <b/>}` hands over `false` when it is not sold out, which is very common. `false` also means “no footer”."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<Demo />); expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(2); expect(container.querySelectorAll('footer')).toHaveLength(1);",
+       "fb": "`Demo` must have two frames, and only one with a footer."
       }
      ]
     },
@@ -563,8 +594,8 @@
       "en": "`{children}` in place of the text, and `footer?: ReactNode` in place of the booleans."
      },
      {
-      "pt": "`{rodape != null && <footer>{rodape}</footer>}`",
-      "en": "`{footer != null && <footer>{footer}</footer>}`"
+      "pt": "`{rodape != null && rodape !== false && <footer>{rodape}</footer>}`",
+      "en": "`{footer != null && footer !== false && <footer>{footer}</footer>}`"
      }
     ],
     "certo": {
@@ -725,6 +756,37 @@
       "en": "`{...rest}` passes each field of the object as a prop."
      }
     }
+   },
+   {
+    "titulo": {
+     "pt": "Um componente para qualquer lista",
+     "en": "One component for any list"
+    },
+    "texto": [
+     {
+      "pt": "Componente é função, então também pode ser **genérico**. `function Lista<T>(props: ListaProps<T>)` liga os itens à função que desenha cada um: quem usa escreve `<Lista itens={pecas} desenhar={p => p.nome} />`, e `p` já é uma `Peca`, sem anotar nada.",
+      "en": "A component is a function, so it can be **generic** too. `function List<T>(props: ListProps<T>)` links the items to the function that draws each one: the user writes `<List items={pieces} draw={p => p.name} />`, and `p` is already a `Piece`, with no annotation."
+     },
+     {
+      "pt": "Em lista, cada item precisa de uma `key` única. O porquê vem no mundo 8; por ora, dê um texto que identifique o item. Aqui, quem usa a lista diz qual é.",
+      "en": "In a list, each item needs a unique `key`. The reason comes in world 8; for now, give it a text that identifies the item. Here, whoever uses the list says which."
+     }
+    ],
+    "quem": "lumen",
+    "termo": {
+     "termo": {
+      "pt": "Componente genérico",
+      "en": "Generic component"
+     },
+     "def": {
+      "pt": "Um componente com parâmetro de tipo: o tipo dos itens decide o tipo das outras props.",
+      "en": "A component with a type parameter: the items' type decides the type of the other props."
+     }
+    },
+    "trecho": {
+     "pt": "import type { ReactNode } from 'react';\n\ntype SeletorProps<T> = {\n  opcoes: readonly T[];\n  escolhida: T | null;\n  rotulo: (opcao: T) => ReactNode;\n  aoEscolher: (opcao: T) => void;\n};",
+     "en": "import type { ReactNode } from 'react';\n\ntype PickerProps<T> = {\n  options: readonly T[];\n  chosen: T | null;\n  label: (option: T) => ReactNode;\n  onChoose: (option: T) => void;\n};"
+    }
    }
   ],
   "exercicios": [
@@ -785,7 +847,7 @@
       "/App.tsx": "type Props = { variante: string; onClick: () => void; children: string };\n\nexport function Botao({ variante, onClick, children }: Props) {\n  return <button className={variante} onClick={onClick}>{children}</button>;\n}\n\nexport const Mostra = () => <Botao variante=\"principal\" onClick={() => {}}>Guardar</Botao>;"
      },
      "en": {
-      "/App.tsx": "type Props = { variant: string; onClick: () => void; children: string };\n\nexport function Button({ variant, onClick, children }: Props) {\n  return <button className={variant} onClick={onClick}>{children}</button>;\n}\n\nexport const Mostra = () => <Button variant=\"primary\" onClick={() => {}}>Save</Button>;"
+      "/App.tsx": "type Props = { variant: string; onClick: () => void; children: string };\n\nexport function Button({ variant, onClick, children }: Props) {\n  return <button className={variant} onClick={onClick}>{children}</button>;\n}\n\nexport const Demo = () => <Button variant=\"primary\" onClick={() => {}}>Save</Button>;"
      }
     },
     "solucao": {
@@ -793,7 +855,7 @@
       "/App.tsx": "import type { ComponentProps } from 'react';\n\ntype Props = ComponentProps<'button'> & { variante?: 'principal' | 'discreto' };\n\nexport function Botao({ variante = 'principal', className = '', ...resto }: Props) {\n  return <button type=\"button\" {...resto} className={`${variante} ${className}`.trim()} />;\n}\n\nexport const Mostra = () => <Botao>Guardar</Botao>;"
      },
      "en": {
-      "/App.tsx": "import type { ComponentProps } from 'react';\n\ntype Props = ComponentProps<'button'> & { variant?: 'primary' | 'subtle' };\n\nexport function Button({ variant = 'primary', className = '', ...rest }: Props) {\n  return <button type=\"button\" {...rest} className={`${variant} ${className}`.trim()} />;\n}\n\nexport const Mostra = () => <Button>Save</Button>;"
+      "/App.tsx": "import type { ComponentProps } from 'react';\n\ntype Props = ComponentProps<'button'> & { variant?: 'primary' | 'subtle' };\n\nexport function Button({ variant = 'primary', className = '', ...rest }: Props) {\n  return <button type=\"button\" {...rest} className={`${variant} ${className}`.trim()} />;\n}\n\nexport const Demo = () => <Button>Save</Button>;"
      }
     },
     "principal": {
@@ -876,8 +938,8 @@
       "en": "Split them on the way in: `{ variant = 'primary', className = '', ...rest }`."
      },
      {
-      "pt": "`<button type=\"button\" {...resto} className={`${variante} ${className}`.trim()} />`",
-      "en": "`<button type=\"button\" {...rest} className={`${variant} ${className}`.trim()} />`"
+      "pt": "`` <button type=\"button\" {...resto} className={`${variante} ${className}`.trim()} /> ``",
+      "en": "`` <button type=\"button\" {...rest} className={`${variant} ${className}`.trim()} /> ``"
      }
     ],
     "certo": {
@@ -903,12 +965,142 @@
     "id": "m06-3.2"
    },
    {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Escreva `Lista`, que serve a peças, clientes ou qualquer outra coisa. Props: `itens` (só leitura), `chaveDe`, que devolve o texto que identifica o item, e `desenhar`, que devolve o que vai dentro de cada `<li>`. Lista vazia mostra o `vazio` recebido, ou `Nada aqui` se não vier, sem nenhum `<ul>`.",
+     "en": "Write `List`, which works for pieces, customers or anything else. Props: `items` (read-only), `keyOf`, which returns the text identifying the item, and `draw`, which returns what goes inside each `<li>`. An empty list shows the `empty` it was given, or `Nothing here` if none came, with no `<ul>` at all."
+    },
+    "base": {
+     "pt": {
+      "/App.tsx": "type Props = { itens: unknown[]; chaveDe: (item: any) => string; desenhar: (item: any) => string };\n\nexport function Lista(props: Props) {\n  return <ul></ul>;\n}\n\nexport const Mostra = () => (\n  <Lista itens={[{ id: 'a', nome: 'Lua' }, { id: 'b', nome: 'Sol' }]} chaveDe={(p) => p.id} desenhar={(p) => p.nome} />\n);"
+     },
+     "en": {
+      "/App.tsx": "type Props = { items: unknown[]; keyOf: (item: any) => string; draw: (item: any) => string };\n\nexport function List(props: Props) {\n  return <ul></ul>;\n}\n\nexport const Demo = () => (\n  <List items={[{ id: 'a', name: 'Moon' }, { id: 'b', name: 'Sun' }]} keyOf={(p) => p.id} draw={(p) => p.name} />\n);"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/App.tsx": "import type { ReactNode } from 'react';\n\ntype Props<T> = {\n  itens: readonly T[];\n  chaveDe: (item: T) => string;\n  desenhar: (item: T) => ReactNode;\n  vazio?: ReactNode;\n};\n\nexport function Lista<T>({ itens, chaveDe, desenhar, vazio = 'Nada aqui' }: Props<T>) {\n  if (itens.length === 0) return <p>{vazio}</p>;\n  return <ul>{itens.map((item) => <li key={chaveDe(item)}>{desenhar(item)}</li>)}</ul>;\n}\n\nexport const Mostra = () => (\n  <Lista itens={[{ id: 'a', nome: 'Lua' }, { id: 'b', nome: 'Sol' }]} chaveDe={(p) => p.id} desenhar={(p) => p.nome} />\n);"
+     },
+     "en": {
+      "/App.tsx": "import type { ReactNode } from 'react';\n\ntype Props<T> = {\n  items: readonly T[];\n  keyOf: (item: T) => string;\n  draw: (item: T) => ReactNode;\n  empty?: ReactNode;\n};\n\nexport function List<T>({ items, keyOf, draw, empty = 'Nothing here' }: Props<T>) {\n  if (items.length === 0) return <p>{empty}</p>;\n  return <ul>{items.map((item) => <li key={keyOf(item)}>{draw(item)}</li>)}</ul>;\n}\n\nexport const Demo = () => (\n  <List items={[{ id: 'a', name: 'Moon' }, { id: 'b', name: 'Sun' }]} keyOf={(p) => p.id} draw={(p) => p.name} />\n);"
+     }
+    },
+    "principal": {
+     "pt": "/App.tsx",
+     "en": "/App.tsx"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "tipo",
+       "codigo": "const _l: readonly { id: string; n: number }[] = [];\nconst _a = <Lista itens={_l} chaveDe={(x) => x.id} desenhar={(x) => <b>{x.n.toFixed(1)}</b>} />;\nconst _b = <Lista itens={[1, 2]} chaveDe={(x) => x.toFixed(0)} desenhar={(x) => x} vazio={<i>0</i>} />;",
+       "fb": "A lista precisa aceitar qualquer tipo de item, só de leitura, e `desenhar` pode devolver qualquer `ReactNode`. Ligue as props com um `T`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\nconst _a = <Lista itens={[{ id: 'a' }]} chaveDe={(x) => x.id} desenhar={(x) => x.preco} />;",
+       "fb": "`desenhar` leu um campo que não existe, e ninguém avisou: ainda há um `any` no caminho."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<Lista itens={['a', 'b', 'c']} chaveDe={x => x} desenhar={x => <b>{x}!</b>} />); expect(screen.getAllByRole('listitem').map(x => x.textContent)).toEqual(['a!', 'b!', 'c!']); expect(container.querySelectorAll('li > b')).toHaveLength(3);",
+       "fb": "Um `<li>` para cada item, na ordem, com o que `desenhar` devolveu."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const k = (x: string) => x; const { rerender } = render(<Lista itens={['a', 'b']} chaveDe={k} desenhar={x => x} />); const b = screen.getByText('b'); rerender(<Lista itens={['b', 'a']} chaveDe={k} desenhar={x => x} />); expect(screen.getByText('b')).toBe(b);",
+       "fb": "Ao trocar a ordem, o React refez os itens em vez de movê-los. Use o que `chaveDe` devolve como `key`, não a posição."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container, rerender } = render(<Lista itens={[]} chaveDe={String} desenhar={String} />); expect(container).toHaveTextContent('Nada aqui'); expect(screen.queryByRole('list')).toBeNull(); rerender(<Lista itens={[]} chaveDe={String} desenhar={String} vazio={<b>z</b>} />); expect(container.querySelector('b')).toHaveTextContent('z');",
+       "fb": "Vazia, sem `<ul>`: o `vazio` recebido, ou `Nada aqui`."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "tipo",
+       "codigo": "const _l: readonly { id: string; n: number }[] = [];\nconst _a = <List items={_l} keyOf={(x) => x.id} draw={(x) => <b>{x.n.toFixed(1)}</b>} />;\nconst _b = <List items={[1, 2]} keyOf={(x) => x.toFixed(0)} draw={(x) => x} empty={<i>0</i>} />;",
+       "fb": "The list must accept any type of item, read-only, and `draw` may return any `ReactNode`. Link the props with a `T`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\nconst _a = <List items={[{ id: 'a' }]} keyOf={(x) => x.id} draw={(x) => x.price} />;",
+       "fb": "`draw` read a field that does not exist, and nobody warned: there is still an `any` along the way."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<List items={['a', 'b', 'c']} keyOf={x => x} draw={x => <b>{x}!</b>} />); expect(screen.getAllByRole('listitem').map(x => x.textContent)).toEqual(['a!', 'b!', 'c!']); expect(container.querySelectorAll('li > b')).toHaveLength(3);",
+       "fb": "One `<li>` per item, in order, with whatever `draw` returned."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const k = (x: string) => x; const { rerender } = render(<List items={['a', 'b']} keyOf={k} draw={x => x} />); const b = screen.getByText('b'); rerender(<List items={['b', 'a']} keyOf={k} draw={x => x} />); expect(screen.getByText('b')).toBe(b);",
+       "fb": "On reordering, React rebuilt the items instead of moving them. Use what `keyOf` returns as the `key`, not the position."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container, rerender } = render(<List items={[]} keyOf={String} draw={String} />); expect(container).toHaveTextContent('Nothing here'); expect(screen.queryByRole('list')).toBeNull(); rerender(<List items={[]} keyOf={String} draw={String} empty={<b>z</b>} />); expect(container.querySelector('b')).toHaveTextContent('z');",
+       "fb": "When empty, no `<ul>`: the `empty` it was given, or `Nothing here`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Quais três props falam do mesmo tipo de item?",
+      "en": "Which three props talk about the same type of item?"
+     },
+     {
+      "pt": "`type Props<T> = { itens: readonly T[]; chaveDe: (item: T) => string; desenhar: (item: T) => ReactNode; vazio?: ReactNode }`.",
+      "en": "`type Props<T> = { items: readonly T[]; keyOf: (item: T) => string; draw: (item: T) => ReactNode; empty?: ReactNode }`."
+     },
+     {
+      "pt": "`function Lista<T>({ ... }: Props<T>)` e, dentro, `itens.map(item => <li key={chaveDe(item)}>{desenhar(item)}</li>)`.",
+      "en": "`function List<T>({ ... }: Props<T>)` and, inside, `items.map(item => <li key={keyOf(item)}>{draw(item)}</li>)`."
+     }
+    ],
+    "certo": {
+     "pt": "Uma lista para a aplicação inteira, e o tipo do item atravessa até a função que você passa. É o mundo 5 dentro do JSX.",
+     "en": "One list for the whole application, and the item's type goes through to the function you pass. It is world 5 inside JSX."
+    },
+    "pecas": {
+     "pt": [
+      "Props<T>",
+      "readonly T[]",
+      "(item: T) => ReactNode",
+      "key={chaveDe(item)}"
+     ],
+     "en": [
+      "Props<T>",
+      "readonly T[]",
+      "(item: T) => ReactNode",
+      "key={keyOf(item)}"
+     ]
+    },
+    "react": true,
+    "mostra": true,
+    "quem": "lumen",
+    "id": "m06-3.3"
+   },
+   {
     "tipo": "escolha",
     "pergunta": {
      "pt": "Um botão só com ícone passou em todas as provas de tipo: `<Botao><Lixeira /></Botao>`. Quem usa leitor de tela ouve só “botão”. Como o **tipo** pode ajudar?",
      "en": "An icon-only button passed every type check: `<Button><Trash /></Button>`. Screen reader users hear only “button”. How can the **type** help?"
     },
     "opcoes": [
+     {
+      "texto": {
+       "pt": "Criar `BotaoIcone`, em que `aria-label: string` é obrigatório",
+       "en": "Create `IconButton`, where `aria-label: string` is required"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Quem esquecer o nome não compila. O tipo carrega uma regra de acessibilidade.",
+       "en": "Yes. Forgetting the name does not compile. The type carries an accessibility rule."
+      }
+     },
      {
       "texto": {
        "pt": "Trocar `children` por `string`, para o ícone deixar de ser aceito",
@@ -929,17 +1121,6 @@
       "fb": {
        "pt": "Boa parte sim, por isso testamos por papel e nome. Mas esta regra cabe num tipo.",
        "en": "Much of it does, which is why we test by role and name. But this rule fits in a type."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Criar `BotaoIcone`, em que `aria-label: string` é obrigatório",
-       "en": "Create `IconButton`, where `aria-label: string` is required"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Quem esquecer o nome não compila. O tipo carrega uma regra de acessibilidade.",
-       "en": "Yes. Forgetting the name does not compile. The type carries an accessibility rule."
       }
      },
      {
@@ -973,7 +1154,7 @@
      "en": "A rule that fits in the type is one nobody has to remember in review."
     },
     "quem": "rosa",
-    "id": "m06-3.3"
+    "id": "m06-3.4"
    }
   ],
   "diario": {
@@ -999,8 +1180,8 @@
     },
     "texto": [
      {
-      "pt": "O React pode chamar o seu componente a qualquer hora, quantas vezes quiser. Com as mesmas props, o resultado tem de ser o mesmo, e nada fora dele pode mudar. Isso é ser **puro**.",
-      "en": "React may call your component at any time, as many times as it likes. With the same props the result must be the same, and nothing outside may change. That is being **pure**."
+      "pt": "O React pode chamar o seu componente a qualquer hora, quantas vezes quiser. Cada nova chamada é um **re-render** (renderizar de novo; aqui a gente também diz “desenhar de novo”). Com as mesmas props, o resultado tem de ser o mesmo, e nada fora dele pode mudar. Isso é ser **puro**.",
+      "en": "React may call your component at any time, as many times as it likes. Each new call is a **re-render** (here we also say “drawing again”). With the same props the result must be the same, and nothing outside may change. That is being **pure**."
      },
      {
       "pt": "No modo estrito (`<StrictMode>`), em desenvolvimento, ele chama **duas vezes** de propósito, para o defeito aparecer cedo. Um contador que pula de 2 em 2 é quase sempre isso.",
@@ -1165,7 +1346,7 @@
       "/App.tsx": "type Peca = { codigo: string; altura: number };\nlet contador = 0;\n\nexport function Painel({ pecas }: { pecas: Peca[] }) {\n  pecas.sort((a, b) => a.altura - b.altura);\n  return (\n    <section>\n      {pecas.length && (\n        <ul>\n          {pecas.map((p) => {\n            contador++;\n            return <li key={p.codigo}>{p.codigo}</li>;\n          })}\n        </ul>\n      )}\n      <p>Total: {contador}</p>\n    </section>\n  );\n}\n\nexport const Mostra = () => <Painel pecas={[{ codigo: 'V-2', altura: 80 }, { codigo: 'V-1', altura: 25 }]} />;"
      },
      "en": {
-      "/App.tsx": "type Piece = { code: string; height: number };\nlet counter = 0;\n\nexport function Pane({ pieces }: { pieces: Piece[] }) {\n  pieces.sort((a, b) => a.height - b.height);\n  return (\n    <section>\n      {pieces.length && (\n        <ul>\n          {pieces.map((p) => {\n            counter++;\n            return <li key={p.code}>{p.code}</li>;\n          })}\n        </ul>\n      )}\n      <p>Total: {counter}</p>\n    </section>\n  );\n}\n\nexport const Mostra = () => <Pane pieces={[{ code: 'V-2', height: 80 }, { code: 'V-1', height: 25 }]} />;"
+      "/App.tsx": "type Piece = { code: string; height: number };\nlet counter = 0;\n\nexport function Pane({ pieces }: { pieces: Piece[] }) {\n  pieces.sort((a, b) => a.height - b.height);\n  return (\n    <section>\n      {pieces.length && (\n        <ul>\n          {pieces.map((p) => {\n            counter++;\n            return <li key={p.code}>{p.code}</li>;\n          })}\n        </ul>\n      )}\n      <p>Total: {counter}</p>\n    </section>\n  );\n}\n\nexport const Demo = () => <Pane pieces={[{ code: 'V-2', height: 80 }, { code: 'V-1', height: 25 }]} />;"
      }
     },
     "solucao": {
@@ -1173,7 +1354,7 @@
       "/App.tsx": "type Peca = { codigo: string; altura: number };\n\nexport function Painel({ pecas }: { pecas: readonly Peca[] }) {\n  const ordenadas = [...pecas].sort((a, b) => a.altura - b.altura);\n  if (ordenadas.length === 0) return <p>Nenhuma peça</p>;\n  return (\n    <section>\n      <ul>\n        {ordenadas.map((p) => <li key={p.codigo}>{p.codigo}</li>)}\n      </ul>\n      <p>Total: {ordenadas.length}</p>\n    </section>\n  );\n}\n\nexport const Mostra = () => <Painel pecas={[{ codigo: 'V-2', altura: 80 }, { codigo: 'V-1', altura: 25 }]} />;"
      },
      "en": {
-      "/App.tsx": "type Piece = { code: string; height: number };\n\nexport function Pane({ pieces }: { pieces: readonly Piece[] }) {\n  const sorted = [...pieces].sort((a, b) => a.height - b.height);\n  if (sorted.length === 0) return <p>No pieces</p>;\n  return (\n    <section>\n      <ul>\n        {sorted.map((p) => <li key={p.code}>{p.code}</li>)}\n      </ul>\n      <p>Total: {sorted.length}</p>\n    </section>\n  );\n}\n\nexport const Mostra = () => <Pane pieces={[{ code: 'V-2', height: 80 }, { code: 'V-1', height: 25 }]} />;"
+      "/App.tsx": "type Piece = { code: string; height: number };\n\nexport function Pane({ pieces }: { pieces: readonly Piece[] }) {\n  const sorted = [...pieces].sort((a, b) => a.height - b.height);\n  if (sorted.length === 0) return <p>No pieces</p>;\n  return (\n    <section>\n      <ul>\n        {sorted.map((p) => <li key={p.code}>{p.code}</li>)}\n      </ul>\n      <p>Total: {sorted.length}</p>\n    </section>\n  );\n}\n\nexport const Demo = () => <Pane pieces={[{ code: 'V-2', height: 80 }, { code: 'V-1', height: 25 }]} />;"
      }
     },
     "principal": {
@@ -1282,17 +1463,6 @@
      },
      {
       "texto": {
-       "pt": "“A chamada dupla é o teste: se algo muda, o defeito é nosso”",
-       "en": "“The double call is the test: if something changes, the defect is ours”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Tirar o modo estrito só apaga o alarme.",
-       "en": "Yes. Removing strict mode only turns off the alarm."
-      }
-     },
-     {
-      "texto": {
        "pt": "“Envolva o `console.log` num `if`, para o modo estrito não repetir”",
        "en": "“Wrap the `console.log` in an `if`, so strict mode does not repeat it”"
       },
@@ -1300,6 +1470,17 @@
       "fb": {
        "pt": "Esconde o sintoma. A função continua sendo chamada duas vezes.",
        "en": "It hides the symptom. The function is still called twice."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“A chamada dupla é o teste: se algo muda, o defeito é nosso”",
+       "en": "“The double call is the test: if something changes, the defect is ours”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Tirar o modo estrito só apaga o alarme.",
+       "en": "Yes. Removing strict mode only turns off the alarm."
       }
      },
      {
@@ -1364,15 +1545,15 @@
       "/App.tsx": "import type { ReactNode } from 'react';\n\nexport type Peca =\n  | { estado: 'disponivel'; codigo: string; prateleira: number }\n  | { estado: 'quebrada'; codigo: string; trincas: number };\n\nexport function PainelPeca(props: {}) {\n  return null;\n}\n\nexport const Mostra = () => <PainelPeca />;"
      },
      "en": {
-      "/App.tsx": "import type { ReactNode } from 'react';\n\nexport type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number };\n\nexport function PiecePane(props: {}) {\n  return null;\n}\n\nexport const Mostra = () => <PiecePane />;"
+      "/App.tsx": "import type { ReactNode } from 'react';\n\nexport type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number };\n\nexport function PiecePane(props: {}) {\n  return null;\n}\n\nexport const Demo = () => <PiecePane />;"
      }
     },
     "solucao": {
      "pt": {
-      "/App.tsx": "import type { ReactNode } from 'react';\n\nexport type Peca =\n  | { estado: 'disponivel'; codigo: string; prateleira: number }\n  | { estado: 'quebrada'; codigo: string; trincas: number };\n\nfunction Situacao({ peca }: { peca: Peca }) {\n  switch (peca.estado) {\n    case 'disponivel':\n      return <p>Prateleira {peca.prateleira}</p>;\n    case 'quebrada':\n      return <p><strong>{peca.trincas} {peca.trincas === 1 ? 'trinca' : 'trincas'}</strong></p>;\n  }\n  const faltou: never = peca;\n  return faltou;\n}\n\nexport function PainelPeca({ peca, acoes }: { peca: Peca; acoes?: ReactNode }) {\n  return (\n    <article>\n      <h3>{peca.codigo}</h3>\n      <Situacao peca={peca} />\n      {acoes}\n    </article>\n  );\n}\n\nexport const Mostra = () => (\n  <PainelPeca peca={{ estado: 'quebrada', codigo: 'V-7', trincas: 2 }} acoes={<button type=\"button\">Consertar</button>} />\n);"
+      "/App.tsx": "import type { ReactNode } from 'react';\n\nexport type Peca =\n  | { estado: 'disponivel'; codigo: string; prateleira: number }\n  | { estado: 'quebrada'; codigo: string; trincas: number };\n\nfunction Situacao({ peca }: { peca: Peca }) {\n  switch (peca.estado) {\n    case 'disponivel':\n      return <p>Prateleira {peca.prateleira}</p>;\n    case 'quebrada':\n      return <p><strong>{peca.trincas} {peca.trincas === 1 ? 'trinca' : 'trincas'}</strong></p>;\n  }\n  const faltou: never = peca;\n  throw new Error(`caso não tratado: ${JSON.stringify(faltou)}`);\n}\n\nexport function PainelPeca({ peca, acoes }: { peca: Peca; acoes?: ReactNode }) {\n  return (\n    <article>\n      <h3>{peca.codigo}</h3>\n      <Situacao peca={peca} />\n      {acoes}\n    </article>\n  );\n}\n\nexport const Mostra = () => (\n  <PainelPeca peca={{ estado: 'quebrada', codigo: 'V-7', trincas: 2 }} acoes={<button type=\"button\">Consertar</button>} />\n);"
      },
      "en": {
-      "/App.tsx": "import type { ReactNode } from 'react';\n\nexport type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number };\n\nfunction Condition({ piece }: { piece: Piece }) {\n  switch (piece.status) {\n    case 'available':\n      return <p>Shelf {piece.shelf}</p>;\n    case 'broken':\n      return <p><strong>{piece.cracks} {piece.cracks === 1 ? 'crack' : 'cracks'}</strong></p>;\n  }\n  const missing: never = piece;\n  return missing;\n}\n\nexport function PiecePane({ piece, actions }: { piece: Piece; actions?: ReactNode }) {\n  return (\n    <article>\n      <h3>{piece.code}</h3>\n      <Condition piece={piece} />\n      {actions}\n    </article>\n  );\n}\n\nexport const Mostra = () => (\n  <PiecePane piece={{ status: 'broken', code: 'V-7', cracks: 2 }} actions={<button type=\"button\">Repair</button>} />\n);"
+      "/App.tsx": "import type { ReactNode } from 'react';\n\nexport type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number };\n\nfunction Condition({ piece }: { piece: Piece }) {\n  switch (piece.status) {\n    case 'available':\n      return <p>Shelf {piece.shelf}</p>;\n    case 'broken':\n      return <p><strong>{piece.cracks} {piece.cracks === 1 ? 'crack' : 'cracks'}</strong></p>;\n  }\n  const missing: never = piece;\n  throw new Error(`unhandled case: ${JSON.stringify(missing)}`);\n}\n\nexport function PiecePane({ piece, actions }: { piece: Piece; actions?: ReactNode }) {\n  return (\n    <article>\n      <h3>{piece.code}</h3>\n      <Condition piece={piece} />\n      {actions}\n    </article>\n  );\n}\n\nexport const Demo = () => (\n  <PiecePane piece={{ status: 'broken', code: 'V-7', cracks: 2 }} actions={<button type=\"button\">Repair</button>} />\n);"
      }
     },
     "principal": {
@@ -1408,7 +1589,7 @@
       },
       {
        "tipo": "texto",
-       "codigo": ":\\s*never\\b",
+       "codigo": "(?::|\\bsatisfies)\\s*never\\b",
        "fb": "Cubra os estados com o alarme de `never`, para o próximo estado não passar em branco."
       }
      ],
@@ -1440,7 +1621,7 @@
       },
       {
        "tipo": "texto",
-       "codigo": ":\\s*never\\b",
+       "codigo": "(?::|\\bsatisfies)\\s*never\\b",
        "fb": "Cover the states with the `never` alarm, so the next state does not slip by."
       }
      ]
@@ -1455,8 +1636,8 @@
       "en": "In it, a `switch (piece.status)` where each `case` returns JSX."
      },
      {
-      "pt": "Depois do `switch`: `const faltou: never = peca; return faltou;`. No painel, `{acoes}`.",
-      "en": "After the `switch`: `const missing: never = piece; return missing;`. In the pane, `{actions}`."
+      "pt": "Depois do `switch`: `const faltou: never = peca;` e `throw new Error(...)`. No painel, `{acoes}`.",
+      "en": "After the `switch`: `const missing: never = piece;` and `throw new Error(...)`. In the pane, `{actions}`."
      }
     ],
     "certo": {
@@ -1471,8 +1652,8 @@
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "Agora a janela, em três arquivos. `Moldura` recebe `titulo` e `children`, e é uma região com nome: `<section aria-labelledby={id}>`, com o `id` vindo de `useId()`. `Janela` recebe `titulo` e uma lista **só de leitura** de peças, monta um painel para cada e diz quantas estão disponíveis: `2 de 3 disponíveis`.",
-     "en": "Now the window, in three files. `Frame` takes `title` and `children`, and is a named region: `<section aria-labelledby={id}>`, with the `id` coming from `useId()`. `Window` takes `title` and a **read-only** list of pieces, builds a pane for each and says how many are available: `2 of 3 available`."
+     "pt": "Agora a janela, em três arquivos. `Moldura` recebe `titulo` e `children`, e é uma região com nome: `<section aria-labelledby={id}>`, com o `id` vindo de `useId()`, que dá um texto único para **cada uso** do componente na página. `Janela` recebe `titulo` e uma lista **só de leitura** de peças, monta um painel para cada e diz quantas estão disponíveis: `2 de 3 disponíveis`.",
+     "en": "Now the window, in three files. `Frame` takes `title` and `children`, and is a named region: `<section aria-labelledby={id}>`, with the `id` coming from `useId()`, which gives a unique text to **each use** of the component on the page. `Window` takes `title` and a **read-only** list of pieces, builds a pane for each and says how many are available: `2 of 3 available`."
     },
     "base": {
      "pt": {
@@ -1481,7 +1662,7 @@
       "/PainelPeca.tsx": "export type Peca =\n  | { estado: 'disponivel'; codigo: string; prateleira: number }\n  | { estado: 'quebrada'; codigo: string; trincas: number };\n\nexport function PainelPeca({ peca }: { peca: Peca }) {\n  return (\n    <article>\n      <h3>{peca.codigo}</h3>\n      <p>{peca.estado === 'disponivel' ? `Prateleira ${peca.prateleira}` : `Trincas: ${peca.trincas}`}</p>\n    </article>\n  );\n}"
      },
      "en": {
-      "/Window.tsx": "import { Frame } from './Frame';\nimport { PiecePane, type Piece } from './PiecePane';\n\nexport function Window(props: {}) {\n  return null;\n}\n\nexport const Mostra = () => <Window />;",
+      "/Window.tsx": "import { Frame } from './Frame';\nimport { PiecePane, type Piece } from './PiecePane';\n\nexport function Window(props: {}) {\n  return null;\n}\n\nexport const Demo = () => <Window />;",
       "/Frame.tsx": "import { useId, type ReactNode } from 'react';\n\nexport function Frame(props: {}) {\n  return null;\n}",
       "/PiecePane.tsx": "export type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number };\n\nexport function PiecePane({ piece }: { piece: Piece }) {\n  return (\n    <article>\n      <h3>{piece.code}</h3>\n      <p>{piece.status === 'available' ? `Shelf ${piece.shelf}` : `Cracks: ${piece.cracks}`}</p>\n    </article>\n  );\n}"
      }
@@ -1493,7 +1674,7 @@
       "/PainelPeca.tsx": "export type Peca =\n  | { estado: 'disponivel'; codigo: string; prateleira: number }\n  | { estado: 'quebrada'; codigo: string; trincas: number };\n\nexport function PainelPeca({ peca }: { peca: Peca }) {\n  return (\n    <article>\n      <h3>{peca.codigo}</h3>\n      <p>{peca.estado === 'disponivel' ? `Prateleira ${peca.prateleira}` : `Trincas: ${peca.trincas}`}</p>\n    </article>\n  );\n}"
      },
      "en": {
-      "/Window.tsx": "import { Frame } from './Frame';\nimport { PiecePane, type Piece } from './PiecePane';\n\nexport function Window({ title, pieces }: { title: string; pieces: readonly Piece[] }) {\n  const free = pieces.filter((p) => p.status === 'available').length;\n  return (\n    <Frame title={title}>\n      <p>{free} of {pieces.length} available</p>\n      {pieces.map((p) => <PiecePane key={p.code} piece={p} />)}\n    </Frame>\n  );\n}\n\nexport const Mostra = () => (\n  <Window\n    title=\"Rose window\"\n    pieces={[\n      { status: 'available', code: 'V-1', shelf: 0 },\n      { status: 'broken', code: 'V-2', cracks: 2 },\n    ]}\n  />\n);",
+      "/Window.tsx": "import { Frame } from './Frame';\nimport { PiecePane, type Piece } from './PiecePane';\n\nexport function Window({ title, pieces }: { title: string; pieces: readonly Piece[] }) {\n  const free = pieces.filter((p) => p.status === 'available').length;\n  return (\n    <Frame title={title}>\n      <p>{free} of {pieces.length} available</p>\n      {pieces.map((p) => <PiecePane key={p.code} piece={p} />)}\n    </Frame>\n  );\n}\n\nexport const Demo = () => (\n  <Window\n    title=\"Rose window\"\n    pieces={[\n      { status: 'available', code: 'V-1', shelf: 0 },\n      { status: 'broken', code: 'V-2', cracks: 2 },\n    ]}\n  />\n);",
       "/Frame.tsx": "import { useId, type ReactNode } from 'react';\n\nexport function Frame({ title, children }: { title: string; children: ReactNode }) {\n  const id = useId();\n  return (\n    <section aria-labelledby={id}>\n      <h2 id={id}>{title}</h2>\n      {children}\n    </section>\n  );\n}",
       "/PiecePane.tsx": "export type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number };\n\nexport function PiecePane({ piece }: { piece: Piece }) {\n  return (\n    <article>\n      <h3>{piece.code}</h3>\n      <p>{piece.status === 'available' ? `Shelf ${piece.shelf}` : `Cracks: ${piece.cracks}`}</p>\n    </article>\n  );\n}"
      }
@@ -1563,8 +1744,8 @@
       },
       {
        "tipo": "teste",
-       "codigo": "const { container } = render(<Mostra />); expect(await _axe(container)).toEqual([]);",
-       "fb": "The accessibility check found a problem in `Mostra`."
+       "codigo": "const { container } = render(<Demo />); expect(await _axe(container)).toEqual([]);",
+       "fb": "The accessibility check found a problem in `Demo`."
       }
      ]
     },
@@ -1590,7 +1771,7 @@
     "mostra": true,
     "provaImporta": {
      "pt": "import { Janela, Mostra } from './Janela'; import { Moldura } from './Moldura'; import { render, screen, within } from '@testing-library/react';",
-     "en": "import { Window, Mostra } from './Window'; import { Frame } from './Frame'; import { render, screen, within } from '@testing-library/react';"
+     "en": "import { Window, Demo } from './Window'; import { Frame } from './Frame'; import { render, screen, within } from '@testing-library/react';"
     },
     "quem": "rosa",
     "id": "m06-missao.2"
@@ -1615,17 +1796,6 @@
      },
      {
       "texto": {
-       "pt": "Deixar quem usa passar como cada peça é desenhada, com uma função tipada",
-       "en": "Let the caller say how each piece is drawn, with a typed function"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: `renderPeca?: (peca: Peca) => ReactNode`. Os três booleanos viram um ponto de encaixe só.",
-       "en": "Yes: `renderPiece?: (piece: Piece) => ReactNode`. The three booleans become a single joint."
-      }
-     },
-     {
-      "texto": {
        "pt": "Copiar o componente e criar `JanelaCompacta`, sem as três props",
        "en": "Copy the component and create `CompactWindow`, without the three props"
       },
@@ -1644,6 +1814,17 @@
       "fb": {
        "pt": "Se fosse uma união de poucos modos reais, sim. Texto solto não ajuda.",
        "en": "If it were a union of a few real modes, yes. Loose text does not help."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Deixar quem usa passar como cada peça é desenhada, com uma função tipada",
+       "en": "Let the caller say how each piece is drawn, with a typed function"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: `renderPeca?: (peca: Peca) => ReactNode`. Os três booleanos viram um ponto de encaixe só.",
+       "en": "Yes: `renderPiece?: (piece: Piece) => ReactNode`. The three booleans become a single joint."
       }
      }
     ],

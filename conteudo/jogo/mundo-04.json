@@ -17,8 +17,8 @@
     },
     "texto": [
      {
-      "pt": "`number | string` diz que o valor é **um dos dois**. Enquanto você não souber qual, só pode usar o que os dois têm em comum. Depois de um `if (typeof x === 'string')`, o compilador **estreita**: dentro do bloco é texto, depois dele é número.",
-      "en": "`number | string` says the value is **one of the two**. Until you know which, you may only use what both have in common. After an `if (typeof x === 'string')`, the compiler **narrows**: inside the block it is text, after it, a number."
+      "pt": "`number | string` diz que o valor é **um dos dois**. Enquanto você não souber qual, só pode usar o que os dois têm em comum. Depois de um `if (typeof x === 'string')`, o compilador **estreita**: dentro do bloco é texto; no `else`, ou depois dele **se o bloco terminar com `return`**, é número.",
+      "en": "`number | string` says the value is **one of the two**. Until you know which, you may only use what both have in common. After an `if (typeof x === 'string')`, the compiler **narrows**: inside the block it is text; in the `else`, or after it **if the block ends with `return`**, it is a number."
      },
      {
       "pt": "Ele segue o fluxo do programa: `return`, `else`, `&&` e comparações contam. Não precisa de `as`: precisa de um teste de verdade.",
@@ -114,8 +114,8 @@
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "O leitor de medidas recebe número (milímetros) ou texto como `'12 cm'` e `'120 mm'`. Devolva sempre **milímetros**. Texto que não segue o formato vira `undefined`, e `0` é uma medida válida.",
-     "en": "The measure reader takes a number (millimetres) or text such as `'12 cm'` and `'120 mm'`. Always return **millimetres**. Text that does not follow the format becomes `undefined`, and `0` is a valid measure."
+     "pt": "O leitor de medidas recebe número (milímetros) ou texto como `'12 cm'` e `'120.5 mm'`: um número sem sinal, com ponto no decimal, **um** espaço e `cm` ou `mm`, e mais nada. Devolva sempre **milímetros**. Texto que não segue o formato vira `undefined`, e `0` é uma medida válida.",
+     "en": "The measure reader takes a number (millimetres) or text such as `'12 cm'` and `'120.5 mm'`: an unsigned number with a decimal point, **one** space and `cm` or `mm`, and nothing else. Always return **millimetres**. Text that does not follow the format becomes `undefined`, and `0` is a valid measure."
     },
     "base": {
      "pt": {
@@ -130,7 +130,7 @@
       "/main.ts": "export function lerMedida(valor: number | string): number | undefined {\n  if (typeof valor === 'number') return valor;\n  const partes = valor.match(/^(\\d+(?:\\.\\d+)?) (cm|mm)$/);\n  if (!partes) return undefined;\n  const numero = Number(partes[1]);\n  return partes[2] === 'cm' ? numero * 10 : numero;\n}\n\nconsole.log(lerMedida(35), lerMedida('12 cm'), lerMedida('120 mm'), lerMedida('0 mm'), lerMedida('palmo'));"
      },
      "en": {
-      "/main.ts": "export function readMeasure(value: number | string): number | undefined {\n  if (typeof value === 'number') return value;\n  const partes = value.match(/^(\\d+(?:\\.\\d+)?) (cm|mm)$/);\n  if (!partes) return undefined;\n  const numero = Number(partes[1]);\n  return partes[2] === 'cm' ? numero * 10 : numero;\n}\n\nconsole.log(readMeasure(35), readMeasure('12 cm'), readMeasure('120 mm'), readMeasure('0 mm'), readMeasure('span'));"
+      "/main.ts": "export function readMeasure(value: number | string): number | undefined {\n  if (typeof value === 'number') return value;\n  const parts = value.match(/^(\\d+(?:\\.\\d+)?) (cm|mm)$/);\n  if (!parts) return undefined;\n  const number = Number(parts[1]);\n  return parts[2] === 'cm' ? number * 10 : number;\n}\n\nconsole.log(readMeasure(35), readMeasure('12 cm'), readMeasure('120 mm'), readMeasure('0 mm'), readMeasure('span'));"
      }
     },
     "principal": {
@@ -168,6 +168,16 @@
        "tipo": "roda",
        "codigo": "['palmo', '12', '', 'cm', 'x cm', ' cm'].every(x => lerMedida(x) === undefined)",
        "fb": "Texto sem número, sem unidade ou vazio devolve `undefined`. Lembre que `Number('')` é 0."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "['12 cm x', '12x cm', '-3 cm', '12  cm', '12 cm '].every(x => lerMedida(x) === undefined)",
+       "fb": "Algo sobrando também quebra o formato: `'12 cm x'`, `'12x cm'` e `'-3 cm'` devolvem `undefined`. Numa expressão regular, `^` prende o começo e `$` prende o fim. `parseFloat` deixaria passar."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "lerMedida('2.5 cm') === 25",
+       "fb": "`'2.5 cm'` são 25 mm: aceite o ponto decimal."
       }
      ],
      "en": [
@@ -200,6 +210,16 @@
        "tipo": "roda",
        "codigo": "['span', '12', '', 'cm', 'x cm', ' cm'].every(x => readMeasure(x) === undefined)",
        "fb": "Text with no number, no unit or empty returns `undefined`. Remember that `Number('')` is 0."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "['12 cm x', '12x cm', '-3 cm', '12  cm', '12 cm '].every(x => readMeasure(x) === undefined)",
+       "fb": "Anything extra breaks the format too: `'12 cm x'`, `'12x cm'` and `'-3 cm'` return `undefined`. In a regular expression, `^` pins the start and `$` pins the end. `parseFloat` would let them through."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "readMeasure('2.5 cm') === 25",
+       "fb": "`'2.5 cm'` is 25 mm: accept the decimal point."
       }
      ]
     },
@@ -209,8 +229,8 @@
       "en": "How many different formats arrive? One `if` for each."
      },
      {
-      "pt": "Separe o número da unidade: com `split(' ')` ou com uma expressão regular.",
-      "en": "Separate the number from the unit: with `split(' ')` or a regular expression."
+      "pt": "Uma expressão regular confere o formato inteiro e separa as partes: `(\\d+)` guarda o número, `(cm|mm)` guarda a unidade.",
+      "en": "A regular expression checks the whole format and separates the parts: `(\\d+)` keeps the number, `(cm|mm)` keeps the unit."
      },
      {
       "pt": "`const p = valor.match(/^(\\d+(?:\\.\\d+)?) (cm|mm)$/); if (!p) return undefined;` e depois `p[2] === 'cm' ? Number(p[1]) * 10 : Number(p[1])`.",
@@ -226,13 +246,13 @@
       "typeof valor === 'number'",
       "| undefined",
       ".match(",
-      ".split(' ')"
+      "Number("
      ],
      "en": [
       "typeof value === 'number'",
       "| undefined",
       ".match(",
-      ".split(' ')"
+      "Number("
      ]
     },
     "id": "m04-1.2"
@@ -257,17 +277,6 @@
      },
      {
       "texto": {
-       "pt": "O modo `strict` só confere ausência quando o campo é `null`",
-       "en": "The `strict` mode only checks absence when the field is `null`"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "`strictNullChecks` cobre os dois, `null` e `undefined`.",
-       "en": "`strictNullChecks` covers both, `null` and `undefined`."
-      }
-     },
-     {
-      "texto": {
        "pt": "Os tipos batem dos dois lados; a confusão é entre falso e ausente",
        "en": "The types match on both sides; the mix-up is between falsy and missing"
       },
@@ -275,6 +284,17 @@
       "fb": {
        "pt": "Isso. `0` é `number`, e nos dois ramos o tipo está certo. Só um teste com estoque 0 mostra o defeito.",
        "en": "Yes. `0` is a `number`, and both branches have the right type. Only a test with stock 0 shows the defect."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O modo `strict` só confere ausência quando o campo é `null`",
+       "en": "The `strict` mode only checks absence when the field is `null`"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "`strictNullChecks` cobre os dois, `null` e `undefined`.",
+       "en": "`strictNullChecks` covers both, `null` and `undefined`."
       }
      },
      {
@@ -334,8 +354,8 @@
     },
     "texto": [
      {
-      "pt": "`undefined` aparece sozinho: campo que não existe, busca que não achou, função sem retorno. `null` alguém **escreveu**: “sabemos que não tem”. Com `strict`, nenhum dos dois cabe em `string` sem aviso.",
-      "en": "`undefined` shows up on its own: a field that is not there, a search that found nothing, a function with no return. `null` was **written** by someone: “we know there is none”. With `strict`, neither fits into `string` unnoticed."
+      "pt": "`undefined` aparece sozinho: campo que não existe, busca que não achou, função sem retorno. `null` alguém **escreveu**: “sabemos que não tem”. Algumas funções do próprio JavaScript devolvem `null` quando não acham, como `match` e `document.querySelector`: o tipo diz qual. Com `strict`, nenhum dos dois cabe em `string` sem aviso.",
+      "en": "`undefined` shows up on its own: a field that is not there, a search that found nothing, a function with no return. `null` was **written** by someone: “we know there is none”. Some of JavaScript's own functions return `null` when they find nothing, such as `match` and `document.querySelector`: the type tells you which. With `strict`, neither fits into `string` unnoticed."
      },
      {
       "pt": "Esse aviso é o motivo de muita gente adotar TypeScript. “Cannot read properties of undefined” é o erro mais comum de JavaScript em produção, e é ele que o `strictNullChecks` tira do caminho.",
@@ -361,7 +381,7 @@
     "quem": "rosa",
     "trecho": {
      "pt": "type Cliente = { nome: string; apelido?: string; endereco?: { rua: string; andar?: number } };\n\nconst andarDe = (c: Cliente) => c.endereco?.andar ?? 'térreo'; // andar 0 continua 0",
-     "en": "type Customer = { name: string; nickname?: string; address?: { street: string; floor?: number } };\n\nconst floorDe = (c: Customer) => c.address?.floor ?? 'ground'; // floor 0 stays 0"
+     "en": "type Customer = { name: string; nickname?: string; address?: { street: string; floor?: number } };\n\nconst floorOf = (c: Customer) => c.address?.floor ?? 'ground'; // floor 0 stays 0"
     }
    }
   ],
@@ -478,7 +498,7 @@
      "tipo": "linha",
      "codigo": {
       "pt": "type Cliente = { nome: string; contato?: { telefone: string | null } };\n\nexport function ligar(cliente: Cliente): string {\n  const telefone = cliente.contato?.telefone;\n  if (telefone === undefined) return 'sem contato';\n  return telefone.trim();\n}",
-      "en": "type Customer = { name: string; contact?: { phone: string | null } };\n\nexport function ligar(customer: Customer): string {\n  const phone = customer.contact?.phone;\n  if (phone === undefined) return 'no contact';\n  return phone.trim();\n}"
+      "en": "type Customer = { name: string; contact?: { phone: string | null } };\n\nexport function call(customer: Customer): string {\n  const phone = customer.contact?.phone;\n  if (phone === undefined) return 'no contact';\n  return phone.trim();\n}"
      },
      "certa": 6,
      "erro": {
@@ -700,14 +720,18 @@
       "en": "In a `switch` on the discriminant, each `case` already knows its own fields. After covering them all, nothing is left: the type becomes `never`, which accepts no value at all."
      },
      {
-      "pt": "Use isso como alarme. `const faltou: never = encomenda` no fim só compila se **tudo** foi coberto. No dia em que alguém criar um caso novo, o compilador lista cada `switch` que precisa mudar.",
-      "en": "Use it as an alarm. `const missing: never = job` at the end only compiles if **everything** was covered. The day someone adds a case, the compiler lists every `switch` that needs to change."
+      "pt": "Use isso como alarme. `const faltou: never = encomenda` no fim só compila se **tudo** foi coberto. No dia em que alguém criar um caso novo, o compilador lista cada `switch` que precisa mudar. Depois do alarme, **lance um erro**: se um valor inesperado chegar rodando, a falha aparece ali.",
+      "en": "Use it as an alarm. `const missing: never = job` at the end only compiles if **everything** was covered. The day someone adds a case, the compiler lists every `switch` that needs to change. After the alarm, **throw an error**: if an unexpected value arrives at run time, the failure shows up right there."
+     },
+     {
+      "pt": "Você vai encontrar outras duas grafias do mesmo alarme: dentro de um `default`, e com `satisfies never`. As três valem. O `default` perigoso é o que dá uma **resposta** em vez do alarme.",
+      "en": "You will meet two other spellings of the same alarm: inside a `default`, and with `satisfies never`. All three work. The dangerous `default` is the one that gives an **answer** instead of the alarm."
      }
     ],
     "quem": "lumen",
     "trecho": {
-     "pt": "type Encomenda =\n  | { situacao: 'aberta'; previsao: number }\n  | { situacao: 'emObra'; artesao: string }\n  | { situacao: 'entregue'; entregueEm: string };\n\nfunction descricao(e: Encomenda): string {\n  switch (e.situacao) {\n    case 'aberta': return `${e.previsao} dias`;\n    case 'emObra': return e.artesao;\n  }\n  const faltou: never = e; // erro: falta 'entregue'\n  return faltou;\n}",
-     "en": "type Job =\n  | { stage: 'open'; forecast: number }\n  | { stage: 'inProgress'; artisan: string }\n  | { stage: 'delivered'; deliveredAt: string };\n\nfunction description(e: Job): string {\n  switch (e.stage) {\n    case 'open': return `${e.forecast} days`;\n    case 'inProgress': return e.artisan;\n  }\n  const missing: never = e; // error: 'delivered' is missing\n  return missing;\n}"
+     "pt": "type Encomenda =\n  | { situacao: 'aberta'; previsao: number }\n  | { situacao: 'emObra'; artesao: string }\n  | { situacao: 'entregue'; entregueEm: string };\n\nfunction descricao(e: Encomenda): string {\n  switch (e.situacao) {\n    case 'aberta': return `${e.previsao} dias`;\n    case 'emObra': return e.artesao;\n  }\n  const faltou: never = e; // erro: falta 'entregue'\n  throw new Error(`caso não tratado: ${JSON.stringify(faltou)}`);\n}",
+     "en": "type Job =\n  | { stage: 'open'; forecast: number }\n  | { stage: 'inProgress'; artisan: string }\n  | { stage: 'delivered'; deliveredAt: string };\n\nfunction description(e: Job): string {\n  switch (e.stage) {\n    case 'open': return `${e.forecast} days`;\n    case 'inProgress': return e.artisan;\n  }\n  const missing: never = e; // error: 'delivered' is missing\n  throw new Error(`unhandled case: ${JSON.stringify(missing)}`);\n}"
     }
    }
   ],
@@ -824,15 +848,15 @@
       "/main.ts": "type Entrega = { tipo: string; codigo?: string; andar?: number };\n\nexport function instrucao(entrega: Entrega): string {\n  // retirada -> Retire no balcão\n  // correio  -> Rastreio BR-7\n  // obra     -> Entregar no andar 3\n  return '';\n}\n\nconsole.log(instrucao({ tipo: 'correio', codigo: 'BR-7' }));"
      },
      "en": {
-      "/main.ts": "type Delivery = { kind: string; code?: string; floor?: number };\n\nexport function instruction(entrega: Delivery): string {\n  // pickup -> Collect at the counter\n  // mail -> Tracking BR-7\n  // site -> Deliver to floor 3\n  return '';\n}\n\nconsole.log(instruction({ kind: 'mail', code: 'BR-7' }));"
+      "/main.ts": "type Delivery = { kind: string; code?: string; floor?: number };\n\nexport function instruction(delivery: Delivery): string {\n  // pickup -> Collect at the counter\n  // mail -> Tracking BR-7\n  // site -> Deliver to floor 3\n  return '';\n}\n\nconsole.log(instruction({ kind: 'mail', code: 'BR-7' }));"
      }
     },
     "solucao": {
      "pt": {
-      "/main.ts": "type Entrega =\n  | { tipo: 'retirada' }\n  | { tipo: 'correio'; codigo: string }\n  | { tipo: 'obra'; andar: number };\n\nexport function instrucao(entrega: Entrega): string {\n  switch (entrega.tipo) {\n    case 'retirada': return 'Retire no balcão';\n    case 'correio': return `Rastreio ${entrega.codigo}`;\n    case 'obra': return `Entregar no andar ${entrega.andar}`;\n  }\n  const faltou: never = entrega;\n  return faltou;\n}\n\nconsole.log(instrucao({ tipo: 'correio', codigo: 'BR-7' }));"
+      "/main.ts": "type Entrega =\n  | { tipo: 'retirada' }\n  | { tipo: 'correio'; codigo: string }\n  | { tipo: 'obra'; andar: number };\n\nexport function instrucao(entrega: Entrega): string {\n  switch (entrega.tipo) {\n    case 'retirada': return 'Retire no balcão';\n    case 'correio': return `Rastreio ${entrega.codigo}`;\n    case 'obra': return `Entregar no andar ${entrega.andar}`;\n  }\n  const faltou: never = entrega;\n  throw new Error(`caso não tratado: ${JSON.stringify(faltou)}`);\n}\n\nconsole.log(instrucao({ tipo: 'correio', codigo: 'BR-7' }));"
      },
      "en": {
-      "/main.ts": "type Delivery =\n  | { kind: 'pickup' }\n  | { kind: 'mail'; code: string }\n  | { kind: 'site'; floor: number };\n\nexport function instruction(entrega: Delivery): string {\n  switch (entrega.kind) {\n    case 'pickup': return 'Collect at the counter';\n    case 'mail': return `Tracking ${entrega.code}`;\n    case 'site': return `Deliver to floor ${entrega.floor}`;\n  }\n  const missing: never = entrega;\n  return missing;\n}\n\nconsole.log(instruction({ kind: 'mail', code: 'BR-7' }));"
+      "/main.ts": "type Delivery =\n  | { kind: 'pickup' }\n  | { kind: 'mail'; code: string }\n  | { kind: 'site'; floor: number };\n\nexport function instruction(delivery: Delivery): string {\n  switch (delivery.kind) {\n    case 'pickup': return 'Collect at the counter';\n    case 'mail': return `Tracking ${delivery.code}`;\n    case 'site': return `Deliver to floor ${delivery.floor}`;\n  }\n  const missing: never = delivery;\n  throw new Error(`unhandled case: ${JSON.stringify(missing)}`);\n}\n\nconsole.log(instruction({ kind: 'mail', code: 'BR-7' }));"
      }
     },
     "principal": {
@@ -878,7 +902,7 @@
       },
       {
        "tipo": "texto",
-       "codigo": ":\\s*never\\b",
+       "codigo": "(?::|\\bsatisfies)\\s*never\\b",
        "fb": "Falta o alarme: no fim da função, `const faltou: never = entrega;`."
       }
      ],
@@ -920,7 +944,7 @@
       },
       {
        "tipo": "texto",
-       "codigo": ":\\s*never\\b",
+       "codigo": "(?::|\\bsatisfies)\\s*never\\b",
        "fb": "The alarm is missing: at the end of the function, `const missing: never = delivery;`."
       }
      ]
@@ -935,8 +959,8 @@
       "en": "Join the three with `|`; in each, `kind` is a different literal."
      },
      {
-      "pt": "`| { tipo: 'correio'; codigo: string }` e, no fim do `switch`, `const faltou: never = entrega; return faltou;`",
-      "en": "`| { kind: 'mail'; code: string }` and, after the `switch`, `const missing: never = delivery; return missing;`"
+      "pt": "`| { tipo: 'correio'; codigo: string }` e, no fim do `switch`, `const faltou: never = entrega;` seguido de `throw new Error(...)`.",
+      "en": "`| { kind: 'mail'; code: string }` and, after the `switch`, `const missing: never = delivery;` followed by `throw new Error(...)`."
      }
     ],
     "certo": {
@@ -951,10 +975,10 @@
       "const faltou: never = entrega;"
      ],
      "en": [
-      "switch (entrega.kind)",
+      "switch (delivery.kind)",
       "case",
       "| {",
-      "const missing: never = entrega;"
+      "const missing: never = delivery;"
      ]
     },
     "id": "m04-3.2"
@@ -966,17 +990,6 @@
      "en": "The team added a `'cancelled'` stage to the `Job` type. One of the screens uses `default: return 'Delivered'`. What happens?"
     },
     "opcoes": [
-     {
-      "texto": {
-       "pt": "Compila, e a cancelada aparece como entregue",
-       "en": "It compiles, and the cancelled job shows as delivered"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. O `default` com resposta engole casos futuros. Com `never`, o build pararia bem ali.",
-       "en": "Yes. A `default` with an answer swallows future cases. With `never`, the build would stop right there."
-      }
-     },
      {
       "texto": {
        "pt": "O compilador acusa o `default`, porque agora falta um caso no `switch`",
@@ -1008,6 +1021,17 @@
       "fb": {
        "pt": "Sem `default` seria assim. Com ele, a tela mostra “Entregue”.",
        "en": "Without a `default` it would be so. With it, the screen shows “Delivered”."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Compila, e a cancelada aparece como entregue",
+       "en": "It compiles, and the cancelled job shows as delivered"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O `default` com resposta engole casos futuros. Com `never`, o build pararia bem ali.",
+       "en": "Yes. A `default` with an answer swallows future cases. With `never`, the build would stop right there."
       }
      }
     ],
@@ -1077,6 +1101,39 @@
    },
    {
     "titulo": {
+     "pt": "O falso também é prova",
+     "en": "False is proof too"
+    },
+    "texto": [
+     {
+      "pt": "Com `x: Peca | string`, o `else` de `if (ehPeca(x))` vira `string`: o compilador entende que falso quer dizer **não é `Peca`**. Se o predicado também recusa peça de nome vazio, o `else` mente, porque ali pode haver uma peça.",
+      "en": "With `x: Piece | string`, the `else` of `if (isPiece(x))` becomes `string`: the compiler takes false to mean **it is not a `Piece`**. If the predicate also refuses pieces with an empty name, the `else` lies, because a piece may be there."
+     },
+     {
+      "pt": "Para dado que chega como `unknown` não há problema: o `else` continua `unknown`. Se `x` já pode ser `Peca`, separe: um predicado para a **forma** e uma função `boolean` comum para a **regra**.",
+      "en": "For data arriving as `unknown` there is no problem: the `else` stays `unknown`. If `x` may already be a `Piece`, split it: a predicate for the **shape** and a plain `boolean` function for the **rule**."
+     }
+    ],
+    "quem": "rosa"
+   },
+   {
+    "titulo": {
+     "pt": "Quando o as é aceitável",
+     "en": "When as is acceptable"
+    },
+    "texto": [
+     {
+      "pt": "Há casos em que você sabe mais do que o compilador. Regras da oficina para escrever `as`: só **depois de uma prova** que ele não consegue ver, num lugar **só**, com um comentário dizendo por quê. A marca do mundo 3 é um bom exemplo.",
+      "en": "Sometimes you know more than the compiler does. Workshop rules for writing `as`: only **after a proof** it cannot see, in **one** place, with a comment saying why. The brand from world 3 is a good example."
+     },
+     {
+      "pt": "E se precisar calar uma linha, use `@ts-expect-error`, nunca `@ts-ignore`. Os dois calam; mas o primeiro vira erro no dia em que o problema for resolvido, e o segundo fica lá para sempre, escondendo o próximo.",
+      "en": "And if you must silence a line, use `@ts-expect-error`, never `@ts-ignore`. Both silence it; but the first becomes an error the day the problem is fixed, while the second stays forever, hiding the next one."
+     }
+    ]
+   },
+   {
+    "titulo": {
      "pt": "O predicado pode mentir",
      "en": "A predicate can lie"
     },
@@ -1109,22 +1166,12 @@
      "cartoes": [
       {
        "texto": {
-        "pt": "`typeof x === 'object'`",
-        "en": "`typeof x === 'object'`"
+        "pt": "`typeof x === 'object' && x !== null`",
+        "en": "`typeof x === 'object' && x !== null`"
        },
        "fb": {
-        "pt": "Sem isso, `in` quebra com texto ou número.",
-        "en": "Without this, `in` breaks on text or numbers."
-       }
-      },
-      {
-       "texto": {
-        "pt": "`x !== null`",
-        "en": "`x !== null`"
-       },
-       "fb": {
-        "pt": "`null` também responde `'object'`, e `'nome' in null` quebra.",
-        "en": "`null` also answers `'object'`, and `'name' in null` breaks."
+        "pt": "Sem isso, `in` quebra com texto, número ou `null`, que também responde `'object'`.",
+        "en": "Without this, `in` breaks on text, numbers or `null`, which also answers `'object'`."
        }
       },
       {
@@ -1149,20 +1196,19 @@
       },
       {
        "texto": {
-        "pt": "`Number.isFinite(x.altura)`",
-        "en": "`Number.isFinite(x.height)`"
+        "pt": "`x.altura > 0`",
+        "en": "`x.height > 0`"
        },
        "fb": {
-        "pt": "`NaN` e `Infinity` são `number`. A regra do negócio vem por último.",
-        "en": "`NaN` and `Infinity` are `number`s. The business rule comes last."
+        "pt": "A regra do negócio vem por último: comparar com 0 só compila depois que o tipo é `number`. De brinde, `NaN` cai aqui.",
+        "en": "The business rule comes last: comparing with 0 only compiles once the type is `number`. As a bonus, `NaN` fails here."
        }
       }
      ],
      "embaralho": [
-      3,
-      0,
-      4,
       2,
+      0,
+      3,
       1
      ]
     },
@@ -1176,8 +1222,8 @@
       "en": "From general to fine: is it an object? Not null? Has the field? Is the field any good?"
      },
      {
-      "pt": "objeto, não nulo, `in`, `typeof` do campo, `isFinite`.",
-      "en": "object, not null, `in`, `typeof` of the field, `isFinite`."
+      "pt": "Objeto não nulo, `in`, `typeof` do campo, e a comparação no fim.",
+      "en": "Non-null object, `in`, `typeof` of the field, and the comparison at the end."
      }
     ],
     "explicacao": {
@@ -1197,7 +1243,7 @@
       "/main.ts": "export type Peca = { nome: string; altura: number; cor: 'azul' | 'ambar' };\n\nexport function ehPeca(x: unknown): boolean {\n  return true;\n}\n\nexport function aproveitar(lote: unknown[]): Peca[] {\n  return [];\n}\n\nconsole.log(aproveitar([{ nome: 'lua', altura: 25, cor: 'azul' }, null, 'sol', { nome: '', altura: 1, cor: 'azul' }]));"
      },
      "en": {
-      "/main.ts": "export type Piece = { name: string; height: number; color: 'blue' | 'amber' };\n\nexport function isPiece(x: unknown): boolean {\n  return true;\n}\n\nexport function keepGood(lote: unknown[]): Piece[] {\n  return [];\n}\n\nconsole.log(keepGood([{ name: 'lua', height: 25, color: 'blue' }, null, 'sol', { name: '', height: 1, color: 'blue' }]));"
+      "/main.ts": "export type Piece = { name: string; height: number; color: 'blue' | 'amber' };\n\nexport function isPiece(x: unknown): boolean {\n  return true;\n}\n\nexport function keepGood(batch: unknown[]): Piece[] {\n  return [];\n}\n\nconsole.log(keepGood([{ name: 'lua', height: 25, color: 'blue' }, null, 'sol', { name: '', height: 1, color: 'blue' }]));"
      }
     },
     "solucao": {
@@ -1205,7 +1251,7 @@
       "/main.ts": "export type Peca = { nome: string; altura: number; cor: 'azul' | 'ambar' };\n\nexport function ehPeca(x: unknown): x is Peca {\n  return typeof x === 'object' && x !== null\n    && 'nome' in x && typeof x.nome === 'string' && x.nome !== ''\n    && 'altura' in x && typeof x.altura === 'number' && Number.isFinite(x.altura)\n    && 'cor' in x && (x.cor === 'azul' || x.cor === 'ambar');\n}\n\nexport function aproveitar(lote: unknown[]): Peca[] {\n  return lote.filter(ehPeca);\n}\n\nconsole.log(aproveitar([{ nome: 'lua', altura: 25, cor: 'azul' }, null, 'sol', { nome: '', altura: 1, cor: 'azul' }]));"
      },
      "en": {
-      "/main.ts": "export type Piece = { name: string; height: number; color: 'blue' | 'amber' };\n\nexport function isPiece(x: unknown): x is Piece {\n  return typeof x === 'object' && x !== null\n    && 'name' in x && typeof x.name === 'string' && x.name !== ''\n    && 'height' in x && typeof x.height === 'number' && Number.isFinite(x.height)\n    && 'color' in x && (x.color === 'blue' || x.color === 'amber');\n}\n\nexport function keepGood(lote: unknown[]): Piece[] {\n  return lote.filter(isPiece);\n}\n\nconsole.log(keepGood([{ name: 'lua', height: 25, color: 'blue' }, null, 'sol', { name: '', height: 1, color: 'blue' }]));"
+      "/main.ts": "export type Piece = { name: string; height: number; color: 'blue' | 'amber' };\n\nexport function isPiece(x: unknown): x is Piece {\n  return typeof x === 'object' && x !== null\n    && 'name' in x && typeof x.name === 'string' && x.name !== ''\n    && 'height' in x && typeof x.height === 'number' && Number.isFinite(x.height)\n    && 'color' in x && (x.color === 'blue' || x.color === 'amber');\n}\n\nexport function keepGood(batch: unknown[]): Piece[] {\n  return batch.filter(isPiece);\n}\n\nconsole.log(keepGood([{ name: 'lua', height: 25, color: 'blue' }, null, 'sol', { name: '', height: 1, color: 'blue' }]));"
      }
     },
     "principal": {
@@ -1333,6 +1379,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "“O teste não prova o que o retorno afirma: até `null` vira Admin”",
+       "en": "“The test does not prove what the return claims: even `null` becomes Admin”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O compilador confia no predicado sem conferir. Aqui um visitante vira administrador.",
+       "en": "Yes. The compiler trusts the predicate without checking. Here a visitor becomes an administrator."
+      }
+     },
+     {
+      "texto": {
        "pt": "“Troque por uma função com `function`, porque predicado em seta não estreita”",
        "en": "“Use a `function` declaration, because arrow predicates do not narrow”"
       },
@@ -1362,17 +1419,6 @@
       "fb": {
        "pt": "Dá a mesma garantia que este predicado: nenhuma.",
        "en": "It gives the same guarantee as this predicate: none."
-      }
-     },
-     {
-      "texto": {
-       "pt": "“O teste não prova o que o retorno afirma: até `null` vira Admin”",
-       "en": "“The test does not prove what the return claims: even `null` becomes Admin”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. O compilador confia no predicado sem conferir. Aqui um visitante vira administrador.",
-       "en": "Yes. The compiler trusts the predicate without checking. Here a visitor becomes an administrator."
       }
      }
     ],
@@ -1418,8 +1464,8 @@
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "O inventário recebe cada peça como um registro solto. Escreva `classificar`: com prateleira vira **disponível**; com `trincas` maior que 0 vira **quebrada** (mesmo com prateleira); qualquer registro sem `codigo`, ou que não dê para decidir, vira **desconhecida**, guardando o texto do registro (`JSON.stringify`). Prateleira 0 existe.",
-     "en": "The inventory gets each piece as a loose record. Write `classify`: with a shelf it becomes **available**; with `cracks` above 0 it becomes **broken** (even with a shelf); any record with no `code`, or that cannot be decided, becomes **unknownPiece**, keeping the record's text (`JSON.stringify`). Shelf 0 exists."
+     "pt": "O inventário recebe cada peça como um registro solto. Escreva `classificar`: com prateleira vira **disponível**; com `trincas` maior que 0 vira **quebrada** (mesmo com prateleira); qualquer registro sem `codigo`, **ou com ele vazio**, ou que não dê para decidir, vira **desconhecida**, guardando o texto do registro (`JSON.stringify`). Prateleira 0 existe.",
+     "en": "The inventory gets each piece as a loose record. Write `classify`: with a shelf it becomes **available**; with `cracks` above 0 it becomes **broken** (even with a shelf); any record with no `code`, **or with an empty one**, or that cannot be decided, becomes **unknownPiece**, keeping the record's text (`JSON.stringify`). Shelf 0 exists."
     },
     "base": {
      "pt": {
@@ -1465,8 +1511,8 @@
       },
       {
        "tipo": "teste",
-       "codigo": "for (const r of [{}, { prateleira: 3 }, { codigo: null, trincas: 1 }, { codigo: 'a' }, { codigo: 'a', prateleira: null }]) expect(classificar(r)).toEqual({ estado: 'desconhecida', bruto: JSON.stringify(r) });",
-       "fb": "Sem código, ou sem prateleira e sem trinca, não dá para decidir: devolva desconhecida com o registro em texto."
+       "codigo": "for (const r of [{}, { prateleira: 3 }, { codigo: null, trincas: 1 }, { codigo: '', prateleira: 1 }, { codigo: 'a' }, { codigo: 'a', prateleira: null }]) expect(classificar(r)).toEqual({ estado: 'desconhecida', bruto: JSON.stringify(r) });",
+       "fb": "Sem código (ou com ele vazio), ou sem prateleira e sem trinca, não dá para decidir: devolva desconhecida com o registro em texto."
       }
      ],
      "en": [
@@ -1492,8 +1538,8 @@
       },
       {
        "tipo": "teste",
-       "codigo": "for (const r of [{}, { shelf: 3 }, { code: null, cracks: 1 }, { code: 'a' }, { code: 'a', shelf: null }]) expect(classify(r)).toEqual({ status: 'unknownPiece', bruto: JSON.stringify(r) });",
-       "fb": "With no code, or with neither shelf nor cracks, it cannot be decided: return unknownPiece with the record as text."
+       "codigo": "for (const r of [{}, { shelf: 3 }, { code: null, cracks: 1 }, { code: '', shelf: 1 }, { code: 'a' }, { code: 'a', shelf: null }]) expect(classify(r)).toEqual({ status: 'unknownPiece', bruto: JSON.stringify(r) });",
+       "fb": "With no code (or an empty one), or with neither shelf nor cracks, it cannot be decided: return unknownPiece with the record as text."
       }
      ]
     },
@@ -1521,8 +1567,8 @@
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "Agora `aviso(peca)`, a frase que o morador lê. Um `switch` sem `default`, com o alarme de `never`. Atenção ao plural das trincas.",
-     "en": "Now `notice(piece)`, the sentence people read. A `switch` with no `default`, with the `never` alarm. Mind the plural of cracks."
+     "pt": "Agora `aviso(peca)`, a frase que o morador lê. Um `switch` com o alarme de `never` (se usar `default`, é ali que ele fica). Atenção ao plural das trincas.",
+     "en": "Now `notice(piece)`, the sentence people read. A `switch` with the `never` alarm (if you use a `default`, that is where it goes). Mind the plural of cracks."
     },
     "base": {
      "pt": {
@@ -1534,10 +1580,10 @@
     },
     "solucao": {
      "pt": {
-      "/main.ts": "export type Peca =\n  | { estado: 'disponivel'; codigo: string; prateleira: number }\n  | { estado: 'quebrada'; codigo: string; trincas: number }\n  | { estado: 'desconhecida'; bruto: string };\n\nexport function aviso(peca: Peca): string {\n  switch (peca.estado) {\n    case 'disponivel': return `${peca.codigo}: prateleira ${peca.prateleira}`;\n    case 'quebrada': return `${peca.codigo}: ${peca.trincas} ${peca.trincas === 1 ? 'trinca' : 'trincas'}`;\n    case 'desconhecida': return 'Peça não reconhecida';\n  }\n  const faltou: never = peca;\n  return faltou;\n}\n\nconsole.log(aviso({ estado: 'quebrada', codigo: 'V-2', trincas: 1 }));"
+      "/main.ts": "export type Peca =\n  | { estado: 'disponivel'; codigo: string; prateleira: number }\n  | { estado: 'quebrada'; codigo: string; trincas: number }\n  | { estado: 'desconhecida'; bruto: string };\n\nexport function aviso(peca: Peca): string {\n  switch (peca.estado) {\n    case 'disponivel': return `${peca.codigo}: prateleira ${peca.prateleira}`;\n    case 'quebrada': return `${peca.codigo}: ${peca.trincas} ${peca.trincas === 1 ? 'trinca' : 'trincas'}`;\n    case 'desconhecida': return 'Peça não reconhecida';\n  }\n  const faltou: never = peca;\n  throw new Error(`caso não tratado: ${JSON.stringify(faltou)}`);\n}\n\nconsole.log(aviso({ estado: 'quebrada', codigo: 'V-2', trincas: 1 }));"
      },
      "en": {
-      "/main.ts": "export type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number }\n  | { status: 'unknownPiece'; bruto: string };\n\nexport function notice(piece: Piece): string {\n  switch (piece.status) {\n    case 'available': return `${piece.code}: shelf ${piece.shelf}`;\n    case 'broken': return `${piece.code}: ${piece.cracks} ${piece.cracks === 1 ? 'crack' : 'cracks'}`;\n    case 'unknownPiece': return 'Piece not recognised';\n  }\n  const missing: never = piece;\n  return missing;\n}\n\nconsole.log(notice({ status: 'broken', code: 'V-2', cracks: 1 }));"
+      "/main.ts": "export type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number }\n  | { status: 'unknownPiece'; bruto: string };\n\nexport function notice(piece: Piece): string {\n  switch (piece.status) {\n    case 'available': return `${piece.code}: shelf ${piece.shelf}`;\n    case 'broken': return `${piece.code}: ${piece.cracks} ${piece.cracks === 1 ? 'crack' : 'cracks'}`;\n    case 'unknownPiece': return 'Piece not recognised';\n  }\n  const missing: never = piece;\n  throw new Error(`unhandled case: ${JSON.stringify(missing)}`);\n}\n\nconsole.log(notice({ status: 'broken', code: 'V-2', cracks: 1 }));"
      }
     },
     "principal": {
@@ -1568,14 +1614,13 @@
       },
       {
        "tipo": "texto",
-       "codigo": ":\\s*never\\b",
-       "fb": "Falta o alarme de `never` depois do `switch`."
+       "codigo": "(?::|\\bsatisfies)\\s*never\\b",
+       "fb": "Falta o alarme de `never`, depois do `switch` ou dentro do `default`."
       },
       {
-       "tipo": "texto",
-       "codigo": "\\bdefault\\s*:",
-       "fb": "Tire o `default`: ele esconderia um caso novo.",
-       "nega": true
+       "tipo": "tipo",
+       "codigo": "type _a = Vale<Igual<typeof aviso, (peca: Peca) => string>>;",
+       "fb": "A assinatura precisa continuar `(peca: Peca) => string`."
       }
      ],
      "en": [
@@ -1601,14 +1646,13 @@
       },
       {
        "tipo": "texto",
-       "codigo": ":\\s*never\\b",
-       "fb": "The `never` alarm after the `switch` is missing."
+       "codigo": "(?::|\\bsatisfies)\\s*never\\b",
+       "fb": "The `never` alarm is missing, after the `switch` or inside the `default`."
       },
       {
-       "tipo": "texto",
-       "codigo": "\\bdefault\\s*:",
-       "fb": "Remove the `default`: it would hide a new case.",
-       "nega": true
+       "tipo": "tipo",
+       "codigo": "type _a = Vale<Igual<typeof notice, (piece: Piece) => string>>;",
+       "fb": "The signature must stay `(piece: Piece) => string`."
       }
      ]
     },
@@ -1622,8 +1666,8 @@
       "en": "`switch (piece.status)` and one `return` per case."
      },
      {
-      "pt": "Depois do `switch`: `const faltou: never = peca; return faltou;`",
-      "en": "After the `switch`: `const missing: never = piece; return missing;`"
+      "pt": "Depois do `switch`: `const faltou: never = peca;` e `throw new Error(...)`.",
+      "en": "After the `switch`: `const missing: never = piece;` and `throw new Error(...)`."
      }
     ],
     "certo": {

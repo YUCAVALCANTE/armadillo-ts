@@ -470,10 +470,10 @@
     },
     "solucao": {
      "pt": {
-      "/main.ts": "export function ordenarPor<T, K extends keyof T>(lista: readonly T[], chave: K): T[] {\n  return [...lista].sort((a, b) => (a[chave] < b[chave] ? -1 : a[chave] > b[chave] ? 1 : 0));\n}\n\nexport function agrupar<T, C>(lista: readonly T[], chaveDe: (item: T) => C): Map<C, T[]> {\n  const grupos = new Map<C, T[]>();\n  for (const item of lista) {\n    const chave = chaveDe(item);\n    const grupo = grupos.get(chave);\n    if (grupo) grupo.push(item);\n    else grupos.set(chave, [item]);\n  }\n  return grupos;\n}\n\nconst pecas = [\n  { nome: 'sol', altura: 80, cor: 'ambar' },\n  { nome: 'lua', altura: 25, cor: 'azul' },\n  { nome: 'mar', altura: 40, cor: 'azul' },\n];\nconsole.log(ordenarPor(pecas, 'altura'));"
+      "/main.ts": "export function ordenarPor<T>(lista: readonly T[], chave: keyof T): T[] {\n  return [...lista].sort((a, b) => (a[chave] < b[chave] ? -1 : a[chave] > b[chave] ? 1 : 0));\n}\n\nexport function agrupar<T, C>(lista: readonly T[], chaveDe: (item: T) => C): Map<C, T[]> {\n  const grupos = new Map<C, T[]>();\n  for (const item of lista) {\n    const chave = chaveDe(item);\n    const grupo = grupos.get(chave);\n    if (grupo) grupo.push(item);\n    else grupos.set(chave, [item]);\n  }\n  return grupos;\n}\n\nconst pecas = [\n  { nome: 'sol', altura: 80, cor: 'ambar' },\n  { nome: 'lua', altura: 25, cor: 'azul' },\n  { nome: 'mar', altura: 40, cor: 'azul' },\n];\nconsole.log(ordenarPor(pecas, 'altura'));"
      },
      "en": {
-      "/main.ts": "export function sortBy<T, K extends keyof T>(list: readonly T[], key: K): T[] {\n  return [...list].sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0));\n}\n\nexport function groupBy<T, C>(list: readonly T[], keyOf: (item: T) => C): Map<C, T[]> {\n  const groups = new Map<C, T[]>();\n  for (const item of list) {\n    const key = keyOf(item);\n    const group = groups.get(key);\n    if (group) group.push(item);\n    else groups.set(key, [item]);\n  }\n  return groups;\n}\n\nconst pieces = [\n  { name: 'sol', height: 80, color: 'amber' },\n  { name: 'lua', height: 25, color: 'blue' },\n  { name: 'mar', height: 40, color: 'blue' },\n];\nconsole.log(sortBy(pieces, 'height'));"
+      "/main.ts": "export function sortBy<T>(list: readonly T[], key: keyof T): T[] {\n  return [...list].sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0));\n}\n\nexport function groupBy<T, C>(list: readonly T[], keyOf: (item: T) => C): Map<C, T[]> {\n  const groups = new Map<C, T[]>();\n  for (const item of list) {\n    const key = keyOf(item);\n    const group = groups.get(key);\n    if (group) group.push(item);\n    else groups.set(key, [item]);\n  }\n  return groups;\n}\n\nconst pieces = [\n  { name: 'sol', height: 80, color: 'amber' },\n  { name: 'lua', height: 25, color: 'blue' },\n  { name: 'mar', height: 40, color: 'blue' },\n];\nconsole.log(sortBy(pieces, 'height'));"
      }
     },
     "principal": {
@@ -485,7 +485,7 @@
       {
        "tipo": "tipo",
        "codigo": "const _p = [{ nome: 'a', altura: 1 }];\n// @ts-expect-error\nordenarPor(_p, 'altra');",
-       "fb": "`ordenarPor(pecas, 'altra')` compilou. Restrinja a chave: `K extends keyof T`."
+       "fb": "`ordenarPor(pecas, 'altra')` compilou. Restrinja a chave: `chave: keyof T`."
       },
       {
        "tipo": "tipo",
@@ -517,7 +517,7 @@
       {
        "tipo": "tipo",
        "codigo": "const _p = [{ name: 'a', height: 1 }];\n// @ts-expect-error\nsortBy(_p, 'altra');",
-       "fb": "`sortBy(pieces, 'altra')` compiled. Constrain the key: `K extends keyof T`."
+       "fb": "`sortBy(pieces, 'altra')` compiled. Constrain the key: `key: keyof T`."
       },
       {
        "tipo": "tipo",
@@ -548,12 +548,12 @@
     },
     "pistas": [
      {
-      "pt": "Quais dois tipos `ordenarPor` precisa conhecer? O do item e o do nome do campo.",
-      "en": "Which two types does `sortBy` need to know? The item's and the field name's."
+      "pt": "O que `ordenarPor` devolve depende de qual campo foi pedido? E o que `agrupar` devolve depende da chave?",
+      "en": "Does what `sortBy` returns depend on which field was asked for? And does what `groupBy` returns depend on the key?"
      },
      {
-      "pt": "`<T, K extends keyof T>(lista: readonly T[], chave: K)`. Copie com `[...lista]` antes de ordenar.",
-      "en": "`<T, K extends keyof T>(list: readonly T[], key: K)`. Copy with `[...list]` before sorting."
+      "pt": "`<T>(lista: readonly T[], chave: keyof T)`. Não precisa de um `K`: o retorno não depende de qual campo foi pedido. Copie com `[...lista]` antes de ordenar.",
+      "en": "`<T>(list: readonly T[], key: keyof T)`. No `K` needed: the return does not depend on which field was asked for. Copy with `[...list]` before sorting."
      },
      {
       "pt": "Em `agrupar<T, C>`, use `grupos.get(chave)`: se houver lista, `push`; se não, `set(chave, [item])`.",
@@ -561,18 +561,18 @@
      }
     ],
     "certo": {
-     "pt": "Duas funções que você reencontra em todo projeto. O JavaScript novo já traz `toSorted` e `Map.groupBy`, com assinaturas parecidas com as suas.",
-     "en": "Two functions you will meet in every project. Newer JavaScript ships `toSorted` and `Map.groupBy`, with signatures much like yours."
+     "pt": "Duas funções que você reencontra em todo projeto. O JavaScript novo já traz `toSorted` e `Map.groupBy`, com assinaturas parecidas com as suas. Um cuidado: `<` serve para número e código; para nome de gente use `localeCompare`, porque com `<` `'Ágata'` vem depois de `'Zeca'`.",
+     "en": "Two functions you will meet in every project. Newer JavaScript ships `toSorted` and `Map.groupBy`, with signatures much like yours. One caution: `<` works for numbers and codes; for people's names use `localeCompare`, because with `<` `'Ágata'` comes after `'Zeca'`."
     },
     "pecas": {
      "pt": [
-      "K extends keyof T",
+      "chave: keyof T",
       "[...lista].sort(",
       "new Map<C, T[]>()",
       "grupos.get(chave)"
      ],
      "en": [
-      "K extends keyof T",
+      "key: keyof T",
       "[...list].sort(",
       "new Map<C, T[]>()",
       "groups.get(key)"
@@ -600,17 +600,6 @@
      },
      {
       "texto": {
-       "pt": "Quando quem chama usa os outros campos do resultado",
-       "en": "When the caller uses the other fields of the result"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. A simples aceita as mesmas peças, mas devolve só a altura. A genérica devolve a peça.",
-       "en": "Yes. The plain one accepts the same pieces, but gives back only the height. The generic one gives back the piece."
-      }
-     },
-     {
-      "texto": {
        "pt": "Quando a função é chamada muitas vezes, porque o genérico roda mais rápido",
        "en": "When the function is called a lot, because the generic one runs faster"
       },
@@ -629,6 +618,17 @@
       "fb": {
        "pt": "Na entrada, quase. Na saída, não: `{ altura: number }` esquece o resto.",
        "en": "On the input, almost. On the output, no: `{ height: number }` forgets the rest."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Quando quem chama usa os outros campos do resultado",
+       "en": "When the caller uses the other fields of the result"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A simples aceita as mesmas peças, mas devolve só a altura. A genérica devolve a peça.",
+       "en": "Yes. The plain one accepts the same pieces, but gives back only the height. The generic one gives back the piece."
       }
      }
     ],
@@ -710,6 +710,48 @@
       "pt": "Um tipo montado percorrendo as chaves de outro.",
       "en": "A type built by walking the keys of another."
      }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Todas as chaves de uma vez",
+     "en": "All the keys at once"
+    },
+    "texto": [
+     {
+      "pt": "`T['altura']` lê um campo. E `T[keyof T]` lê **todos de uma vez**: o resultado é a união do que mora em cada um. Junte com um tipo mapeado e você tem uma receita muito usada: monte algo **por campo** e depois abra tudo numa união.",
+      "en": "`T['height']` reads one field. And `T[keyof T]` reads **all of them at once**: the result is the union of what lives in each. Combine it with a mapped type and you get a much-used recipe: build something **per field**, then open it all into a union."
+     },
+     {
+      "pt": "Repare no `-?`: ele **tira** o opcional que veio do tipo original. Sem ele, um campo opcional poria `undefined` dentro da união.",
+      "en": "Notice the `-?`: it **removes** the optional inherited from the original type. Without it, an optional field would put `undefined` into the union."
+     }
+    ],
+    "quem": "lumen",
+    "trecho": {
+     "pt": "type Peca = { nome: string; altura: number; nota?: string };\n\ntype Par = { [K in keyof Peca]-?: [K, Peca[K]] }[keyof Peca];\n// ['nome', string] | ['altura', number] | ['nota', string | undefined]\n\nconst certo: Par = ['altura', 25];\nconst errado: Par = ['altura', 'lua']; // erro: altura guarda número",
+     "en": "type Piece = { name: string; height: number; note?: string };\n\ntype Pair = { [K in keyof Piece]-?: [K, Piece[K]] }[keyof Piece];\n// ['name', string] | ['height', number] | ['note', string | undefined]\n\nconst good: Pair = ['height', 25];\nconst bad: Pair = ['height', 'lua']; // error: height holds a number"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Escolher dentro da união",
+     "en": "Choosing inside a union"
+    },
+    "texto": [
+     {
+      "pt": "Sete utilitários resolvem o dia a dia, e você já conhece quatro. Os outros trabalham com uniões e funções: `Extract<U, X>` fica com os casos que combinam, `Exclude<U, X>` tira, `NonNullable<T>` tira `null` e `undefined`. `ReturnType<typeof f>` é o que a função devolve, `Parameters<typeof f>` o que ela recebe, e `Awaited<...>` abre a promessa.",
+      "en": "Seven or so utilities cover daily work, and you already know four. The others work on unions and functions: `Extract<U, X>` keeps the matching cases, `Exclude<U, X>` removes them, `NonNullable<T>` removes `null` and `undefined`. `ReturnType<typeof f>` is what the function returns, `Parameters<typeof f>` what it takes, and `Awaited<...>` opens the promise."
+     },
+     {
+      "pt": "Uma armadilha: `Omit<Peca, 'codgo'>`, com a chave digitada errada, **compila** e não tira nada. `Pick` confere as chaves; `Omit` não.",
+      "en": "One trap: `Omit<Piece, 'cde'>`, with a mistyped key, **compiles** and removes nothing. `Pick` checks the keys; `Omit` does not."
+     }
+    ],
+    "quem": "rosa",
+    "trecho": {
+     "pt": "type Encomenda =\n  | { situacao: 'emObra'; artesao: string }\n  | { situacao: 'entregue'; prazo: string };\n\ntype EmObra = Extract<Encomenda, { situacao: 'emObra' }>;   // só o caso com artesao\ntype Situacao = Encomenda['situacao'];                       // 'emObra' | 'entregue'\n\ndeclare function carregar(id: string): Promise<Encomenda[]>;\ntype Carregada = Awaited<ReturnType<typeof carregar>>;       // Encomenda[]",
+     "en": "type Job =\n  | { stage: 'inProgress'; artisan: string }\n  | { stage: 'delivered'; deadline: string };\n\ntype InProgress = Extract<Job, { stage: 'inProgress' }>;   // only the case with artisan\ntype Stage = Job['stage'];                       // 'inProgress' | 'delivered'\n\ndeclare function load(id: string): Promise<Job[]>;\ntype Loaded = Awaited<ReturnType<typeof load>>;       // Job[]"
     }
    }
   ],
@@ -814,6 +856,101 @@
      "en": "This type returns in world 8, holding the form's errors."
     },
     "id": "m05-3.1"
+   },
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Quais valores cabem em `Fechada`?",
+     "en": "Which values fit `Closed`?"
+    },
+    "bancada": {
+     "tipo": "encaixe",
+     "alvo": {
+      "pt": "type Situacao = 'aberta' | 'emObra' | 'entregue' | 'cancelada';\ntype Fechada = Exclude<Situacao, 'aberta' | 'emObra'>;",
+      "en": "type Stage = 'open' | 'inProgress' | 'delivered' | 'cancelled';\ntype Closed = Exclude<Stage, 'open' | 'inProgress'>;"
+     },
+     "itens": [
+      {
+       "codigo": {
+        "pt": "'entregue'",
+        "en": "'delivered'"
+       },
+       "cabe": true,
+       "fb": {
+        "pt": "Sobrou na união depois de tirar as duas em andamento.",
+        "en": "It is left in the union after removing the two ongoing ones."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "'emObra'",
+        "en": "'inProgress'"
+       },
+       "cabe": false,
+       "fb": {
+        "pt": "Foi uma das excluídas.",
+        "en": "It was one of those excluded."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "'cancelada'",
+        "en": "'cancelled'"
+       },
+       "cabe": true,
+       "fb": {
+        "pt": "Também encerra a encomenda, e ninguém a excluiu.",
+        "en": "It also closes the job, and nobody excluded it."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "ultima()",
+        "en": "final()"
+       },
+       "cabe": true,
+       "fb": {
+        "pt": "O retorno da função é exatamente `Extract<Situacao, 'entregue'>`: um caso de `Fechada`.",
+        "en": "The function's return is exactly `Extract<Stage, 'delivered'>`: one case of `Closed`."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "qualquer",
+        "en": "anyStage"
+       },
+       "cabe": false,
+       "fb": {
+        "pt": "O tipo é `Situacao` inteira: pode ser `'aberta'`. O todo não cabe na parte.",
+        "en": "Its type is the whole `Stage`: it could be `'open'`. The whole does not fit into the part."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Escreva `Fechada` por extenso, riscando as que saem.",
+      "en": "Write `Closed` out in full, crossing out the ones removed."
+     },
+     {
+      "pt": "Sobram `'entregue'` e `'cancelada'`.",
+      "en": "`'delivered'` and `'cancelled'` are left."
+     },
+     {
+      "pt": "Cabem três: os dois literais e o retorno da função.",
+      "en": "Three fit: the two literals and the function's return."
+     }
+    ],
+    "explicacao": {
+     "pt": "Quando `Situacao` ganhar um caso, `Fechada` ganha junto. Se o caso novo não for de encerramento, é aqui que alguém precisa excluí-lo: `Exclude` é uma decisão por omissão.",
+     "en": "When `Stage` gains a case, `Closed` gains it too. If the new case does not close anything, someone must exclude it here: `Exclude` decides by omission."
+    },
+    "quem": "rosa",
+    "trecho": {
+     "pt": "declare function ultima(): Extract<Situacao, 'entregue'>;\ndeclare const qualquer: Situacao;",
+     "en": "declare function final(): Extract<Stage, 'delivered'>;\ndeclare const anyStage: Stage;"
+    },
+    "id": "m05-3.2"
    },
    {
     "tipo": "codigo",
@@ -949,7 +1086,7 @@
       "if (!a.ok) return a;"
      ]
     },
-    "id": "m05-3.2"
+    "id": "m05-3.3"
    },
    {
     "tipo": "escolha",
@@ -958,6 +1095,17 @@
      "en": "The form has `type Errors = { customer?: string; quantity?: string }`, written by hand. `Order` gained the field `deadline`. What changes if the type is `{ [K in keyof Order]?: string }`?"
     },
     "opcoes": [
+     {
+      "texto": {
+       "pt": "`Erros` aceita `prazo` sozinho, sem ninguém lembrar de editar",
+       "en": "`Errors` accepts `deadline` by itself, with nobody remembering to edit"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Uma fonte só. Repare: ele não obriga a **mostrar** o erro na tela; para isso, percorra as chaves.",
+       "en": "Yes. A single source. Note that it does not force you to **show** the error on screen; for that, walk the keys."
+      }
+     },
      {
       "texto": {
        "pt": "A tela mostra o erro do prazo sem nenhuma outra mudança no código",
@@ -990,17 +1138,6 @@
        "pt": "O tipo mapeado troca o tipo de cada campo por `string`.",
        "en": "The mapped type swaps each field's type for `string`."
       }
-     },
-     {
-      "texto": {
-       "pt": "`Erros` aceita `prazo` sozinho, sem ninguém lembrar de editar",
-       "en": "`Errors` accepts `deadline` by itself, with nobody remembering to edit"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Uma fonte só. Repare: ele não obriga a **mostrar** o erro na tela; para isso, percorra as chaves.",
-       "en": "Yes. A single source. Note that it does not force you to **show** the error on screen; for that, walk the keys."
-      }
      }
     ],
     "pistas": [
@@ -1022,7 +1159,7 @@
      "en": "Deriving keeps two places from telling different stories."
     },
     "quem": "rosa",
-    "id": "m05-3.3"
+    "id": "m05-3.4"
    }
   ],
   "diario": {
@@ -1068,8 +1205,8 @@
       "en": "A complicated type is code too: it must be read, it changes, it breaks. A ten-line error caused by three nested conditionals is expensive for whoever did not write it."
      },
      {
-      "pt": "Antes de criar um molde, pergunte: já existem **dois** usos de verdade? Uma união ou uma função comum resolveriam? A mensagem de erro ajuda quem chama? Na dúvida, repita uma vez e espere a terceira.",
-      "en": "Before making a mold, ask: are there already **two** real uses? Would a union or an ordinary function do? Does the error message help the caller? When in doubt, repeat once and wait for the third."
+      "pt": "Antes de criar um molde, pergunte: já existem **três** usos de verdade? Uma união ou uma função comum resolveriam? A mensagem de erro ajuda quem chama? Na dúvida, repita uma vez e espere a terceira.",
+      "en": "Before making a mold, ask: are there already **three** real uses? Would a union or an ordinary function do? Does the error message help the caller? When in doubt, repeat once and wait for the third."
      }
     ],
     "quem": "lumen"
@@ -1097,12 +1234,12 @@
       },
       {
        "texto": {
-        "pt": "Pôr as três lado a lado e marcar o que varia",
-        "en": "Put the three side by side and mark what varies"
+        "pt": "Com os testes verdes, igualar nomes e formato das três, até sobrar só o que varia",
+        "en": "With the tests green, align names and layout in all three, until only what varies is left"
        },
        "fb": {
-        "pt": "Às vezes a diferença é uma regra de negócio, e juntar seria um erro.",
-        "en": "Sometimes the difference is a business rule, and merging would be a mistake."
+        "pt": "Isto já mexe no código, então pede os testes antes. Às vezes o que sobra é uma regra de negócio, e juntar seria um erro.",
+        "en": "This already touches the code, so it needs the tests first. Sometimes what is left is a business rule, and merging would be a mistake."
        }
       },
       {
@@ -1150,8 +1287,8 @@
       "en": "What protects you while you make changes?"
      },
      {
-      "pt": "Testar, comparar, abstrair, restringir, trocar.",
-      "en": "Test, compare, abstract, constrain, swap."
+      "pt": "Testar, igualar, abstrair, restringir, trocar.",
+      "en": "Test, align, abstract, constrain, swap."
      },
      {
       "pt": "Os testes vêm antes de tudo, e apagar as cópias, no fim.",
@@ -1271,8 +1408,8 @@
      }
     ],
     "certo": {
-     "pt": "Um mapa que qualquer pessoa lê, e o compilador liga nome e carga. É assim que `addEventListener` sabe que `'click'` traz um `MouseEvent`.",
-     "en": "A map anyone can read, and the compiler links name and payload. It is how `addEventListener` knows that `'click'` brings a `MouseEvent`."
+     "pt": "Um mapa que qualquer pessoa lê, e o compilador liga nome e carga. É assim que `addEventListener` sabe que `'keydown'` traz um `KeyboardEvent`.",
+     "en": "A map anyone can read, and the compiler links name and payload. It is how `addEventListener` knows that `'keydown'` brings a `KeyboardEvent`."
     },
     "pecas": {
      "pt": [
@@ -1397,10 +1534,10 @@
     },
     "solucao": {
      "pt": {
-      "/main.ts": "export type Indice<T extends { id: string }> = {\n  achar(id: string): T | undefined;\n  alterar(id: string, mudancas: Partial<Omit<T, 'id'>>): Indice<T>;\n  todos(): readonly T[];\n};\n\nexport function criarIndice<T extends { id: string }>(lista: readonly T[]): Indice<T> {\n  const mapa = new Map(lista.map((item) => [item.id, item]));\n  return {\n    achar: (id) => mapa.get(id),\n    alterar: (id, mudancas) => criarIndice(lista.map((item) => (item.id === id ? { ...item, ...mudancas } : item))),\n    todos: () => lista,\n  };\n}\n\nconst pecas = criarIndice([{ id: 'v1', cor: 'azul' }, { id: 'v2', cor: 'rubi' }]);\nconsole.log(pecas.achar('v2'));"
+      "/main.ts": "export type Indice<T extends { id: string }> = {\n  achar(id: string): T | undefined;\n  alterar(id: string, mudancas: Partial<Omit<T, 'id'>>): Indice<T>;\n  todos(): readonly T[];\n};\n\nexport function criarIndice<T extends { id: string }>(lista: readonly T[]): Indice<T> {\n  const mapa = new Map(lista.map((item) => [item.id, item]));\n  return {\n    achar: (id) => mapa.get(id),\n    alterar: (id, mudancas) => criarIndice(lista.map((item) => (item.id === id ? { ...item, ...mudancas, id: item.id } : item))),\n    todos: () => lista,\n  };\n}\n\nconst pecas = criarIndice([{ id: 'v1', cor: 'azul' }, { id: 'v2', cor: 'rubi' }]);\nconsole.log(pecas.achar('v2'));"
      },
      "en": {
-      "/main.ts": "export type Index<T extends { id: string }> = {\n  lookup(id: string): T | undefined;\n  change(id: string, changes: Partial<Omit<T, 'id'>>): Index<T>;\n  all(): readonly T[];\n};\n\nexport function createIndex<T extends { id: string }>(list: readonly T[]): Index<T> {\n  const map = new Map(list.map((item) => [item.id, item]));\n  return {\n    lookup: (id) => map.get(id),\n    change: (id, changes) => createIndex(list.map((item) => (item.id === id ? { ...item, ...changes } : item))),\n    all: () => list,\n  };\n}\n\nconst pieces = createIndex([{ id: 'v1', color: 'blue' }, { id: 'v2', color: 'ruby' }]);\nconsole.log(pieces.lookup('v2'));"
+      "/main.ts": "export type Index<T extends { id: string }> = {\n  lookup(id: string): T | undefined;\n  change(id: string, changes: Partial<Omit<T, 'id'>>): Index<T>;\n  all(): readonly T[];\n};\n\nexport function createIndex<T extends { id: string }>(list: readonly T[]): Index<T> {\n  const map = new Map(list.map((item) => [item.id, item]));\n  return {\n    lookup: (id) => map.get(id),\n    change: (id, changes) => createIndex(list.map((item) => (item.id === id ? { ...item, ...changes, id: item.id } : item))),\n    all: () => list,\n  };\n}\n\nconst pieces = createIndex([{ id: 'v1', color: 'blue' }, { id: 'v2', color: 'ruby' }]);\nconsole.log(pieces.lookup('v2'));"
      }
     },
     "principal": {
@@ -1436,6 +1573,11 @@
       },
       {
        "tipo": "teste",
+       "codigo": "const i = criarIndice([{ id: 'a', n: 1 }]); const m = { id: 'x', n: 2 }; expect(i.alterar('a', m).todos()).toEqual([{ id: 'a', n: 2 }]);",
+       "fb": "Uma variável com `id` a mais passa pelo tipo, porque campo sobrando só é erro em objeto escrito na hora. Garanta também rodando: ponha `id: item.id` por último."
+      },
+      {
+       "tipo": "teste",
        "codigo": "const i = criarIndice([{ id: 'a', n: 1 }]); expect(i.alterar('z', { n: 9 }).todos()).toEqual([{ id: 'a', n: 1 }]);",
        "fb": "`id` desconhecido não altera nem cria nada."
       }
@@ -1468,6 +1610,11 @@
       },
       {
        "tipo": "teste",
+       "codigo": "const i = createIndex([{ id: 'a', n: 1 }]); const m = { id: 'x', n: 2 }; expect(i.change('a', m).all()).toEqual([{ id: 'a', n: 2 }]);",
+       "fb": "A variable carrying an extra `id` gets past the type, because spare fields are only an error in objects written on the spot. Guarantee it at run time too: put `id: item.id` last."
+      },
+      {
+       "tipo": "teste",
        "codigo": "const i = createIndex([{ id: 'a', n: 1 }]); expect(i.change('z', { n: 9 }).all()).toEqual([{ id: 'a', n: 1 }]);",
        "fb": "An unknown `id` changes and creates nothing."
       }
@@ -1483,13 +1630,13 @@
       "en": "`<T extends { id: string }>`; for the changes, `Partial<Omit<T, 'id'>>`."
      },
      {
-      "pt": "`alterar: (id, mudancas) => criarIndice(lista.map(item => item.id === id ? { ...item, ...mudancas } : item))`",
-      "en": "`change: (id, changes) => createIndex(list.map(item => item.id === id ? { ...item, ...changes } : item))`"
+      "pt": "`alterar: (id, mudancas) => criarIndice(lista.map(item => item.id === id ? { ...item, ...mudancas, id: item.id } : item))`",
+      "en": "`change: (id, changes) => createIndex(list.map(item => item.id === id ? { ...item, ...changes, id: item.id } : item))`"
      }
     ],
     "certo": {
-     "pt": "Um molde, três listas, e nenhum `any`. Guarde a ideia de devolver um novo: é a regra de ouro do mundo 7.",
-     "en": "One mold, three lists, and no `any`. Keep the idea of returning a new one: it is the golden rule of world 7."
+     "pt": "Um molde, três listas, e nenhum `any`. `Partial` ainda aceita `{ n: undefined }`, como você viu no mundo 2; em projeto, ligue `exactOptionalPropertyTypes`. Guarde a ideia de devolver um novo: é a regra de ouro do mundo 7.",
+     "en": "One mold, three lists, and no `any`. `Partial` still accepts `{ n: undefined }`, as you saw in world 2; in a project, turn on `exactOptionalPropertyTypes`. Keep the idea of returning a new one: it is the golden rule of world 7."
     },
     "quem": "lumen",
     "id": "m05-missao.1"
@@ -1510,10 +1657,10 @@
     },
     "solucao": {
      "pt": {
-      "/main.ts": "type Coluna<T> = { [K in keyof T]: { campo: K; titulo: string; formatar?: (valor: T[K]) => string } }[keyof T];\n\nfunction celula<T, K extends keyof T>(item: T, coluna: { campo: K; formatar?: (valor: T[K]) => string }): string {\n  const valor = item[coluna.campo];\n  return coluna.formatar ? coluna.formatar(valor) : String(valor);\n}\n\nexport function montarTabela<T>(lista: readonly T[], colunas: readonly Coluna<T>[]): string[][] {\n  return [colunas.map((c) => c.titulo), ...lista.map((item) => colunas.map((c) => celula(item, c)))];\n}"
+      "/main.ts": "type Coluna<T> = { [K in keyof T]-?: { campo: K; titulo: string; formatar?: (valor: T[K]) => string } }[keyof T];\n\nfunction celula<T, K extends keyof T>(item: T, coluna: { campo: K; formatar?: (valor: T[K]) => string }): string {\n  const valor = item[coluna.campo];\n  return coluna.formatar ? coluna.formatar(valor) : String(valor);\n}\n\nexport function montarTabela<T>(lista: readonly T[], colunas: readonly Coluna<T>[]): string[][] {\n  return [colunas.map((c) => c.titulo), ...lista.map((item) => colunas.map((c) => celula(item, c)))];\n}"
      },
      "en": {
-      "/main.ts": "type Column<T> = { [K in keyof T]: { field: K; title: string; format?: (value: T[K]) => string } }[keyof T];\n\nfunction cell<T, K extends keyof T>(item: T, column: { field: K; format?: (value: T[K]) => string }): string {\n  const value = item[column.field];\n  return column.format ? column.format(value) : String(value);\n}\n\nexport function buildTable<T>(list: readonly T[], columns: readonly Column<T>[]): string[][] {\n  return [columns.map((c) => c.title), ...list.map((item) => columns.map((c) => cell(item, c)))];\n}"
+      "/main.ts": "type Column<T> = { [K in keyof T]-?: { field: K; title: string; format?: (value: T[K]) => string } }[keyof T];\n\nfunction cell<T, K extends keyof T>(item: T, column: { field: K; format?: (value: T[K]) => string }): string {\n  const value = item[column.field];\n  return column.format ? column.format(value) : String(value);\n}\n\nexport function buildTable<T>(list: readonly T[], columns: readonly Column<T>[]): string[][] {\n  return [columns.map((c) => c.title), ...list.map((item) => columns.map((c) => cell(item, c)))];\n}"
      }
     },
     "principal": {
@@ -1530,7 +1677,12 @@
       {
        "tipo": "tipo",
        "codigo": "const _l = [{ nome: 'a', altura: 1 }];\nmontarTabela(_l, [{ campo: 'altura', titulo: 'x', formatar: (v) => v.toFixed(1) }, { campo: 'nome', titulo: 'y', formatar: (v) => v.toUpperCase() }]);",
-       "fb": "Em `formatar`, `v` precisa ter o tipo do campo daquela coluna: número em `altura`, texto em `nome`. Monte a união com um tipo mapeado: `{ [K in keyof T]: {...} }[keyof T]`."
+       "fb": "Em `formatar`, `v` precisa ter o tipo do campo daquela coluna: número em `altura`, texto em `nome`. Monte a união com um tipo mapeado: `{ [K in keyof T]-?: {...} }[keyof T]`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\nmontarTabela([] as { a: string; b?: string }[], [undefined]);",
+       "fb": "Com um campo opcional em `T`, a lista de colunas passou a aceitar `undefined`, e `c.titulo` quebraria. O `-?` no tipo mapeado tira o opcional: `[K in keyof T]-?:`."
       },
       {
        "tipo": "teste",
@@ -1557,7 +1709,12 @@
       {
        "tipo": "tipo",
        "codigo": "const _l = [{ name: 'a', height: 1 }];\nbuildTable(_l, [{ field: 'height', title: 'x', format: (v) => v.toFixed(1) }, { field: 'name', title: 'y', format: (v) => v.toUpperCase() }]);",
-       "fb": "In `format`, `v` must have the type of that column's field: a number for `height`, text for `name`. Build the union with a mapped type: `{ [K in keyof T]: {...} }[keyof T]`."
+       "fb": "In `format`, `v` must have the type of that column's field: a number for `height`, text for `name`. Build the union with a mapped type: `{ [K in keyof T]-?: {...} }[keyof T]`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\nbuildTable([] as { a: string; b?: string }[], [undefined]);",
+       "fb": "With an optional field in `T`, the column list started accepting `undefined`, and `c.title` would break. The `-?` in the mapped type removes the optional: `[K in keyof T]-?:`."
       },
       {
        "tipo": "teste",
@@ -1582,8 +1739,8 @@
       "en": "First accept only fields of `T`: `field: keyof T`. Then think about `format`."
      },
      {
-      "pt": "Uma coluna para cada campo, em união: `{ [K in keyof T]: { campo: K; titulo: string; formatar?: (valor: T[K]) => string } }[keyof T]`.",
-      "en": "One column type per field, as a union: `{ [K in keyof T]: { field: K; title: string; format?: (value: T[K]) => string } }[keyof T]`."
+      "pt": "Uma coluna para cada campo, em união: `{ [K in keyof T]-?: { campo: K; titulo: string; formatar?: (valor: T[K]) => string } }[keyof T]`.",
+      "en": "One column type per field, as a union: `{ [K in keyof T]-?: { field: K; title: string; format?: (value: T[K]) => string } }[keyof T]`."
      },
      {
       "pt": "Para ler a célula, uma função `celula<T, K extends keyof T>(item: T, coluna: { campo: K; formatar?: (valor: T[K]) => string })` liga o campo ao formato.",
@@ -1604,17 +1761,6 @@
      "en": "Someone wants to merge `buildTable`, `createIndex` and the event channel into a single `BaseCollection<T, K, E, C>`, “for reuse”. What is the best answer?"
     },
     "opcoes": [
-     {
-      "texto": {
-       "pt": "“Hoje quem usa um não usa os outros. Separados, cada um muda sem mexer nos demais”",
-       "en": "“Today whoever uses one does not use the others. Apart, each changes without touching the rest”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Quatro parâmetros de tipo que nunca variam juntos são três moldes grudados.",
-       "en": "Yes. Four type parameters that never vary together are three molds stuck to each other."
-      }
-     },
      {
       "texto": {
        "pt": "“Ótimo: quanto mais parâmetros de tipo, mais lugares o molde consegue atender”",
@@ -1646,6 +1792,17 @@
       "fb": {
        "pt": "Aí ninguém percebe quando esquece um, e a informação some.",
        "en": "Then nobody notices when they forget one, and the information vanishes."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Hoje quem usa um não usa os outros. Separados, cada um muda sem mexer nos demais”",
+       "en": "“Today whoever uses one does not use the others. Apart, each changes without touching the rest”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Quatro parâmetros de tipo que nunca variam juntos são três moldes grudados.",
+       "en": "Yes. Four type parameters that never vary together are three molds stuck to each other."
       }
      }
     ],

@@ -2,7 +2,7 @@
 from base import P, T, banca, classificar, codigo, encaixe, escolha, glossario, ideia, licao, linha, op, ordenar
 
 glossario({"campos": "fields", "campo": "field", "enviar": "submit", "enviado": "sent", "validar": "validate", "rascunho": "draft", "mudar": "change", "cliente": "customer", "quantidade": "quantity", "prazo": "deadline", "mensagem": "message", "aviso": "notice", "tarefa": "task", "tarefas": "tasks", "feita": "done", "remover": "remove", "adicionar": "add",
-           "guardar": "save", "aoEnviar": "onSend", "aoGuardar": "onSave", "limpar": "clear", "peso": "weight", "tentou": "tried", "resposta": "reply", "enviando": "pending", "vazio": "empty", "chave": "key", "novos": "next", "linhas": "rows", "linhaPedido": "orderRow", "email": "email", "senha": "password", "lerPedido": "readOrder", "id": "id", "dica": "hint", "campoTexto": "textField", "recado": "message", "nova": "updated", "certo": "ok", "tipo": "kind", "contador": "counter", "aoMudar": "onChange", "inicial": "initial", "ir": "go", "linha": "row", "linhas": "rows", "alvo": "target", "adicionar": "add", "formulario": "orderForm", "focar": "focusOn", "leitura": "reading", "parte": "part", "marca": "mark"})
+           "guardar": "save", "aoEnviar": "onSend", "aoGuardar": "onSave", "limpar": "clear", "peso": "weight", "tentou": "tried", "resposta": "reply", "enviando": "pending", "vazio": "empty", "chave": "key", "novos": "next", "linhas": "rows", "linhaPedido": "orderRow", "email": "email", "senha": "password", "lerPedido": "readOrder", "id": "id", "dica": "hint", "campoTexto": "textField", "recado": "message", "nova": "updated", "certo": "ok", "tipo": "kind", "contador": "counter", "aoMudar": "onChange", "inicial": "initial", "ir": "go", "linha": "row", "linhas": "rows", "alvo": "target", "adicionar": "add", "formulario": "orderForm", "focar": "focusOn", "leitura": "reading", "parte": "part", "marca": "mark", "duplicada": "repeated", "teclado": "keyboard", "marcado": "marked"})
 
 MUNDO = {"numero": "08", "nome": "Frames", "lugar": "m08",
          "titulo": P("Molduras", "Frames"),
@@ -65,9 +65,9 @@ export const Lista = ({ pecas }: { pecas: readonly Peca[] }) => (
             ("`key={peca.nome}`, e pode haver duas “Lua”", "`key={piece.name}`, and there may be two “Moon”s", "falha", "Repetida: o React avisa, e pode sumir com uma delas.", "Repeated: React warns, and may drop one of them."),
             ("`key={crypto.randomUUID()}` escrito dentro do `map`", "`key={crypto.randomUUID()}` written inside the `map`", "falha", "Muda a cada render: o campo perde o texto e o foco.", "It changes on every render: the field loses its text and focus."),
             ("Um `id` criado com `crypto.randomUUID()` quando a linha é adicionada", "An `id` made with `crypto.randomUUID()` when the row is added", "serve", "Nasce uma vez e fica guardado com o dado.", "Born once and stored with the data."),
-            ("`key={`${pedido.id}-${peca.id}`}`, um par que não se repete", "`key={`${order.id}-${piece.id}`}`, a pair that never repeats", "serve", "Composta de partes estáveis, continua estável.", "Made of stable parts, it stays stable.")],
-                    [("Remova a primeira linha na cabeça. As outras guardam a mesma chave?", "Remove the first row in your head. Do the others keep the same key?"), ("Duas perguntas: é única entre irmãos? É a mesma no próximo render?", "Two questions: is it unique among siblings? Is it the same next render?"), ("Falham o índice, o nome repetido e o sorteio dentro do `map`.", "The index, the repeated name and the draw inside the `map` fail.")],
-                    ("O aviso do console só pega a chave que falta. A chave **errada** passa calada.", "The console warning only catches a missing key. A **wrong** key passes silently.")),
+            ("`` key={`${pedido.id}-${peca.id}`} ``, um par que não se repete", "`` key={`${order.id}-${piece.id}`} ``, a pair that never repeats", "serve", "Composta de partes estáveis, continua estável.", "Made of stable parts, it stays stable.")],
+                    [("Remova a primeira linha na cabeça. As outras guardam a mesma chave?", "Remove the first row in your head. Do the others keep the same key?"), ("Duas perguntas: é única entre irmãos? É a mesma no próximo render?", "Two questions: is it unique among siblings? Is it the same next render?"), ("Falham o índice, o nome repetido e o sorteio dentro do `map`.", "The index, the repeated name and the random key inside the `map` fail.")],
+                    ("O console avisa da chave que **falta** e da **repetida**. A **instável**, como o índice ou o sorteio, passa calada, e é a que mais estraga.", "The console warns about a **missing** key and a **repeated** one. An **unstable** key, such as the index or a random value, passes silently, and it does the most damage.")),
         codigo(("Remova a primeira tarefa e veja o defeito: o recado digitado nela passa para a de baixo. Conserte a identidade das linhas. Os dados chegam **sem** `id`, então `criar` precisa dar um a cada tarefa nova, e `iniciais` também.",
                 "Remove the first task and watch the defect: the note typed in it moves to the one below. Fix the rows' identity. The data arrives **without** an `id`, so `create` must give one to each new task, and so must `initial`."), """
 import { useState } from 'react';
@@ -142,8 +142,8 @@ export const Mostra = Lista;
              "Inside the attribute, the event's type is inferred. If the function lives outside, write it: `(e: ChangeEvent<HTMLInputElement>) => void`.")],
             termo=(("Campo controlado", "Controlled field"), ("Um campo cujo valor vem do estado, e não do DOM.", "A field whose value comes from state, not from the DOM."))),
         ideia(("Digitado não é pronto", "Typed is not finished"), [
-            ("`<input type=\"number\">` também entrega **texto**. E, enquanto a pessoa digita, `''`, `'-'` e `'1e'` são estados normais. Se você converter a cada letra, apagar o campo vira `0` na cara dela.",
-             "`<input type=\"number\">` hands over **text** too. And while someone types, `''`, `'-'` and `'1e'` are normal states. If you convert at each letter, clearing the field turns into `0` in their face."),
+            ("`<input type=\"number\">` também entrega **texto**, e entrega `''` enquanto o que está lá não é número, como `-` ou `1e`: você não distingue vazio de inválido. Por isso muitas vezes vale `type=\"text\"` com `inputMode=\"numeric\"`, que abre o teclado de números no celular. E se você converter a cada letra, apagar o campo vira `0` na cara da pessoa.",
+             "`<input type=\"number\">` hands over **text** too, and hands over `''` while what is there is not a number, such as `-` or `1e`: you cannot tell empty from invalid. That is why `type=\"text\"` with `inputMode=\"numeric\"`, which opens the number keypad on phones, is often better. And if you convert at each letter, clearing the field turns into `0` in the person's face."),
             ("Use dois tipos: o **rascunho**, todo em texto, e o **pedido**, com os tipos de verdade. Uma função passa de um para o outro na hora de enviar, ou diz o que falta.",
              "Use two types: the **draft**, all text, and the **order**, with the real types. One function goes from one to the other when submitting, or says what is missing.")],
             quem="lumen", **T("""
@@ -153,6 +153,28 @@ type Erros = { [K in keyof Rascunho]?: string };
 
 type Leitura = { certo: true; pedido: Pedido } | { certo: false; erros: Erros };
 """.replace("Leitura", "«Leitura|Reading»"))),
+        ideia(("Cada evento, o seu tipo", "Each event has its type"), [
+            ("Dentro do JSX o tipo vem de graça. Fora dele, escreva: `ChangeEvent`, `MouseEvent`, `KeyboardEvent`, `SubmitEvent`, sempre com o elemento entre `<...>`. Para receber a função como prop, use o tipo dela pronta: `MouseEventHandler<HTMLButtonElement>`. (`FormEvent` ainda aparece em código antigo; está marcado como obsoleto.)",
+             "Inside the JSX the type comes for free. Outside, write it: `ChangeEvent`, `MouseEvent`, `KeyboardEvent`, `SubmitEvent`, always with the element inside `<...>`. To receive the function as a prop, use its ready-made type: `MouseEventHandler<HTMLButtonElement>`. (`FormEvent` still shows up in older code; it is marked as deprecated.)"),
+            ("Prefira `currentTarget` a `target`. `currentTarget` é o elemento em que **você** pôs a função, e tem o tipo dele. `target` é onde a pessoa tocou, que pode ser o ícone dentro do botão: por isso o tipo é vago.",
+             "Prefer `currentTarget` to `target`. `currentTarget` is the element **you** put the function on, and has its type. `target` is where the person touched, which may be the icon inside the button: that is why its type is vague.")],
+            quem="rosa", **T("""
+import type { KeyboardEvent, MouseEventHandler } from 'react';
+
+type Props = { aoGuardar: MouseEventHandler<HTMLButtonElement> };
+
+export function Barra({ aoGuardar }: Props) {
+  const teclado = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Escape') e.currentTarget.value = '';
+  };
+  return (
+    <p>
+      <input aria-label="«Recado|Note»" onKeyDown={teclado} />
+      <button type="button" onClick={aoGuardar}>«Guardar|Save»</button>
+    </p>
+  );
+}
+""".replace("Barra", "«Barra|Bar»"), react=True)),
     ], [
         linha(("O valor vem de um campo numérico. Qual linha o compilador recusa?", "The value comes from a number field. Which line does the compiler refuse?"), """
 import { useState, type ChangeEvent } from 'react';
@@ -169,8 +191,24 @@ export function Campo() {
               [("Que tipo `useState(1)` guarda?", "Which type does `useState(1)` hold?"), ("O que `value` devolve num campo, mesmo com `type=\"number\"`?", "What does `value` return in a field, even with `type=\"number\"`?"), ("Sempre texto. A linha 7 põe texto onde só cabe número.", "Always text. Line 7 puts text where only a number fits.")],
               ("Trocar por `Number(...)` compila, e a linha 6 passa a impedir a pessoa de apagar o campo. O conserto de verdade é guardar o rascunho em texto.", "Switching to `Number(...)` compiles, and line 6 then stops people from clearing the field. The real fix is to store the draft as text."),
               fbs={6: ("Comparar texto com `''` é válido. É ruim para quem digita, mas compila.", "Comparing text with `''` is valid. It is bad for whoever types, but it compiles."), 9: ("`value` aceita número ou texto.", "`value` accepts a number or text.")}, erra=2345, react=True),
-        codigo(("Escreva `lerPedido(rascunho)`. O cliente, sem os espaços das pontas, não pode ser vazio. A quantidade precisa ser um **inteiro de 1 a 99**. O prazo é opcional: vazio vira `null`, e preenchido precisa ser uma data real no formato `2026-05-31`. Junte **todos** os erros, não só o primeiro.",
-                "Write `readOrder(draft)`. The customer, with the outer spaces trimmed, cannot be empty. The quantity must be a **whole number from 1 to 99**. The deadline is optional: empty becomes `null`, and when filled it must be a real date in the format `2026-05-31`. Collect **all** the errors, not just the first."), """
+        linha(("Três funções de evento escritas fora do JSX. Qual linha o compilador recusa?", "Three event functions written outside the JSX. Which line does the compiler refuse?"), """
+import type { KeyboardEvent, MouseEvent } from 'react';
+
+export function aoTeclar(e: KeyboardEvent<HTMLInputElement>) {
+  if (e.key === 'Enter') console.log(e.currentTarget.value);
+}
+export function aoTocar(e: MouseEvent<HTMLButtonElement>) {
+  console.log(e.currentTarget.name, e.clientX);
+}
+export function aoSoltar(e: KeyboardEvent<HTMLInputElement>) {
+  console.log(e.target.value);
+}
+""".replace("aoTeclar", "«aoTeclar|onType»").replace("aoTocar", "«aoTocar|onTouch»").replace("aoSoltar", "«aoSoltar|onRelease»"), 10, "Property 'value' does not exist on type 'EventTarget'.",
+              [("Duas palavras parecidas aparecem aqui: `target` e `currentTarget`.", "Two similar words show up here: `target` and `currentTarget`."), ("Qual das duas o React sabe de que elemento é?", "For which of the two does React know the element?"), ("`e.target` é um `EventTarget` qualquer, sem `value`. Está na linha 10.", "`e.target` is any `EventTarget`, with no `value`. It is on line 10.")],
+              ("O conserto é `e.currentTarget.value`, e não um `as HTMLInputElement`. O `ChangeEvent` é a exceção: nele o `target` já vem com tipo, porque a mudança só acontece no próprio campo.", "The fix is `e.currentTarget.value`, not an `as HTMLInputElement`. `ChangeEvent` is the exception: there `target` comes typed, because the change can only happen in the field itself."),
+              fbs={4: ("`currentTarget` é o `<input>` em que a função foi posta: tem `value`.", "`currentTarget` is the `<input>` the function was put on: it has `value`."), 7: ("Um `<button>` tem `name`, e todo clique tem `clientX`.", "A `<button>` has a `name`, and every click has a `clientX`.")}, erra=2339, react=True, quem="rosa"),
+        codigo(("Escreva `lerPedido(rascunho)`. O cliente, sem os espaços das pontas, não pode ser vazio. A quantidade precisa ser um **inteiro de 1 a 99, escrito só com dígitos**. O prazo é opcional: vazio vira `null`, e preenchido precisa ser uma data real no formato `2026-05-31`. Junte **todos** os erros, não só o primeiro.",
+                "Write `readOrder(draft)`. The customer, with the outer spaces trimmed, cannot be empty. The quantity must be a **whole number from 1 to 99, written in digits only**. The deadline is optional: empty becomes `null`, and when filled it must be a real date in the format `2026-05-31`. Collect **all** the errors, not just the first."), """
 export type Rascunho = { cliente: string; quantidade: string; prazo: string };
 export type Pedido = { cliente: string; quantidade: number; prazo: string | null };
 export type Erros = { [K in keyof Rascunho]?: string };
@@ -197,9 +235,9 @@ function dataReal(texto: string): boolean {
 export function lerPedido(rascunho: Rascunho): Leitura {
   const erros: Erros = {};
   const cliente = rascunho.cliente.trim();
-  const quantidade = Number(rascunho.quantidade);
+  const quantidade = /^\d{1,2}$/.test(rascunho.quantidade.trim()) ? Number(rascunho.quantidade) : 0;
   if (cliente === '') erros.cliente = '«Escreva o nome de quem encomenda.|Enter the name of who is ordering.»';
-  if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 99) erros.quantidade = '«Use um número inteiro de 1 a 99.|Use a whole number from 1 to 99.»';
+  if (quantidade < 1) erros.quantidade = '«Use um número inteiro de 1 a 99.|Use a whole number from 1 to 99.»';
   if (rascunho.prazo !== '' && !dataReal(rascunho.prazo)) erros.prazo = '«Use uma data que exista, como 2026-05-31.|Use a date that exists, such as 2026-05-31.»';
   if (Object.keys(erros).length > 0) return { certo: false, erros };
   return { certo: true, pedido: { cliente, quantidade, prazo: rascunho.prazo || null } };
@@ -209,12 +247,12 @@ console.log(lerPedido({ cliente: '  Rosa ', quantidade: '3', prazo: '' }));
 console.log(lerPedido({ cliente: '', quantidade: '2.5', prazo: '2026-02-31' }));
 """.replace("Leitura", "«Leitura|Reading»").replace("dataReal", "«dataReal|realDate»"), [
         ("teste", "expect(lerPedido({ cliente: '  Rosa ', quantidade: '3', prazo: '' })).toEqual({ certo: true, pedido: { cliente: 'Rosa', quantidade: 3, prazo: null } });", "`'  Rosa '`, 3 e sem prazo: o pedido sai com `'Rosa'`, o número 3 e `null`.", "`'  Rosa '`, 3 and no deadline: the order comes out with `'Rosa'`, the number 3 and `null`."),
-        ("teste", "for (const q of ['', '0', '100', '2.5', 'x', '-1', ' ']) { const r = lerPedido({ cliente: 'a', quantidade: q, prazo: '' }); expect(r.certo).toBe(false); if (!r.certo) expect(Object.keys(r.erros)).toEqual(['quantidade']); }", "Vazio, 0, 100, 2.5, texto e negativo são quantidades inválidas, e só esse campo tem erro.", "Empty, 0, 100, 2.5, text and negative are invalid quantities, and only that field has an error."),
+        ("teste", "for (const q of ['', '0', '100', '2.5', 'x', '-1', ' ', '1e1', '0x10']) { const r = lerPedido({ cliente: 'a', quantidade: q, prazo: '' }); expect(r.certo).toBe(false); if (!r.certo) expect(Object.keys(r.erros)).toEqual(['quantidade']); }", "Vazio, 0, 100, 2.5, texto, negativo, `1e1` e `0x10` são quantidades inválidas, e só esse campo tem erro. `Number('1e1')` é 10 e `Number('0x10')` é 16: confira os dígitos antes de converter.", "Empty, 0, 100, 2.5, text, negative, `1e1` and `0x10` are invalid quantities, and only that field has an error. `Number('1e1')` is 10 and `Number('0x10')` is 16: check the digits before converting."),
         ("teste", "expect(lerPedido({ cliente: 'a', quantidade: '1', prazo: '' }).certo).toBe(true); expect(lerPedido({ cliente: 'a', quantidade: '99', prazo: '' }).certo).toBe(true);", "1 e 99 são válidos: os limites entram.", "1 and 99 are valid: the limits are included."),
         ("teste", "const p = (prazo: string) => lerPedido({ cliente: 'a', quantidade: '1', prazo }).certo; expect(p('2026-05-31')).toBe(true); expect(p('31/05/2026')).toBe(false); expect(p('2026-02-31')).toBe(false); expect(p('2026-13-01')).toBe(false); expect(p('2028-02-29')).toBe(true);", "31 de fevereiro não existe, e 29 de fevereiro de 2028, sim. `new Date` aceita o 31 e pula para março: compare a data de volta com o texto.", "31 February does not exist, and 29 February 2028 does. `new Date` accepts the 31st and jumps to March: compare the date back with the text."),
         ("teste", "const r = lerPedido({ cliente: '  ', quantidade: '', prazo: 'x' }); expect(r.certo).toBe(false); if (!r.certo) { expect(Object.keys(r.erros).sort()).toEqual(['cliente', 'prazo', 'quantidade'].sort()); expect(Object.values(r.erros).every(m => m!.length > 8)).toBe(true); }", "Com três campos errados, devolva os três erros, com frases que ajudem a consertar.", "With three wrong fields, return all three errors, in sentences that help fix them.")],
-               [("Comece com `const erros: Erros = {}` e preencha campo a campo.", "Start with `const errors: Errors = {}` and fill it field by field."), ("`Number('')` é 0, então a regra de 1 a 99 já pega o vazio. `Number.isInteger` cuida de 2.5 e de `NaN`.", "`Number('')` is 0, so the 1 to 99 rule already catches empty. `Number.isInteger` handles 2.5 and `NaN`."), (r"Data: teste `/^\d{4}-\d{2}-\d{2}$/`, crie `new Date(texto + 'T00:00:00Z')`, confira `getTime()` e se `toISOString()` começa com o mesmo texto.", r"Date: test `/^\d{4}-\d{2}-\d{2}$/`, create `new Date(text + 'T00:00:00Z')`, check `getTime()` and whether `toISOString()` starts with the same text.")],
-               ("Do rascunho ao pedido numa função só, sem React e fácil de testar. Depois dela, ninguém mais precisa duvidar da quantidade.", "From draft to order in a single function, with no React and easy to test. After it, nobody needs to doubt the quantity again."), pecas=["const erros: Erros = {};", ".trim()", "Number.isInteger(quantidade)", "Object.keys(erros).length"]),
+               [("Comece com `const erros: Erros = {}` e preencha campo a campo.", "Start with `const errors: Errors = {}` and fill it field by field."), ("Para a quantidade, confira o **texto** antes de converter: `/^\\d{1,2}$/` só aceita um ou dois dígitos. Aí falta recusar o zero.", "For the quantity, check the **text** before converting: `/^\\d{1,2}$/` only accepts one or two digits. Then all that is left is to refuse zero."), (r"Data: teste `/^\d{4}-\d{2}-\d{2}$/`, crie `new Date(texto + 'T00:00:00Z')`, confira `getTime()` e se `toISOString()` começa com o mesmo texto.", r"Date: test `/^\d{4}-\d{2}-\d{2}$/`, create `new Date(text + 'T00:00:00Z')`, check `getTime()` and whether `toISOString()` starts with the same text.")],
+               ("Do rascunho ao pedido numa função só, sem React e fácil de testar. Depois dela, ninguém mais precisa duvidar da quantidade.", "From draft to order in a single function, with no React and easy to test. After it, nobody needs to doubt the quantity again."), pecas=["const erros: Erros = {};", ".trim()", ".test(rascunho.quantidade)", "Object.keys(erros).length"]),
         escolha(("Um formulário de 12 campos tem 12 `useState` e 12 funções `mudarX`. Qual refatoração ainda deixa o compilador pegar o nome de campo errado?", "A 12-field form has 12 `useState`s and 12 `changeX` functions. Which refactor still lets the compiler catch a wrong field name?"), [
             op("Um estado `Rascunho` e `mudar(campo: keyof Rascunho, valor: string)`", "One `Draft` state and `change(field: keyof Draft, value: string)`", "Isso: `setRascunho(r => ({ ...r, [campo]: valor }))`. Com `keyof`, `mudar('clinete', ...)` não compila.", "Yes: `setDraft(d => ({ ...d, [field]: value }))`. With `keyof`, `change('custmer', ...)` does not compile.", ok=True),
             op("Um `Record<string, string>` com o nome do campo vindo de `e.target.name`", "A `Record<string, string>` with the field name coming from `e.target.name`", "Curto, mas qualquer nome serve, e o erro só aparece ao enviar.", "Short, but any name will do, and the mistake only shows on submit."),
@@ -250,6 +288,24 @@ function Campo({ rotulo, erro }: { rotulo: string; erro?: string }) {
             ("Se o envio falhou, leve o **foco** ao primeiro campo com erro. Quem usa teclado ou leitor de tela não precisa caçar. Não desabilite o botão de enviar: um botão apagado não explica o que falta.",
              "If submitting failed, move **focus** to the first field with an error. Keyboard and screen reader users need not hunt for it. Do not disable the submit button: a greyed-out button does not explain what is missing.")],
             quem="lumen", termo=(("aria-describedby", "aria-describedby"), ("Liga um campo a um texto que é lido junto com ele.", "Links a field to a text that is read along with it."))),
+        ideia(("useRef: alcançar o elemento", "useRef: reaching the element"), [
+            ("Focar um campo não é desenhar: é dar uma ordem ao navegador. Para isso existe o `useRef`. `useRef<HTMLInputElement>(null)` guarda uma caixinha `{ current }` que sobrevive aos renders; você passa `ref={campoRef}` e o React põe o elemento lá dentro. Mudar `current` **não** desenha de novo.",
+             "Focusing a field is not drawing: it is giving the browser an order. That is what `useRef` is for. `useRef<HTMLInputElement>(null)` keeps a little `{ current }` box that survives renders; you pass `ref={fieldRef}` and React puts the element inside. Changing `current` does **not** draw again."),
+            ("O tipo é `HTMLInputElement | null` porque, antes do primeiro desenho, não há elemento: daí o `?.`. Use o ref em eventos, nunca durante o render. E no React 19 o `ref` é uma prop comum: se o componente repassa `...resto`, ele já chega ao `<input>`. O `forwardRef` que você vai ver em código antigo servia para isso.",
+             "Its type is `HTMLInputElement | null` because, before the first drawing, there is no element: hence the `?.`. Use the ref in events, never while rendering. And in React 19 `ref` is an ordinary prop: if the component passes `...rest` on, it already reaches the `<input>`. The `forwardRef` you will see in older code was for this.")],
+            quem="rosa", **T("""
+import { useRef } from 'react';
+
+export function Busca() {
+  const campoRef = useRef<HTMLInputElement>(null);
+  return (
+    <p>
+      <input ref={campoRef} aria-label="«Buscar|Search»" />
+      <button type="button" onClick={() => campoRef.current?.focus()}>«Voltar à busca|Back to the search»</button>
+    </p>
+  );
+}
+""".replace("Busca()", "«Busca|SearchBox»()"), react=True)),
     ], [
         encaixe(("`CampoProps` descreve o componente de campo. Quais usos cabem?", "`FieldProps` describes the field component. Which uses fit?"), """
 import type { ComponentProps } from 'react';
@@ -266,13 +322,13 @@ type CampoProps = Omit<ComponentProps<'input'>, 'id' | 'aria-invalid' | 'aria-de
         codigo(("Faça o formulário avisar direito. Ao enviar com erro: cada campo errado fica com `aria-invalid` e a mensagem ligada por `aria-describedby`, e o **primeiro** errado recebe o foco. Depois da primeira tentativa, o erro some assim que o campo é corrigido. Com tudo certo, chame `aoEnviar(pedido)`.",
                 "Make the form warn properly. On submitting with errors: each wrong field gets `aria-invalid` and its message linked by `aria-describedby`, and the **first** wrong one gets focus. After the first try, an error goes away as soon as its field is corrected. With everything right, call `onSend(order)`."), {
             "/App.tsx": """
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { lerPedido, type Pedido } from './pedido';
 
 export function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void }) {
   const [rascunho, setRascunho] = useState({ cliente: '', quantidade: '' });
 
-  function enviar(e: FormEvent) {
+  function enviar(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const r = lerPedido(rascunho);
     if (r.certo) aoEnviar(r.pedido);
@@ -299,61 +355,63 @@ export type Erros = { [K in keyof Rascunho]?: string };
 
 export function lerPedido(r: Rascunho): { certo: true; pedido: Pedido } | { certo: false; erros: Erros } {
   const erros: Erros = {};
-  const cliente = r.cliente.trim(), quantidade = Number(r.quantidade);
+  const cliente = r.cliente.trim(), quantidade = /^\\d{1,2}$/.test(r.quantidade.trim()) ? Number(r.quantidade) : 0;
   if (!cliente) erros.cliente = '«Escreva o nome de quem encomenda.|Enter the name of who is ordering.»';
-  if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 99) erros.quantidade = '«Use um número inteiro de 1 a 99.|Use a whole number from 1 to 99.»';
+  if (quantidade < 1) erros.quantidade = '«Use um número inteiro de 1 a 99.|Use a whole number from 1 to 99.»';
   return Object.keys(erros).length ? { certo: false, erros } : { certo: true, pedido: { cliente, quantidade } };
 }
 """}, {
             "/App.tsx": """
-import { useRef, useState, type FormEvent } from 'react';
+import { useId, useRef, useState, type ComponentProps, type SubmitEvent } from 'react';
 import { lerPedido, type Pedido, type Rascunho } from './pedido';
+
+type CampoProps = Omit<ComponentProps<'input'>, 'id' | 'aria-invalid' | 'aria-describedby'> & { rotulo: string; erro?: string };
+
+function Campo({ rotulo, erro, ...resto }: CampoProps) {
+  const id = useId();
+  return (
+    <>
+      <label htmlFor={id}>{rotulo}</label>
+      <input {...resto} id={id} aria-invalid={erro !== undefined} aria-describedby={erro ? `${id}-erro` : undefined} />
+      {erro && <p id={`${id}-erro`} className="erro">{erro}</p>}
+    </>
+  );
+}
 
 export function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void }) {
   const [rascunho, setRascunho] = useState<Rascunho>({ cliente: '', quantidade: '' });
   const [tentou, setTentou] = useState(false);
-  const formRef = useRef<HTMLFormElement>(null);
+  const clienteRef = useRef<HTMLInputElement>(null);
+  const quantidadeRef = useRef<HTMLInputElement>(null);
   const leitura = lerPedido(rascunho);
   const erros = tentou && !leitura.certo ? leitura.erros : {};
+  const mudar = (campo: keyof Rascunho, valor: string) => setRascunho((r) => ({ ...r, [campo]: valor }));
 
-  function enviar(e: FormEvent) {
+  function enviar(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     if (leitura.certo) return aoEnviar(leitura.pedido);
     setTentou(true);
-    const primeiro = leitura.erros.cliente ? 'cliente' : 'quantidade';
-    formRef.current?.querySelector<HTMLInputElement>(`#${primeiro}`)?.focus();
+    (leitura.erros.cliente ? clienteRef : quantidadeRef).current?.focus();
   }
 
-  const campo = (nome: keyof Rascunho) => ({
-    id: nome,
-    value: rascunho[nome],
-    onChange: (e: { target: { value: string } }) => setRascunho({ ...rascunho, [nome]: e.target.value }),
-    'aria-invalid': erros[nome] !== undefined,
-    'aria-describedby': erros[nome] ? `${nome}-erro` : undefined,
-  });
-
   return (
-    <form ref={formRef} onSubmit={enviar} noValidate>
-      <label htmlFor="cliente">«Cliente|Customer»</label>
-      <input {...campo('cliente')} />
-      {erros.cliente && <p id="cliente-erro" className="erro">{erros.cliente}</p>}
-      <label htmlFor="quantidade">«Quantidade|Quantity»</label>
-      <input {...campo('quantidade')} inputMode="numeric" />
-      {erros.quantidade && <p id="quantidade-erro" className="erro">{erros.quantidade}</p>}
+    <form onSubmit={enviar} noValidate>
+      <Campo ref={clienteRef} rotulo="«Cliente|Customer»" value={rascunho.cliente} erro={erros.cliente} onChange={(e) => mudar('cliente', e.target.value)} />
+      <Campo ref={quantidadeRef} rotulo="«Quantidade|Quantity»" inputMode="numeric" value={rascunho.quantidade} erro={erros.quantidade} onChange={(e) => mudar('quantidade', e.target.value)} />
       <button type="submit">«Encomendar|Order»</button>
     </form>
   );
 }
 
 export const Mostra = () => <Formulario aoEnviar={() => {}} />;
-""".replace("Formulario", "«Formulario|Form»").replace("leitura", "«leitura|reading»").replace("primeiro", "«primeiro|first»")}, [
+""".replace("Formulario", "«Formulario|Form»").replace("rotulo", "«rotulo|label»").replace("resto", "«resto|rest»")}, [
         ("teste", "const f = vi.fn(); render(<Formulario aoEnviar={f} />); expect(screen.getByLabelText('«Cliente|Customer»')).not.toBeInvalid(); await user.click(screen.getByRole('button', { name: '«Encomendar|Order»' })); expect(f).not.toHaveBeenCalled(); expect(screen.getByLabelText('«Cliente|Customer»')).toBeInvalid(); expect(screen.getByLabelText('«Quantidade|Quantity»')).toBeInvalid();".replace("Formulario", "«Formulario|Form»"), "Antes de enviar, nenhum erro. Depois de enviar vazio, os dois campos com `aria-invalid={true}`.", "Before submitting, no error. After submitting empty, both fields with `aria-invalid={true}`."),
         ("teste", "render(<Mostra />); await user.click(screen.getByRole('button')); expect(screen.getByLabelText('«Cliente|Customer»')).toHaveAccessibleDescription('«Escreva o nome de quem encomenda.|Enter the name of who is ordering.»'); expect(screen.getByLabelText('«Quantidade|Quantity»')).toHaveAccessibleDescription('«Use um número inteiro de 1 a 99.|Use a whole number from 1 to 99.»');", "A mensagem precisa estar ligada ao campo: `aria-describedby` com o `id` do texto do erro.", "The message must be linked to the field: `aria-describedby` with the `id` of the error text."),
         ("teste", "render(<Mostra />); await user.click(screen.getByRole('button')); expect(screen.getByLabelText('«Cliente|Customer»')).toHaveFocus(); await user.type(screen.getByLabelText('«Cliente|Customer»'), 'Rosa'); await user.click(screen.getByRole('button')); expect(screen.getByLabelText('«Quantidade|Quantity»')).toHaveFocus();", "O foco vai para o **primeiro** campo errado; com o cliente certo, vai para a quantidade.", "Focus goes to the **first** wrong field; with the customer right, it goes to the quantity."),
         ("teste", "render(<Mostra />); await user.click(screen.getByRole('button')); await user.type(screen.getByLabelText('«Cliente|Customer»'), 'R'); expect(screen.getByLabelText('«Cliente|Customer»')).not.toBeInvalid(); expect(screen.getByLabelText('«Quantidade|Quantity»')).toBeInvalid();", "Corrigiu o campo, o erro dele some na hora, e o do outro fica. Calcule os erros a partir do rascunho.", "Correct a field and its error goes at once, while the other's stays. Compute the errors from the draft."),
         ("teste", "const f = vi.fn(); render(<Formulario aoEnviar={f} />); await user.type(screen.getByLabelText('«Cliente|Customer»'), ' Rosa '); await user.type(screen.getByLabelText('«Quantidade|Quantity»'), '3{Enter}'); expect(f).toHaveBeenCalledTimes(1); expect(f).toHaveBeenCalledWith({ cliente: 'Rosa', quantidade: 3 });".replace("Formulario", "«Formulario|Form»"), "Com tudo certo, Enter envia uma vez, com o pedido já convertido.", "With everything right, Enter submits once, with the order already converted.")],
                [("Que estado novo é preciso? Só um: a pessoa já tentou enviar?", "What new state is needed? Just one: has the person tried to submit?"), ("`const r = lerPedido(rascunho)` no render, e `const erros = tentou && !r.certo ? r.erros : {}`.", "`const r = readOrder(draft)` while rendering, and `const errors = tried && !r.ok ? r.errors : {}`."), ("Para o foco: um `useRef<HTMLInputElement>(null)` por campo e, no envio, `(r.erros.cliente ? clienteRef : quantidadeRef).current?.focus()`.", "For focus: one `useRef<HTMLInputElement>(null)` per field and, on submit, `(r.errors.customer ? customerRef : quantityRef).current?.focus()`.")],
-               ("Quem não vê a tela, quem só usa o teclado e quem está com pressa recebem a mesma ajuda.", "Those who cannot see the screen, those who only use the keyboard and those in a hurry all get the same help."), pecas=["aria-invalid={", "aria-describedby={", "useRef<HTMLInputElement>(null)", ".current?.focus()"], react=True, editaveis=["/App.tsx"]),
+               ("Quem não vê a tela, quem só usa o teclado e quem está com pressa recebem a mesma ajuda. Repetiu rótulo, campo e mensagem? É hora de um componente `Campo` com o `CampoProps` de antes.", "Those who cannot see the screen, those who only use the keyboard and those in a hurry all get the same help. Repeating label, field and message? Time for a `Field` component with the `FieldProps` from before."), pecas=["aria-invalid={", "aria-describedby={", "useRef<HTMLInputElement>(null)", ".current?.focus()"], react=True, editaveis=["/App.tsx"]),
         escolha(("Uma equipe deixa “Enviar” desabilitado até o formulário estar perfeito. O suporte recebe: “o botão não funciona”. O que muda primeiro?", "A team keeps “Submit” disabled until the form is perfect. Support hears: “the button does not work”. What changes first?"), [
             op("Deixar o botão ativo e, no clique, mostrar os erros e focar o primeiro", "Keep the button active and, on click, show the errors and focus the first", "Isso. O clique vira a pergunta “o que falta?”, e a tela responde.", "Yes. The click becomes the question “what is missing?”, and the screen answers.", ok=True),
             op("Pôr um `title` no botão desabilitado, com a lista do que está faltando", "Put a `title` on the disabled button, listing what is missing", "Botão desabilitado não recebe foco, e `title` não aparece no toque.", "A disabled button gets no focus, and `title` does not show on touch."),
@@ -392,8 +450,8 @@ export function App() {
         ideia(("Testar como quem usa", "Test like someone using it"), [
             ("Um bom teste acha o botão pelo **papel e nome**: `getByRole('button', { name: 'Enviar' })`. É como a pessoa e o leitor de tela o encontram. Se o teste não acha, talvez ninguém ache.",
              "A good test finds the button by **role and name**: `getByRole('button', { name: 'Send' })`. That is how people and screen readers find it. If the test cannot, perhaps nobody can."),
-            ("Evite conferir classe, estado interno ou nome de componente: isso quebra numa refatoração que não mudou nada para quem usa. `getBy` falha se não acha; `queryBy` devolve `null`, para provar que algo **não** está lá; `findBy` espera aparecer.",
-             "Avoid checking classes, internal state or component names: that breaks on a refactor that changed nothing for users. `getBy` fails if not found; `queryBy` returns `null`, to prove something is **not** there; `findBy` waits for it to appear.")],
+            ("Uma região `role=\"status\"` só é anunciada com segurança se **já existe** quando o texto muda: deixe-a sempre na tela, vazia, e mude o que está dentro. Evite conferir classe, estado interno ou nome de componente: isso quebra numa refatoração que não mudou nada para quem usa. `getBy` falha se não acha; `queryBy` devolve `null`, para provar que algo **não** está lá; `findBy` espera aparecer. Para agir, comece com `const user = userEvent.setup()`: ele repete os eventos que um clique ou uma tecla de verdade causam.",
+             "A `role=\"status\"` region is only reliably announced if it **already exists** when its text changes: keep it on screen, empty, and change what is inside. Avoid checking classes, internal state or component names: that breaks on a refactor that changed nothing for users. `getBy` fails if not found; `queryBy` returns `null`, to prove something is **not** there; `findBy` waits for it to appear. To act, start with `const user = userEvent.setup()`: it reproduces the events a real click or key press causes.")],
             quem="lumen", termo=(("Papel (role)", "Role"), ("O que um elemento é para as tecnologias de apoio: botão, título, lista.", "What an element is to assistive technology: button, heading, list."))),
     ], [
         classificar(("Qual consulta usar em cada prova?", "Which query should each check use?"),
@@ -443,7 +501,7 @@ export function Encomenda({ guardar }: Props) {
     <form action={enviar}>
       <label>«Cliente|Customer» <input name="cliente" defaultValue={estado.cliente} /></label>
       <button type="submit" disabled={enviando}>{enviando ? '«Enviando...|Sending...»' : '«Enviar|Send»'}</button>
-      {estado.resposta?.certo === true && <p role="status">«Pedido|Order» {estado.resposta.id} «anotado|noted».</p>}
+      <p role="status">{estado.resposta?.certo === true && `«Pedido|Order» ${estado.resposta.id} «anotado|noted».`}</p>
       {estado.resposta?.certo === false && <p role="alert">{estado.resposta.motivo}</p>}
     </form>
   );
@@ -452,14 +510,14 @@ export function Encomenda({ guardar }: Props) {
 const servidor = (cliente: string) => new Promise<Resposta>((ok) => setTimeout(() => ok(cliente === 'Rosa' ? { certo: true, id: 7 } : { certo: false, motivo: '«Só a Rosa tem conta.|Only Rosa has an account.»' }), 600));
 export const Mostra = () => <Encomenda guardar={servidor} />;
 """.replace("Encomenda", "«Encomenda|JobForm»").replace("motivo", "«motivo|reason»").replace("servidor", "«servidor|server»").replace("Estado", "«Situacao|FormState»").replace("bruto", "«bruto|raw»"), [
-        ("teste", "const f = vi.fn().mockResolvedValue({ certo: true, id: 7 }); render(<Encomenda guardar={f} />); await user.type(screen.getByRole('textbox'), 'Rosa'); await user.click(screen.getByRole('button')); expect(await screen.findByRole('status')).toHaveTextContent('«Pedido 7 anotado|Order 7 noted»'); expect(f).toHaveBeenCalledWith('Rosa');".replace("Encomenda", "«Encomenda|JobForm»"), "Com `Rosa`, chame `guardar('Rosa')` e mostre `Pedido 7 anotado.` num `role=\"status\"`.", "With `Rosa`, call `save('Rosa')` and show `Order 7 noted.` in a `role=\"status\"`."),
+        ("teste", "const f = vi.fn().mockResolvedValue({ certo: true, id: 7 }); render(<Encomenda guardar={f} />); await user.type(screen.getByRole('textbox'), 'Rosa'); await user.click(screen.getByRole('button')); await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('«Pedido 7 anotado|Order 7 noted»')); expect(f).toHaveBeenCalledWith('Rosa');".replace("Encomenda", "«Encomenda|JobForm»"), "Com `Rosa`, chame `guardar('Rosa')` e mostre `Pedido 7 anotado.` num `role=\"status\"`.", "With `Rosa`, call `save('Rosa')` and show `Order 7 noted.` in a `role=\"status\"`."),
         ("teste", "let solta = (_: unknown) => {}; const f = vi.fn(() => new Promise<any>(r => { solta = r; })); render(<Encomenda guardar={f} />); await user.type(screen.getByRole('textbox'), 'Rosa'); await user.click(screen.getByRole('button')); expect(screen.getByRole('button', { name: '«Enviando...|Sending...»' })).toBeDisabled(); await act(async () => solta({ certo: true, id: 1 })); expect(screen.getByRole('button', { name: '«Enviar|Send»' })).toBeEnabled();".replace("Encomenda", "«Encomenda|JobForm»"), "Durante o envio, o botão diz `Enviando...` e fica desabilitado; depois volta.", "While sending, the button says `Sending...` and is disabled; afterwards it comes back."),
-        ("teste", "const f = vi.fn().mockResolvedValue({ certo: false, «motivo|reason»: '«Conta fechada|Account closed»' }); render(<Encomenda guardar={f} />); await user.type(screen.getByRole('textbox'), 'Ana'); await user.click(screen.getByRole('button')); expect(await screen.findByRole('alert')).toHaveTextContent('«Conta fechada|Account closed»'); expect(screen.getByRole('textbox')).toHaveValue('Ana'); expect(screen.queryByRole('status')).toBeNull();".replace("Encomenda", "«Encomenda|JobForm»"), "Na recusa, mostre o motivo num `role=\"alert\"` e devolva o texto ao campo: o React limpa o formulário depois da ação, então passe `defaultValue`.", "On refusal, show the reason in a `role=\"alert\"` and give the text back to the field: React resets the form after the action, so pass `defaultValue`."),
+        ("teste", "const f = vi.fn().mockResolvedValue({ certo: false, «motivo|reason»: '«Conta fechada|Account closed»' }); render(<Encomenda guardar={f} />); await user.type(screen.getByRole('textbox'), 'Ana'); await user.click(screen.getByRole('button')); expect(await screen.findByRole('alert')).toHaveTextContent('«Conta fechada|Account closed»'); expect(screen.getByRole('textbox')).toHaveValue('Ana'); expect(screen.queryByRole('status')?.textContent ?? '').not.toMatch(/«anotado|noted»/);".replace("Encomenda", "«Encomenda|JobForm»"), "Na recusa, mostre o motivo num `role=\"alert\"` e devolva o texto ao campo: o React limpa o formulário depois da ação, então passe `defaultValue`.", "On refusal, show the reason in a `role=\"alert\"` and give the text back to the field: React resets the form after the action, so pass `defaultValue`."),
         ("teste", "const f = vi.fn().mockResolvedValue({ certo: true, id: 7 }); render(<Encomenda guardar={f} />); await user.type(screen.getByRole('textbox'), '   '); await user.click(screen.getByRole('button')); expect(await screen.findByRole('alert')).toBeInTheDocument(); expect(f).not.toHaveBeenCalled();".replace("Encomenda", "«Encomenda|JobForm»"), "Nome vazio, ou só espaços: avise num `role=\"alert\"`, sem chamar o servidor.", "An empty name, or just spaces: warn in a `role=\"alert\"`, without calling the server.")],
                [("O que precisa sobreviver entre um envio e outro? A resposta e o texto digitado.", "What must survive between one submission and the next? The reply and the typed text."), ("`const [estado, enviar, enviando] = useActionState(async (_, dados: FormData) => {...}, inicial)` e `<form action={enviar}>`.", "`const [state, submit, pending] = useActionState(async (_, data: FormData) => {...}, initial)` and `<form action={submit}>`."), ("`const bruto = dados.get('cliente'); const cliente = typeof bruto === 'string' ? bruto.trim() : '';` e devolva `{ cliente, resposta }`, com `defaultValue={estado.cliente}`.", "`const raw = data.get('customer'); const customer = typeof raw === 'string' ? raw.trim() : '';` and return `{ customer, reply }`, with `defaultValue={state.customer}`.")],
                ("Envio, espera, recusa e acerto num só estado, e ninguém perde o que digitou.", "Sending, waiting, refusal and success in a single state, and nobody loses what they typed."), pecas=["useActionState(", "<form action={enviar}>", "defaultValue={", "typeof bruto === 'string'".replace("bruto", "«bruto|raw»")], react=True),
-        codigo(("Escreva os testes de `Contador`, um campo de quantidade com `Menos` e `Mais`: começa em 1, vai de 1 a 99 e avisa `aoMudar` a cada mudança. Quatro versões quebradas esperam os seus testes. Procure pelos papéis, como quem usa.",
-                "Write the tests for `Counter`, a quantity field with `Less` and `More`: it starts at 1, goes from 1 to 99 and calls `onChange` on each change. Four broken versions await your tests. Find things by role, as a user would."), {
+        codigo(("Escreva os testes de `Contador`, um campo de quantidade com `Menos` e `Mais`: começa em `inicial` (opcional, vale 1), vai de 1 a 99 e avisa `aoMudar` a cada mudança. Quatro versões quebradas esperam os seus testes. Procure pelos papéis, como quem usa.",
+                "Write the tests for `Counter`, a quantity field with `Less` and `More`: it starts at `initial` (optional, 1 by default), goes from 1 to 99 and calls `onChange` on each change. Four broken versions await your tests. Find things by role, as a user would."), {
             "/Contador.test.tsx": """
 import { expect, test, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
@@ -484,32 +542,35 @@ test('«começa em 1|starts at 1»', () => {
 });
 
 test('«Mais soma e avisa|More adds and reports»', async () => {
+  const user = userEvent.setup();
   const aoMudar = vi.fn();
   render(<Contador aoMudar={aoMudar} />);
-  await userEvent.click(screen.getByRole('button', { name: '«Mais|More»' }));
+  await user.click(screen.getByRole('button', { name: '«Mais|More»' }));
   expect(screen.getByRole('status')).toHaveTextContent('2');
   expect(aoMudar).toHaveBeenCalledWith(2);
 });
 
 test('«não passa dos limites, nem avisa|does not cross the limits, nor report»', async () => {
+  const user = userEvent.setup();
   const aoMudar = vi.fn();
   render(<Contador inicial={1} aoMudar={aoMudar} />);
-  await userEvent.click(screen.getByRole('button', { name: '«Menos|Less»' }));
+  await user.click(screen.getByRole('button', { name: '«Menos|Less»' }));
   expect(screen.getByRole('status')).toHaveTextContent('1');
   expect(aoMudar).not.toHaveBeenCalled();
 });
 
 test('«chega a 99 e para|reaches 99 and stops»', async () => {
+  const user = userEvent.setup();
   render(<Contador inicial={98} aoMudar={() => {}} />);
   const mais = screen.getByRole('button', { name: '«Mais|More»' });
-  await userEvent.click(mais);
-  await userEvent.click(mais);
+  await user.click(mais);
+  await user.click(mais);
   expect(screen.getByRole('status')).toHaveTextContent('99');
 });
 """.replace("mais", "«mais|more»")}, [],
-               [("Quais são as viradas da regra? 1, 99 e o aviso.", "Where does the rule turn? 1, 99 and the report."), ("`const aoMudar = vi.fn();` registra as chamadas; `inicial={98}` evita 98 cliques.", "`const onChange = vi.fn();` records the calls; `initial={98}` saves 98 clicks."), ("Em 1, clique em `Menos` e confira duas coisas: a tela continua 1 e `aoMudar` **não** foi chamado.", "At 1, click `Less` and check two things: the screen still says 1 and `onChange` was **not** called.")],
+               [("Quais são as viradas da regra? 1, 99 e o aviso.", "Where does the rule turn? 1, 99 and the report."), ("`const user = userEvent.setup();` e depois `await user.click(...)`. `const aoMudar = vi.fn();` registra as chamadas; `inicial={98}` evita 98 cliques.", "`const user = userEvent.setup();` and then `await user.click(...)`. `const onChange = vi.fn();` records the calls; `initial={98}` saves 98 clicks."), ("Em 1, clique em `Menos` e confira duas coisas: a tela continua 1 e `aoMudar` **não** foi chamado.", "At 1, click `Less` and check two things: the screen still says 1 and `onChange` was **not** called.")],
                ("Quatro defeitos pegos, e nenhum teste sabe que existe um `useState` lá dentro. Troque por um reducer, e eles continuam valendo.", "Four defects caught, and no test knows there is a `useState` inside. Swap it for a reducer, and they still hold."),
-               pecas=["vi.fn()", "await userEvent.click(", "getByRole('button', { name: ", ".not.toHaveBeenCalled()"], react=True, editaveis=["/Contador.test.tsx"], principal="/Contador.test.tsx", testes=["/Contador.test.tsx"], minTestes=3, mutantes=[
+               pecas=["vi.fn()", "userEvent.setup()", "await user.click(", "getByRole('button', { name: ", ".not.toHaveBeenCalled()"], react=True, editaveis=["/Contador.test.tsx"], principal="/Contador.test.tsx", testes=["/Contador.test.tsx"], minTestes=3, mutantes=[
                    ("/Contador.tsx", CONTADOR.replace("useState(inicial)", "useState(0)"), "A quantidade agora começa em 0 e nenhum teste viu.", "The quantity now starts at 0 and no test saw it."),
                    ("/Contador.tsx", CONTADOR.replace("nova < 1 ||", "nova < 0 ||"), "Tirei o limite de baixo: `Menos` leva a 0. Teste o clique em `Menos` quando já está em 1.", "I removed the lower limit: `Less` goes to 0. Test clicking `Less` when it is already at 1."),
                    ("/Contador.tsx", CONTADOR.replace("nova > 99", "nova > 100"), "O teto subiu para 100. Comece perto do limite, com `inicial={98}`, e passe dele.", "The ceiling rose to 100. Start near the limit, with `initial={98}`, and go past it."),
@@ -529,18 +590,19 @@ export function lerPedido(rascunho: Rascunho): { certo: true; pedido: Pedido } |
   const cliente = rascunho.cliente.trim();
   if (cliente === '') erros.push({ alvo: 'cliente', mensagem: '«Escreva o nome de quem encomenda.|Enter the name of who is ordering.»' });
   if (rascunho.linhas.length === 0) erros.push({ alvo: 'adicionar', mensagem: '«Adicione ao menos uma peça.|Add at least one piece.»' });
-  const linhas = rascunho.linhas.map((l) => {
-    const peca = l.peca.trim(), quantidade = Number(l.quantidade);
-    if (peca === '') erros.push({ alvo: `peca-${l.id}`, mensagem: '«Escolha a peça.|Choose the piece.»' });
-    if (!Number.isInteger(quantidade) || quantidade < 1) erros.push({ alvo: `quantidade-${l.id}`, mensagem: '«Use um número inteiro, de 1 para cima.|Use a whole number, 1 or more.»' });
+  const linhas = rascunho.linhas.map((l, i) => {
+    const peca = l.peca.trim();
+    const quantidade = /^\\d+$/.test(l.quantidade.trim()) ? Number(l.quantidade) : 0;
+    if (peca === '') erros.push({ alvo: `peca-${l.id}`, mensagem: `«Peça ${i + 1}: escreva qual é.|Piece ${i + 1}: say which one.»` });
+    if (quantidade < 1) erros.push({ alvo: `quantidade-${l.id}`, mensagem: `«Peça ${i + 1}: use um número inteiro, de 1 para cima.|Piece ${i + 1}: use a whole number, 1 or more.»` });
     return { peca, quantidade };
   });
   return erros.length > 0 ? { certo: false, erros } : { certo: true, pedido: { cliente, linhas } };
 }
 """
 DESAFIO = licao(("O pedido completo", "The complete order"), 24, [], [
-    codigo(("Um pedido tem um cliente e várias peças. Escreva `lerPedido`, que devolve o pedido ou uma **lista de erros**, na ordem da tela. Cada erro diz o `alvo`, o `id` do campo: `cliente`, `peca-<id>`, `quantidade-<id>`, ou `adicionar`, quando não há nenhuma linha. Quantidade é inteiro de 1 para cima.",
-            "An order has a customer and several pieces. Write `readOrder`, which returns the order or a **list of errors**, in screen order. Each error names its `target`, the field's `id`: `customer`, `piece-<id>`, `quantity-<id>`, or `add` when there are no rows at all. Quantity is a whole number, 1 or more."), _modelo + """
+    codigo(("Um pedido tem um cliente e várias peças. Escreva `lerPedido`, que devolve o pedido ou uma **lista de erros**, na ordem da tela. Cada erro diz o `alvo`, o `id` do campo: `cliente`, `peca-<id>`, `quantidade-<id>`, ou `adicionar`, quando não há nenhuma linha. Quantidade é inteiro de 1 para cima, escrito só com dígitos. A mensagem de uma linha diz qual é, contando de 1: `Peça 2: ...`.",
+            "An order has a customer and several pieces. Write `readOrder`, which returns the order or a **list of errors**, in screen order. Each error names its `target`, the field's `id`: `customer`, `piece-<id>`, `quantity-<id>`, or `add` when there are no rows at all. Quantity is a whole number, 1 or more, written in digits only. A row's message says which one, counting from 1: `Piece 2: ...`."), _modelo + """
 export function lerPedido(rascunho: Rascunho): { certo: true; pedido: Pedido } | { certo: false; erros: Erro[] } {
   return { certo: false, erros: [] };
 }
@@ -548,13 +610,14 @@ export function lerPedido(rascunho: Rascunho): { certo: true; pedido: Pedido } |
         ("teste", "expect(lerPedido({ cliente: ' Rosa ', linhas: [{ id: '1', peca: ' «Lua|Moon» ', quantidade: '2' }] })).toEqual({ certo: true, pedido: { cliente: 'Rosa', linhas: [{ peca: '«Lua|Moon»', quantidade: 2 }] } });", "Tudo certo: textos sem espaço nas pontas, quantidade em número, e as linhas sem o `id`, que é só da tela.", "All good: text with outer spaces trimmed, quantity as a number, and rows without the `id`, which belongs to the screen only."),
         ("teste", "const r = lerPedido({ cliente: '', linhas: [] }); expect(r.certo).toBe(false); if (!r.certo) expect(r.erros.map(e => e.alvo)).toEqual(['cliente', 'adicionar']);", "Sem cliente e sem linhas: dois erros, com os alvos `cliente` e `adicionar`.", "No customer and no rows: two errors, with targets `customer` and `add`."),
         ("teste", "const r = lerPedido({ cliente: 'a', linhas: [{ id: 'x', peca: 'p', quantidade: '1' }, { id: 'y', peca: ' ', quantidade: '0' }] }); expect(r.certo).toBe(false); if (!r.certo) expect(r.erros.map(e => e.alvo)).toEqual(['peca-y', 'quantidade-y']);", "Só a segunda linha está errada: `peca-y` e `quantidade-y`, nessa ordem.", "Only the second row is wrong: `piece-y` and `quantity-y`, in that order."),
-        ("teste", "for (const q of ['', '1.5', '-2', 'x']) { const r = lerPedido({ cliente: 'a', linhas: [{ id: 'x', peca: 'p', quantidade: q }] }); expect(r.certo).toBe(false); if (!r.certo) { expect(r.erros).toHaveLength(1); expect(r.erros[0].mensagem.length).toBeGreaterThan(8); } }", "Vazio, 1.5, negativo e texto são quantidades inválidas, com uma mensagem que ajude.", "Empty, 1.5, negative and text are invalid quantities, with a message that helps.")],
-           [("Junte os erros numa lista só, na ordem em que os campos aparecem.", "Gather the errors in a single list, in the order the fields appear."), ("Percorra as linhas com `map`: ele devolve a linha pronta, e no caminho você dá `push` nos erros.", "Walk the rows with `map`: it returns the finished row, and along the way you `push` errors."), ("`erros.push({ alvo: `quantidade-${l.id}`, mensagem: '...' })` quando `!Number.isInteger(n) || n < 1`.", "`errors.push({ target: `quantity-${r.id}`, message: '...' })` when `!Number.isInteger(n) || n < 1`.")],
+        ("teste", "const r = lerPedido({ cliente: 'a', linhas: [{ id: 'x', peca: 'p', quantidade: '1' }, { id: 'y', peca: ' ', quantidade: '0' }] }); if (!r.certo) for (const e of r.erros) expect(e.mensagem).toMatch(/^«Peça|Piece» 2: /);", "No resumo, dois erros iguais não dizem onde consertar. Comece a mensagem por `Peça 2: `, a posição na tela.", "In the summary, two equal errors do not say where to fix. Start the message with `Piece 2: `, the position on screen."),
+        ("teste", "for (const q of ['', '1.5', '-2', 'x', '1e1']) { const r = lerPedido({ cliente: 'a', linhas: [{ id: 'x', peca: 'p', quantidade: q }] }); expect(r.certo).toBe(false); if (!r.certo) { expect(r.erros).toHaveLength(1); expect(r.erros[0].mensagem.length).toBeGreaterThan(8); } }", "Vazio, 1.5, negativo, texto e `1e1` são quantidades inválidas, com uma mensagem que ajude.", "Empty, 1.5, negative, text and `1e1` are invalid quantities, with a message that helps.")],
+           [("Junte os erros numa lista só, na ordem em que os campos aparecem.", "Gather the errors in a single list, in the order the fields appear."), ("Percorra as linhas com `map`: ele devolve a linha pronta, e no caminho você dá `push` nos erros.", "Walk the rows with `map`: it returns the finished row, and along the way you `push` errors."), ("`` erros.push({ alvo: `quantidade-${l.id}`, mensagem: '...' }) `` quando o texto não passa em `/^\\d+$/` ou vale 0. O `map` também entrega a posição: `(l, i)`.", "`` errors.push({ target: `quantity-${r.id}`, message: '...' }) `` when the text fails `/^\\d+$/` or is 0. `map` also hands you the position: `(r, i)`.")],
            ("Uma lista em ordem de tela: o primeiro erro é justamente onde o foco deve ir.", "A list in screen order: the first error is exactly where focus should go."), quem="lumen"),
-    codigo(("Agora o formulário. `Adicionar peça` cria uma linha vazia, com foco no campo `Peça 1`; `Remover peça 1` tira a linha. Ao enviar com erros, um resumo com `role=\"alert\"` lista as mensagens, os campos ficam marcados, e o foco vai para o primeiro alvo. Tudo certo: `aoEnviar(pedido)`.",
-            "Now the form. `Add piece` creates an empty row, with focus on the `Piece 1` field; `Remove piece 1` takes the row out. On submitting with errors, a summary with `role=\"alert\"` lists the messages, the fields are marked, and focus goes to the first target. All good: `onSend(order)`."), {
+    codigo(("Agora o formulário. `Adicionar peça` cria uma linha vazia, com foco no campo `Peça 1`; `Remover peça 1` tira a linha e devolve o foco ao botão `Adicionar peça`, porque o botão que tinha o foco sumiu. Ao enviar com erros, um resumo com `role=\"alert\"` lista as mensagens, cada uma um **link** que leva ao campo; os campos ficam marcados, com a mensagem ligada por `aria-describedby`; e o foco vai para o primeiro alvo. Tudo certo: `aoEnviar(pedido)`.",
+            "Now the form. `Add piece` creates an empty row, with focus on the `Piece 1` field; `Remove piece 1` takes the row out and gives focus back to the `Add piece` button, because the button that had focus is gone. On submitting with errors, a summary with `role=\"alert\"` lists the messages, each one a **link** that leads to its field; the fields are marked, with the message linked by `aria-describedby`; and focus goes to the first target. All good: `onSend(order)`."), {
         "/Formulario.tsx": """
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { lerPedido, type Pedido, type Rascunho } from './pedido';
 
 export function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void }) {
@@ -572,7 +635,7 @@ export function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void })
 export const Mostra = () => <Formulario aoEnviar={() => {}} />;
 """, "/pedido.ts": _ler}, {
         "/Formulario.tsx": """
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { lerPedido, type Linha, type Pedido, type Rascunho } from './pedido';
 
 const focar = (id: string) => document.getElementById(id)?.focus();
@@ -580,33 +643,42 @@ const focar = (id: string) => document.getElementById(id)?.focus();
 export function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void }) {
   const [rascunho, setRascunho] = useState<Rascunho>({ cliente: '', linhas: [] });
   const [tentou, setTentou] = useState(false);
-  const [nova, setNova] = useState<string | null>(null);
   const leitura = lerPedido(rascunho);
   const erros = tentou && !leitura.certo ? leitura.erros : [];
 
-  // a linha nova só existe no DOM depois do render
-  useEffect(() => { if (nova) focar(`peca-${nova}`); }, [nova]);
-
   function adicionar() {
-    const id = crypto.randomUUID();
-    setRascunho({ ...rascunho, linhas: [...rascunho.linhas, { id, peca: '', quantidade: '1' }] });
-    setNova(id);
+    setRascunho({ ...rascunho, linhas: [...rascunho.linhas, { id: crypto.randomUUID(), peca: '', quantidade: '1' }] });
+  }
+  function remover(id: string) {
+    setRascunho({ ...rascunho, linhas: rascunho.linhas.filter((l) => l.id !== id) });
+    focar('adicionar'); // o botão que tinha o foco vai sumir || the button that had focus is about to vanish
   }
   function mudar(id: string, parte: Partial<Linha>) {
     setRascunho({ ...rascunho, linhas: rascunho.linhas.map((l) => (l.id === id ? { ...l, ...parte } : l)) });
   }
-  function enviar(e: FormEvent) {
+  function enviar(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     if (leitura.certo) return aoEnviar(leitura.pedido);
     setTentou(true);
     focar(leitura.erros[0].alvo);
   }
-  const marca = (id: string) => ({ id, 'aria-invalid': erros.some((x) => x.alvo === id) });
+  const marca = (id: string) => {
+    const «errado|wrong» = erros.some((x) => x.alvo === id);
+    return { id, 'aria-invalid': «errado|wrong», 'aria-describedby': «errado|wrong» ? `«erro|error»-${id}` : undefined };
+  };
 
   return (
     <form onSubmit={enviar} noValidate>
       {erros.length > 0 && (
-        <div role="alert"><ul>{erros.map((x) => <li key={x.alvo}>{x.mensagem}</li>)}</ul></div>
+        <div role="alert">
+          <ul>
+            {erros.map((x) => (
+              <li key={x.alvo} id={`«erro|error»-${x.alvo}`}>
+                <a href={`#${x.alvo}`} onClick={(e) => { e.preventDefault(); focar(x.alvo); }}>{x.mensagem}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       <label htmlFor="cliente">«Cliente|Customer»</label>
       <input {...marca('cliente')} value={rascunho.cliente} onChange={(e) => setRascunho({ ...rascunho, cliente: e.target.value })} />
@@ -614,10 +686,10 @@ export function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void })
         <fieldset key={l.id}>
           <legend>«Item|Item» {i + 1}</legend>
           <label htmlFor={`peca-${l.id}`}>«Peça|Piece» {i + 1}</label>
-          <input {...marca(`peca-${l.id}`)} value={l.peca} onChange={(e) => mudar(l.id, { peca: e.target.value })} />
+          <input autoFocus {...marca(`peca-${l.id}`)} value={l.peca} onChange={(e) => mudar(l.id, { peca: e.target.value })} />
           <label htmlFor={`quantidade-${l.id}`}>«Quantidade|Quantity» {i + 1}</label>
           <input {...marca(`quantidade-${l.id}`)} inputMode="numeric" value={l.quantidade} onChange={(e) => mudar(l.id, { quantidade: e.target.value })} />
-          <button type="button" onClick={() => setRascunho({ ...rascunho, linhas: rascunho.linhas.filter((x) => x.id !== l.id) })}>«Remover peça|Remove piece» {i + 1}</button>
+          <button type="button" onClick={() => remover(l.id)}>«Remover peça|Remove piece» {i + 1}</button>
         </fieldset>
       ))}
       <button type="button" id="adicionar" onClick={adicionar}>«Adicionar peça|Add piece»</button>
@@ -628,8 +700,10 @@ export function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void })
 
 export const Mostra = () => <Formulario aoEnviar={() => {}} />;
 """}, [
-        ("teste", "render(<Mostra />); await user.click(screen.getByRole('button', { name: '«Adicionar peça|Add piece»' })); expect(screen.getByLabelText('«Peça 1|Piece 1»')).toHaveFocus(); expect(screen.getByLabelText('«Quantidade 1|Quantity 1»')).toBeInTheDocument();", "`Adicionar peça` cria os campos `Peça 1` e `Quantidade 1`, e o foco vai para o primeiro. A linha só existe depois do render: use `autoFocus` ou um efeito.", "`Add piece` creates the fields `Piece 1` and `Quantity 1`, and focus goes to the first. The row only exists after the render: use `autoFocus` or an effect."),
+        ("teste", "render(<Mostra />); await user.click(screen.getByRole('button', { name: '«Adicionar peça|Add piece»' })); expect(screen.getByLabelText('«Peça 1|Piece 1»')).toHaveFocus(); expect(screen.getByLabelText('«Quantidade 1|Quantity 1»')).toBeInTheDocument();", "`Adicionar peça` cria os campos `Peça 1` e `Quantidade 1`, e o foco vai para o primeiro. A linha só existe depois do render, então focar no clique não adianta: ponha `autoFocus` no campo.", "`Add piece` creates the fields `Piece 1` and `Quantity 1`, and focus goes to the first. The row only exists after the render, so focusing in the click is too early: put `autoFocus` on the field."),
         ("teste", "render(<Mostra />); const a = screen.getByRole('button', { name: '«Adicionar peça|Add piece»' }); await user.click(a); await user.type(screen.getByLabelText('«Peça 1|Piece 1»'), '«Lua|Moon»'); await user.click(a); await user.type(screen.getByLabelText('«Peça 2|Piece 2»'), '«Sol|Sun»'); await user.click(screen.getByRole('button', { name: '«Remover peça 1|Remove piece 1»' })); expect(screen.getByLabelText('«Peça 1|Piece 1»')).toHaveValue('«Sol|Sun»'); expect(screen.queryByLabelText('«Peça 2|Piece 2»')).toBeNull();", "Ao remover a primeira linha, `Sol` passa a ser a `Peça 1`, com o texto dela.", "On removing the first row, `Sun` becomes `Piece 1`, with its own text."),
+        ("teste", "render(<Mostra />); const a = screen.getByRole('button', { name: '«Adicionar peça|Add piece»' }); await user.click(a); await user.click(screen.getByRole('button', { name: '«Remover peça 1|Remove piece 1»' })); expect(a).toHaveFocus();", "O botão `Remover peça 1` sumiu com a linha, e o foco caiu no vazio: quem usa teclado volta ao começo da página. Leve-o a `Adicionar peça`.", "The `Remove piece 1` button vanished with its row, and focus fell into nothing: keyboard users go back to the top of the page. Move it to `Add piece`."),
+        ("teste", "render(<Mostra />); await user.type(screen.getByLabelText('«Cliente|Customer»'), 'Rosa'); await user.click(screen.getByRole('button', { name: '«Adicionar peça|Add piece»' })); await user.click(screen.getByRole('button', { name: '«Encomendar|Order»' })); const c = screen.getByLabelText('«Peça 1|Piece 1»'); expect(c).toHaveAccessibleDescription(/«Peça|Piece» 1: /); await user.click(screen.getByLabelText('«Quantidade 1|Quantity 1»')); await user.click(within(screen.getByRole('alert')).getByRole('link')); expect(c).toHaveFocus();", "A mensagem precisa estar ligada ao campo (`aria-describedby`), e ser um link no resumo: clicar nele leva o foco ao campo.", "The message must be linked to the field (`aria-describedby`), and be a link in the summary: clicking it moves focus to the field."),
         ("teste", "const f = vi.fn(); render(<Formulario aoEnviar={f} />); await user.click(screen.getByRole('button', { name: '«Encomendar|Order»' })); expect(within(screen.getByRole('alert')).getAllByRole('listitem')).toHaveLength(2); expect(screen.getByLabelText('«Cliente|Customer»')).toHaveFocus(); expect(screen.getByLabelText('«Cliente|Customer»')).toBeInvalid(); expect(f).not.toHaveBeenCalled();", "Enviar vazio mostra um `role=\"alert\"` com dois itens, marca o cliente e leva o foco até ele.", "Submitting empty shows a `role=\"alert\"` with two items, marks the customer and moves focus there."),
         ("teste", "render(<Mostra />); await user.type(screen.getByLabelText('«Cliente|Customer»'), 'Rosa'); await user.click(screen.getByRole('button', { name: '«Adicionar peça|Add piece»' })); await user.type(screen.getByLabelText('«Peça 1|Piece 1»'), '«Lua|Moon»'); await user.clear(screen.getByLabelText('«Quantidade 1|Quantity 1»')); await user.click(screen.getByRole('button', { name: '«Encomendar|Order»' })); expect(screen.getByLabelText('«Quantidade 1|Quantity 1»')).toHaveFocus(); expect(screen.getByLabelText('«Quantidade 1|Quantity 1»')).toBeInvalid(); expect(screen.getByLabelText('«Peça 1|Piece 1»')).not.toBeInvalid();", "Com só a quantidade errada, o foco vai para ela, e só ela fica marcada.", "With only the quantity wrong, focus goes to it, and it alone is marked."),
         ("teste", "const f = vi.fn(); render(<Formulario aoEnviar={f} />); await user.type(screen.getByLabelText('«Cliente|Customer»'), 'Rosa'); await user.click(screen.getByRole('button', { name: '«Adicionar peça|Add piece»' })); await user.type(screen.getByLabelText('«Peça 1|Piece 1»'), '«Lua|Moon»'); const q = screen.getByLabelText('«Quantidade 1|Quantity 1»'); await user.clear(q); await user.type(q, '3'); await user.click(screen.getByRole('button', { name: '«Encomendar|Order»' })); expect(f).toHaveBeenCalledWith({ cliente: 'Rosa', linhas: [{ peca: '«Lua|Moon»', quantidade: 3 }] });", "Com tudo certo, `aoEnviar` recebe o pedido convertido.", "With everything right, `onSend` receives the converted order."),

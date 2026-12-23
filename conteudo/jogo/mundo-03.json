@@ -56,6 +56,37 @@
      "pt": "type Opcoes = { margem?: number; girada?: boolean };\n\nfunction cortar(largura: number, { margem = 2, girada = false }: Opcoes = {}): string {\n  return `${largura - margem} mm${girada ? ' (girada)' : ''}`;\n}\n\ncortar(120);\ncortar(120, { girada: true });",
      "en": "type Opcoes = { margem?: number; girada?: boolean };\n\nfunction cortar(width: number, { margem = 2, girada = false }: Opcoes = {}): string {\n  return `${width - margem} mm${girada ? ' (rotated)' : ''}`;\n}\n\ncortar(120);\ncortar(120, { girada: true });"
     }
+   },
+   {
+    "titulo": {
+     "pt": "Um texto com marca",
+     "en": "Text with a brand"
+    },
+    "texto": [
+     {
+      "pt": "Apelido não protege: `type Codigo = string` aceita qualquer texto. Quando trocar dois valores custa caro (o código da peça pelo do cliente), dê a cada um uma **marca**: um campo que só existe no tipo. Um texto comum deixa de caber, e um código não entra no lugar do outro.",
+      "en": "An alias does not protect: `type Code = string` accepts any text. When swapping two values is expensive (the piece's code for the customer's), give each a **brand**: a field that exists only in the type. Plain text no longer fits, and one code cannot take the other's place."
+     },
+     {
+      "pt": "A marca nasce num lugar só: a função que confere. É ali, depois da prova, que mora o único `as`. Rodando, continua sendo um texto comum, sem custo nenhum.",
+      "en": "The brand is born in a single place: the function that checks. That is where the only `as` lives, right after the proof. At run time it is still plain text, at no cost."
+     }
+    ],
+    "quem": "lumen",
+    "termo": {
+     "termo": {
+      "pt": "Tipo de marca",
+      "en": "Branded type"
+     },
+     "def": {
+      "pt": "Um tipo comum mais um campo que só o compilador vê, para que dois textos iguais por fora não se misturem.",
+      "en": "A plain type plus a field only the compiler sees, so that two strings that look alike do not get mixed up."
+     }
+    },
+    "trecho": {
+     "pt": "type CodigoPeca = string & { readonly __marca: 'peca' };\ntype CodigoCliente = string & { readonly __marca: 'cliente' };\n\nfunction codigoPeca(texto: string): CodigoPeca {\n  if (!/^V-[0-9]+$/.test(texto)) throw new Error(`código inválido: ${texto}`);\n  return texto as CodigoPeca; // o único “as”, depois da prova\n}",
+     "en": "type CodePiece = string & { readonly __brand: 'piece' };\ntype CodeCustomer = string & { readonly __brand: 'customer' };\n\nfunction codePiece(text: string): CodePiece {\n  if (!/^V-[0-9]+$/.test(text)) throw new Error(`invalid code: ${text}`);\n  return text as CodePiece; // the only “as”, after the proof\n}"
+    }
    }
   ],
   "exercicios": [
@@ -79,13 +110,24 @@
      },
      {
       "texto": {
+       "pt": "Receber `{ largura, altura }` em vez de dois números soltos",
+       "en": "Take `{ width, height }` instead of two loose numbers"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Com nome, `cortar({ altura: 40, largura: 90 })` está certo em qualquer ordem, e o olho pega a troca na revisão.",
+       "en": "Yes. With names, `cut({ height: 40, width: 90 })` is right in any order, and the eye catches a swap in review."
+      }
+     },
+     {
+      "texto": {
        "pt": "Criar `type Largura = number` e `type Altura = number` e usar nos parâmetros",
        "en": "Create `type Width = number` and `type Height = number` and use them on the parameters"
       },
       "ok": false,
       "fb": {
-       "pt": "Documenta, mas não protege: os dois apelidos são `number`, e a tipagem é estrutural. A troca continua compilando.",
-       "en": "It documents but does not protect: both aliases are `number`, and typing is structural. The swap still compiles."
+       "pt": "Documenta, mas não protege: os dois apelidos são `number`, e a tipagem é estrutural. A troca continua compilando. Só com marca protegeria.",
+       "en": "It documents but does not protect: both aliases are `number`, and typing is structural. The swap still compiles. Only a brand would protect."
       }
      },
      {
@@ -97,17 +139,6 @@
       "fb": {
        "pt": "Nenhuma opção sabe que 40 devia ser a altura. Para o compilador, número é número.",
        "en": "No option knows 40 should be the height. To the compiler, a number is a number."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Receber `{ largura, altura }` em vez de dois números soltos",
-       "en": "Take `{ width, height }` instead of two loose numbers"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Com nome, `cortar({ altura: 40, largura: 90 })` está certo em qualquer ordem, e o olho pega a troca na revisão.",
-       "en": "Yes. With names, `cut({ height: 40, width: 90 })` is right in any order, and the eye catches a swap in review."
       }
      }
     ],
@@ -183,6 +214,101 @@
      "en": "Now there is a decision to make, and it is yours: change the contract to `number | null` (and callers must handle it) or throw an error. What you cannot do is return 0."
     },
     "id": "m03-1.2"
+   },
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "A função `reservar` só aceita `CodigoPeca`. Quais valores ela recebe?",
+     "en": "The function `reserve` only takes a `PieceCode`. Which values does it accept?"
+    },
+    "bancada": {
+     "tipo": "encaixe",
+     "alvo": {
+      "pt": "type CodigoPeca = string & { readonly __marca: 'peca' };",
+      "en": "type CodePiece = string & { readonly __brand: 'piece' };"
+     },
+     "itens": [
+      {
+       "codigo": {
+        "pt": "codigoPeca('V-7')",
+        "en": "codePiece('V-7')"
+       },
+       "cabe": true,
+       "fb": {
+        "pt": "Passou pela função que confere, e saiu com a marca.",
+        "en": "It went through the function that checks, and came out branded."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "'V-7'",
+        "en": "'V-7'"
+       },
+       "cabe": false,
+       "fb": {
+        "pt": "O texto está certo, mas ninguém provou. Sem a marca, não entra.",
+        "en": "The text is right, but nobody proved it. Without the brand, it does not get in."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "cliente",
+        "en": "customer"
+       },
+       "cabe": false,
+       "fb": {
+        "pt": "É um código, com a marca de **outro** dono. É esta troca que o apelido deixava passar.",
+        "en": "It is a code, with **another** owner's brand. This is the swap the alias let through."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "guardado",
+        "en": "guardado"
+       },
+       "cabe": true,
+       "fb": {
+        "pt": "`const` com o resultado da função: a marca acompanha o valor.",
+        "en": "A `const` holding the function's result: the brand travels with the value."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "codigoPeca('V-7').trim()",
+        "en": "codePiece('V-7').trim()"
+       },
+       "cabe": false,
+       "fb": {
+        "pt": "`trim` devolve `string` comum: o texto novo não foi conferido, e a marca se perde. É o certo.",
+        "en": "`trim` returns a plain `string`: the new text was not checked, so the brand is lost. As it should be."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Pergunte de onde veio cada valor: passou pela função que confere peças?",
+      "en": "Ask where each value came from: did it go through the function that checks pieces?"
+     },
+     {
+      "pt": "Um método de texto devolve texto comum, sem marca.",
+      "en": "A text method returns plain text, with no brand."
+     },
+     {
+      "pt": "Cabem dois: a chamada direta e `guardado`.",
+      "en": "Two fit: the direct call and `stored`."
+     }
+    ],
+    "explicacao": {
+     "pt": "A marca não muda o valor, muda quem pode usá-lo. Reserve para o que custa caro trocar: identificadores, dinheiro, texto já limpo.",
+     "en": "The brand does not change the value, it changes who may use it. Save it for what is expensive to mix up: identifiers, money, sanitised text."
+    },
+    "quem": "lumen",
+    "trecho": {
+     "pt": "type CodigoCliente = string & { readonly __marca: 'cliente' };\ndeclare function codigoPeca(texto: string): CodigoPeca;\ndeclare const cliente: CodigoCliente;\nconst guardado = codigoPeca('V-1');",
+     "en": "type CodeCustomer = string & { readonly __brand: 'customer' };\ndeclare function codePiece(text: string): CodePiece;\ndeclare const customer: CodeCustomer;\nconst guardado = codePiece('V-1');"
+    },
+    "id": "m03-1.3"
    },
    {
     "tipo": "codigo",
@@ -298,7 +424,7 @@
       "= {}"
      ]
     },
-    "id": "m03-1.3"
+    "id": "m03-1.4"
    }
   ],
   "diario": {
@@ -602,17 +728,6 @@
      },
      {
       "texto": {
-       "pt": "`void` num callback quer dizer “o retorno será ignorado”",
-       "en": "`void` in a callback means “the return will be ignored”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Certo. Por isso `lista.forEach(x => outra.push(x))` compila, mesmo com `push` devolvendo um número.",
-       "en": "Right. That is why `list.forEach(x => other.push(x))` compiles, even though `push` returns a number."
-      }
-     },
-     {
-      "texto": {
        "pt": "Um número cabe em qualquer tipo quando a função vem de outra pessoa",
        "en": "A number fits any type when the function comes from someone else"
       },
@@ -620,6 +735,17 @@
       "fb": {
        "pt": "Não existe essa regra. O que manda é o contrato do parâmetro.",
        "en": "There is no such rule. What rules is the parameter's contract."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`void` num callback quer dizer “o retorno será ignorado”",
+       "en": "`void` in a callback means “the return will be ignored”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Certo. Por isso `lista.forEach(x => outra.push(x))` compila, mesmo com `push` devolvendo um número.",
+       "en": "Right. That is why `list.forEach(x => other.push(x))` compiles, even though `push` returns a number."
       }
      }
     ],
@@ -688,7 +814,7 @@
     },
     "trecho": {
      "pt": "import { expect, test } from 'vitest';\n\nconst comImposto = (preco: number) => preco * 1.1;\n\ntest('soma 10% de imposto', () => {\n  expect(comImposto(200)).toBeCloseTo(220); // 200 * 1.1 dá 220.00000000000003\n});",
-     "en": "import { expect, test } from 'vitest';\n\nconst comImposto = (price: number) => price * 1.1;\n\ntest('soma 10% de imposto', () => {\n  expect(comImposto(200)).toBeCloseTo(220); // 200 * 1.1 gives 220.00000000000003\n});"
+     "en": "import { expect, test } from 'vitest';\n\nconst comImposto = (price: number) => price * 1.1;\n\ntest('adds 10% tax', () => {\n  expect(comImposto(200)).toBeCloseTo(220); // 200 * 1.1 gives 220.00000000000003\n});"
     }
    },
    {
@@ -729,17 +855,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "1 peça sem desconto e 100 peças com desconto",
-       "en": "1 piece with no discount and 100 pieces with it"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Passariam com o limite em 2, em 50 ou em 99. Longe da borda, quase tudo passa.",
-       "en": "They would pass with the limit at 2, at 50 or at 99. Far from the edge, nearly anything passes."
-      }
-     },
-     {
-      "texto": {
        "pt": "9 peças sem desconto e 10 peças com desconto",
        "en": "9 pieces with no discount and 10 pieces with it"
       },
@@ -747,6 +862,17 @@
       "fb": {
        "pt": "Isso. Os dois lados da virada: pegam `>` no lugar de `>=`, limite 9 ou 11 e desconto que nunca acontece.",
        "en": "Yes. Both sides of the turn: they catch `>` instead of `>=`, a limit of 9 or 11, and a discount that never happens."
+      }
+     },
+     {
+      "texto": {
+       "pt": "1 peça sem desconto e 100 peças com desconto",
+       "en": "1 piece with no discount and 100 pieces with it"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Passariam com o limite em 2, em 50 ou em 99. Longe da borda, quase tudo passa.",
+       "en": "They would pass with the limit at 2, at 50 or at 99. Far from the edge, nearly anything passes."
       }
      },
      {
@@ -796,8 +922,8 @@
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "Agora escreva os testes de `precoFinal`. A função está certa e você não mexe nela. A oficina vai plantar **quatro** defeitos, um de cada vez, e os seus testes precisam reprovar todos. Escreva pelo menos dois testes.",
-     "en": "Now write the tests for `finalPrice`. The function is right and you do not touch it. The workshop will plant **four** defects, one at a time, and your tests must fail every one. Write at least two tests."
+     "pt": "Agora escreva os testes de `precoFinal`. A regra: preço vezes quantidade, e pedidos de **10 peças ou mais** têm 10% de desconto. A função está certa e você não mexe nela. A oficina vai plantar **quatro** defeitos, um de cada vez, e os seus testes precisam reprovar todos. Escreva pelo menos dois testes.",
+     "en": "Now write the tests for `finalPrice`. The rule: price times quantity, and orders of **10 pieces or more** get 10% off. The function is right and you do not touch it. The workshop will plant **four** defects, one at a time, and your tests must fail every one. Write at least two tests."
     },
     "base": {
      "pt": {
@@ -1062,6 +1188,27 @@
      "pt": "declare function salvar(nome: string): Promise<void>;\nconst nomes = ['folha', 'lua'];\n\nnomes.forEach(async n => { await salvar(n); }); // compila e não espera\n\nfor (const n of nomes) await salvar(n);         // uma de cada vez\nawait Promise.all(nomes.map(n => salvar(n)));   // todas juntas",
      "en": "declare function salvar(name: string): Promise<void>;\nconst nomes = ['folha', 'lua'];\n\nnomes.forEach(async n => { await salvar(n); }); // compiles and does not wait\n\nfor (const n of nomes) await salvar(n);         // one at a time\nawait Promise.all(nomes.map(n => salvar(n)));   // all together"
     }
+   },
+   {
+    "titulo": {
+     "pt": "Quando falha",
+     "en": "When it fails"
+    },
+    "texto": [
+     {
+      "pt": "O `try/catch` pega a falha de tudo o que você **esperou** com `await` lá dentro. O `e` chega como `unknown`: prove com `e instanceof Error` antes de ler `e.message`, porque alguém pode ter lançado um texto.",
+      "en": "A `try/catch` catches the failure of whatever you **awaited** inside it. The `e` arrives as `unknown`: prove it with `e instanceof Error` before reading `e.message`, because someone may have thrown a string."
+     },
+     {
+      "pt": "Só pegue a falha se tiver o que fazer com ela: tentar de novo, avisar, ou dar contexto. Para dar contexto sem perder a origem, passe a falha antiga em `cause`: o registro mostra as duas, a de fora e a de dentro.",
+      "en": "Only catch a failure if you have something to do with it: retry, tell someone, or add context. To add context without losing the origin, pass the old failure as `cause`: the log shows both, the outer one and the inner one."
+     }
+    ],
+    "quem": "lumen",
+    "trecho": {
+     "pt": "declare function baixar(codigo: string): Promise<string>;\n\nasync function carregar(codigo: string): Promise<string> {\n  try {\n    return await baixar(codigo); // sem o await, o catch não vê a falha\n  } catch (e) {\n    throw new Error(`não carregou ${codigo}`, { cause: e });\n  }\n}",
+     "en": "declare function baixar(code: string): Promise<string>;\n\nasync function carregar(code: string): Promise<string> {\n  try {\n    return await baixar(code); // without await, the catch misses the failure\n  } catch (e) {\n    throw new Error(`could not load ${code}`, { cause: e });\n  }\n}"
+    }
    }
   ],
   "exercicios": [
@@ -1104,8 +1251,8 @@
      }
     ],
     "explicacao": {
-     "pt": "O conserto é na linha 6: `await carregar(codigo)`. Se a função só imprimisse a peça, sem ler campo nenhum, não haveria erro nenhum, e sairia `[object Promise]`.",
-     "en": "The fix is on line 6: `await load(code)`. If the function only printed the piece without reading a field, there would be no error at all, and out would come `[object Promise]`."
+     "pt": "O conserto é na linha 6: `await carregar(codigo)`. Se a função só pusesse a peça inteira num texto, sem ler campo nenhum, não haveria erro nenhum, e sairia `[object Promise]`.",
+     "en": "The fix is on line 6: `await load(code)`. If the function only put the whole piece into a string, reading no field, there would be no error at all, and out would come `[object Promise]`."
     },
     "id": "m03-4.1"
    },
@@ -1170,8 +1317,8 @@
        },
        "certa": "junto",
        "fb": {
-        "pt": "Rápido, e este servidor recusa sete. `Promise.all` falha no primeiro erro, mas os outros pedidos continuam.",
-        "en": "Fast, and this server refuses seven. `Promise.all` fails at the first error, but the other requests keep going."
+        "pt": "Rápido, e este servidor recusa sete. `Promise.all` falha no primeiro erro, mas os outros pedidos continuam. Se quiser esperar todos e saber quais falharam, use `Promise.allSettled`.",
+        "en": "Fast, and this server refuses seven. `Promise.all` fails at the first error, but the other requests keep going. To wait for them all and learn which ones failed, use `Promise.allSettled`."
        }
       },
       {
@@ -1211,8 +1358,8 @@
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "Salve em **lotes**: `salvarTudo` salva `tamanhoLote` peças ao mesmo tempo, espera o lote acabar e só então começa o próximo. Devolva quantas foram salvas. Se uma falhar, a falha precisa **chegar a quem chamou**.",
-     "en": "Save in **batches**: `saveAll` saves `batchSize` pieces at the same time, waits for the batch to finish and only then starts the next one. Return how many were saved. If one fails, the failure must **reach the caller**."
+     "pt": "Salve em **lotes**: `salvarTudo` salva `tamanhoLote` peças ao mesmo tempo, espera o lote acabar e só então começa o próximo. Devolva quantas foram salvas. Se uma falhar, a falha precisa **chegar a quem chamou**. Lote menor que 1 não existe: lance um `RangeError`.",
+     "en": "Save in **batches**: `saveAll` saves `batchSize` pieces at the same time, waits for the batch to finish and only then starts the next one. Return how many were saved. If one fails, the failure must **reach the caller**. A batch below 1 does not exist: throw a `RangeError`."
     },
     "base": {
      "pt": {
@@ -1224,10 +1371,10 @@
     },
     "solucao": {
      "pt": {
-      "/main.ts": "type Salvar = (nome: string) => Promise<void>;\n\nexport async function salvarTudo(nomes: readonly string[], salvar: Salvar, tamanhoLote: number): Promise<number> {\n  for (let i = 0; i < nomes.length; i += tamanhoLote) {\n    const lote = nomes.slice(i, i + tamanhoLote);\n    await Promise.all(lote.map(n => salvar(n)));\n  }\n  return nomes.length;\n}\n\nconst registro: string[] = [];\nsalvarTudo(['folha', 'lua', 'sol'], async n => { registro.push(n); }, 2)\n  .then(total => console.log(total, registro));"
+      "/main.ts": "type Salvar = (nome: string) => Promise<void>;\n\nexport async function salvarTudo(nomes: readonly string[], salvar: Salvar, tamanhoLote: number): Promise<number> {\n  if (tamanhoLote < 1) throw new RangeError('tamanhoLote precisa ser 1 ou mais');\n  for (let i = 0; i < nomes.length; i += tamanhoLote) {\n    const lote = nomes.slice(i, i + tamanhoLote);\n    await Promise.all(lote.map(n => salvar(n)));\n  }\n  return nomes.length;\n}\n\nconst registro: string[] = [];\nsalvarTudo(['folha', 'lua', 'sol'], async n => { registro.push(n); }, 2)\n  .then(total => console.log(total, registro));"
      },
      "en": {
-      "/main.ts": "type Salvar = (name: string) => Promise<void>;\n\nexport async function salvarTudo(nomes: readonly string[], salvar: Salvar, tamanhoLote: number): Promise<number> {\n  for (let i = 0; i < nomes.length; i += tamanhoLote) {\n    const lote = nomes.slice(i, i + tamanhoLote);\n    await Promise.all(lote.map(n => salvar(n)));\n  }\n  return nomes.length;\n}\n\nconst registro: string[] = [];\nsalvarTudo(['folha', 'lua', 'sol'], async n => { registro.push(n); }, 2)\n  .then(total => console.log(total, registro));"
+      "/main.ts": "type Salvar = (name: string) => Promise<void>;\n\nexport async function salvarTudo(nomes: readonly string[], salvar: Salvar, tamanhoLote: number): Promise<number> {\n  if (tamanhoLote < 1) throw new RangeError('batchSize must be 1 or more');\n  for (let i = 0; i < nomes.length; i += tamanhoLote) {\n    const lote = nomes.slice(i, i + tamanhoLote);\n    await Promise.all(lote.map(n => salvar(n)));\n  }\n  return nomes.length;\n}\n\nconst registro: string[] = [];\nsalvarTudo(['folha', 'lua', 'sol'], async n => { registro.push(n); }, 2)\n  .then(total => console.log(total, registro));"
      }
     },
     "principal": {
@@ -1257,6 +1404,11 @@
        "fb": "Uma falha ao salvar sumiu. Ela precisa rejeitar a promessa de `salvarTudo`: não engula com `catch` vazio."
       },
       {
+       "tipo": "teste",
+       "codigo": "const _s = vi.fn(async () => { if (_s.mock.calls.length > 5) throw new Error('laço sem fim'); }); await expect(salvarTudo(['a'], _s, 0)).rejects.toThrow(RangeError);",
+       "fb": "Com lote 0 o laço não anda nunca, e a página trava. Recuse antes de começar: `throw new RangeError(...)`."
+      },
+      {
        "tipo": "roda",
        "codigo": "(await salvarTudo([], async () => {}, 3)) === 0",
        "fb": "Lista vazia devolve 0."
@@ -1282,6 +1434,11 @@
        "tipo": "teste",
        "codigo": "await expect(salvarTudo(['a', 'b'], async n => { if (n === 'b') throw new Error('x'); }, 1)).rejects.toThrow('x');",
        "fb": "A failure while saving vanished. It must reject the promise from `saveAll`: do not swallow it with an empty `catch`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const _s = vi.fn(async () => { if (_s.mock.calls.length > 5) throw new Error('endless loop'); }); await expect(salvarTudo(['a'], _s, 0)).rejects.toThrow(RangeError);",
+       "fb": "With a batch of 0 the loop never moves, and the page freezes. Refuse before starting: `throw new RangeError(...)`."
       },
       {
        "tipo": "roda",
@@ -1321,6 +1478,145 @@
      ]
     },
     "id": "m03-4.3"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "O registro do ateliê mostra `[object Object]` quando algo falha. Escreva `mensagemDe(e: unknown)`: de um `Error`, a mensagem; de um texto, o próprio texto; do resto, `falha desconhecida`. E faça `carregar` tentar `baixar` e, se falhar, lançar um `Error` novo com a mensagem `V-1: ` mais a da falha, guardando a original em `cause`.",
+     "en": "The workshop's log shows `[object Object]` when something fails. Write `messageOf(e: unknown)`: from an `Error`, its message; from a string, the string itself; from anything else, `unknown failure`. And make `load` try `download` and, if it fails, throw a new `Error` whose message is `V-1: ` plus the failure's, keeping the original in `cause`."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "type Baixar = (codigo: string) => Promise<string>;\n\nexport function mensagemDe(e: unknown): string {\n  return String(e);\n}\n\nexport async function carregar(codigo: string, baixar: Baixar): Promise<string> {\n  return baixar(codigo);\n}\n\ncarregar('V-1', async () => { throw new Error('sem rede'); })\n  .catch(e => console.log(mensagemDe(e)));"
+     },
+     "en": {
+      "/main.ts": "type Baixar = (code: string) => Promise<string>;\n\nexport function mensagemDe(e: unknown): string {\n  return String(e);\n}\n\nexport async function carregar(code: string, baixar: Baixar): Promise<string> {\n  return baixar(code);\n}\n\ncarregar('V-1', async () => { throw new Error('offline'); })\n  .catch(e => console.log(mensagemDe(e)));"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "type Baixar = (codigo: string) => Promise<string>;\n\nexport function mensagemDe(e: unknown): string {\n  if (e instanceof Error) return e.message;\n  if (typeof e === 'string') return e;\n  return 'falha desconhecida';\n}\n\nexport async function carregar(codigo: string, baixar: Baixar): Promise<string> {\n  try {\n    return await baixar(codigo);\n  } catch (e) {\n    throw new Error(`${codigo}: ${mensagemDe(e)}`, { cause: e });\n  }\n}\n\ncarregar('V-1', async () => { throw new Error('sem rede'); })\n  .catch(e => console.log(mensagemDe(e)));"
+     },
+     "en": {
+      "/main.ts": "type Baixar = (code: string) => Promise<string>;\n\nexport function mensagemDe(e: unknown): string {\n  if (e instanceof Error) return e.message;\n  if (typeof e === 'string') return e;\n  return 'unknown failure';\n}\n\nexport async function carregar(code: string, baixar: Baixar): Promise<string> {\n  try {\n    return await baixar(code);\n  } catch (e) {\n    throw new Error(`${code}: ${mensagemDe(e)}`, { cause: e });\n  }\n}\n\ncarregar('V-1', async () => { throw new Error('offline'); })\n  .catch(e => console.log(mensagemDe(e)));"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "tipo",
+       "codigo": "type _a = Vale<Igual<typeof mensagemDe, (e: unknown) => string>>;",
+       "fb": "Mantenha `(e: unknown) => string`: num `catch`, é isso que chega."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "mensagemDe(new Error('x')) === 'x' && mensagemDe(new TypeError('y')) === 'y'",
+       "fb": "De um `Error`, ou de um filho dele como `TypeError`, saia só a mensagem. `String(e)` põe `Error: ` na frente."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "mensagemDe('z') === 'z'",
+       "fb": "Se lançaram um texto, ele é a mensagem."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "[undefined, null, 7, { erro: 1 }].every(x => mensagemDe(x) === 'falha desconhecida')",
+       "fb": "`undefined`, `null`, número e objeto solto viram `falha desconhecida`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(await carregar('V-1', async c => c + '!')).toBe('V-1!');",
+       "fb": "Quando dá certo, devolva o que `baixar` trouxe."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "await expect(carregar('V-9', async () => { throw new Error('rede'); })).rejects.toThrow('V-9: rede');",
+       "fb": "A falha nova deve dizer qual peça e por quê: `V-9: rede`. O `catch` só enxerga o que você esperou: é `return await`, não só `return`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const _o = new Error('x'); const _e = await carregar('a', async () => { throw _o; }).then(() => null, e => e); expect(_e?.cause).toBe(_o);",
+       "fb": "A falha original se perdeu. Passe-a adiante: `new Error(texto, { cause: e })`."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "tipo",
+       "codigo": "type _a = Vale<Igual<typeof mensagemDe, (e: unknown) => string>>;",
+       "fb": "Keep `(e: unknown) => string`: that is what a `catch` hands you."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "mensagemDe(new Error('x')) === 'x' && mensagemDe(new TypeError('y')) === 'y'",
+       "fb": "From an `Error`, or a child of it such as `TypeError`, return only the message. `String(e)` puts `Error: ` in front."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "mensagemDe('z') === 'z'",
+       "fb": "If a string was thrown, it is the message."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "[undefined, null, 7, { error: 1 }].every(x => mensagemDe(x) === 'unknown failure')",
+       "fb": "`undefined`, `null`, a number and a loose object become `unknown failure`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(await carregar('V-1', async c => c + '!')).toBe('V-1!');",
+       "fb": "When it works, return what `download` brought."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "await expect(carregar('V-9', async () => { throw new Error('rede'); })).rejects.toThrow('V-9: rede');",
+       "fb": "The new failure must say which piece and why: `V-9: rede`. The `catch` only sees what you awaited: it is `return await`, not just `return`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const _o = new Error('x'); const _e = await carregar('a', async () => { throw _o; }).then(() => null, e => e); expect(_e?.cause).toBe(_o);",
+       "fb": "The original failure was lost. Pass it on: `new Error(text, { cause: e })`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Três formas de falha, três caminhos. Qual teste prova que algo é um `Error`?",
+      "en": "Three kinds of failure, three paths. Which test proves something is an `Error`?"
+     },
+     {
+      "pt": "`e instanceof Error` e `typeof e === 'string'`. Em `carregar`, um `try` com `return await`.",
+      "en": "`e instanceof Error` and `typeof e === 'string'`. In `load`, a `try` with `return await`."
+     },
+     {
+      "pt": "`` catch (e) { throw new Error(`${codigo}: ${mensagemDe(e)}`, { cause: e }); } ``",
+      "en": "`` catch (e) { throw new Error(`${code}: ${messageOf(e)}`, { cause: e }); } ``"
+     }
+    ],
+    "certo": {
+     "pt": "O registro agora diz qual peça, por quê, e guarda a falha de origem. O `mensagemDe` você vai reencontrar em todo projeto, com outro nome.",
+     "en": "The log now says which piece, why, and keeps the original failure. You will meet `messageOf` again in every project, under another name."
+    },
+    "pecas": {
+     "pt": [
+      "e instanceof Error",
+      "typeof e === 'string'",
+      "try {",
+      "return await",
+      "{ cause: e }"
+     ],
+     "en": [
+      "e instanceof Error",
+      "typeof e === 'string'",
+      "try {",
+      "return await",
+      "{ cause: e }"
+     ]
+    },
+    "quem": "lumen",
+    "id": "m03-4.4"
    }
   ],
   "diario": {
@@ -1395,6 +1691,11 @@
       },
       {
        "tipo": "teste",
+       "codigo": "expect(calcularEncaixe({ largura: 80, altura: 40 }, { largura: 45, altura: 80 })).toEqual({ cabe: false, girada: false, folga: 0 });",
+       "fb": "De pé faltam 35. Girada sobra 0, que ainda é menos de 2: não cabe, e a folga é a da melhor posição, 0."
+      },
+      {
+       "tipo": "teste",
        "codigo": "expect(calcularEncaixe({ largura: 60, altura: 100 }, { largura: 50, altura: 95 })).toEqual({ cabe: false, girada: false, folga: -10 });",
        "fb": "Quando não cabe, a folga é a da melhor posição (a menos negativa): de pé faltam 10, girada faltam 50."
       }
@@ -1424,6 +1725,11 @@
        "tipo": "teste",
        "codigo": "expect(calcularEncaixe({ width: 40, height: 40 }, { width: 41, height: 80 }).fits).toBe(false);",
        "fb": "1 mm is left on the width: less than 2, it does not fit."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(calcularEncaixe({ width: 80, height: 40 }, { width: 45, height: 80 })).toEqual({ fits: false, girada: false, folga: 0 });",
+       "fb": "Upright 35 are missing. Rotated, 0 is left, still less than 2: it does not fit, and the gap is that of the better position, 0."
       },
       {
        "tipo": "teste",
@@ -1589,17 +1895,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "A regra dos 2 mm sairia da função e se repetiria em cada tela",
-       "en": "The 2 mm rule would leave the function and repeat in every screen"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. O retorno carrega a decisão junto com a medida. No dia em que o mínimo for 3, muda um lugar.",
-       "en": "Yes. The return carries the decision along with the measure. The day the minimum becomes 3, one place changes."
-      }
-     },
-     {
-      "texto": {
        "pt": "Um número é mais lento de comparar do que ler um campo booleano pronto",
        "en": "A number is slower to compare than reading a ready-made boolean field"
       },
@@ -1618,6 +1913,17 @@
       "fb": {
        "pt": "Não precisam. Muita função boa devolve só um número.",
        "en": "They do not. Many good functions return just a number."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A regra dos 2 mm sairia da função e se repetiria em cada tela",
+       "en": "The 2 mm rule would leave the function and repeat in every screen"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O retorno carrega a decisão junto com a medida. No dia em que o mínimo for 3, muda um lugar.",
+       "en": "Yes. The return carries the decision along with the measure. The day the minimum becomes 3, one place changes."
       }
      },
      {

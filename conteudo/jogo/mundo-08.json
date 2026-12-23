@@ -141,8 +141,8 @@
       },
       {
        "texto": {
-        "pt": "`key={`${pedido.id}-${peca.id}`}`, um par que não se repete",
-        "en": "`key={`${order.id}-${piece.id}`}`, a pair that never repeats"
+        "pt": "`` key={`${pedido.id}-${peca.id}`} ``, um par que não se repete",
+        "en": "`` key={`${order.id}-${piece.id}`} ``, a pair that never repeats"
        },
        "certa": "serve",
        "fb": {
@@ -163,12 +163,12 @@
      },
      {
       "pt": "Falham o índice, o nome repetido e o sorteio dentro do `map`.",
-      "en": "The index, the repeated name and the draw inside the `map` fail."
+      "en": "The index, the repeated name and the random key inside the `map` fail."
      }
     ],
     "explicacao": {
-     "pt": "O aviso do console só pega a chave que falta. A chave **errada** passa calada.",
-     "en": "The console warning only catches a missing key. A **wrong** key passes silently."
+     "pt": "O console avisa da chave que **falta** e da **repetida**. A **instável**, como o índice ou o sorteio, passa calada, e é a que mais estraga.",
+     "en": "The console warns about a **missing** key and a **repeated** one. An **unstable** key, such as the index or a random value, passes silently, and it does the most damage."
     },
     "id": "m08-1.1"
    },
@@ -183,7 +183,7 @@
       "/App.tsx": "import { useState } from 'react';\n\ntype Tarefa = { nome: string };\nconst criar = (nome: string): Tarefa => ({ nome });\nconst iniciais = [criar('Cortar'), criar('Soldar')];\n\nexport function Lista() {\n  const [tarefas, setTarefas] = useState<Tarefa[]>(iniciais);\n  return (\n    <section>\n      <button type=\"button\" onClick={() => setTarefas([criar('Polir'), ...tarefas])}>Adicionar no começo</button>\n      <ul>\n        {tarefas.map((t, i) => (\n          <li key={i}>\n            <label>{t.nome} <input /></label>\n            <button type=\"button\" onClick={() => setTarefas(tarefas.filter((x) => x !== t))}>Remover {t.nome}</button>\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n\nexport const Mostra = Lista;"
      },
      "en": {
-      "/App.tsx": "import { useState } from 'react';\n\ntype Task = { name: string };\nconst create = (name: string): Task => ({ name });\nconst initial = [create('Cut'), create('Solder')];\n\nexport function List() {\n  const [tasks, setTasks] = useState<Task[]>(initial);\n  return (\n    <section>\n      <button type=\"button\" onClick={() => setTasks([create('Polish'), ...tasks])}>Add at the start</button>\n      <ul>\n        {tasks.map((t, i) => (\n          <li key={i}>\n            <label>{t.name} <input /></label>\n            <button type=\"button\" onClick={() => setTasks(tasks.filter((x) => x !== t))}>Remove {t.name}</button>\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n\nexport const Mostra = List;"
+      "/App.tsx": "import { useState } from 'react';\n\ntype Task = { name: string };\nconst create = (name: string): Task => ({ name });\nconst initial = [create('Cut'), create('Solder')];\n\nexport function List() {\n  const [tasks, setTasks] = useState<Task[]>(initial);\n  return (\n    <section>\n      <button type=\"button\" onClick={() => setTasks([create('Polish'), ...tasks])}>Add at the start</button>\n      <ul>\n        {tasks.map((t, i) => (\n          <li key={i}>\n            <label>{t.name} <input /></label>\n            <button type=\"button\" onClick={() => setTasks(tasks.filter((x) => x !== t))}>Remove {t.name}</button>\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n\nexport const Demo = List;"
      }
     },
     "solucao": {
@@ -191,7 +191,7 @@
       "/App.tsx": "import { useState } from 'react';\n\ntype Tarefa = { id: string; nome: string };\nconst criar = (nome: string): Tarefa => ({ id: crypto.randomUUID(), nome });\nconst iniciais = [criar('Cortar'), criar('Soldar')];\n\nexport function Lista() {\n  const [tarefas, setTarefas] = useState<Tarefa[]>(iniciais);\n  return (\n    <section>\n      <button type=\"button\" onClick={() => setTarefas([criar('Polir'), ...tarefas])}>Adicionar no começo</button>\n      <ul>\n        {tarefas.map((t) => (\n          <li key={t.id}>\n            <label>{t.nome} <input /></label>\n            <button type=\"button\" onClick={() => setTarefas(tarefas.filter((x) => x !== t))}>Remover {t.nome}</button>\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n\nexport const Mostra = Lista;"
      },
      "en": {
-      "/App.tsx": "import { useState } from 'react';\n\ntype Task = { id: string; name: string };\nconst create = (name: string): Task => ({ id: crypto.randomUUID(), name });\nconst initial = [create('Cut'), create('Solder')];\n\nexport function List() {\n  const [tasks, setTasks] = useState<Task[]>(initial);\n  return (\n    <section>\n      <button type=\"button\" onClick={() => setTasks([create('Polish'), ...tasks])}>Add at the start</button>\n      <ul>\n        {tasks.map((t) => (\n          <li key={t.id}>\n            <label>{t.name} <input /></label>\n            <button type=\"button\" onClick={() => setTasks(tasks.filter((x) => x !== t))}>Remove {t.name}</button>\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n\nexport const Mostra = List;"
+      "/App.tsx": "import { useState } from 'react';\n\ntype Task = { id: string; name: string };\nconst create = (name: string): Task => ({ id: crypto.randomUUID(), name });\nconst initial = [create('Cut'), create('Solder')];\n\nexport function List() {\n  const [tasks, setTasks] = useState<Task[]>(initial);\n  return (\n    <section>\n      <button type=\"button\" onClick={() => setTasks([create('Polish'), ...tasks])}>Add at the start</button>\n      <ul>\n        {tasks.map((t) => (\n          <li key={t.id}>\n            <label>{t.name} <input /></label>\n            <button type=\"button\" onClick={() => setTasks(tasks.filter((x) => x !== t))}>Remove {t.name}</button>\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n\nexport const Demo = List;"
      }
     },
     "principal": {
@@ -391,8 +391,8 @@
     },
     "texto": [
      {
-      "pt": "`<input type=\"number\">` também entrega **texto**. E, enquanto a pessoa digita, `''`, `'-'` e `'1e'` são estados normais. Se você converter a cada letra, apagar o campo vira `0` na cara dela.",
-      "en": "`<input type=\"number\">` hands over **text** too. And while someone types, `''`, `'-'` and `'1e'` are normal states. If you convert at each letter, clearing the field turns into `0` in their face."
+      "pt": "`<input type=\"number\">` também entrega **texto**, e entrega `''` enquanto o que está lá não é número, como `-` ou `1e`: você não distingue vazio de inválido. Por isso muitas vezes vale `type=\"text\"` com `inputMode=\"numeric\"`, que abre o teclado de números no celular. E se você converter a cada letra, apagar o campo vira `0` na cara da pessoa.",
+      "en": "`<input type=\"number\">` hands over **text** too, and hands over `''` while what is there is not a number, such as `-` or `1e`: you cannot tell empty from invalid. That is why `type=\"text\"` with `inputMode=\"numeric\"`, which opens the number keypad on phones, is often better. And if you convert at each letter, clearing the field turns into `0` in the person's face."
      },
      {
       "pt": "Use dois tipos: o **rascunho**, todo em texto, e o **pedido**, com os tipos de verdade. Uma função passa de um para o outro na hora de enviar, ou diz o que falta.",
@@ -403,6 +403,27 @@
     "trecho": {
      "pt": "type Rascunho = { cliente: string; quantidade: string };\ntype Pedido = { cliente: string; quantidade: number };\ntype Erros = { [K in keyof Rascunho]?: string };\n\ntype Leitura = { certo: true; pedido: Pedido } | { certo: false; erros: Erros };",
      "en": "type Draft = { customer: string; quantity: string };\ntype Order = { customer: string; quantity: number };\ntype Errors = { [K in keyof Draft]?: string };\n\ntype Reading = { ok: true; order: Order } | { ok: false; errors: Errors };"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Cada evento, o seu tipo",
+     "en": "Each event has its type"
+    },
+    "texto": [
+     {
+      "pt": "Dentro do JSX o tipo vem de graça. Fora dele, escreva: `ChangeEvent`, `MouseEvent`, `KeyboardEvent`, `SubmitEvent`, sempre com o elemento entre `<...>`. Para receber a função como prop, use o tipo dela pronta: `MouseEventHandler<HTMLButtonElement>`. (`FormEvent` ainda aparece em código antigo; está marcado como obsoleto.)",
+      "en": "Inside the JSX the type comes for free. Outside, write it: `ChangeEvent`, `MouseEvent`, `KeyboardEvent`, `SubmitEvent`, always with the element inside `<...>`. To receive the function as a prop, use its ready-made type: `MouseEventHandler<HTMLButtonElement>`. (`FormEvent` still shows up in older code; it is marked as deprecated.)"
+     },
+     {
+      "pt": "Prefira `currentTarget` a `target`. `currentTarget` é o elemento em que **você** pôs a função, e tem o tipo dele. `target` é onde a pessoa tocou, que pode ser o ícone dentro do botão: por isso o tipo é vago.",
+      "en": "Prefer `currentTarget` to `target`. `currentTarget` is the element **you** put the function on, and has its type. `target` is where the person touched, which may be the icon inside the button: that is why its type is vague."
+     }
+    ],
+    "quem": "rosa",
+    "trecho": {
+     "pt": "import type { KeyboardEvent, MouseEventHandler } from 'react';\n\ntype Props = { aoGuardar: MouseEventHandler<HTMLButtonElement> };\n\nexport function Barra({ aoGuardar }: Props) {\n  const teclado = (e: KeyboardEvent<HTMLInputElement>) => {\n    if (e.key === 'Escape') e.currentTarget.value = '';\n  };\n  return (\n    <p>\n      <input aria-label=\"Recado\" onKeyDown={teclado} />\n      <button type=\"button\" onClick={aoGuardar}>Guardar</button>\n    </p>\n  );\n}",
+     "en": "import type { KeyboardEvent, MouseEventHandler } from 'react';\n\ntype Props = { onSave: MouseEventHandler<HTMLButtonElement> };\n\nexport function Bar({ onSave }: Props) {\n  const keyboard = (e: KeyboardEvent<HTMLInputElement>) => {\n    if (e.key === 'Escape') e.currentTarget.value = '';\n  };\n  return (\n    <p>\n      <input aria-label=\"Note\" onKeyDown={keyboard} />\n      <button type=\"button\" onClick={onSave}>Save</button>\n    </p>\n  );\n}"
     }
    }
   ],
@@ -457,10 +478,60 @@
     "id": "m08-2.1"
    },
    {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Três funções de evento escritas fora do JSX. Qual linha o compilador recusa?",
+     "en": "Three event functions written outside the JSX. Which line does the compiler refuse?"
+    },
+    "bancada": {
+     "tipo": "linha",
+     "codigo": {
+      "pt": "import type { KeyboardEvent, MouseEvent } from 'react';\n\nexport function aoTeclar(e: KeyboardEvent<HTMLInputElement>) {\n  if (e.key === 'Enter') console.log(e.currentTarget.value);\n}\nexport function aoTocar(e: MouseEvent<HTMLButtonElement>) {\n  console.log(e.currentTarget.name, e.clientX);\n}\nexport function aoSoltar(e: KeyboardEvent<HTMLInputElement>) {\n  console.log(e.target.value);\n}",
+      "en": "import type { KeyboardEvent, MouseEvent } from 'react';\n\nexport function onType(e: KeyboardEvent<HTMLInputElement>) {\n  if (e.key === 'Enter') console.log(e.currentTarget.value);\n}\nexport function onTouch(e: MouseEvent<HTMLButtonElement>) {\n  console.log(e.currentTarget.name, e.clientX);\n}\nexport function onRelease(e: KeyboardEvent<HTMLInputElement>) {\n  console.log(e.target.value);\n}"
+     },
+     "certa": 10,
+     "erro": {
+      "pt": "Property 'value' does not exist on type 'EventTarget'.",
+      "en": "Property 'value' does not exist on type 'EventTarget'."
+     },
+     "fbs": {
+      "4": {
+       "pt": "`currentTarget` é o `<input>` em que a função foi posta: tem `value`.",
+       "en": "`currentTarget` is the `<input>` the function was put on: it has `value`."
+      },
+      "7": {
+       "pt": "Um `<button>` tem `name`, e todo clique tem `clientX`.",
+       "en": "A `<button>` has a `name`, and every click has a `clientX`."
+      }
+     }
+    },
+    "pistas": [
+     {
+      "pt": "Duas palavras parecidas aparecem aqui: `target` e `currentTarget`.",
+      "en": "Two similar words show up here: `target` and `currentTarget`."
+     },
+     {
+      "pt": "Qual das duas o React sabe de que elemento é?",
+      "en": "For which of the two does React know the element?"
+     },
+     {
+      "pt": "`e.target` é um `EventTarget` qualquer, sem `value`. Está na linha 10.",
+      "en": "`e.target` is any `EventTarget`, with no `value`. It is on line 10."
+     }
+    ],
+    "explicacao": {
+     "pt": "O conserto é `e.currentTarget.value`, e não um `as HTMLInputElement`. O `ChangeEvent` é a exceção: nele o `target` já vem com tipo, porque a mudança só acontece no próprio campo.",
+     "en": "The fix is `e.currentTarget.value`, not an `as HTMLInputElement`. `ChangeEvent` is the exception: there `target` comes typed, because the change can only happen in the field itself."
+    },
+    "quem": "rosa",
+    "react": true,
+    "id": "m08-2.2"
+   },
+   {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "Escreva `lerPedido(rascunho)`. O cliente, sem os espaços das pontas, não pode ser vazio. A quantidade precisa ser um **inteiro de 1 a 99**. O prazo é opcional: vazio vira `null`, e preenchido precisa ser uma data real no formato `2026-05-31`. Junte **todos** os erros, não só o primeiro.",
-     "en": "Write `readOrder(draft)`. The customer, with the outer spaces trimmed, cannot be empty. The quantity must be a **whole number from 1 to 99**. The deadline is optional: empty becomes `null`, and when filled it must be a real date in the format `2026-05-31`. Collect **all** the errors, not just the first."
+     "pt": "Escreva `lerPedido(rascunho)`. O cliente, sem os espaços das pontas, não pode ser vazio. A quantidade precisa ser um **inteiro de 1 a 99, escrito só com dígitos**. O prazo é opcional: vazio vira `null`, e preenchido precisa ser uma data real no formato `2026-05-31`. Junte **todos** os erros, não só o primeiro.",
+     "en": "Write `readOrder(draft)`. The customer, with the outer spaces trimmed, cannot be empty. The quantity must be a **whole number from 1 to 99, written in digits only**. The deadline is optional: empty becomes `null`, and when filled it must be a real date in the format `2026-05-31`. Collect **all** the errors, not just the first."
     },
     "base": {
      "pt": {
@@ -472,10 +543,10 @@
     },
     "solucao": {
      "pt": {
-      "/main.ts": "export type Rascunho = { cliente: string; quantidade: string; prazo: string };\nexport type Pedido = { cliente: string; quantidade: number; prazo: string | null };\nexport type Erros = { [K in keyof Rascunho]?: string };\nexport type Leitura = { certo: true; pedido: Pedido } | { certo: false; erros: Erros };\n\nfunction dataReal(texto: string): boolean {\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(texto)) return false;\n  const data = new Date(`${texto}T00:00:00Z`);\n  return !Number.isNaN(data.getTime()) && data.toISOString().startsWith(texto);\n}\n\nexport function lerPedido(rascunho: Rascunho): Leitura {\n  const erros: Erros = {};\n  const cliente = rascunho.cliente.trim();\n  const quantidade = Number(rascunho.quantidade);\n  if (cliente === '') erros.cliente = 'Escreva o nome de quem encomenda.';\n  if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 99) erros.quantidade = 'Use um número inteiro de 1 a 99.';\n  if (rascunho.prazo !== '' && !dataReal(rascunho.prazo)) erros.prazo = 'Use uma data que exista, como 2026-05-31.';\n  if (Object.keys(erros).length > 0) return { certo: false, erros };\n  return { certo: true, pedido: { cliente, quantidade, prazo: rascunho.prazo || null } };\n}\n\nconsole.log(lerPedido({ cliente: '  Rosa ', quantidade: '3', prazo: '' }));\nconsole.log(lerPedido({ cliente: '', quantidade: '2.5', prazo: '2026-02-31' }));"
+      "/main.ts": "export type Rascunho = { cliente: string; quantidade: string; prazo: string };\nexport type Pedido = { cliente: string; quantidade: number; prazo: string | null };\nexport type Erros = { [K in keyof Rascunho]?: string };\nexport type Leitura = { certo: true; pedido: Pedido } | { certo: false; erros: Erros };\n\nfunction dataReal(texto: string): boolean {\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(texto)) return false;\n  const data = new Date(`${texto}T00:00:00Z`);\n  return !Number.isNaN(data.getTime()) && data.toISOString().startsWith(texto);\n}\n\nexport function lerPedido(rascunho: Rascunho): Leitura {\n  const erros: Erros = {};\n  const cliente = rascunho.cliente.trim();\n  const quantidade = /^\\d{1,2}$/.test(rascunho.quantidade.trim()) ? Number(rascunho.quantidade) : 0;\n  if (cliente === '') erros.cliente = 'Escreva o nome de quem encomenda.';\n  if (quantidade < 1) erros.quantidade = 'Use um número inteiro de 1 a 99.';\n  if (rascunho.prazo !== '' && !dataReal(rascunho.prazo)) erros.prazo = 'Use uma data que exista, como 2026-05-31.';\n  if (Object.keys(erros).length > 0) return { certo: false, erros };\n  return { certo: true, pedido: { cliente, quantidade, prazo: rascunho.prazo || null } };\n}\n\nconsole.log(lerPedido({ cliente: '  Rosa ', quantidade: '3', prazo: '' }));\nconsole.log(lerPedido({ cliente: '', quantidade: '2.5', prazo: '2026-02-31' }));"
      },
      "en": {
-      "/main.ts": "export type Draft = { customer: string; quantity: string; deadline: string };\nexport type Order = { customer: string; quantity: number; deadline: string | null };\nexport type Errors = { [K in keyof Draft]?: string };\nexport type Reading = { ok: true; order: Order } | { ok: false; errors: Errors };\n\nfunction realDate(text: string): boolean {\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(text)) return false;\n  const data = new Date(`${text}T00:00:00Z`);\n  return !Number.isNaN(data.getTime()) && data.toISOString().startsWith(text);\n}\n\nexport function readOrder(draft: Draft): Reading {\n  const errors: Errors = {};\n  const customer = draft.customer.trim();\n  const quantity = Number(draft.quantity);\n  if (customer === '') errors.customer = 'Enter the name of who is ordering.';\n  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) errors.quantity = 'Use a whole number from 1 to 99.';\n  if (draft.deadline !== '' && !realDate(draft.deadline)) errors.deadline = 'Use a date that exists, such as 2026-05-31.';\n  if (Object.keys(errors).length > 0) return { ok: false, errors };\n  return { ok: true, order: { customer, quantity, deadline: draft.deadline || null } };\n}\n\nconsole.log(readOrder({ customer: '  Rosa ', quantity: '3', deadline: '' }));\nconsole.log(readOrder({ customer: '', quantity: '2.5', deadline: '2026-02-31' }));"
+      "/main.ts": "export type Draft = { customer: string; quantity: string; deadline: string };\nexport type Order = { customer: string; quantity: number; deadline: string | null };\nexport type Errors = { [K in keyof Draft]?: string };\nexport type Reading = { ok: true; order: Order } | { ok: false; errors: Errors };\n\nfunction realDate(text: string): boolean {\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(text)) return false;\n  const data = new Date(`${text}T00:00:00Z`);\n  return !Number.isNaN(data.getTime()) && data.toISOString().startsWith(text);\n}\n\nexport function readOrder(draft: Draft): Reading {\n  const errors: Errors = {};\n  const customer = draft.customer.trim();\n  const quantity = /^\\d{1,2}$/.test(draft.quantity.trim()) ? Number(draft.quantity) : 0;\n  if (customer === '') errors.customer = 'Enter the name of who is ordering.';\n  if (quantity < 1) errors.quantity = 'Use a whole number from 1 to 99.';\n  if (draft.deadline !== '' && !realDate(draft.deadline)) errors.deadline = 'Use a date that exists, such as 2026-05-31.';\n  if (Object.keys(errors).length > 0) return { ok: false, errors };\n  return { ok: true, order: { customer, quantity, deadline: draft.deadline || null } };\n}\n\nconsole.log(readOrder({ customer: '  Rosa ', quantity: '3', deadline: '' }));\nconsole.log(readOrder({ customer: '', quantity: '2.5', deadline: '2026-02-31' }));"
      }
     },
     "principal": {
@@ -491,8 +562,8 @@
       },
       {
        "tipo": "teste",
-       "codigo": "for (const q of ['', '0', '100', '2.5', 'x', '-1', ' ']) { const r = lerPedido({ cliente: 'a', quantidade: q, prazo: '' }); expect(r.certo).toBe(false); if (!r.certo) expect(Object.keys(r.erros)).toEqual(['quantidade']); }",
-       "fb": "Vazio, 0, 100, 2.5, texto e negativo são quantidades inválidas, e só esse campo tem erro."
+       "codigo": "for (const q of ['', '0', '100', '2.5', 'x', '-1', ' ', '1e1', '0x10']) { const r = lerPedido({ cliente: 'a', quantidade: q, prazo: '' }); expect(r.certo).toBe(false); if (!r.certo) expect(Object.keys(r.erros)).toEqual(['quantidade']); }",
+       "fb": "Vazio, 0, 100, 2.5, texto, negativo, `1e1` e `0x10` são quantidades inválidas, e só esse campo tem erro. `Number('1e1')` é 10 e `Number('0x10')` é 16: confira os dígitos antes de converter."
       },
       {
        "tipo": "teste",
@@ -518,8 +589,8 @@
       },
       {
        "tipo": "teste",
-       "codigo": "for (const q of ['', '0', '100', '2.5', 'x', '-1', ' ']) { const r = readOrder({ customer: 'a', quantity: q, deadline: '' }); expect(r.ok).toBe(false); if (!r.ok) expect(Object.keys(r.errors)).toEqual(['quantity']); }",
-       "fb": "Empty, 0, 100, 2.5, text and negative are invalid quantities, and only that field has an error."
+       "codigo": "for (const q of ['', '0', '100', '2.5', 'x', '-1', ' ', '1e1', '0x10']) { const r = readOrder({ customer: 'a', quantity: q, deadline: '' }); expect(r.ok).toBe(false); if (!r.ok) expect(Object.keys(r.errors)).toEqual(['quantity']); }",
+       "fb": "Empty, 0, 100, 2.5, text, negative, `1e1` and `0x10` are invalid quantities, and only that field has an error. `Number('1e1')` is 10 and `Number('0x10')` is 16: check the digits before converting."
       },
       {
        "tipo": "teste",
@@ -544,8 +615,8 @@
       "en": "Start with `const errors: Errors = {}` and fill it field by field."
      },
      {
-      "pt": "`Number('')` é 0, então a regra de 1 a 99 já pega o vazio. `Number.isInteger` cuida de 2.5 e de `NaN`.",
-      "en": "`Number('')` is 0, so the 1 to 99 rule already catches empty. `Number.isInteger` handles 2.5 and `NaN`."
+      "pt": "Para a quantidade, confira o **texto** antes de converter: `/^\\d{1,2}$/` só aceita um ou dois dígitos. Aí falta recusar o zero.",
+      "en": "For the quantity, check the **text** before converting: `/^\\d{1,2}$/` only accepts one or two digits. Then all that is left is to refuse zero."
      },
      {
       "pt": "Data: teste `/^\\d{4}-\\d{2}-\\d{2}$/`, crie `new Date(texto + 'T00:00:00Z')`, confira `getTime()` e se `toISOString()` começa com o mesmo texto.",
@@ -560,17 +631,17 @@
      "pt": [
       "const erros: Erros = {};",
       ".trim()",
-      "Number.isInteger(quantidade)",
+      ".test(rascunho.quantidade)",
       "Object.keys(erros).length"
      ],
      "en": [
       "const errors: Errors = {};",
       ".trim()",
-      "Number.isInteger(quantity)",
+      ".test(draft.quantity)",
       "Object.keys(errors).length"
      ]
     },
-    "id": "m08-2.2"
+    "id": "m08-2.3"
    },
    {
     "tipo": "escolha",
@@ -603,17 +674,6 @@
      },
      {
       "texto": {
-       "pt": "Um estado `Rascunho` e `mudar(campo: keyof Rascunho, valor: string)`",
-       "en": "One `Draft` state and `change(field: keyof Draft, value: string)`"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: `setRascunho(r => ({ ...r, [campo]: valor }))`. Com `keyof`, `mudar('clinete', ...)` não compila.",
-       "en": "Yes: `setDraft(d => ({ ...d, [field]: value }))`. With `keyof`, `change('custmer', ...)` does not compile."
-      }
-     },
-     {
-      "texto": {
        "pt": "Doze `useRef`, para não desenhar a tela a cada letra digitada",
        "en": "Twelve `useRef`s, to avoid redrawing the screen at each letter"
       },
@@ -621,6 +681,17 @@
       "fb": {
        "pt": "Troca um problema de escrita por outro, e a tela deixa de saber o que foi digitado.",
        "en": "It trades one writing problem for another, and the screen no longer knows what was typed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Um estado `Rascunho` e `mudar(campo: keyof Rascunho, valor: string)`",
+       "en": "One `Draft` state and `change(field: keyof Draft, value: string)`"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: `setRascunho(r => ({ ...r, [campo]: valor }))`. Com `keyof`, `mudar('clinete', ...)` não compila.",
+       "en": "Yes: `setDraft(d => ({ ...d, [field]: value }))`. With `keyof`, `change('custmer', ...)` does not compile."
       }
      }
     ],
@@ -643,7 +714,7 @@
      "en": "World 5 at work in world 8."
     },
     "quem": "rosa",
-    "id": "m08-2.3"
+    "id": "m08-2.4"
    }
   ],
   "diario": {
@@ -707,6 +778,27 @@
       "pt": "Liga um campo a um texto que é lido junto com ele.",
       "en": "Links a field to a text that is read along with it."
      }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "useRef: alcançar o elemento",
+     "en": "useRef: reaching the element"
+    },
+    "texto": [
+     {
+      "pt": "Focar um campo não é desenhar: é dar uma ordem ao navegador. Para isso existe o `useRef`. `useRef<HTMLInputElement>(null)` guarda uma caixinha `{ current }` que sobrevive aos renders; você passa `ref={campoRef}` e o React põe o elemento lá dentro. Mudar `current` **não** desenha de novo.",
+      "en": "Focusing a field is not drawing: it is giving the browser an order. That is what `useRef` is for. `useRef<HTMLInputElement>(null)` keeps a little `{ current }` box that survives renders; you pass `ref={fieldRef}` and React puts the element inside. Changing `current` does **not** draw again."
+     },
+     {
+      "pt": "O tipo é `HTMLInputElement | null` porque, antes do primeiro desenho, não há elemento: daí o `?.`. Use o ref em eventos, nunca durante o render. E no React 19 o `ref` é uma prop comum: se o componente repassa `...resto`, ele já chega ao `<input>`. O `forwardRef` que você vai ver em código antigo servia para isso.",
+      "en": "Its type is `HTMLInputElement | null` because, before the first drawing, there is no element: hence the `?.`. Use the ref in events, never while rendering. And in React 19 `ref` is an ordinary prop: if the component passes `...rest` on, it already reaches the `<input>`. The `forwardRef` you will see in older code was for this."
+     }
+    ],
+    "quem": "rosa",
+    "trecho": {
+     "pt": "import { useRef } from 'react';\n\nexport function Busca() {\n  const campoRef = useRef<HTMLInputElement>(null);\n  return (\n    <p>\n      <input ref={campoRef} aria-label=\"Buscar\" />\n      <button type=\"button\" onClick={() => campoRef.current?.focus()}>Voltar à busca</button>\n    </p>\n  );\n}",
+     "en": "import { useRef } from 'react';\n\nexport function SearchBox() {\n  const fieldRef = useRef<HTMLInputElement>(null);\n  return (\n    <p>\n      <input ref={fieldRef} aria-label=\"Search\" />\n      <button type=\"button\" onClick={() => fieldRef.current?.focus()}>Back to the search</button>\n    </p>\n  );\n}"
     }
    }
   ],
@@ -821,22 +913,22 @@
     },
     "base": {
      "pt": {
-      "/App.tsx": "import { useState, type FormEvent } from 'react';\nimport { lerPedido, type Pedido } from './pedido';\n\nexport function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void }) {\n  const [rascunho, setRascunho] = useState({ cliente: '', quantidade: '' });\n\n  function enviar(e: FormEvent) {\n    e.preventDefault();\n    const r = lerPedido(rascunho);\n    if (r.certo) aoEnviar(r.pedido);\n    else alert('Erro');\n  }\n\n  return (\n    <form onSubmit={enviar} noValidate>\n      <label htmlFor=\"cliente\">Cliente</label>\n      <input id=\"cliente\" value={rascunho.cliente} onChange={(e) => setRascunho({ ...rascunho, cliente: e.target.value })} />\n      <label htmlFor=\"quantidade\">Quantidade</label>\n      <input id=\"quantidade\" inputMode=\"numeric\" value={rascunho.quantidade} onChange={(e) => setRascunho({ ...rascunho, quantidade: e.target.value })} />\n      <button type=\"submit\">Encomendar</button>\n    </form>\n  );\n}\n\nexport const Mostra = () => <Formulario aoEnviar={() => {}} />;",
-      "/pedido.ts": "export type Rascunho = { cliente: string; quantidade: string };\nexport type Pedido = { cliente: string; quantidade: number };\nexport type Erros = { [K in keyof Rascunho]?: string };\n\nexport function lerPedido(r: Rascunho): { certo: true; pedido: Pedido } | { certo: false; erros: Erros } {\n  const erros: Erros = {};\n  const cliente = r.cliente.trim(), quantidade = Number(r.quantidade);\n  if (!cliente) erros.cliente = 'Escreva o nome de quem encomenda.';\n  if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 99) erros.quantidade = 'Use um número inteiro de 1 a 99.';\n  return Object.keys(erros).length ? { certo: false, erros } : { certo: true, pedido: { cliente, quantidade } };\n}"
+      "/App.tsx": "import { useState, type SubmitEvent } from 'react';\nimport { lerPedido, type Pedido } from './pedido';\n\nexport function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void }) {\n  const [rascunho, setRascunho] = useState({ cliente: '', quantidade: '' });\n\n  function enviar(e: SubmitEvent<HTMLFormElement>) {\n    e.preventDefault();\n    const r = lerPedido(rascunho);\n    if (r.certo) aoEnviar(r.pedido);\n    else alert('Erro');\n  }\n\n  return (\n    <form onSubmit={enviar} noValidate>\n      <label htmlFor=\"cliente\">Cliente</label>\n      <input id=\"cliente\" value={rascunho.cliente} onChange={(e) => setRascunho({ ...rascunho, cliente: e.target.value })} />\n      <label htmlFor=\"quantidade\">Quantidade</label>\n      <input id=\"quantidade\" inputMode=\"numeric\" value={rascunho.quantidade} onChange={(e) => setRascunho({ ...rascunho, quantidade: e.target.value })} />\n      <button type=\"submit\">Encomendar</button>\n    </form>\n  );\n}\n\nexport const Mostra = () => <Formulario aoEnviar={() => {}} />;",
+      "/pedido.ts": "export type Rascunho = { cliente: string; quantidade: string };\nexport type Pedido = { cliente: string; quantidade: number };\nexport type Erros = { [K in keyof Rascunho]?: string };\n\nexport function lerPedido(r: Rascunho): { certo: true; pedido: Pedido } | { certo: false; erros: Erros } {\n  const erros: Erros = {};\n  const cliente = r.cliente.trim(), quantidade = /^\\d{1,2}$/.test(r.quantidade.trim()) ? Number(r.quantidade) : 0;\n  if (!cliente) erros.cliente = 'Escreva o nome de quem encomenda.';\n  if (quantidade < 1) erros.quantidade = 'Use um número inteiro de 1 a 99.';\n  return Object.keys(erros).length ? { certo: false, erros } : { certo: true, pedido: { cliente, quantidade } };\n}"
      },
      "en": {
-      "/App.tsx": "import { useState, type FormEvent } from 'react';\nimport { readOrder, type Order } from './order';\n\nexport function Form({ onSend }: { onSend: (order: Order) => void }) {\n  const [draft, setDraft] = useState({ customer: '', quantity: '' });\n\n  function submit(e: FormEvent) {\n    e.preventDefault();\n    const r = readOrder(draft);\n    if (r.ok) onSend(r.order);\n    else alert('Error');\n  }\n\n  return (\n    <form onSubmit={submit} noValidate>\n      <label htmlFor=\"customer\">Customer</label>\n      <input id=\"customer\" value={draft.customer} onChange={(e) => setDraft({ ...draft, customer: e.target.value })} />\n      <label htmlFor=\"quantity\">Quantity</label>\n      <input id=\"quantity\" inputMode=\"numeric\" value={draft.quantity} onChange={(e) => setDraft({ ...draft, quantity: e.target.value })} />\n      <button type=\"submit\">Order</button>\n    </form>\n  );\n}\n\nexport const Mostra = () => <Form onSend={() => {}} />;",
-      "/order.ts": "export type Draft = { customer: string; quantity: string };\nexport type Order = { customer: string; quantity: number };\nexport type Errors = { [K in keyof Draft]?: string };\n\nexport function readOrder(r: Draft): { ok: true; order: Order } | { ok: false; errors: Errors } {\n  const errors: Errors = {};\n  const customer = r.customer.trim(), quantity = Number(r.quantity);\n  if (!customer) errors.customer = 'Enter the name of who is ordering.';\n  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) errors.quantity = 'Use a whole number from 1 to 99.';\n  return Object.keys(errors).length ? { ok: false, errors } : { ok: true, order: { customer, quantity } };\n}"
+      "/App.tsx": "import { useState, type SubmitEvent } from 'react';\nimport { readOrder, type Order } from './order';\n\nexport function Form({ onSend }: { onSend: (order: Order) => void }) {\n  const [draft, setDraft] = useState({ customer: '', quantity: '' });\n\n  function submit(e: SubmitEvent<HTMLFormElement>) {\n    e.preventDefault();\n    const r = readOrder(draft);\n    if (r.ok) onSend(r.order);\n    else alert('Error');\n  }\n\n  return (\n    <form onSubmit={submit} noValidate>\n      <label htmlFor=\"customer\">Customer</label>\n      <input id=\"customer\" value={draft.customer} onChange={(e) => setDraft({ ...draft, customer: e.target.value })} />\n      <label htmlFor=\"quantity\">Quantity</label>\n      <input id=\"quantity\" inputMode=\"numeric\" value={draft.quantity} onChange={(e) => setDraft({ ...draft, quantity: e.target.value })} />\n      <button type=\"submit\">Order</button>\n    </form>\n  );\n}\n\nexport const Demo = () => <Form onSend={() => {}} />;",
+      "/order.ts": "export type Draft = { customer: string; quantity: string };\nexport type Order = { customer: string; quantity: number };\nexport type Errors = { [K in keyof Draft]?: string };\n\nexport function readOrder(r: Draft): { ok: true; order: Order } | { ok: false; errors: Errors } {\n  const errors: Errors = {};\n  const customer = r.customer.trim(), quantity = /^\\d{1,2}$/.test(r.quantity.trim()) ? Number(r.quantity) : 0;\n  if (!customer) errors.customer = 'Enter the name of who is ordering.';\n  if (quantity < 1) errors.quantity = 'Use a whole number from 1 to 99.';\n  return Object.keys(errors).length ? { ok: false, errors } : { ok: true, order: { customer, quantity } };\n}"
      }
     },
     "solucao": {
      "pt": {
-      "/App.tsx": "import { useRef, useState, type FormEvent } from 'react';\nimport { lerPedido, type Pedido, type Rascunho } from './pedido';\n\nexport function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void }) {\n  const [rascunho, setRascunho] = useState<Rascunho>({ cliente: '', quantidade: '' });\n  const [tentou, setTentou] = useState(false);\n  const formRef = useRef<HTMLFormElement>(null);\n  const leitura = lerPedido(rascunho);\n  const erros = tentou && !leitura.certo ? leitura.erros : {};\n\n  function enviar(e: FormEvent) {\n    e.preventDefault();\n    if (leitura.certo) return aoEnviar(leitura.pedido);\n    setTentou(true);\n    const primeiro = leitura.erros.cliente ? 'cliente' : 'quantidade';\n    formRef.current?.querySelector<HTMLInputElement>(`#${primeiro}`)?.focus();\n  }\n\n  const campo = (nome: keyof Rascunho) => ({\n    id: nome,\n    value: rascunho[nome],\n    onChange: (e: { target: { value: string } }) => setRascunho({ ...rascunho, [nome]: e.target.value }),\n    'aria-invalid': erros[nome] !== undefined,\n    'aria-describedby': erros[nome] ? `${nome}-erro` : undefined,\n  });\n\n  return (\n    <form ref={formRef} onSubmit={enviar} noValidate>\n      <label htmlFor=\"cliente\">Cliente</label>\n      <input {...campo('cliente')} />\n      {erros.cliente && <p id=\"cliente-erro\" className=\"erro\">{erros.cliente}</p>}\n      <label htmlFor=\"quantidade\">Quantidade</label>\n      <input {...campo('quantidade')} inputMode=\"numeric\" />\n      {erros.quantidade && <p id=\"quantidade-erro\" className=\"erro\">{erros.quantidade}</p>}\n      <button type=\"submit\">Encomendar</button>\n    </form>\n  );\n}\n\nexport const Mostra = () => <Formulario aoEnviar={() => {}} />;",
-      "/pedido.ts": "export type Rascunho = { cliente: string; quantidade: string };\nexport type Pedido = { cliente: string; quantidade: number };\nexport type Erros = { [K in keyof Rascunho]?: string };\n\nexport function lerPedido(r: Rascunho): { certo: true; pedido: Pedido } | { certo: false; erros: Erros } {\n  const erros: Erros = {};\n  const cliente = r.cliente.trim(), quantidade = Number(r.quantidade);\n  if (!cliente) erros.cliente = 'Escreva o nome de quem encomenda.';\n  if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 99) erros.quantidade = 'Use um número inteiro de 1 a 99.';\n  return Object.keys(erros).length ? { certo: false, erros } : { certo: true, pedido: { cliente, quantidade } };\n}"
+      "/App.tsx": "import { useId, useRef, useState, type ComponentProps, type SubmitEvent } from 'react';\nimport { lerPedido, type Pedido, type Rascunho } from './pedido';\n\ntype CampoProps = Omit<ComponentProps<'input'>, 'id' | 'aria-invalid' | 'aria-describedby'> & { rotulo: string; erro?: string };\n\nfunction Campo({ rotulo, erro, ...resto }: CampoProps) {\n  const id = useId();\n  return (\n    <>\n      <label htmlFor={id}>{rotulo}</label>\n      <input {...resto} id={id} aria-invalid={erro !== undefined} aria-describedby={erro ? `${id}-erro` : undefined} />\n      {erro && <p id={`${id}-erro`} className=\"erro\">{erro}</p>}\n    </>\n  );\n}\n\nexport function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void }) {\n  const [rascunho, setRascunho] = useState<Rascunho>({ cliente: '', quantidade: '' });\n  const [tentou, setTentou] = useState(false);\n  const clienteRef = useRef<HTMLInputElement>(null);\n  const quantidadeRef = useRef<HTMLInputElement>(null);\n  const leitura = lerPedido(rascunho);\n  const erros = tentou && !leitura.certo ? leitura.erros : {};\n  const mudar = (campo: keyof Rascunho, valor: string) => setRascunho((r) => ({ ...r, [campo]: valor }));\n\n  function enviar(e: SubmitEvent<HTMLFormElement>) {\n    e.preventDefault();\n    if (leitura.certo) return aoEnviar(leitura.pedido);\n    setTentou(true);\n    (leitura.erros.cliente ? clienteRef : quantidadeRef).current?.focus();\n  }\n\n  return (\n    <form onSubmit={enviar} noValidate>\n      <Campo ref={clienteRef} rotulo=\"Cliente\" value={rascunho.cliente} erro={erros.cliente} onChange={(e) => mudar('cliente', e.target.value)} />\n      <Campo ref={quantidadeRef} rotulo=\"Quantidade\" inputMode=\"numeric\" value={rascunho.quantidade} erro={erros.quantidade} onChange={(e) => mudar('quantidade', e.target.value)} />\n      <button type=\"submit\">Encomendar</button>\n    </form>\n  );\n}\n\nexport const Mostra = () => <Formulario aoEnviar={() => {}} />;",
+      "/pedido.ts": "export type Rascunho = { cliente: string; quantidade: string };\nexport type Pedido = { cliente: string; quantidade: number };\nexport type Erros = { [K in keyof Rascunho]?: string };\n\nexport function lerPedido(r: Rascunho): { certo: true; pedido: Pedido } | { certo: false; erros: Erros } {\n  const erros: Erros = {};\n  const cliente = r.cliente.trim(), quantidade = /^\\d{1,2}$/.test(r.quantidade.trim()) ? Number(r.quantidade) : 0;\n  if (!cliente) erros.cliente = 'Escreva o nome de quem encomenda.';\n  if (quantidade < 1) erros.quantidade = 'Use um número inteiro de 1 a 99.';\n  return Object.keys(erros).length ? { certo: false, erros } : { certo: true, pedido: { cliente, quantidade } };\n}"
      },
      "en": {
-      "/App.tsx": "import { useRef, useState, type FormEvent } from 'react';\nimport { readOrder, type Order, type Draft } from './order';\n\nexport function Form({ onSend }: { onSend: (order: Order) => void }) {\n  const [draft, setDraft] = useState<Draft>({ customer: '', quantity: '' });\n  const [tried, setTried] = useState(false);\n  const formRef = useRef<HTMLFormElement>(null);\n  const reading = readOrder(draft);\n  const errors = tried && !reading.ok ? reading.errors : {};\n\n  function submit(e: FormEvent) {\n    e.preventDefault();\n    if (reading.ok) return onSend(reading.order);\n    setTried(true);\n    const first = reading.errors.customer ? 'customer' : 'quantity';\n    formRef.current?.querySelector<HTMLInputElement>(`#${first}`)?.focus();\n  }\n\n  const field = (name: keyof Draft) => ({\n    id: name,\n    value: draft[name],\n    onChange: (e: { target: { value: string } }) => setDraft({ ...draft, [name]: e.target.value }),\n    'aria-invalid': errors[name] !== undefined,\n    'aria-describedby': errors[name] ? `${name}-error` : undefined,\n  });\n\n  return (\n    <form ref={formRef} onSubmit={submit} noValidate>\n      <label htmlFor=\"customer\">Customer</label>\n      <input {...field('customer')} />\n      {errors.customer && <p id=\"customer-error\" className=\"error\">{errors.customer}</p>}\n      <label htmlFor=\"quantity\">Quantity</label>\n      <input {...field('quantity')} inputMode=\"numeric\" />\n      {errors.quantity && <p id=\"quantity-error\" className=\"error\">{errors.quantity}</p>}\n      <button type=\"submit\">Order</button>\n    </form>\n  );\n}\n\nexport const Mostra = () => <Form onSend={() => {}} />;",
-      "/order.ts": "export type Draft = { customer: string; quantity: string };\nexport type Order = { customer: string; quantity: number };\nexport type Errors = { [K in keyof Draft]?: string };\n\nexport function readOrder(r: Draft): { ok: true; order: Order } | { ok: false; errors: Errors } {\n  const errors: Errors = {};\n  const customer = r.customer.trim(), quantity = Number(r.quantity);\n  if (!customer) errors.customer = 'Enter the name of who is ordering.';\n  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) errors.quantity = 'Use a whole number from 1 to 99.';\n  return Object.keys(errors).length ? { ok: false, errors } : { ok: true, order: { customer, quantity } };\n}"
+      "/App.tsx": "import { useId, useRef, useState, type ComponentProps, type SubmitEvent } from 'react';\nimport { readOrder, type Order, type Draft } from './order';\n\ntype FieldProps = Omit<ComponentProps<'input'>, 'id' | 'aria-invalid' | 'aria-describedby'> & { label: string; error?: string };\n\nfunction Field({ label, error, ...rest }: FieldProps) {\n  const id = useId();\n  return (\n    <>\n      <label htmlFor={id}>{label}</label>\n      <input {...rest} id={id} aria-invalid={error !== undefined} aria-describedby={error ? `${id}-error` : undefined} />\n      {error && <p id={`${id}-error`} className=\"error\">{error}</p>}\n    </>\n  );\n}\n\nexport function Form({ onSend }: { onSend: (order: Order) => void }) {\n  const [draft, setDraft] = useState<Draft>({ customer: '', quantity: '' });\n  const [tried, setTried] = useState(false);\n  const customerRef = useRef<HTMLInputElement>(null);\n  const quantityRef = useRef<HTMLInputElement>(null);\n  const reading = readOrder(draft);\n  const errors = tried && !reading.ok ? reading.errors : {};\n  const change = (field: keyof Draft, value: string) => setDraft((r) => ({ ...r, [field]: value }));\n\n  function submit(e: SubmitEvent<HTMLFormElement>) {\n    e.preventDefault();\n    if (reading.ok) return onSend(reading.order);\n    setTried(true);\n    (reading.errors.customer ? customerRef : quantityRef).current?.focus();\n  }\n\n  return (\n    <form onSubmit={submit} noValidate>\n      <Field ref={customerRef} label=\"Customer\" value={draft.customer} error={errors.customer} onChange={(e) => change('customer', e.target.value)} />\n      <Field ref={quantityRef} label=\"Quantity\" inputMode=\"numeric\" value={draft.quantity} error={errors.quantity} onChange={(e) => change('quantity', e.target.value)} />\n      <button type=\"submit\">Order</button>\n    </form>\n  );\n}\n\nexport const Demo = () => <Form onSend={() => {}} />;",
+      "/order.ts": "export type Draft = { customer: string; quantity: string };\nexport type Order = { customer: string; quantity: number };\nexport type Errors = { [K in keyof Draft]?: string };\n\nexport function readOrder(r: Draft): { ok: true; order: Order } | { ok: false; errors: Errors } {\n  const errors: Errors = {};\n  const customer = r.customer.trim(), quantity = /^\\d{1,2}$/.test(r.quantity.trim()) ? Number(r.quantity) : 0;\n  if (!customer) errors.customer = 'Enter the name of who is ordering.';\n  if (quantity < 1) errors.quantity = 'Use a whole number from 1 to 99.';\n  return Object.keys(errors).length ? { ok: false, errors } : { ok: true, order: { customer, quantity } };\n}"
      }
     },
     "principal": {
@@ -887,17 +979,17 @@
       },
       {
        "tipo": "teste",
-       "codigo": "render(<Mostra />); await user.click(screen.getByRole('button')); expect(screen.getByLabelText('Customer')).toHaveAccessibleDescription('Enter the name of who is ordering.'); expect(screen.getByLabelText('Quantity')).toHaveAccessibleDescription('Use a whole number from 1 to 99.');",
+       "codigo": "render(<Demo />); await user.click(screen.getByRole('button')); expect(screen.getByLabelText('Customer')).toHaveAccessibleDescription('Enter the name of who is ordering.'); expect(screen.getByLabelText('Quantity')).toHaveAccessibleDescription('Use a whole number from 1 to 99.');",
        "fb": "The message must be linked to the field: `aria-describedby` with the `id` of the error text."
       },
       {
        "tipo": "teste",
-       "codigo": "render(<Mostra />); await user.click(screen.getByRole('button')); expect(screen.getByLabelText('Customer')).toHaveFocus(); await user.type(screen.getByLabelText('Customer'), 'Rosa'); await user.click(screen.getByRole('button')); expect(screen.getByLabelText('Quantity')).toHaveFocus();",
+       "codigo": "render(<Demo />); await user.click(screen.getByRole('button')); expect(screen.getByLabelText('Customer')).toHaveFocus(); await user.type(screen.getByLabelText('Customer'), 'Rosa'); await user.click(screen.getByRole('button')); expect(screen.getByLabelText('Quantity')).toHaveFocus();",
        "fb": "Focus goes to the **first** wrong field; with the customer right, it goes to the quantity."
       },
       {
        "tipo": "teste",
-       "codigo": "render(<Mostra />); await user.click(screen.getByRole('button')); await user.type(screen.getByLabelText('Customer'), 'R'); expect(screen.getByLabelText('Customer')).not.toBeInvalid(); expect(screen.getByLabelText('Quantity')).toBeInvalid();",
+       "codigo": "render(<Demo />); await user.click(screen.getByRole('button')); await user.type(screen.getByLabelText('Customer'), 'R'); expect(screen.getByLabelText('Customer')).not.toBeInvalid(); expect(screen.getByLabelText('Quantity')).toBeInvalid();",
        "fb": "Correct a field and its error goes at once, while the other's stays. Compute the errors from the draft."
       },
       {
@@ -922,8 +1014,8 @@
      }
     ],
     "certo": {
-     "pt": "Quem não vê a tela, quem só usa o teclado e quem está com pressa recebem a mesma ajuda.",
-     "en": "Those who cannot see the screen, those who only use the keyboard and those in a hurry all get the same help."
+     "pt": "Quem não vê a tela, quem só usa o teclado e quem está com pressa recebem a mesma ajuda. Repetiu rótulo, campo e mensagem? É hora de um componente `Campo` com o `CampoProps` de antes.",
+     "en": "Those who cannot see the screen, those who only use the keyboard and those in a hurry all get the same help. Repeating label, field and message? Time for a `Field` component with the `FieldProps` from before."
     },
     "pecas": {
      "pt": [
@@ -1064,8 +1156,8 @@
       "en": "A good test finds the button by **role and name**: `getByRole('button', { name: 'Send' })`. That is how people and screen readers find it. If the test cannot, perhaps nobody can."
      },
      {
-      "pt": "Evite conferir classe, estado interno ou nome de componente: isso quebra numa refatoração que não mudou nada para quem usa. `getBy` falha se não acha; `queryBy` devolve `null`, para provar que algo **não** está lá; `findBy` espera aparecer.",
-      "en": "Avoid checking classes, internal state or component names: that breaks on a refactor that changed nothing for users. `getBy` fails if not found; `queryBy` returns `null`, to prove something is **not** there; `findBy` waits for it to appear."
+      "pt": "Uma região `role=\"status\"` só é anunciada com segurança se **já existe** quando o texto muda: deixe-a sempre na tela, vazia, e mude o que está dentro. Evite conferir classe, estado interno ou nome de componente: isso quebra numa refatoração que não mudou nada para quem usa. `getBy` falha se não acha; `queryBy` devolve `null`, para provar que algo **não** está lá; `findBy` espera aparecer. Para agir, comece com `const user = userEvent.setup()`: ele repete os eventos que um clique ou uma tecla de verdade causam.",
+      "en": "A `role=\"status\"` region is only reliably announced if it **already exists** when its text changes: keep it on screen, empty, and change what is inside. Avoid checking classes, internal state or component names: that breaks on a refactor that changed nothing for users. `getBy` fails if not found; `queryBy` returns `null`, to prove something is **not** there; `findBy` waits for it to appear. To act, start with `const user = userEvent.setup()`: it reproduces the events a real click or key press causes."
      }
     ],
     "quem": "lumen",
@@ -1202,15 +1294,15 @@
       "/App.tsx": "import { useActionState } from 'react';\n\ntype Resposta = { certo: true; id: number } | { certo: false; motivo: string };\ntype Props = { guardar: (cliente: string) => Promise<Resposta> };\n\nexport function Encomenda({ guardar }: Props) {\n  return (\n    <form>\n      <label>Cliente <input name=\"cliente\" /></label>\n      <button type=\"submit\">Enviar</button>\n    </form>\n  );\n}\n\nconst servidor = (cliente: string) => new Promise<Resposta>((ok) => setTimeout(() => ok(cliente === 'Rosa' ? { certo: true, id: 7 } : { certo: false, motivo: 'Só a Rosa tem conta.' }), 600));\nexport const Mostra = () => <Encomenda guardar={servidor} />;"
      },
      "en": {
-      "/App.tsx": "import { useActionState } from 'react';\n\ntype Reply = { ok: true; id: number } | { ok: false; reason: string };\ntype Props = { save: (customer: string) => Promise<Reply> };\n\nexport function JobForm({ save }: Props) {\n  return (\n    <form>\n      <label>Customer <input name=\"customer\" /></label>\n      <button type=\"submit\">Send</button>\n    </form>\n  );\n}\n\nconst server = (customer: string) => new Promise<Reply>((ok) => setTimeout(() => ok(customer === 'Rosa' ? { ok: true, id: 7 } : { ok: false, reason: 'Only Rosa has an account.' }), 600));\nexport const Mostra = () => <JobForm save={server} />;"
+      "/App.tsx": "import { useActionState } from 'react';\n\ntype Reply = { ok: true; id: number } | { ok: false; reason: string };\ntype Props = { save: (customer: string) => Promise<Reply> };\n\nexport function JobForm({ save }: Props) {\n  return (\n    <form>\n      <label>Customer <input name=\"customer\" /></label>\n      <button type=\"submit\">Send</button>\n    </form>\n  );\n}\n\nconst server = (customer: string) => new Promise<Reply>((ok) => setTimeout(() => ok(customer === 'Rosa' ? { ok: true, id: 7 } : { ok: false, reason: 'Only Rosa has an account.' }), 600));\nexport const Demo = () => <JobForm save={server} />;"
      }
     },
     "solucao": {
      "pt": {
-      "/App.tsx": "import { useActionState } from 'react';\n\ntype Resposta = { certo: true; id: number } | { certo: false; motivo: string };\ntype Props = { guardar: (cliente: string) => Promise<Resposta> };\ntype Situacao = { cliente: string; resposta: Resposta | null };\n\nexport function Encomenda({ guardar }: Props) {\n  const [estado, enviar, enviando] = useActionState(async (_: Situacao, dados: FormData): Promise<Situacao> => {\n    const bruto = dados.get('cliente');\n    const cliente = typeof bruto === 'string' ? bruto.trim() : '';\n    if (cliente === '') return { cliente, resposta: { certo: false, motivo: 'Escreva o nome.' } };\n    const resposta = await guardar(cliente);\n    return { cliente: resposta.certo ? '' : cliente, resposta };\n  }, { cliente: '', resposta: null });\n\n  return (\n    <form action={enviar}>\n      <label>Cliente <input name=\"cliente\" defaultValue={estado.cliente} /></label>\n      <button type=\"submit\" disabled={enviando}>{enviando ? 'Enviando...' : 'Enviar'}</button>\n      {estado.resposta?.certo === true && <p role=\"status\">Pedido {estado.resposta.id} anotado.</p>}\n      {estado.resposta?.certo === false && <p role=\"alert\">{estado.resposta.motivo}</p>}\n    </form>\n  );\n}\n\nconst servidor = (cliente: string) => new Promise<Resposta>((ok) => setTimeout(() => ok(cliente === 'Rosa' ? { certo: true, id: 7 } : { certo: false, motivo: 'Só a Rosa tem conta.' }), 600));\nexport const Mostra = () => <Encomenda guardar={servidor} />;"
+      "/App.tsx": "import { useActionState } from 'react';\n\ntype Resposta = { certo: true; id: number } | { certo: false; motivo: string };\ntype Props = { guardar: (cliente: string) => Promise<Resposta> };\ntype Situacao = { cliente: string; resposta: Resposta | null };\n\nexport function Encomenda({ guardar }: Props) {\n  const [estado, enviar, enviando] = useActionState(async (_: Situacao, dados: FormData): Promise<Situacao> => {\n    const bruto = dados.get('cliente');\n    const cliente = typeof bruto === 'string' ? bruto.trim() : '';\n    if (cliente === '') return { cliente, resposta: { certo: false, motivo: 'Escreva o nome.' } };\n    const resposta = await guardar(cliente);\n    return { cliente: resposta.certo ? '' : cliente, resposta };\n  }, { cliente: '', resposta: null });\n\n  return (\n    <form action={enviar}>\n      <label>Cliente <input name=\"cliente\" defaultValue={estado.cliente} /></label>\n      <button type=\"submit\" disabled={enviando}>{enviando ? 'Enviando...' : 'Enviar'}</button>\n      <p role=\"status\">{estado.resposta?.certo === true && `Pedido ${estado.resposta.id} anotado.`}</p>\n      {estado.resposta?.certo === false && <p role=\"alert\">{estado.resposta.motivo}</p>}\n    </form>\n  );\n}\n\nconst servidor = (cliente: string) => new Promise<Resposta>((ok) => setTimeout(() => ok(cliente === 'Rosa' ? { certo: true, id: 7 } : { certo: false, motivo: 'Só a Rosa tem conta.' }), 600));\nexport const Mostra = () => <Encomenda guardar={servidor} />;"
      },
      "en": {
-      "/App.tsx": "import { useActionState } from 'react';\n\ntype Reply = { ok: true; id: number } | { ok: false; reason: string };\ntype Props = { save: (customer: string) => Promise<Reply> };\ntype FormState = { customer: string; reply: Reply | null };\n\nexport function JobForm({ save }: Props) {\n  const [status, submit, pending] = useActionState(async (_: FormState, data: FormData): Promise<FormState> => {\n    const raw = data.get('customer');\n    const customer = typeof raw === 'string' ? raw.trim() : '';\n    if (customer === '') return { customer, reply: { ok: false, reason: 'Enter the name.' } };\n    const reply = await save(customer);\n    return { customer: reply.ok ? '' : customer, reply };\n  }, { customer: '', reply: null });\n\n  return (\n    <form action={submit}>\n      <label>Customer <input name=\"customer\" defaultValue={status.customer} /></label>\n      <button type=\"submit\" disabled={pending}>{pending ? 'Sending...' : 'Send'}</button>\n      {status.reply?.ok === true && <p role=\"status\">Order {status.reply.id} noted.</p>}\n      {status.reply?.ok === false && <p role=\"alert\">{status.reply.reason}</p>}\n    </form>\n  );\n}\n\nconst server = (customer: string) => new Promise<Reply>((ok) => setTimeout(() => ok(customer === 'Rosa' ? { ok: true, id: 7 } : { ok: false, reason: 'Only Rosa has an account.' }), 600));\nexport const Mostra = () => <JobForm save={server} />;"
+      "/App.tsx": "import { useActionState } from 'react';\n\ntype Reply = { ok: true; id: number } | { ok: false; reason: string };\ntype Props = { save: (customer: string) => Promise<Reply> };\ntype FormState = { customer: string; reply: Reply | null };\n\nexport function JobForm({ save }: Props) {\n  const [status, submit, pending] = useActionState(async (_: FormState, data: FormData): Promise<FormState> => {\n    const raw = data.get('customer');\n    const customer = typeof raw === 'string' ? raw.trim() : '';\n    if (customer === '') return { customer, reply: { ok: false, reason: 'Enter the name.' } };\n    const reply = await save(customer);\n    return { customer: reply.ok ? '' : customer, reply };\n  }, { customer: '', reply: null });\n\n  return (\n    <form action={submit}>\n      <label>Customer <input name=\"customer\" defaultValue={status.customer} /></label>\n      <button type=\"submit\" disabled={pending}>{pending ? 'Sending...' : 'Send'}</button>\n      <p role=\"status\">{status.reply?.ok === true && `Order ${status.reply.id} noted.`}</p>\n      {status.reply?.ok === false && <p role=\"alert\">{status.reply.reason}</p>}\n    </form>\n  );\n}\n\nconst server = (customer: string) => new Promise<Reply>((ok) => setTimeout(() => ok(customer === 'Rosa' ? { ok: true, id: 7 } : { ok: false, reason: 'Only Rosa has an account.' }), 600));\nexport const Demo = () => <JobForm save={server} />;"
      }
     },
     "principal": {
@@ -1221,7 +1313,7 @@
      "pt": [
       {
        "tipo": "teste",
-       "codigo": "const f = vi.fn().mockResolvedValue({ certo: true, id: 7 }); render(<Encomenda guardar={f} />); await user.type(screen.getByRole('textbox'), 'Rosa'); await user.click(screen.getByRole('button')); expect(await screen.findByRole('status')).toHaveTextContent('Pedido 7 anotado'); expect(f).toHaveBeenCalledWith('Rosa');",
+       "codigo": "const f = vi.fn().mockResolvedValue({ certo: true, id: 7 }); render(<Encomenda guardar={f} />); await user.type(screen.getByRole('textbox'), 'Rosa'); await user.click(screen.getByRole('button')); await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Pedido 7 anotado')); expect(f).toHaveBeenCalledWith('Rosa');",
        "fb": "Com `Rosa`, chame `guardar('Rosa')` e mostre `Pedido 7 anotado.` num `role=\"status\"`."
       },
       {
@@ -1231,7 +1323,7 @@
       },
       {
        "tipo": "teste",
-       "codigo": "const f = vi.fn().mockResolvedValue({ certo: false, motivo: 'Conta fechada' }); render(<Encomenda guardar={f} />); await user.type(screen.getByRole('textbox'), 'Ana'); await user.click(screen.getByRole('button')); expect(await screen.findByRole('alert')).toHaveTextContent('Conta fechada'); expect(screen.getByRole('textbox')).toHaveValue('Ana'); expect(screen.queryByRole('status')).toBeNull();",
+       "codigo": "const f = vi.fn().mockResolvedValue({ certo: false, motivo: 'Conta fechada' }); render(<Encomenda guardar={f} />); await user.type(screen.getByRole('textbox'), 'Ana'); await user.click(screen.getByRole('button')); expect(await screen.findByRole('alert')).toHaveTextContent('Conta fechada'); expect(screen.getByRole('textbox')).toHaveValue('Ana'); expect(screen.queryByRole('status')?.textContent ?? '').not.toMatch(/anotado/);",
        "fb": "Na recusa, mostre o motivo num `role=\"alert\"` e devolva o texto ao campo: o React limpa o formulário depois da ação, então passe `defaultValue`."
       },
       {
@@ -1243,7 +1335,7 @@
      "en": [
       {
        "tipo": "teste",
-       "codigo": "const f = vi.fn().mockResolvedValue({ ok: true, id: 7 }); render(<JobForm save={f} />); await user.type(screen.getByRole('textbox'), 'Rosa'); await user.click(screen.getByRole('button')); expect(await screen.findByRole('status')).toHaveTextContent('Order 7 noted'); expect(f).toHaveBeenCalledWith('Rosa');",
+       "codigo": "const f = vi.fn().mockResolvedValue({ ok: true, id: 7 }); render(<JobForm save={f} />); await user.type(screen.getByRole('textbox'), 'Rosa'); await user.click(screen.getByRole('button')); await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Order 7 noted')); expect(f).toHaveBeenCalledWith('Rosa');",
        "fb": "With `Rosa`, call `save('Rosa')` and show `Order 7 noted.` in a `role=\"status\"`."
       },
       {
@@ -1253,7 +1345,7 @@
       },
       {
        "tipo": "teste",
-       "codigo": "const f = vi.fn().mockResolvedValue({ ok: false, reason: 'Account closed' }); render(<JobForm save={f} />); await user.type(screen.getByRole('textbox'), 'Ana'); await user.click(screen.getByRole('button')); expect(await screen.findByRole('alert')).toHaveTextContent('Account closed'); expect(screen.getByRole('textbox')).toHaveValue('Ana'); expect(screen.queryByRole('status')).toBeNull();",
+       "codigo": "const f = vi.fn().mockResolvedValue({ ok: false, reason: 'Account closed' }); render(<JobForm save={f} />); await user.type(screen.getByRole('textbox'), 'Ana'); await user.click(screen.getByRole('button')); expect(await screen.findByRole('alert')).toHaveTextContent('Account closed'); expect(screen.getByRole('textbox')).toHaveValue('Ana'); expect(screen.queryByRole('status')?.textContent ?? '').not.toMatch(/noted/);",
        "fb": "On refusal, show the reason in a `role=\"alert\"` and give the text back to the field: React resets the form after the action, so pass `defaultValue`."
       },
       {
@@ -1302,8 +1394,8 @@
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "Escreva os testes de `Contador`, um campo de quantidade com `Menos` e `Mais`: começa em 1, vai de 1 a 99 e avisa `aoMudar` a cada mudança. Quatro versões quebradas esperam os seus testes. Procure pelos papéis, como quem usa.",
-     "en": "Write the tests for `Counter`, a quantity field with `Less` and `More`: it starts at 1, goes from 1 to 99 and calls `onChange` on each change. Four broken versions await your tests. Find things by role, as a user would."
+     "pt": "Escreva os testes de `Contador`, um campo de quantidade com `Menos` e `Mais`: começa em `inicial` (opcional, vale 1), vai de 1 a 99 e avisa `aoMudar` a cada mudança. Quatro versões quebradas esperam os seus testes. Procure pelos papéis, como quem usa.",
+     "en": "Write the tests for `Counter`, a quantity field with `Less` and `More`: it starts at `initial` (optional, 1 by default), goes from 1 to 99 and calls `onChange` on each change. Four broken versions await your tests. Find things by role, as a user would."
     },
     "base": {
      "pt": {
@@ -1312,17 +1404,17 @@
      },
      "en": {
       "/Counter.test.tsx": "import { expect, test, vi } from 'vitest';\nimport { render, screen } from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport { Counter } from './Counter';\n\ntest('starts at 1', () => {\n  render(<Counter onChange={() => {}} />);\n  expect(screen.getByRole('status')).toHaveTextContent('1');\n});",
-      "/Counter.tsx": "import { useState } from 'react';\n\ntype Props = { initial?: number; onChange: (quantity: number) => void };\n\nexport function Counter({ initial = 1, onChange }: Props) {\n  const [quantity, setQuantity] = useState(initial);\n  const go = (updated: number) => {\n    if (updated < 1 || updated > 99) return;\n    setQuantity(updated);\n    onChange(updated);\n  };\n  return (\n    <div role=\"group\" aria-label=\"Quantity\">\n      <button type=\"button\" onClick={() => go(quantity - 1)}>Less</button>\n      <span role=\"status\">{quantity}</span>\n      <button type=\"button\" onClick={() => go(quantity + 1)}>More</button>\n    </div>\n  );\n}\n\nexport const Mostra = () => <Counter onChange={() => {}} />;"
+      "/Counter.tsx": "import { useState } from 'react';\n\ntype Props = { initial?: number; onChange: (quantity: number) => void };\n\nexport function Counter({ initial = 1, onChange }: Props) {\n  const [quantity, setQuantity] = useState(initial);\n  const go = (updated: number) => {\n    if (updated < 1 || updated > 99) return;\n    setQuantity(updated);\n    onChange(updated);\n  };\n  return (\n    <div role=\"group\" aria-label=\"Quantity\">\n      <button type=\"button\" onClick={() => go(quantity - 1)}>Less</button>\n      <span role=\"status\">{quantity}</span>\n      <button type=\"button\" onClick={() => go(quantity + 1)}>More</button>\n    </div>\n  );\n}\n\nexport const Demo = () => <Counter onChange={() => {}} />;"
      }
     },
     "solucao": {
      "pt": {
-      "/Contador.test.tsx": "import { expect, test, vi } from 'vitest';\nimport { render, screen } from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport { Contador } from './Contador';\n\ntest('começa em 1', () => {\n  render(<Contador aoMudar={() => {}} />);\n  expect(screen.getByRole('status')).toHaveTextContent('1');\n});\n\ntest('Mais soma e avisa', async () => {\n  const aoMudar = vi.fn();\n  render(<Contador aoMudar={aoMudar} />);\n  await userEvent.click(screen.getByRole('button', { name: 'Mais' }));\n  expect(screen.getByRole('status')).toHaveTextContent('2');\n  expect(aoMudar).toHaveBeenCalledWith(2);\n});\n\ntest('não passa dos limites, nem avisa', async () => {\n  const aoMudar = vi.fn();\n  render(<Contador inicial={1} aoMudar={aoMudar} />);\n  await userEvent.click(screen.getByRole('button', { name: 'Menos' }));\n  expect(screen.getByRole('status')).toHaveTextContent('1');\n  expect(aoMudar).not.toHaveBeenCalled();\n});\n\ntest('chega a 99 e para', async () => {\n  render(<Contador inicial={98} aoMudar={() => {}} />);\n  const mais = screen.getByRole('button', { name: 'Mais' });\n  await userEvent.click(mais);\n  await userEvent.click(mais);\n  expect(screen.getByRole('status')).toHaveTextContent('99');\n});",
+      "/Contador.test.tsx": "import { expect, test, vi } from 'vitest';\nimport { render, screen } from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport { Contador } from './Contador';\n\ntest('começa em 1', () => {\n  render(<Contador aoMudar={() => {}} />);\n  expect(screen.getByRole('status')).toHaveTextContent('1');\n});\n\ntest('Mais soma e avisa', async () => {\n  const user = userEvent.setup();\n  const aoMudar = vi.fn();\n  render(<Contador aoMudar={aoMudar} />);\n  await user.click(screen.getByRole('button', { name: 'Mais' }));\n  expect(screen.getByRole('status')).toHaveTextContent('2');\n  expect(aoMudar).toHaveBeenCalledWith(2);\n});\n\ntest('não passa dos limites, nem avisa', async () => {\n  const user = userEvent.setup();\n  const aoMudar = vi.fn();\n  render(<Contador inicial={1} aoMudar={aoMudar} />);\n  await user.click(screen.getByRole('button', { name: 'Menos' }));\n  expect(screen.getByRole('status')).toHaveTextContent('1');\n  expect(aoMudar).not.toHaveBeenCalled();\n});\n\ntest('chega a 99 e para', async () => {\n  const user = userEvent.setup();\n  render(<Contador inicial={98} aoMudar={() => {}} />);\n  const mais = screen.getByRole('button', { name: 'Mais' });\n  await user.click(mais);\n  await user.click(mais);\n  expect(screen.getByRole('status')).toHaveTextContent('99');\n});",
       "/Contador.tsx": "import { useState } from 'react';\n\ntype Props = { inicial?: number; aoMudar: (quantidade: number) => void };\n\nexport function Contador({ inicial = 1, aoMudar }: Props) {\n  const [quantidade, setQuantidade] = useState(inicial);\n  const ir = (nova: number) => {\n    if (nova < 1 || nova > 99) return;\n    setQuantidade(nova);\n    aoMudar(nova);\n  };\n  return (\n    <div role=\"group\" aria-label=\"Quantidade\">\n      <button type=\"button\" onClick={() => ir(quantidade - 1)}>Menos</button>\n      <span role=\"status\">{quantidade}</span>\n      <button type=\"button\" onClick={() => ir(quantidade + 1)}>Mais</button>\n    </div>\n  );\n}\n\nexport const Mostra = () => <Contador aoMudar={() => {}} />;"
      },
      "en": {
-      "/Counter.test.tsx": "import { expect, test, vi } from 'vitest';\nimport { render, screen } from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport { Counter } from './Counter';\n\ntest('starts at 1', () => {\n  render(<Counter onChange={() => {}} />);\n  expect(screen.getByRole('status')).toHaveTextContent('1');\n});\n\ntest('More adds and reports', async () => {\n  const onChange = vi.fn();\n  render(<Counter onChange={onChange} />);\n  await userEvent.click(screen.getByRole('button', { name: 'More' }));\n  expect(screen.getByRole('status')).toHaveTextContent('2');\n  expect(onChange).toHaveBeenCalledWith(2);\n});\n\ntest('does not cross the limits, nor report', async () => {\n  const onChange = vi.fn();\n  render(<Counter initial={1} onChange={onChange} />);\n  await userEvent.click(screen.getByRole('button', { name: 'Less' }));\n  expect(screen.getByRole('status')).toHaveTextContent('1');\n  expect(onChange).not.toHaveBeenCalled();\n});\n\ntest('reaches 99 and stops', async () => {\n  render(<Counter initial={98} onChange={() => {}} />);\n  const more = screen.getByRole('button', { name: 'More' });\n  await userEvent.click(more);\n  await userEvent.click(more);\n  expect(screen.getByRole('status')).toHaveTextContent('99');\n});",
-      "/Counter.tsx": "import { useState } from 'react';\n\ntype Props = { initial?: number; onChange: (quantity: number) => void };\n\nexport function Counter({ initial = 1, onChange }: Props) {\n  const [quantity, setQuantity] = useState(initial);\n  const go = (updated: number) => {\n    if (updated < 1 || updated > 99) return;\n    setQuantity(updated);\n    onChange(updated);\n  };\n  return (\n    <div role=\"group\" aria-label=\"Quantity\">\n      <button type=\"button\" onClick={() => go(quantity - 1)}>Less</button>\n      <span role=\"status\">{quantity}</span>\n      <button type=\"button\" onClick={() => go(quantity + 1)}>More</button>\n    </div>\n  );\n}\n\nexport const Mostra = () => <Counter onChange={() => {}} />;"
+      "/Counter.test.tsx": "import { expect, test, vi } from 'vitest';\nimport { render, screen } from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport { Counter } from './Counter';\n\ntest('starts at 1', () => {\n  render(<Counter onChange={() => {}} />);\n  expect(screen.getByRole('status')).toHaveTextContent('1');\n});\n\ntest('More adds and reports', async () => {\n  const user = userEvent.setup();\n  const onChange = vi.fn();\n  render(<Counter onChange={onChange} />);\n  await user.click(screen.getByRole('button', { name: 'More' }));\n  expect(screen.getByRole('status')).toHaveTextContent('2');\n  expect(onChange).toHaveBeenCalledWith(2);\n});\n\ntest('does not cross the limits, nor report', async () => {\n  const user = userEvent.setup();\n  const onChange = vi.fn();\n  render(<Counter initial={1} onChange={onChange} />);\n  await user.click(screen.getByRole('button', { name: 'Less' }));\n  expect(screen.getByRole('status')).toHaveTextContent('1');\n  expect(onChange).not.toHaveBeenCalled();\n});\n\ntest('reaches 99 and stops', async () => {\n  const user = userEvent.setup();\n  render(<Counter initial={98} onChange={() => {}} />);\n  const more = screen.getByRole('button', { name: 'More' });\n  await user.click(more);\n  await user.click(more);\n  expect(screen.getByRole('status')).toHaveTextContent('99');\n});",
+      "/Counter.tsx": "import { useState } from 'react';\n\ntype Props = { initial?: number; onChange: (quantity: number) => void };\n\nexport function Counter({ initial = 1, onChange }: Props) {\n  const [quantity, setQuantity] = useState(initial);\n  const go = (updated: number) => {\n    if (updated < 1 || updated > 99) return;\n    setQuantity(updated);\n    onChange(updated);\n  };\n  return (\n    <div role=\"group\" aria-label=\"Quantity\">\n      <button type=\"button\" onClick={() => go(quantity - 1)}>Less</button>\n      <span role=\"status\">{quantity}</span>\n      <button type=\"button\" onClick={() => go(quantity + 1)}>More</button>\n    </div>\n  );\n}\n\nexport const Demo = () => <Counter onChange={() => {}} />;"
      }
     },
     "principal": {
@@ -1347,8 +1439,8 @@
       "en": "Where does the rule turn? 1, 99 and the report."
      },
      {
-      "pt": "`const aoMudar = vi.fn();` registra as chamadas; `inicial={98}` evita 98 cliques.",
-      "en": "`const onChange = vi.fn();` records the calls; `initial={98}` saves 98 clicks."
+      "pt": "`const user = userEvent.setup();` e depois `await user.click(...)`. `const aoMudar = vi.fn();` registra as chamadas; `inicial={98}` evita 98 cliques.",
+      "en": "`const user = userEvent.setup();` and then `await user.click(...)`. `const onChange = vi.fn();` records the calls; `initial={98}` saves 98 clicks."
      },
      {
       "pt": "Em 1, clique em `Menos` e confira duas coisas: a tela continua 1 e `aoMudar` **não** foi chamado.",
@@ -1362,13 +1454,15 @@
     "pecas": {
      "pt": [
       "vi.fn()",
-      "await userEvent.click(",
+      "userEvent.setup()",
+      "await user.click(",
       "getByRole('button', { name: ",
       ".not.toHaveBeenCalled()"
      ],
      "en": [
       "vi.fn()",
-      "await userEvent.click(",
+      "userEvent.setup()",
+      "await user.click(",
       "getByRole('button', { name: ",
       ".not.toHaveBeenCalled()"
      ]
@@ -1409,22 +1503,22 @@
      "en": [
       {
        "arquivo": "/Counter.tsx",
-       "codigo": "import { useState } from 'react';\n\ntype Props = { initial?: number; onChange: (quantity: number) => void };\n\nexport function Counter({ initial = 1, onChange }: Props) {\n  const [quantity, setQuantity] = useState(0);\n  const go = (updated: number) => {\n    if (updated < 1 || updated > 99) return;\n    setQuantity(updated);\n    onChange(updated);\n  };\n  return (\n    <div role=\"group\" aria-label=\"Quantity\">\n      <button type=\"button\" onClick={() => go(quantity - 1)}>Less</button>\n      <span role=\"status\">{quantity}</span>\n      <button type=\"button\" onClick={() => go(quantity + 1)}>More</button>\n    </div>\n  );\n}\n\nexport const Mostra = () => <Counter onChange={() => {}} />;",
+       "codigo": "import { useState } from 'react';\n\ntype Props = { initial?: number; onChange: (quantity: number) => void };\n\nexport function Counter({ initial = 1, onChange }: Props) {\n  const [quantity, setQuantity] = useState(0);\n  const go = (updated: number) => {\n    if (updated < 1 || updated > 99) return;\n    setQuantity(updated);\n    onChange(updated);\n  };\n  return (\n    <div role=\"group\" aria-label=\"Quantity\">\n      <button type=\"button\" onClick={() => go(quantity - 1)}>Less</button>\n      <span role=\"status\">{quantity}</span>\n      <button type=\"button\" onClick={() => go(quantity + 1)}>More</button>\n    </div>\n  );\n}\n\nexport const Demo = () => <Counter onChange={() => {}} />;",
        "fb": "The quantity now starts at 0 and no test saw it."
       },
       {
        "arquivo": "/Counter.tsx",
-       "codigo": "import { useState } from 'react';\n\ntype Props = { initial?: number; onChange: (quantity: number) => void };\n\nexport function Counter({ initial = 1, onChange }: Props) {\n  const [quantity, setQuantity] = useState(initial);\n  const go = (updated: number) => {\n    if (updated < 0 || updated > 99) return;\n    setQuantity(updated);\n    onChange(updated);\n  };\n  return (\n    <div role=\"group\" aria-label=\"Quantity\">\n      <button type=\"button\" onClick={() => go(quantity - 1)}>Less</button>\n      <span role=\"status\">{quantity}</span>\n      <button type=\"button\" onClick={() => go(quantity + 1)}>More</button>\n    </div>\n  );\n}\n\nexport const Mostra = () => <Counter onChange={() => {}} />;",
+       "codigo": "import { useState } from 'react';\n\ntype Props = { initial?: number; onChange: (quantity: number) => void };\n\nexport function Counter({ initial = 1, onChange }: Props) {\n  const [quantity, setQuantity] = useState(initial);\n  const go = (updated: number) => {\n    if (updated < 0 || updated > 99) return;\n    setQuantity(updated);\n    onChange(updated);\n  };\n  return (\n    <div role=\"group\" aria-label=\"Quantity\">\n      <button type=\"button\" onClick={() => go(quantity - 1)}>Less</button>\n      <span role=\"status\">{quantity}</span>\n      <button type=\"button\" onClick={() => go(quantity + 1)}>More</button>\n    </div>\n  );\n}\n\nexport const Demo = () => <Counter onChange={() => {}} />;",
        "fb": "I removed the lower limit: `Less` goes to 0. Test clicking `Less` when it is already at 1."
       },
       {
        "arquivo": "/Counter.tsx",
-       "codigo": "import { useState } from 'react';\n\ntype Props = { initial?: number; onChange: (quantity: number) => void };\n\nexport function Counter({ initial = 1, onChange }: Props) {\n  const [quantity, setQuantity] = useState(initial);\n  const go = (updated: number) => {\n    if (updated < 1 || updated > 100) return;\n    setQuantity(updated);\n    onChange(updated);\n  };\n  return (\n    <div role=\"group\" aria-label=\"Quantity\">\n      <button type=\"button\" onClick={() => go(quantity - 1)}>Less</button>\n      <span role=\"status\">{quantity}</span>\n      <button type=\"button\" onClick={() => go(quantity + 1)}>More</button>\n    </div>\n  );\n}\n\nexport const Mostra = () => <Counter onChange={() => {}} />;",
+       "codigo": "import { useState } from 'react';\n\ntype Props = { initial?: number; onChange: (quantity: number) => void };\n\nexport function Counter({ initial = 1, onChange }: Props) {\n  const [quantity, setQuantity] = useState(initial);\n  const go = (updated: number) => {\n    if (updated < 1 || updated > 100) return;\n    setQuantity(updated);\n    onChange(updated);\n  };\n  return (\n    <div role=\"group\" aria-label=\"Quantity\">\n      <button type=\"button\" onClick={() => go(quantity - 1)}>Less</button>\n      <span role=\"status\">{quantity}</span>\n      <button type=\"button\" onClick={() => go(quantity + 1)}>More</button>\n    </div>\n  );\n}\n\nexport const Demo = () => <Counter onChange={() => {}} />;",
        "fb": "The ceiling rose to 100. Start near the limit, with `initial={98}`, and go past it."
       },
       {
        "arquivo": "/Counter.tsx",
-       "codigo": "import { useState } from 'react';\n\ntype Props = { initial?: number; onChange: (quantity: number) => void };\n\nexport function Counter({ initial = 1, onChange }: Props) {\n  const [quantity, setQuantity] = useState(initial);\n  const go = (updated: number) => {\n    if (updated < 1 || updated > 99) return;\n    setQuantity(updated);\n    onChange(quantity);\n  };\n  return (\n    <div role=\"group\" aria-label=\"Quantity\">\n      <button type=\"button\" onClick={() => go(quantity - 1)}>Less</button>\n      <span role=\"status\">{quantity}</span>\n      <button type=\"button\" onClick={() => go(quantity + 1)}>More</button>\n    </div>\n  );\n}\n\nexport const Mostra = () => <Counter onChange={() => {}} />;",
+       "codigo": "import { useState } from 'react';\n\ntype Props = { initial?: number; onChange: (quantity: number) => void };\n\nexport function Counter({ initial = 1, onChange }: Props) {\n  const [quantity, setQuantity] = useState(initial);\n  const go = (updated: number) => {\n    if (updated < 1 || updated > 99) return;\n    setQuantity(updated);\n    onChange(quantity);\n  };\n  return (\n    <div role=\"group\" aria-label=\"Quantity\">\n      <button type=\"button\" onClick={() => go(quantity - 1)}>Less</button>\n      <span role=\"status\">{quantity}</span>\n      <button type=\"button\" onClick={() => go(quantity + 1)}>More</button>\n    </div>\n  );\n}\n\nexport const Demo = () => <Counter onChange={() => {}} />;",
        "fb": "`onChange` receives the **old** quantity. Check the reported value, not just that it was called."
       }
      ]
@@ -1453,8 +1547,8 @@
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "Um pedido tem um cliente e várias peças. Escreva `lerPedido`, que devolve o pedido ou uma **lista de erros**, na ordem da tela. Cada erro diz o `alvo`, o `id` do campo: `cliente`, `peca-<id>`, `quantidade-<id>`, ou `adicionar`, quando não há nenhuma linha. Quantidade é inteiro de 1 para cima.",
-     "en": "An order has a customer and several pieces. Write `readOrder`, which returns the order or a **list of errors**, in screen order. Each error names its `target`, the field's `id`: `customer`, `piece-<id>`, `quantity-<id>`, or `add` when there are no rows at all. Quantity is a whole number, 1 or more."
+     "pt": "Um pedido tem um cliente e várias peças. Escreva `lerPedido`, que devolve o pedido ou uma **lista de erros**, na ordem da tela. Cada erro diz o `alvo`, o `id` do campo: `cliente`, `peca-<id>`, `quantidade-<id>`, ou `adicionar`, quando não há nenhuma linha. Quantidade é inteiro de 1 para cima, escrito só com dígitos. A mensagem de uma linha diz qual é, contando de 1: `Peça 2: ...`.",
+     "en": "An order has a customer and several pieces. Write `readOrder`, which returns the order or a **list of errors**, in screen order. Each error names its `target`, the field's `id`: `customer`, `piece-<id>`, `quantity-<id>`, or `add` when there are no rows at all. Quantity is a whole number, 1 or more, written in digits only. A row's message says which one, counting from 1: `Piece 2: ...`."
     },
     "base": {
      "pt": {
@@ -1466,10 +1560,10 @@
     },
     "solucao": {
      "pt": {
-      "/main.ts": "export type Linha = { id: string; peca: string; quantidade: string };\nexport type Rascunho = { cliente: string; linhas: readonly Linha[] };\nexport type Pedido = { cliente: string; linhas: { peca: string; quantidade: number }[] };\nexport type Erro = { alvo: string; mensagem: string };\n\nexport function lerPedido(rascunho: Rascunho): { certo: true; pedido: Pedido } | { certo: false; erros: Erro[] } {\n  const erros: Erro[] = [];\n  const cliente = rascunho.cliente.trim();\n  if (cliente === '') erros.push({ alvo: 'cliente', mensagem: 'Escreva o nome de quem encomenda.' });\n  if (rascunho.linhas.length === 0) erros.push({ alvo: 'adicionar', mensagem: 'Adicione ao menos uma peça.' });\n  const linhas = rascunho.linhas.map((l) => {\n    const peca = l.peca.trim(), quantidade = Number(l.quantidade);\n    if (peca === '') erros.push({ alvo: `peca-${l.id}`, mensagem: 'Escolha a peça.' });\n    if (!Number.isInteger(quantidade) || quantidade < 1) erros.push({ alvo: `quantidade-${l.id}`, mensagem: 'Use um número inteiro, de 1 para cima.' });\n    return { peca, quantidade };\n  });\n  return erros.length > 0 ? { certo: false, erros } : { certo: true, pedido: { cliente, linhas } };\n}"
+      "/main.ts": "export type Linha = { id: string; peca: string; quantidade: string };\nexport type Rascunho = { cliente: string; linhas: readonly Linha[] };\nexport type Pedido = { cliente: string; linhas: { peca: string; quantidade: number }[] };\nexport type Erro = { alvo: string; mensagem: string };\n\nexport function lerPedido(rascunho: Rascunho): { certo: true; pedido: Pedido } | { certo: false; erros: Erro[] } {\n  const erros: Erro[] = [];\n  const cliente = rascunho.cliente.trim();\n  if (cliente === '') erros.push({ alvo: 'cliente', mensagem: 'Escreva o nome de quem encomenda.' });\n  if (rascunho.linhas.length === 0) erros.push({ alvo: 'adicionar', mensagem: 'Adicione ao menos uma peça.' });\n  const linhas = rascunho.linhas.map((l, i) => {\n    const peca = l.peca.trim();\n    const quantidade = /^\\d+$/.test(l.quantidade.trim()) ? Number(l.quantidade) : 0;\n    if (peca === '') erros.push({ alvo: `peca-${l.id}`, mensagem: `Peça ${i + 1}: escreva qual é.` });\n    if (quantidade < 1) erros.push({ alvo: `quantidade-${l.id}`, mensagem: `Peça ${i + 1}: use um número inteiro, de 1 para cima.` });\n    return { peca, quantidade };\n  });\n  return erros.length > 0 ? { certo: false, erros } : { certo: true, pedido: { cliente, linhas } };\n}"
      },
      "en": {
-      "/main.ts": "export type Row = { id: string; piece: string; quantity: string };\nexport type Draft = { customer: string; rows: readonly Row[] };\nexport type Order = { customer: string; rows: { piece: string; quantity: number }[] };\nexport type Error = { target: string; message: string };\n\nexport function readOrder(draft: Draft): { ok: true; order: Order } | { ok: false; errors: Error[] } {\n  const errors: Error[] = [];\n  const customer = draft.customer.trim();\n  if (customer === '') errors.push({ target: 'customer', message: 'Enter the name of who is ordering.' });\n  if (draft.rows.length === 0) errors.push({ target: 'add', message: 'Add at least one piece.' });\n  const rows = draft.rows.map((l) => {\n    const piece = l.piece.trim(), quantity = Number(l.quantity);\n    if (piece === '') errors.push({ target: `piece-${l.id}`, message: 'Choose the piece.' });\n    if (!Number.isInteger(quantity) || quantity < 1) errors.push({ target: `quantity-${l.id}`, message: 'Use a whole number, 1 or more.' });\n    return { piece, quantity };\n  });\n  return errors.length > 0 ? { ok: false, errors } : { ok: true, order: { customer, rows } };\n}"
+      "/main.ts": "export type Row = { id: string; piece: string; quantity: string };\nexport type Draft = { customer: string; rows: readonly Row[] };\nexport type Order = { customer: string; rows: { piece: string; quantity: number }[] };\nexport type Error = { target: string; message: string };\n\nexport function readOrder(draft: Draft): { ok: true; order: Order } | { ok: false; errors: Error[] } {\n  const errors: Error[] = [];\n  const customer = draft.customer.trim();\n  if (customer === '') errors.push({ target: 'customer', message: 'Enter the name of who is ordering.' });\n  if (draft.rows.length === 0) errors.push({ target: 'add', message: 'Add at least one piece.' });\n  const rows = draft.rows.map((l, i) => {\n    const piece = l.piece.trim();\n    const quantity = /^\\d+$/.test(l.quantity.trim()) ? Number(l.quantity) : 0;\n    if (piece === '') errors.push({ target: `piece-${l.id}`, message: `Piece ${i + 1}: say which one.` });\n    if (quantity < 1) errors.push({ target: `quantity-${l.id}`, message: `Piece ${i + 1}: use a whole number, 1 or more.` });\n    return { piece, quantity };\n  });\n  return errors.length > 0 ? { ok: false, errors } : { ok: true, order: { customer, rows } };\n}"
      }
     },
     "principal": {
@@ -1495,8 +1589,13 @@
       },
       {
        "tipo": "teste",
-       "codigo": "for (const q of ['', '1.5', '-2', 'x']) { const r = lerPedido({ cliente: 'a', linhas: [{ id: 'x', peca: 'p', quantidade: q }] }); expect(r.certo).toBe(false); if (!r.certo) { expect(r.erros).toHaveLength(1); expect(r.erros[0].mensagem.length).toBeGreaterThan(8); } }",
-       "fb": "Vazio, 1.5, negativo e texto são quantidades inválidas, com uma mensagem que ajude."
+       "codigo": "const r = lerPedido({ cliente: 'a', linhas: [{ id: 'x', peca: 'p', quantidade: '1' }, { id: 'y', peca: ' ', quantidade: '0' }] }); if (!r.certo) for (const e of r.erros) expect(e.mensagem).toMatch(/^Peça 2: /);",
+       "fb": "No resumo, dois erros iguais não dizem onde consertar. Comece a mensagem por `Peça 2: `, a posição na tela."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "for (const q of ['', '1.5', '-2', 'x', '1e1']) { const r = lerPedido({ cliente: 'a', linhas: [{ id: 'x', peca: 'p', quantidade: q }] }); expect(r.certo).toBe(false); if (!r.certo) { expect(r.erros).toHaveLength(1); expect(r.erros[0].mensagem.length).toBeGreaterThan(8); } }",
+       "fb": "Vazio, 1.5, negativo, texto e `1e1` são quantidades inválidas, com uma mensagem que ajude."
       }
      ],
      "en": [
@@ -1517,8 +1616,13 @@
       },
       {
        "tipo": "teste",
-       "codigo": "for (const q of ['', '1.5', '-2', 'x']) { const r = readOrder({ customer: 'a', rows: [{ id: 'x', piece: 'p', quantity: q }] }); expect(r.ok).toBe(false); if (!r.ok) { expect(r.errors).toHaveLength(1); expect(r.errors[0].message.length).toBeGreaterThan(8); } }",
-       "fb": "Empty, 1.5, negative and text are invalid quantities, with a message that helps."
+       "codigo": "const r = readOrder({ customer: 'a', rows: [{ id: 'x', piece: 'p', quantity: '1' }, { id: 'y', piece: ' ', quantity: '0' }] }); if (!r.ok) for (const e of r.errors) expect(e.message).toMatch(/^Piece 2: /);",
+       "fb": "In the summary, two equal errors do not say where to fix. Start the message with `Piece 2: `, the position on screen."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "for (const q of ['', '1.5', '-2', 'x', '1e1']) { const r = readOrder({ customer: 'a', rows: [{ id: 'x', piece: 'p', quantity: q }] }); expect(r.ok).toBe(false); if (!r.ok) { expect(r.errors).toHaveLength(1); expect(r.errors[0].message.length).toBeGreaterThan(8); } }",
+       "fb": "Empty, 1.5, negative, text and `1e1` are invalid quantities, with a message that helps."
       }
      ]
     },
@@ -1532,8 +1636,8 @@
       "en": "Walk the rows with `map`: it returns the finished row, and along the way you `push` errors."
      },
      {
-      "pt": "`erros.push({ alvo: `quantidade-${l.id}`, mensagem: '...' })` quando `!Number.isInteger(n) || n < 1`.",
-      "en": "`errors.push({ target: `quantity-${r.id}`, message: '...' })` when `!Number.isInteger(n) || n < 1`."
+      "pt": "`` erros.push({ alvo: `quantidade-${l.id}`, mensagem: '...' }) `` quando o texto não passa em `/^\\d+$/` ou vale 0. O `map` também entrega a posição: `(l, i)`.",
+      "en": "`` errors.push({ target: `quantity-${r.id}`, message: '...' }) `` when the text fails `/^\\d+$/` or is 0. `map` also hands you the position: `(r, i)`."
      }
     ],
     "certo": {
@@ -1546,27 +1650,27 @@
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "Agora o formulário. `Adicionar peça` cria uma linha vazia, com foco no campo `Peça 1`; `Remover peça 1` tira a linha. Ao enviar com erros, um resumo com `role=\"alert\"` lista as mensagens, os campos ficam marcados, e o foco vai para o primeiro alvo. Tudo certo: `aoEnviar(pedido)`.",
-     "en": "Now the form. `Add piece` creates an empty row, with focus on the `Piece 1` field; `Remove piece 1` takes the row out. On submitting with errors, a summary with `role=\"alert\"` lists the messages, the fields are marked, and focus goes to the first target. All good: `onSend(order)`."
+     "pt": "Agora o formulário. `Adicionar peça` cria uma linha vazia, com foco no campo `Peça 1`; `Remover peça 1` tira a linha e devolve o foco ao botão `Adicionar peça`, porque o botão que tinha o foco sumiu. Ao enviar com erros, um resumo com `role=\"alert\"` lista as mensagens, cada uma um **link** que leva ao campo; os campos ficam marcados, com a mensagem ligada por `aria-describedby`; e o foco vai para o primeiro alvo. Tudo certo: `aoEnviar(pedido)`.",
+     "en": "Now the form. `Add piece` creates an empty row, with focus on the `Piece 1` field; `Remove piece 1` takes the row out and gives focus back to the `Add piece` button, because the button that had focus is gone. On submitting with errors, a summary with `role=\"alert\"` lists the messages, each one a **link** that leads to its field; the fields are marked, with the message linked by `aria-describedby`; and focus goes to the first target. All good: `onSend(order)`."
     },
     "base": {
      "pt": {
-      "/Formulario.tsx": "import { useState, type FormEvent } from 'react';\nimport { lerPedido, type Pedido, type Rascunho } from './pedido';\n\nexport function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void }) {\n  const [rascunho, setRascunho] = useState<Rascunho>({ cliente: '', linhas: [] });\n  return (\n    <form noValidate>\n      <label htmlFor=\"cliente\">Cliente</label>\n      <input id=\"cliente\" value={rascunho.cliente} onChange={(e) => setRascunho({ ...rascunho, cliente: e.target.value })} />\n      <button type=\"button\" id=\"adicionar\">Adicionar peça</button>\n      <button type=\"submit\">Encomendar</button>\n    </form>\n  );\n}\n\nexport const Mostra = () => <Formulario aoEnviar={() => {}} />;",
-      "/pedido.ts": "export type Linha = { id: string; peca: string; quantidade: string };\nexport type Rascunho = { cliente: string; linhas: readonly Linha[] };\nexport type Pedido = { cliente: string; linhas: { peca: string; quantidade: number }[] };\nexport type Erro = { alvo: string; mensagem: string };\n\nexport function lerPedido(rascunho: Rascunho): { certo: true; pedido: Pedido } | { certo: false; erros: Erro[] } {\n  const erros: Erro[] = [];\n  const cliente = rascunho.cliente.trim();\n  if (cliente === '') erros.push({ alvo: 'cliente', mensagem: 'Escreva o nome de quem encomenda.' });\n  if (rascunho.linhas.length === 0) erros.push({ alvo: 'adicionar', mensagem: 'Adicione ao menos uma peça.' });\n  const linhas = rascunho.linhas.map((l) => {\n    const peca = l.peca.trim(), quantidade = Number(l.quantidade);\n    if (peca === '') erros.push({ alvo: `peca-${l.id}`, mensagem: 'Escolha a peça.' });\n    if (!Number.isInteger(quantidade) || quantidade < 1) erros.push({ alvo: `quantidade-${l.id}`, mensagem: 'Use um número inteiro, de 1 para cima.' });\n    return { peca, quantidade };\n  });\n  return erros.length > 0 ? { certo: false, erros } : { certo: true, pedido: { cliente, linhas } };\n}"
+      "/Formulario.tsx": "import { useState, type SubmitEvent } from 'react';\nimport { lerPedido, type Pedido, type Rascunho } from './pedido';\n\nexport function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void }) {\n  const [rascunho, setRascunho] = useState<Rascunho>({ cliente: '', linhas: [] });\n  return (\n    <form noValidate>\n      <label htmlFor=\"cliente\">Cliente</label>\n      <input id=\"cliente\" value={rascunho.cliente} onChange={(e) => setRascunho({ ...rascunho, cliente: e.target.value })} />\n      <button type=\"button\" id=\"adicionar\">Adicionar peça</button>\n      <button type=\"submit\">Encomendar</button>\n    </form>\n  );\n}\n\nexport const Mostra = () => <Formulario aoEnviar={() => {}} />;",
+      "/pedido.ts": "export type Linha = { id: string; peca: string; quantidade: string };\nexport type Rascunho = { cliente: string; linhas: readonly Linha[] };\nexport type Pedido = { cliente: string; linhas: { peca: string; quantidade: number }[] };\nexport type Erro = { alvo: string; mensagem: string };\n\nexport function lerPedido(rascunho: Rascunho): { certo: true; pedido: Pedido } | { certo: false; erros: Erro[] } {\n  const erros: Erro[] = [];\n  const cliente = rascunho.cliente.trim();\n  if (cliente === '') erros.push({ alvo: 'cliente', mensagem: 'Escreva o nome de quem encomenda.' });\n  if (rascunho.linhas.length === 0) erros.push({ alvo: 'adicionar', mensagem: 'Adicione ao menos uma peça.' });\n  const linhas = rascunho.linhas.map((l, i) => {\n    const peca = l.peca.trim();\n    const quantidade = /^\\d+$/.test(l.quantidade.trim()) ? Number(l.quantidade) : 0;\n    if (peca === '') erros.push({ alvo: `peca-${l.id}`, mensagem: `Peça ${i + 1}: escreva qual é.` });\n    if (quantidade < 1) erros.push({ alvo: `quantidade-${l.id}`, mensagem: `Peça ${i + 1}: use um número inteiro, de 1 para cima.` });\n    return { peca, quantidade };\n  });\n  return erros.length > 0 ? { certo: false, erros } : { certo: true, pedido: { cliente, linhas } };\n}"
      },
      "en": {
-      "/OrderForm.tsx": "import { useState, type FormEvent } from 'react';\nimport { readOrder, type Order, type Draft } from './order';\n\nexport function OrderForm({ onSend }: { onSend: (order: Order) => void }) {\n  const [draft, setDraft] = useState<Draft>({ customer: '', rows: [] });\n  return (\n    <form noValidate>\n      <label htmlFor=\"customer\">Customer</label>\n      <input id=\"customer\" value={draft.customer} onChange={(e) => setDraft({ ...draft, customer: e.target.value })} />\n      <button type=\"button\" id=\"add\">Add piece</button>\n      <button type=\"submit\">Order</button>\n    </form>\n  );\n}\n\nexport const Mostra = () => <OrderForm onSend={() => {}} />;",
-      "/order.ts": "export type Row = { id: string; piece: string; quantity: string };\nexport type Draft = { customer: string; rows: readonly Row[] };\nexport type Order = { customer: string; rows: { piece: string; quantity: number }[] };\nexport type Error = { target: string; message: string };\n\nexport function readOrder(draft: Draft): { ok: true; order: Order } | { ok: false; errors: Error[] } {\n  const errors: Error[] = [];\n  const customer = draft.customer.trim();\n  if (customer === '') errors.push({ target: 'customer', message: 'Enter the name of who is ordering.' });\n  if (draft.rows.length === 0) errors.push({ target: 'add', message: 'Add at least one piece.' });\n  const rows = draft.rows.map((l) => {\n    const piece = l.piece.trim(), quantity = Number(l.quantity);\n    if (piece === '') errors.push({ target: `piece-${l.id}`, message: 'Choose the piece.' });\n    if (!Number.isInteger(quantity) || quantity < 1) errors.push({ target: `quantity-${l.id}`, message: 'Use a whole number, 1 or more.' });\n    return { piece, quantity };\n  });\n  return errors.length > 0 ? { ok: false, errors } : { ok: true, order: { customer, rows } };\n}"
+      "/OrderForm.tsx": "import { useState, type SubmitEvent } from 'react';\nimport { readOrder, type Order, type Draft } from './order';\n\nexport function OrderForm({ onSend }: { onSend: (order: Order) => void }) {\n  const [draft, setDraft] = useState<Draft>({ customer: '', rows: [] });\n  return (\n    <form noValidate>\n      <label htmlFor=\"customer\">Customer</label>\n      <input id=\"customer\" value={draft.customer} onChange={(e) => setDraft({ ...draft, customer: e.target.value })} />\n      <button type=\"button\" id=\"add\">Add piece</button>\n      <button type=\"submit\">Order</button>\n    </form>\n  );\n}\n\nexport const Demo = () => <OrderForm onSend={() => {}} />;",
+      "/order.ts": "export type Row = { id: string; piece: string; quantity: string };\nexport type Draft = { customer: string; rows: readonly Row[] };\nexport type Order = { customer: string; rows: { piece: string; quantity: number }[] };\nexport type Error = { target: string; message: string };\n\nexport function readOrder(draft: Draft): { ok: true; order: Order } | { ok: false; errors: Error[] } {\n  const errors: Error[] = [];\n  const customer = draft.customer.trim();\n  if (customer === '') errors.push({ target: 'customer', message: 'Enter the name of who is ordering.' });\n  if (draft.rows.length === 0) errors.push({ target: 'add', message: 'Add at least one piece.' });\n  const rows = draft.rows.map((l, i) => {\n    const piece = l.piece.trim();\n    const quantity = /^\\d+$/.test(l.quantity.trim()) ? Number(l.quantity) : 0;\n    if (piece === '') errors.push({ target: `piece-${l.id}`, message: `Piece ${i + 1}: say which one.` });\n    if (quantity < 1) errors.push({ target: `quantity-${l.id}`, message: `Piece ${i + 1}: use a whole number, 1 or more.` });\n    return { piece, quantity };\n  });\n  return errors.length > 0 ? { ok: false, errors } : { ok: true, order: { customer, rows } };\n}"
      }
     },
     "solucao": {
      "pt": {
-      "/Formulario.tsx": "import { useEffect, useState, type FormEvent } from 'react';\nimport { lerPedido, type Linha, type Pedido, type Rascunho } from './pedido';\n\nconst focar = (id: string) => document.getElementById(id)?.focus();\n\nexport function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void }) {\n  const [rascunho, setRascunho] = useState<Rascunho>({ cliente: '', linhas: [] });\n  const [tentou, setTentou] = useState(false);\n  const [nova, setNova] = useState<string | null>(null);\n  const leitura = lerPedido(rascunho);\n  const erros = tentou && !leitura.certo ? leitura.erros : [];\n\n  // a linha nova só existe no DOM depois do render\n  useEffect(() => { if (nova) focar(`peca-${nova}`); }, [nova]);\n\n  function adicionar() {\n    const id = crypto.randomUUID();\n    setRascunho({ ...rascunho, linhas: [...rascunho.linhas, { id, peca: '', quantidade: '1' }] });\n    setNova(id);\n  }\n  function mudar(id: string, parte: Partial<Linha>) {\n    setRascunho({ ...rascunho, linhas: rascunho.linhas.map((l) => (l.id === id ? { ...l, ...parte } : l)) });\n  }\n  function enviar(e: FormEvent) {\n    e.preventDefault();\n    if (leitura.certo) return aoEnviar(leitura.pedido);\n    setTentou(true);\n    focar(leitura.erros[0].alvo);\n  }\n  const marca = (id: string) => ({ id, 'aria-invalid': erros.some((x) => x.alvo === id) });\n\n  return (\n    <form onSubmit={enviar} noValidate>\n      {erros.length > 0 && (\n        <div role=\"alert\"><ul>{erros.map((x) => <li key={x.alvo}>{x.mensagem}</li>)}</ul></div>\n      )}\n      <label htmlFor=\"cliente\">Cliente</label>\n      <input {...marca('cliente')} value={rascunho.cliente} onChange={(e) => setRascunho({ ...rascunho, cliente: e.target.value })} />\n      {rascunho.linhas.map((l, i) => (\n        <fieldset key={l.id}>\n          <legend>Item {i + 1}</legend>\n          <label htmlFor={`peca-${l.id}`}>Peça {i + 1}</label>\n          <input {...marca(`peca-${l.id}`)} value={l.peca} onChange={(e) => mudar(l.id, { peca: e.target.value })} />\n          <label htmlFor={`quantidade-${l.id}`}>Quantidade {i + 1}</label>\n          <input {...marca(`quantidade-${l.id}`)} inputMode=\"numeric\" value={l.quantidade} onChange={(e) => mudar(l.id, { quantidade: e.target.value })} />\n          <button type=\"button\" onClick={() => setRascunho({ ...rascunho, linhas: rascunho.linhas.filter((x) => x.id !== l.id) })}>Remover peça {i + 1}</button>\n        </fieldset>\n      ))}\n      <button type=\"button\" id=\"adicionar\" onClick={adicionar}>Adicionar peça</button>\n      <button type=\"submit\">Encomendar</button>\n    </form>\n  );\n}\n\nexport const Mostra = () => <Formulario aoEnviar={() => {}} />;",
-      "/pedido.ts": "export type Linha = { id: string; peca: string; quantidade: string };\nexport type Rascunho = { cliente: string; linhas: readonly Linha[] };\nexport type Pedido = { cliente: string; linhas: { peca: string; quantidade: number }[] };\nexport type Erro = { alvo: string; mensagem: string };\n\nexport function lerPedido(rascunho: Rascunho): { certo: true; pedido: Pedido } | { certo: false; erros: Erro[] } {\n  const erros: Erro[] = [];\n  const cliente = rascunho.cliente.trim();\n  if (cliente === '') erros.push({ alvo: 'cliente', mensagem: 'Escreva o nome de quem encomenda.' });\n  if (rascunho.linhas.length === 0) erros.push({ alvo: 'adicionar', mensagem: 'Adicione ao menos uma peça.' });\n  const linhas = rascunho.linhas.map((l) => {\n    const peca = l.peca.trim(), quantidade = Number(l.quantidade);\n    if (peca === '') erros.push({ alvo: `peca-${l.id}`, mensagem: 'Escolha a peça.' });\n    if (!Number.isInteger(quantidade) || quantidade < 1) erros.push({ alvo: `quantidade-${l.id}`, mensagem: 'Use um número inteiro, de 1 para cima.' });\n    return { peca, quantidade };\n  });\n  return erros.length > 0 ? { certo: false, erros } : { certo: true, pedido: { cliente, linhas } };\n}"
+      "/Formulario.tsx": "import { useState, type SubmitEvent } from 'react';\nimport { lerPedido, type Linha, type Pedido, type Rascunho } from './pedido';\n\nconst focar = (id: string) => document.getElementById(id)?.focus();\n\nexport function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) => void }) {\n  const [rascunho, setRascunho] = useState<Rascunho>({ cliente: '', linhas: [] });\n  const [tentou, setTentou] = useState(false);\n  const leitura = lerPedido(rascunho);\n  const erros = tentou && !leitura.certo ? leitura.erros : [];\n\n  function adicionar() {\n    setRascunho({ ...rascunho, linhas: [...rascunho.linhas, { id: crypto.randomUUID(), peca: '', quantidade: '1' }] });\n  }\n  function remover(id: string) {\n    setRascunho({ ...rascunho, linhas: rascunho.linhas.filter((l) => l.id !== id) });\n    focar('adicionar'); // o botão que tinha o foco vai sumir\n  }\n  function mudar(id: string, parte: Partial<Linha>) {\n    setRascunho({ ...rascunho, linhas: rascunho.linhas.map((l) => (l.id === id ? { ...l, ...parte } : l)) });\n  }\n  function enviar(e: SubmitEvent<HTMLFormElement>) {\n    e.preventDefault();\n    if (leitura.certo) return aoEnviar(leitura.pedido);\n    setTentou(true);\n    focar(leitura.erros[0].alvo);\n  }\n  const marca = (id: string) => {\n    const errado = erros.some((x) => x.alvo === id);\n    return { id, 'aria-invalid': errado, 'aria-describedby': errado ? `erro-${id}` : undefined };\n  };\n\n  return (\n    <form onSubmit={enviar} noValidate>\n      {erros.length > 0 && (\n        <div role=\"alert\">\n          <ul>\n            {erros.map((x) => (\n              <li key={x.alvo} id={`erro-${x.alvo}`}>\n                <a href={`#${x.alvo}`} onClick={(e) => { e.preventDefault(); focar(x.alvo); }}>{x.mensagem}</a>\n              </li>\n            ))}\n          </ul>\n        </div>\n      )}\n      <label htmlFor=\"cliente\">Cliente</label>\n      <input {...marca('cliente')} value={rascunho.cliente} onChange={(e) => setRascunho({ ...rascunho, cliente: e.target.value })} />\n      {rascunho.linhas.map((l, i) => (\n        <fieldset key={l.id}>\n          <legend>Item {i + 1}</legend>\n          <label htmlFor={`peca-${l.id}`}>Peça {i + 1}</label>\n          <input autoFocus {...marca(`peca-${l.id}`)} value={l.peca} onChange={(e) => mudar(l.id, { peca: e.target.value })} />\n          <label htmlFor={`quantidade-${l.id}`}>Quantidade {i + 1}</label>\n          <input {...marca(`quantidade-${l.id}`)} inputMode=\"numeric\" value={l.quantidade} onChange={(e) => mudar(l.id, { quantidade: e.target.value })} />\n          <button type=\"button\" onClick={() => remover(l.id)}>Remover peça {i + 1}</button>\n        </fieldset>\n      ))}\n      <button type=\"button\" id=\"adicionar\" onClick={adicionar}>Adicionar peça</button>\n      <button type=\"submit\">Encomendar</button>\n    </form>\n  );\n}\n\nexport const Mostra = () => <Formulario aoEnviar={() => {}} />;",
+      "/pedido.ts": "export type Linha = { id: string; peca: string; quantidade: string };\nexport type Rascunho = { cliente: string; linhas: readonly Linha[] };\nexport type Pedido = { cliente: string; linhas: { peca: string; quantidade: number }[] };\nexport type Erro = { alvo: string; mensagem: string };\n\nexport function lerPedido(rascunho: Rascunho): { certo: true; pedido: Pedido } | { certo: false; erros: Erro[] } {\n  const erros: Erro[] = [];\n  const cliente = rascunho.cliente.trim();\n  if (cliente === '') erros.push({ alvo: 'cliente', mensagem: 'Escreva o nome de quem encomenda.' });\n  if (rascunho.linhas.length === 0) erros.push({ alvo: 'adicionar', mensagem: 'Adicione ao menos uma peça.' });\n  const linhas = rascunho.linhas.map((l, i) => {\n    const peca = l.peca.trim();\n    const quantidade = /^\\d+$/.test(l.quantidade.trim()) ? Number(l.quantidade) : 0;\n    if (peca === '') erros.push({ alvo: `peca-${l.id}`, mensagem: `Peça ${i + 1}: escreva qual é.` });\n    if (quantidade < 1) erros.push({ alvo: `quantidade-${l.id}`, mensagem: `Peça ${i + 1}: use um número inteiro, de 1 para cima.` });\n    return { peca, quantidade };\n  });\n  return erros.length > 0 ? { certo: false, erros } : { certo: true, pedido: { cliente, linhas } };\n}"
      },
      "en": {
-      "/OrderForm.tsx": "import { useEffect, useState, type FormEvent } from 'react';\nimport { readOrder, type Row, type Order, type Draft } from './order';\n\nconst focusOn = (id: string) => document.getElementById(id)?.focus();\n\nexport function OrderForm({ onSend }: { onSend: (order: Order) => void }) {\n  const [draft, setDraft] = useState<Draft>({ customer: '', rows: [] });\n  const [tried, setTried] = useState(false);\n  const [updated, setUpdated] = useState<string | null>(null);\n  const reading = readOrder(draft);\n  const errors = tried && !reading.ok ? reading.errors : [];\n\n  // a row updated só existe no DOM depois do render\n  useEffect(() => { if (updated) focusOn(`piece-${updated}`); }, [updated]);\n\n  function add() {\n    const id = crypto.randomUUID();\n    setDraft({ ...draft, rows: [...draft.rows, { id, piece: '', quantity: '1' }] });\n    setUpdated(id);\n  }\n  function change(id: string, part: Partial<Row>) {\n    setDraft({ ...draft, rows: draft.rows.map((l) => (l.id === id ? { ...l, ...part } : l)) });\n  }\n  function submit(e: FormEvent) {\n    e.preventDefault();\n    if (reading.ok) return onSend(reading.order);\n    setTried(true);\n    focusOn(reading.errors[0].target);\n  }\n  const mark = (id: string) => ({ id, 'aria-invalid': errors.some((x) => x.target === id) });\n\n  return (\n    <form onSubmit={submit} noValidate>\n      {errors.length > 0 && (\n        <div role=\"alert\"><ul>{errors.map((x) => <li key={x.target}>{x.message}</li>)}</ul></div>\n      )}\n      <label htmlFor=\"customer\">Customer</label>\n      <input {...mark('customer')} value={draft.customer} onChange={(e) => setDraft({ ...draft, customer: e.target.value })} />\n      {draft.rows.map((l, i) => (\n        <fieldset key={l.id}>\n          <legend>Item {i + 1}</legend>\n          <label htmlFor={`piece-${l.id}`}>Piece {i + 1}</label>\n          <input {...mark(`piece-${l.id}`)} value={l.piece} onChange={(e) => change(l.id, { piece: e.target.value })} />\n          <label htmlFor={`quantity-${l.id}`}>Quantity {i + 1}</label>\n          <input {...mark(`quantity-${l.id}`)} inputMode=\"numeric\" value={l.quantity} onChange={(e) => change(l.id, { quantity: e.target.value })} />\n          <button type=\"button\" onClick={() => setDraft({ ...draft, rows: draft.rows.filter((x) => x.id !== l.id) })}>Remove piece {i + 1}</button>\n        </fieldset>\n      ))}\n      <button type=\"button\" id=\"add\" onClick={add}>Add piece</button>\n      <button type=\"submit\">Order</button>\n    </form>\n  );\n}\n\nexport const Mostra = () => <OrderForm onSend={() => {}} />;",
-      "/order.ts": "export type Row = { id: string; piece: string; quantity: string };\nexport type Draft = { customer: string; rows: readonly Row[] };\nexport type Order = { customer: string; rows: { piece: string; quantity: number }[] };\nexport type Error = { target: string; message: string };\n\nexport function readOrder(draft: Draft): { ok: true; order: Order } | { ok: false; errors: Error[] } {\n  const errors: Error[] = [];\n  const customer = draft.customer.trim();\n  if (customer === '') errors.push({ target: 'customer', message: 'Enter the name of who is ordering.' });\n  if (draft.rows.length === 0) errors.push({ target: 'add', message: 'Add at least one piece.' });\n  const rows = draft.rows.map((l) => {\n    const piece = l.piece.trim(), quantity = Number(l.quantity);\n    if (piece === '') errors.push({ target: `piece-${l.id}`, message: 'Choose the piece.' });\n    if (!Number.isInteger(quantity) || quantity < 1) errors.push({ target: `quantity-${l.id}`, message: 'Use a whole number, 1 or more.' });\n    return { piece, quantity };\n  });\n  return errors.length > 0 ? { ok: false, errors } : { ok: true, order: { customer, rows } };\n}"
+      "/OrderForm.tsx": "import { useState, type SubmitEvent } from 'react';\nimport { readOrder, type Row, type Order, type Draft } from './order';\n\nconst focusOn = (id: string) => document.getElementById(id)?.focus();\n\nexport function OrderForm({ onSend }: { onSend: (order: Order) => void }) {\n  const [draft, setDraft] = useState<Draft>({ customer: '', rows: [] });\n  const [tried, setTried] = useState(false);\n  const reading = readOrder(draft);\n  const errors = tried && !reading.ok ? reading.errors : [];\n\n  function add() {\n    setDraft({ ...draft, rows: [...draft.rows, { id: crypto.randomUUID(), piece: '', quantity: '1' }] });\n  }\n  function remove(id: string) {\n    setDraft({ ...draft, rows: draft.rows.filter((l) => l.id !== id) });\n    focusOn('add'); // the button that had focus is about to vanish\n  }\n  function change(id: string, part: Partial<Row>) {\n    setDraft({ ...draft, rows: draft.rows.map((l) => (l.id === id ? { ...l, ...part } : l)) });\n  }\n  function submit(e: SubmitEvent<HTMLFormElement>) {\n    e.preventDefault();\n    if (reading.ok) return onSend(reading.order);\n    setTried(true);\n    focusOn(reading.errors[0].target);\n  }\n  const mark = (id: string) => {\n    const wrong = errors.some((x) => x.target === id);\n    return { id, 'aria-invalid': wrong, 'aria-describedby': wrong ? `error-${id}` : undefined };\n  };\n\n  return (\n    <form onSubmit={submit} noValidate>\n      {errors.length > 0 && (\n        <div role=\"alert\">\n          <ul>\n            {errors.map((x) => (\n              <li key={x.target} id={`error-${x.target}`}>\n                <a href={`#${x.target}`} onClick={(e) => { e.preventDefault(); focusOn(x.target); }}>{x.message}</a>\n              </li>\n            ))}\n          </ul>\n        </div>\n      )}\n      <label htmlFor=\"customer\">Customer</label>\n      <input {...mark('customer')} value={draft.customer} onChange={(e) => setDraft({ ...draft, customer: e.target.value })} />\n      {draft.rows.map((l, i) => (\n        <fieldset key={l.id}>\n          <legend>Item {i + 1}</legend>\n          <label htmlFor={`piece-${l.id}`}>Piece {i + 1}</label>\n          <input autoFocus {...mark(`piece-${l.id}`)} value={l.piece} onChange={(e) => change(l.id, { piece: e.target.value })} />\n          <label htmlFor={`quantity-${l.id}`}>Quantity {i + 1}</label>\n          <input {...mark(`quantity-${l.id}`)} inputMode=\"numeric\" value={l.quantity} onChange={(e) => change(l.id, { quantity: e.target.value })} />\n          <button type=\"button\" onClick={() => remove(l.id)}>Remove piece {i + 1}</button>\n        </fieldset>\n      ))}\n      <button type=\"button\" id=\"add\" onClick={add}>Add piece</button>\n      <button type=\"submit\">Order</button>\n    </form>\n  );\n}\n\nexport const Demo = () => <OrderForm onSend={() => {}} />;",
+      "/order.ts": "export type Row = { id: string; piece: string; quantity: string };\nexport type Draft = { customer: string; rows: readonly Row[] };\nexport type Order = { customer: string; rows: { piece: string; quantity: number }[] };\nexport type Error = { target: string; message: string };\n\nexport function readOrder(draft: Draft): { ok: true; order: Order } | { ok: false; errors: Error[] } {\n  const errors: Error[] = [];\n  const customer = draft.customer.trim();\n  if (customer === '') errors.push({ target: 'customer', message: 'Enter the name of who is ordering.' });\n  if (draft.rows.length === 0) errors.push({ target: 'add', message: 'Add at least one piece.' });\n  const rows = draft.rows.map((l, i) => {\n    const piece = l.piece.trim();\n    const quantity = /^\\d+$/.test(l.quantity.trim()) ? Number(l.quantity) : 0;\n    if (piece === '') errors.push({ target: `piece-${l.id}`, message: `Piece ${i + 1}: say which one.` });\n    if (quantity < 1) errors.push({ target: `quantity-${l.id}`, message: `Piece ${i + 1}: use a whole number, 1 or more.` });\n    return { piece, quantity };\n  });\n  return errors.length > 0 ? { ok: false, errors } : { ok: true, order: { customer, rows } };\n}"
      }
     },
     "principal": {
@@ -1586,12 +1690,22 @@
       {
        "tipo": "teste",
        "codigo": "render(<Mostra />); await user.click(screen.getByRole('button', { name: 'Adicionar peça' })); expect(screen.getByLabelText('Peça 1')).toHaveFocus(); expect(screen.getByLabelText('Quantidade 1')).toBeInTheDocument();",
-       "fb": "`Adicionar peça` cria os campos `Peça 1` e `Quantidade 1`, e o foco vai para o primeiro. A linha só existe depois do render: use `autoFocus` ou um efeito."
+       "fb": "`Adicionar peça` cria os campos `Peça 1` e `Quantidade 1`, e o foco vai para o primeiro. A linha só existe depois do render, então focar no clique não adianta: ponha `autoFocus` no campo."
       },
       {
        "tipo": "teste",
        "codigo": "render(<Mostra />); const a = screen.getByRole('button', { name: 'Adicionar peça' }); await user.click(a); await user.type(screen.getByLabelText('Peça 1'), 'Lua'); await user.click(a); await user.type(screen.getByLabelText('Peça 2'), 'Sol'); await user.click(screen.getByRole('button', { name: 'Remover peça 1' })); expect(screen.getByLabelText('Peça 1')).toHaveValue('Sol'); expect(screen.queryByLabelText('Peça 2')).toBeNull();",
        "fb": "Ao remover a primeira linha, `Sol` passa a ser a `Peça 1`, com o texto dela."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Mostra />); const a = screen.getByRole('button', { name: 'Adicionar peça' }); await user.click(a); await user.click(screen.getByRole('button', { name: 'Remover peça 1' })); expect(a).toHaveFocus();",
+       "fb": "O botão `Remover peça 1` sumiu com a linha, e o foco caiu no vazio: quem usa teclado volta ao começo da página. Leve-o a `Adicionar peça`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Mostra />); await user.type(screen.getByLabelText('Cliente'), 'Rosa'); await user.click(screen.getByRole('button', { name: 'Adicionar peça' })); await user.click(screen.getByRole('button', { name: 'Encomendar' })); const c = screen.getByLabelText('Peça 1'); expect(c).toHaveAccessibleDescription(/Peça 1: /); await user.click(screen.getByLabelText('Quantidade 1')); await user.click(within(screen.getByRole('alert')).getByRole('link')); expect(c).toHaveFocus();",
+       "fb": "A mensagem precisa estar ligada ao campo (`aria-describedby`), e ser um link no resumo: clicar nele leva o foco ao campo."
       },
       {
        "tipo": "teste",
@@ -1617,13 +1731,23 @@
      "en": [
       {
        "tipo": "teste",
-       "codigo": "render(<Mostra />); await user.click(screen.getByRole('button', { name: 'Add piece' })); expect(screen.getByLabelText('Piece 1')).toHaveFocus(); expect(screen.getByLabelText('Quantity 1')).toBeInTheDocument();",
-       "fb": "`Add piece` creates the fields `Piece 1` and `Quantity 1`, and focus goes to the first. The row only exists after the render: use `autoFocus` or an effect."
+       "codigo": "render(<Demo />); await user.click(screen.getByRole('button', { name: 'Add piece' })); expect(screen.getByLabelText('Piece 1')).toHaveFocus(); expect(screen.getByLabelText('Quantity 1')).toBeInTheDocument();",
+       "fb": "`Add piece` creates the fields `Piece 1` and `Quantity 1`, and focus goes to the first. The row only exists after the render, so focusing in the click is too early: put `autoFocus` on the field."
       },
       {
        "tipo": "teste",
-       "codigo": "render(<Mostra />); const a = screen.getByRole('button', { name: 'Add piece' }); await user.click(a); await user.type(screen.getByLabelText('Piece 1'), 'Moon'); await user.click(a); await user.type(screen.getByLabelText('Piece 2'), 'Sun'); await user.click(screen.getByRole('button', { name: 'Remove piece 1' })); expect(screen.getByLabelText('Piece 1')).toHaveValue('Sun'); expect(screen.queryByLabelText('Piece 2')).toBeNull();",
+       "codigo": "render(<Demo />); const a = screen.getByRole('button', { name: 'Add piece' }); await user.click(a); await user.type(screen.getByLabelText('Piece 1'), 'Moon'); await user.click(a); await user.type(screen.getByLabelText('Piece 2'), 'Sun'); await user.click(screen.getByRole('button', { name: 'Remove piece 1' })); expect(screen.getByLabelText('Piece 1')).toHaveValue('Sun'); expect(screen.queryByLabelText('Piece 2')).toBeNull();",
        "fb": "On removing the first row, `Sun` becomes `Piece 1`, with its own text."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Demo />); const a = screen.getByRole('button', { name: 'Add piece' }); await user.click(a); await user.click(screen.getByRole('button', { name: 'Remove piece 1' })); expect(a).toHaveFocus();",
+       "fb": "The `Remove piece 1` button vanished with its row, and focus fell into nothing: keyboard users go back to the top of the page. Move it to `Add piece`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Demo />); await user.type(screen.getByLabelText('Customer'), 'Rosa'); await user.click(screen.getByRole('button', { name: 'Add piece' })); await user.click(screen.getByRole('button', { name: 'Order' })); const c = screen.getByLabelText('Piece 1'); expect(c).toHaveAccessibleDescription(/Piece 1: /); await user.click(screen.getByLabelText('Quantity 1')); await user.click(within(screen.getByRole('alert')).getByRole('link')); expect(c).toHaveFocus();",
+       "fb": "The message must be linked to the field (`aria-describedby`), and be a link in the summary: clicking it moves focus to the field."
       },
       {
        "tipo": "teste",
@@ -1632,7 +1756,7 @@
       },
       {
        "tipo": "teste",
-       "codigo": "render(<Mostra />); await user.type(screen.getByLabelText('Customer'), 'Rosa'); await user.click(screen.getByRole('button', { name: 'Add piece' })); await user.type(screen.getByLabelText('Piece 1'), 'Moon'); await user.clear(screen.getByLabelText('Quantity 1')); await user.click(screen.getByRole('button', { name: 'Order' })); expect(screen.getByLabelText('Quantity 1')).toHaveFocus(); expect(screen.getByLabelText('Quantity 1')).toBeInvalid(); expect(screen.getByLabelText('Piece 1')).not.toBeInvalid();",
+       "codigo": "render(<Demo />); await user.type(screen.getByLabelText('Customer'), 'Rosa'); await user.click(screen.getByRole('button', { name: 'Add piece' })); await user.type(screen.getByLabelText('Piece 1'), 'Moon'); await user.clear(screen.getByLabelText('Quantity 1')); await user.click(screen.getByRole('button', { name: 'Order' })); expect(screen.getByLabelText('Quantity 1')).toHaveFocus(); expect(screen.getByLabelText('Quantity 1')).toBeInvalid(); expect(screen.getByLabelText('Piece 1')).not.toBeInvalid();",
        "fb": "With only the quantity wrong, focus goes to it, and it alone is marked."
       },
       {
@@ -1642,7 +1766,7 @@
       },
       {
        "tipo": "teste",
-       "codigo": "const { container } = render(<Mostra />); await user.click(screen.getByRole('button', { name: 'Add piece' })); await user.click(screen.getByRole('button', { name: 'Order' })); expect(await _axe(container)).toEqual([]);",
+       "codigo": "const { container } = render(<Demo />); await user.click(screen.getByRole('button', { name: 'Add piece' })); await user.click(screen.getByRole('button', { name: 'Order' })); expect(await _axe(container)).toEqual([]);",
        "fb": "The accessibility check found a problem in the form with errors."
       }
      ]

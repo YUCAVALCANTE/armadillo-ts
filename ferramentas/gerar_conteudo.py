@@ -7,6 +7,7 @@
 import importlib
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -97,9 +98,27 @@ def bilingue(o, onde):
             bilingue(v, f"{onde}[{i}]")
 
 
+TEXTOS = {"pergunta", "texto", "fb", "pistas", "explicacao", "certo", "titulo", "def", "termo", "diario", "explica", "opcoes", "rotulo"}
+
+
+def conferir_crases(o, onde, chave=None):
+    """Crase aberta e não fechada, ou `código` com crase dentro (que pede duas: `` ... ``), sai quebrada na tela."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            conferir_crases(v, f"{onde}.{k}", chave if k in ("pt", "en") else k)
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            conferir_crases(v, f"{onde}[{i}]", chave)
+    elif isinstance(o, str) and chave in TEXTOS:
+        s = re.sub(r"`` .+? ``", "", o)
+        assert s.count("`") % 2 == 0, (onde, "crase sem par", o)
+        assert not any("${" in fora for fora in s.split("`")[::2]), (onde, "crase dentro de código", o)
+
+
 def conferir_conteudo(licoes):
     for u in licoes:
         bilingue(u, u["id"])
+        conferir_crases(u, u["id"])
         for ex in u["exercicios"]:
             assert len(ex["pistas"]) == 3, (ex["id"], "pistas")
             if ex["tipo"] == "escolha":

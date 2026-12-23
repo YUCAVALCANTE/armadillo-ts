@@ -94,12 +94,16 @@ export function fala(quem, ...conteudo) {
   return h('div', { class: `fala fala-${quem}` }, h('div', { class: 'fala-poca' }, bicho(quem, 'fala-bicho')), h('div', { class: 'fala-tira' }, h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
 }
 
-// Texto do conteúdo com **destaque** e `código` (nada de HTML vindo do JSON)
+// Texto do conteúdo com **destaque**, `código`, ``código com ` dentro`` e [link](https://...) (nada de HTML vindo do JSON)
 export function rico(o, tag = 'p', attrs = {}) {
   const el = h(tag, attrs);
-  String(tx(o)).split(/(\*\*[^*]+\*\*|`[^`]+`)/).forEach(p => {
-    if (/^\*\*[^*]+\*\*$/.test(p)) el.append(h('strong', {}, p.slice(2, -2)));
-    else if (/^`[^`]+`$/.test(p)) el.append(h('code', { class: p.length <= 24 ? 'curto' : null }, (p.length <= 24 ? [p.slice(1, -1)] : p.slice(1, -1).split(/(?<=[(.,/=])(?=\w)/)).flatMap((x, i) => (i ? [h('wbr'), x] : [x])))); // quebra depois de ponto ou parêntese, nunca no meio da palavra
+  String(tx(o)).split(/(\*\*[^*]+\*\*|`` .+? ``|`[^`]+`|\[[^\]]+\]\(https:\/\/[^)\s]+\))/).forEach(p => {
+    const link = p.match(/^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/);
+    if (link) return el.append(h('a', { href: link[2] }, link[1]));
+    const dupla = /^`` .+ ``$/.test(p);
+    if (dupla) p = p.slice(2, -2); // os espaços de dentro ficam no lugar das crases
+    if (!dupla && /^\*\*[^*]+\*\*$/.test(p)) el.append(h('strong', {}, p.slice(2, -2)));
+    else if (dupla || /^`[^`]+`$/.test(p)) el.append(h('code', { class: p.length <= 24 ? 'curto' : null }, (p.length <= 24 ? [p.slice(1, -1)] : p.slice(1, -1).split(/(?<=[(.,/=])(?=\w)/)).flatMap((x, i) => (i ? [h('wbr'), x] : [x])))); // quebra depois de ponto ou parêntese, nunca no meio da palavra
     else if (p) el.append(p);
   });
   return el;
