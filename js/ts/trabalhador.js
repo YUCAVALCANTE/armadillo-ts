@@ -117,9 +117,11 @@ function compilar(p) {
   if (provas.length && !erros.length) {
     const alvo = p.provaImporta != null ? '/_provas.tsx' : p.principal, pos = [];
     let t = p.provaImporta != null ? p.provaImporta + '\n' : p.arquivos[p.principal] + '\n;\n';
+    let roda = t; // as provas de tipo só existem para o compilador: não vão para o JavaScript
     provas.forEach((x, i) => {
       const ini = t.length;
-      t += x.tipo === 'tipo' ? `{\n${x.codigo}\n}\n` : x.tipo === 'roda' ? `_prova(${i}, async () => (${x.codigo}));\n` : x.tipo === 'teste' ? `_prova(${i}, async () => {\n${x.codigo}\n});\n` : '';
+      t += x.tipo === 'tipo' ? `namespace _tipo${i} {\n${x.codigo}\n}\n` : x.tipo === 'roda' ? `_prova(${i}, async () => (${x.codigo}));\n` : x.tipo === 'teste' ? `_prova(${i}, async () => {\n${x.codigo}\n});\n` : '';
+      if (x.tipo !== 'tipo') roda += t.slice(ini);
       pos.push([ini, t.length]);
     });
     const arquivos = { ...p.arquivos, [alvo]: t };
@@ -127,7 +129,7 @@ function compilar(p) {
     const ds = diagsDe(alvo);
     provas.forEach((x, i) => { if (x.tipo === 'tipo') { const d = ds.find(e => e.ini >= pos[i][0] && e.ini < pos[i][1]); r.provasTipo[i] = d ? d.msg[0].en : true; } });
     r.alvo = alvo;
-    for (const [f, txt] of Object.entries(arquivos)) r.js[f] = emitir(f, txt);
+    for (const [f, txt] of Object.entries(arquivos)) r.js[f] = emitir(f, f === alvo ? roda : txt);
   } else for (const [f, txt] of Object.entries(p.arquivos)) r.js[f] = emitir(f, txt);
   for (const [i, m] of (p.mutantes || []).entries()) (r.mutantes ||= []).push({ [m.arquivo]: emitir(m.arquivo, m.codigo) });
   if (p.mostra) r.mostra = p.mostra;
