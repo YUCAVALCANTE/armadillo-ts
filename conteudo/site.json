@@ -6,7 +6,7 @@
  "slogan": "Shape it. Trust it.",
  "num": 35,
  "linha": "Code Fauna Core",
- "versao_css": 1,
+ "versao_css": 2,
  "esquema": "dark",
  "cores": {
   "fundo": "#14172f"
@@ -60,14 +60,20 @@
    },
    {
     "t": "run",
-    "rotulo": "DADO",
+    "rotulo": {
+     "pt": "DADO",
+     "en": "DATA"
+    },
     "nivel": "alerta",
     "pt": "peça 7 chegou sem preço",
     "en": "piece 7 arrived with no price"
    },
    {
     "t": "run",
-    "rotulo": "DADO",
+    "rotulo": {
+     "pt": "DADO",
+     "en": "DATA"
+    },
     "nivel": "alerta",
     "pt": "peça 9: cor = 42 (esperava texto)",
     "en": "piece 9: colour = 42 (expected text)"
@@ -98,8 +104,8 @@
    "en": "People who know JavaScript fundamentals (variables, objects, functions, events and the DOM). A diagnostic points to Silk.web worlds to review, without blocking exploration."
   },
   "lugar": {
-   "pt": "Code Fauna Core, continuação do Silk.web. Combina com Ant.api, Gecko.test, Morpho.ux e Weaver.hub.",
-   "en": "Code Fauna Core, a follow-up to Silk.web. Pairs with Ant.api, Gecko.test, Morpho.ux and Weaver.hub."
+   "pt": "Trilha de Programação, depois do Silk.web e antes do Hermit.rs. Combina com Ant.api, Gecko.test, Morpho.ux e Weaver.hub.",
+   "en": "Programming track, after Silk.web and before Hermit.rs. Pairs with Ant.api, Gecko.test, Morpho.ux and Weaver.hub."
   }
  },
  "jornada": {
@@ -472,9 +478,10 @@
     "en": "Contracts"
    },
    "ev": {
-    "pt": "Modelagem de dados e contratos (25%).",
-    "en": "Data modelling and contracts (25%)."
-   }
+    "pt": "Modelagem de dados e contratos.",
+    "en": "Data modelling and contracts."
+   },
+   "peso": 25
   },
   {
    "nome": {
@@ -482,9 +489,10 @@
     "en": "Components"
    },
    "ev": {
-    "pt": "Componentização e comportamento (30%).",
-    "en": "Componentisation and behaviour (30%)."
-   }
+    "pt": "Componentização e comportamento.",
+    "en": "Componentisation and behaviour."
+   },
+   "peso": 30
   },
   {
    "nome": {
@@ -492,9 +500,10 @@
     "en": "Validation"
    },
    "ev": {
-    "pt": "Validação, estados de erro e testes (25%).",
-    "en": "Validation, error states and tests (25%)."
-   }
+    "pt": "Validação, estados de erro e testes.",
+    "en": "Validation, error states and tests."
+   },
+   "peso": 25
   },
   {
    "nome": {
@@ -502,9 +511,10 @@
     "en": "Clarity"
    },
    "ev": {
-    "pt": "Acessibilidade, documentação e clareza (20%).",
-    "en": "Accessibility, documentation and clarity (20%)."
-   }
+    "pt": "Acessibilidade, documentação e clareza.",
+    "en": "Accessibility, documentation and clarity."
+   },
+   "peso": 20
   }
  ],
  "rubrica_nota": {
@@ -569,5 +579,14 @@
     "en": "Screen-reader-friendly diagnostics, visible focus, full keyboard use and reduced motion."
    }
   }
- ]
+ ],
+ "enquanto": {
+  "slug": "silk-web",
+  "nome": "Silk.web",
+  "texto": {
+   "pt": "O Silk.web já está no ar e é gratuito: HTML, CSS e JavaScript, direto no navegador.",
+   "en": "Silk.web is already live and free: HTML, CSS and JavaScript, right in the browser."
+  }
+ },
+ "nivel": "Intermediário"
 }
