@@ -674,17 +674,6 @@
      },
      {
       "texto": {
-       "pt": "Doze `useRef`, para não desenhar a tela a cada letra digitada",
-       "en": "Twelve `useRef`s, to avoid redrawing the screen at each letter"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Troca um problema de escrita por outro, e a tela deixa de saber o que foi digitado.",
-       "en": "It trades one writing problem for another, and the screen no longer knows what was typed."
-      }
-     },
-     {
-      "texto": {
        "pt": "Um estado `Rascunho` e `mudar(campo: keyof Rascunho, valor: string)`",
        "en": "One `Draft` state and `change(field: keyof Draft, value: string)`"
       },
@@ -692,6 +681,17 @@
       "fb": {
        "pt": "Isso: `setRascunho(r => ({ ...r, [campo]: valor }))`. Com `keyof`, `mudar('clinete', ...)` não compila.",
        "en": "Yes: `setDraft(d => ({ ...d, [field]: value }))`. With `keyof`, `change('custmer', ...)` does not compile."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Doze `useRef`, para não desenhar a tela a cada letra digitada",
+       "en": "Twelve `useRef`s, to avoid redrawing the screen at each letter"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Troca um problema de escrita por outro, e a tela deixa de saber o que foi digitado.",
+       "en": "It trades one writing problem for another, and the screen no longer knows what was typed."
       }
      }
     ],
@@ -1142,7 +1142,7 @@
     ],
     "trecho": {
      "pt": "import { useActionState } from 'react';\n\ntype Resposta = { mensagem: string } | null;\n\nexport function App() {\n  const [resposta, enviar, enviando] = useActionState(async (_anterior: Resposta, dados: FormData): Promise<Resposta> => {\n    const nome = dados.get('nome');\n    if (typeof nome !== 'string' || nome.trim() === '') return { mensagem: 'Falta o nome.' };\n    return { mensagem: `Anotado, ${nome}.` };\n  }, null);\n  return (\n    <form action={enviar}>\n      <label>Nome <input name=\"nome\" /></label>\n      <button disabled={enviando}>Enviar</button>\n      <p role=\"status\">{resposta?.mensagem}</p>\n    </form>\n  );\n}",
-     "en": "import { useActionState } from 'react';\n\ntype Reply = { message: string } | null;\n\nexport function App() {\n  const [reply, submit, pending] = useActionState(async (_anterior: Reply, data: FormData): Promise<Reply> => {\n    const name = data.get('name');\n    if (typeof name !== 'string' || name.trim() === '') return { message: 'The name is missing.' };\n    return { message: `Noted, ${name}.` };\n  }, null);\n  return (\n    <form action={submit}>\n      <label>Name <input name=\"name\" /></label>\n      <button disabled={pending}>Send</button>\n      <p role=\"status\">{reply?.message}</p>\n    </form>\n  );\n}"
+     "en": "import { useActionState } from 'react';\n\ntype Reply = { message: string } | null;\n\nexport function App() {\n  const [reply, submit, pending] = useActionState(async (_previous: Reply, data: FormData): Promise<Reply> => {\n    const name = data.get('name');\n    if (typeof name !== 'string' || name.trim() === '') return { message: 'The name is missing.' };\n    return { message: `Noted, ${name}.` };\n  }, null);\n  return (\n    <form action={submit}>\n      <label>Name <input name=\"name\" /></label>\n      <button disabled={pending}>Send</button>\n      <p role=\"status\">{reply?.message}</p>\n    </form>\n  );\n}"
     }
    },
    {
@@ -1190,7 +1190,7 @@
     "quem": "rosa",
     "trecho": {
      "pt": "import { startTransition, useOptimistic, useState } from 'react';\n\nexport function Nome({ guardar }: { guardar: (nome: string) => Promise<string> }) {\n  const [nome, setNome] = useState('Lua');\n  const [visto, mostrar] = useOptimistic(nome);\n  const trocar = () => startTransition(async () => {\n    mostrar('Luar');\n    const novo = await guardar('Luar');\n    startTransition(() => setNome(novo));\n  });\n  return <button type=\"button\" onClick={trocar}>{visto}</button>;\n}",
-     "en": "import { startTransition, useOptimistic, useState } from 'react';\n\nexport function Name({ save }: { save: (name: string) => Promise<string> }) {\n  const [name, setName] = useState('Moon');\n  const [shown, show] = useOptimistic(name);\n  const swap = () => startTransition(async () => {\n    show('Moonlight');\n    const novo = await save('Moonlight');\n    startTransition(() => setName(novo));\n  });\n  return <button type=\"button\" onClick={swap}>{shown}</button>;\n}"
+     "en": "import { startTransition, useOptimistic, useState } from 'react';\n\nexport function Name({ save }: { save: (name: string) => Promise<string> }) {\n  const [name, setName] = useState('Moon');\n  const [shown, show] = useOptimistic(name);\n  const swap = () => startTransition(async () => {\n    show('Moonlight');\n    const updated = await save('Moonlight');\n    startTransition(() => setName(updated));\n  });\n  return <button type=\"button\" onClick={swap}>{shown}</button>;\n}"
     }
    }
   ],
@@ -1361,7 +1361,7 @@
       },
       {
        "tipo": "teste",
-       "codigo": "let solta = (_: unknown) => {}; const f = vi.fn(() => new Promise<any>(r => { solta = r; })); render(<JobForm save={f} />); await user.type(screen.getByRole('textbox'), 'Rosa'); await user.click(screen.getByRole('button')); expect(screen.getByRole('button', { name: 'Sending...' })).toBeDisabled(); await act(async () => solta({ ok: true, id: 1 })); expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled();",
+       "codigo": "let release = (_: unknown) => {}; const f = vi.fn(() => new Promise<any>(r => { release = r; })); render(<JobForm save={f} />); await user.type(screen.getByRole('textbox'), 'Rosa'); await user.click(screen.getByRole('button')); expect(screen.getByRole('button', { name: 'Sending...' })).toBeDisabled(); await act(async () => release({ ok: true, id: 1 })); expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled();",
        "fb": "While sending, the button says `Sending...` and is disabled; afterwards it comes back."
       },
       {
@@ -1423,7 +1423,7 @@
       "/App.tsx": "import { useState } from 'react';\n\nexport function Reserva({ guardar }: { guardar: (reservada: boolean) => Promise<boolean> }) {\n  const [reservada, setReservada] = useState(false);\n  const mudar = async () => setReservada(await guardar(!reservada));\n  return (\n    <p>\n      <button type=\"button\" aria-pressed={reservada} onClick={mudar}>{reservada ? 'Reservada' : 'Reservar'}</button>\n    </p>\n  );\n}\n\nconst demo = (r: boolean) => new Promise<boolean>((ok, falha) => setTimeout(() => (Math.random() < 0.5 ? ok(r) : falha(new Error('x'))), 1200));\nexport const Mostra = () => <Reserva guardar={demo} />;"
      },
      "en": {
-      "/App.tsx": "import { useState } from 'react';\n\nexport function Booking({ save }: { save: (reserved: boolean) => Promise<boolean> }) {\n  const [reserved, setReserved] = useState(false);\n  const change = async () => setReserved(await save(!reserved));\n  return (\n    <p>\n      <button type=\"button\" aria-pressed={reserved} onClick={change}>{reserved ? 'Reserved' : 'Reserve'}</button>\n    </p>\n  );\n}\n\nconst demo = (r: boolean) => new Promise<boolean>((ok, falha) => setTimeout(() => (Math.random() < 0.5 ? ok(r) : falha(new Error('x'))), 1200));\nexport const Demo = () => <Booking save={demo} />;"
+      "/App.tsx": "import { useState } from 'react';\n\nexport function Booking({ save }: { save: (reserved: boolean) => Promise<boolean> }) {\n  const [reserved, setReserved] = useState(false);\n  const change = async () => setReserved(await save(!reserved));\n  return (\n    <p>\n      <button type=\"button\" aria-pressed={reserved} onClick={change}>{reserved ? 'Reserved' : 'Reserve'}</button>\n    </p>\n  );\n}\n\nconst demo = (r: boolean) => new Promise<boolean>((ok, reject) => setTimeout(() => (Math.random() < 0.5 ? ok(r) : reject(new Error('x'))), 1200));\nexport const Demo = () => <Booking save={demo} />;"
      }
     },
     "solucao": {
@@ -1431,7 +1431,7 @@
       "/App.tsx": "import { startTransition, useOptimistic, useState } from 'react';\n\nexport function Reserva({ guardar }: { guardar: (reservada: boolean) => Promise<boolean> }) {\n  const [reservada, setReservada] = useState(false);\n  const [vista, mostrar] = useOptimistic(reservada);\n  const [erro, setErro] = useState(false);\n\n  const mudar = () => startTransition(async () => {\n    setErro(false);\n    mostrar(!vista);\n    try {\n      const nova = await guardar(!vista);\n      startTransition(() => setReservada(nova));\n    } catch {\n      startTransition(() => setErro(true));\n    }\n  });\n\n  return (\n    <p>\n      <button type=\"button\" aria-pressed={vista} onClick={mudar}>{vista ? 'Reservada' : 'Reservar'}</button>\n      {erro && <span role=\"alert\">Não deu para reservar. Tente de novo.</span>}\n    </p>\n  );\n}\n\nconst demo = (r: boolean) => new Promise<boolean>((ok, falha) => setTimeout(() => (Math.random() < 0.5 ? ok(r) : falha(new Error('x'))), 1200));\nexport const Mostra = () => <Reserva guardar={demo} />;"
      },
      "en": {
-      "/App.tsx": "import { startTransition, useOptimistic, useState } from 'react';\n\nexport function Booking({ save }: { save: (reserved: boolean) => Promise<boolean> }) {\n  const [reserved, setReserved] = useState(false);\n  const [shown, show] = useOptimistic(reserved);\n  const [error, setError] = useState(false);\n\n  const change = () => startTransition(async () => {\n    setError(false);\n    show(!shown);\n    try {\n      const updated = await save(!shown);\n      startTransition(() => setReserved(updated));\n    } catch {\n      startTransition(() => setError(true));\n    }\n  });\n\n  return (\n    <p>\n      <button type=\"button\" aria-pressed={shown} onClick={change}>{shown ? 'Reserved' : 'Reserve'}</button>\n      {error && <span role=\"alert\">Could not reserve. Try again.</span>}\n    </p>\n  );\n}\n\nconst demo = (r: boolean) => new Promise<boolean>((ok, falha) => setTimeout(() => (Math.random() < 0.5 ? ok(r) : falha(new Error('x'))), 1200));\nexport const Demo = () => <Booking save={demo} />;"
+      "/App.tsx": "import { startTransition, useOptimistic, useState } from 'react';\n\nexport function Booking({ save }: { save: (reserved: boolean) => Promise<boolean> }) {\n  const [reserved, setReserved] = useState(false);\n  const [shown, show] = useOptimistic(reserved);\n  const [error, setError] = useState(false);\n\n  const change = () => startTransition(async () => {\n    setError(false);\n    show(!shown);\n    try {\n      const updated = await save(!shown);\n      startTransition(() => setReserved(updated));\n    } catch {\n      startTransition(() => setError(true));\n    }\n  });\n\n  return (\n    <p>\n      <button type=\"button\" aria-pressed={shown} onClick={change}>{shown ? 'Reserved' : 'Reserve'}</button>\n      {error && <span role=\"alert\">Could not reserve. Try again.</span>}\n    </p>\n  );\n}\n\nconst demo = (r: boolean) => new Promise<boolean>((ok, reject) => setTimeout(() => (Math.random() < 0.5 ? ok(r) : reject(new Error('x'))), 1200));\nexport const Demo = () => <Booking save={demo} />;"
      }
     },
     "principal": {

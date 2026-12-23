@@ -1,7 +1,7 @@
 """Mundo 01 · Shell: anotação e inferência, literais, any contra unknown, e o que sobra quando o programa roda."""
 from base import P, T, banca, classificar, codigo, encaixe, escolha, glossario, ideia, licao, linha, op
 
-glossario({"somaFrete": "addShipping", "frete": "shipping", "area": "area", "precoCentavos": "priceInCents", "bruto": "raw", "lerPreco": "readPrice", "rotulo": "caption", "espessura": "thickness",
+glossario({"lua": "moon", "roxo": "purple", "somaFrete": "addShipping", "frete": "shipping", "area": "area", "precoCentavos": "priceInCents", "bruto": "raw", "lerPreco": "readPrice", "rotulo": "caption", "espessura": "thickness",
            "resposta": "response", "tamanho": "size", "paleta": "palette", "corDaJanela": "windowColor", "pintar": "paint", "pronta": "ready", "medida": "measure", "lerMedida": "readMeasure", "montarEtiqueta": "makeLabel",
            "emReais": "inReais", "lote": "batch", "descrever": "describe", "conteudo": "content", "desconto": "discount", "comDesconto": "withDiscount", "corPadrao": "defaultColor", "fundo": "background", "borda": "border", "tema": "theme", "entrada": "input", "outra": "other", "fixo": "fixed", "escolhida": "chosen", "corredor": "hallway", "dobro": "double", "soma": "sum", "grandes": "tall", "dado": "incoming", "Tamanho": "Size"})
 

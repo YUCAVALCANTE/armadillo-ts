@@ -54,7 +54,7 @@
     "quem": "lumen",
     "trecho": {
      "pt": "function rotulo(altura: number | undefined): string {\n  if (altura) return `${altura} mm`;  // 0 não entra aqui\n  return 'sem medida';               // e cai aqui\n}",
-     "en": "function rotulo(height: number | undefined): string {\n  if (height) return `${height} mm`;  // 0 does not get in here\n  return 'no measure';               // and lands here\n}"
+     "en": "function caption(height: number | undefined): string {\n  if (height) return `${height} mm`;  // 0 does not get in here\n  return 'no measure';               // and lands here\n}"
     }
    }
   ],
@@ -277,17 +277,6 @@
      },
      {
       "texto": {
-       "pt": "Os tipos batem dos dois lados; a confusão é entre falso e ausente",
-       "en": "The types match on both sides; the mix-up is between falsy and missing"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. `0` é `number`, e nos dois ramos o tipo está certo. Só um teste com estoque 0 mostra o defeito.",
-       "en": "Yes. `0` is a `number`, and both branches have the right type. Only a test with stock 0 shows the defect."
-      }
-     },
-     {
-      "texto": {
        "pt": "O modo `strict` só confere ausência quando o campo é `null`",
        "en": "The `strict` mode only checks absence when the field is `null`"
       },
@@ -295,6 +284,17 @@
       "fb": {
        "pt": "`strictNullChecks` cobre os dois, `null` e `undefined`.",
        "en": "`strictNullChecks` covers both, `null` and `undefined`."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os tipos batem dos dois lados; a confusão é entre falso e ausente",
+       "en": "The types match on both sides; the mix-up is between falsy and missing"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. `0` é `number`, e nos dois ramos o tipo está certo. Só um teste com estoque 0 mostra o defeito.",
+       "en": "Yes. `0` is a `number`, and both branches have the right type. Only a test with stock 0 shows the defect."
       }
      },
      {
@@ -992,6 +992,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Compila, e a cancelada aparece como entregue",
+       "en": "It compiles, and the cancelled job shows as delivered"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O `default` com resposta engole casos futuros. Com `never`, o build pararia bem ali.",
+       "en": "Yes. A `default` with an answer swallows future cases. With `never`, the build would stop right there."
+      }
+     },
+     {
+      "texto": {
        "pt": "O compilador acusa o `default`, porque agora falta um caso no `switch`",
        "en": "The compiler flags the `default`, because the `switch` now lacks a case"
       },
@@ -1021,17 +1032,6 @@
       "fb": {
        "pt": "Sem `default` seria assim. Com ele, a tela mostra “Entregue”.",
        "en": "Without a `default` it would be so. With it, the screen shows “Delivered”."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Compila, e a cancelada aparece como entregue",
-       "en": "It compiles, and the cancelled job shows as delivered"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. O `default` com resposta engole casos futuros. Com `never`, o build pararia bem ali.",
-       "en": "Yes. A `default` with an answer swallows future cases. With `never`, the build would stop right there."
       }
      }
     ],
@@ -1243,7 +1243,7 @@
       "/main.ts": "export type Peca = { nome: string; altura: number; cor: 'azul' | 'ambar' };\n\nexport function ehPeca(x: unknown): boolean {\n  return true;\n}\n\nexport function aproveitar(lote: unknown[]): Peca[] {\n  return [];\n}\n\nconsole.log(aproveitar([{ nome: 'lua', altura: 25, cor: 'azul' }, null, 'sol', { nome: '', altura: 1, cor: 'azul' }]));"
      },
      "en": {
-      "/main.ts": "export type Piece = { name: string; height: number; color: 'blue' | 'amber' };\n\nexport function isPiece(x: unknown): boolean {\n  return true;\n}\n\nexport function keepGood(batch: unknown[]): Piece[] {\n  return [];\n}\n\nconsole.log(keepGood([{ name: 'lua', height: 25, color: 'blue' }, null, 'sol', { name: '', height: 1, color: 'blue' }]));"
+      "/main.ts": "export type Piece = { name: string; height: number; color: 'blue' | 'amber' };\n\nexport function isPiece(x: unknown): boolean {\n  return true;\n}\n\nexport function keepGood(batch: unknown[]): Piece[] {\n  return [];\n}\n\nconsole.log(keepGood([{ name: 'moon', height: 25, color: 'blue' }, null, 'sun', { name: '', height: 1, color: 'blue' }]));"
      }
     },
     "solucao": {
@@ -1251,7 +1251,7 @@
       "/main.ts": "export type Peca = { nome: string; altura: number; cor: 'azul' | 'ambar' };\n\nexport function ehPeca(x: unknown): x is Peca {\n  return typeof x === 'object' && x !== null\n    && 'nome' in x && typeof x.nome === 'string' && x.nome !== ''\n    && 'altura' in x && typeof x.altura === 'number' && Number.isFinite(x.altura)\n    && 'cor' in x && (x.cor === 'azul' || x.cor === 'ambar');\n}\n\nexport function aproveitar(lote: unknown[]): Peca[] {\n  return lote.filter(ehPeca);\n}\n\nconsole.log(aproveitar([{ nome: 'lua', altura: 25, cor: 'azul' }, null, 'sol', { nome: '', altura: 1, cor: 'azul' }]));"
      },
      "en": {
-      "/main.ts": "export type Piece = { name: string; height: number; color: 'blue' | 'amber' };\n\nexport function isPiece(x: unknown): x is Piece {\n  return typeof x === 'object' && x !== null\n    && 'name' in x && typeof x.name === 'string' && x.name !== ''\n    && 'height' in x && typeof x.height === 'number' && Number.isFinite(x.height)\n    && 'color' in x && (x.color === 'blue' || x.color === 'amber');\n}\n\nexport function keepGood(batch: unknown[]): Piece[] {\n  return batch.filter(isPiece);\n}\n\nconsole.log(keepGood([{ name: 'lua', height: 25, color: 'blue' }, null, 'sol', { name: '', height: 1, color: 'blue' }]));"
+      "/main.ts": "export type Piece = { name: string; height: number; color: 'blue' | 'amber' };\n\nexport function isPiece(x: unknown): x is Piece {\n  return typeof x === 'object' && x !== null\n    && 'name' in x && typeof x.name === 'string' && x.name !== ''\n    && 'height' in x && typeof x.height === 'number' && Number.isFinite(x.height)\n    && 'color' in x && (x.color === 'blue' || x.color === 'amber');\n}\n\nexport function keepGood(batch: unknown[]): Piece[] {\n  return batch.filter(isPiece);\n}\n\nconsole.log(keepGood([{ name: 'moon', height: 25, color: 'blue' }, null, 'sun', { name: '', height: 1, color: 'blue' }]));"
      }
     },
     "principal": {
@@ -1304,12 +1304,12 @@
       },
       {
        "tipo": "roda",
-       "codigo": "isPiece({ name: 'lua', height: 25, color: 'blue' }) === true",
+       "codigo": "isPiece({ name: 'moon', height: 25, color: 'blue' }) === true",
        "fb": "A complete, correct piece must pass."
       },
       {
        "tipo": "roda",
-       "codigo": "[null, undefined, 'lua', 7, [], {}].every(x => isPiece(x) === false)",
+       "codigo": "[null, undefined, 'moon', 7, [], {}].every(x => isPiece(x) === false)",
        "fb": "`null`, text, numbers, lists and an empty object are not pieces. Remember that `typeof null` is `'object'`."
       },
       {
@@ -1379,17 +1379,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "“O teste não prova o que o retorno afirma: até `null` vira Admin”",
-       "en": "“The test does not prove what the return claims: even `null` becomes Admin”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. O compilador confia no predicado sem conferir. Aqui um visitante vira administrador.",
-       "en": "Yes. The compiler trusts the predicate without checking. Here a visitor becomes an administrator."
-      }
-     },
-     {
-      "texto": {
        "pt": "“Troque por uma função com `function`, porque predicado em seta não estreita”",
        "en": "“Use a `function` declaration, because arrow predicates do not narrow”"
       },
@@ -1419,6 +1408,17 @@
       "fb": {
        "pt": "Dá a mesma garantia que este predicado: nenhuma.",
        "en": "It gives the same guarantee as this predicate: none."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“O teste não prova o que o retorno afirma: até `null` vira Admin”",
+       "en": "“The test does not prove what the return claims: even `null` becomes Admin”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O compilador confia no predicado sem conferir. Aqui um visitante vira administrador.",
+       "en": "Yes. The compiler trusts the predicate without checking. Here a visitor becomes an administrator."
       }
      }
     ],
@@ -1472,7 +1472,7 @@
       "/main.ts": "export type Registro = { codigo?: string | null; prateleira?: number | null; trincas?: number };\n\nexport type Peca =\n  | { estado: 'disponivel'; codigo: string; prateleira: number }\n  | { estado: 'quebrada'; codigo: string; trincas: number }\n  | { estado: 'desconhecida'; bruto: string };\n\nexport function classificar(r: Registro): Peca {\n  return { estado: 'desconhecida', bruto: JSON.stringify(r) };\n}\n\nconsole.log(classificar({ codigo: 'V-1', prateleira: 0 }));\nconsole.log(classificar({ codigo: 'V-2', prateleira: 3, trincas: 2 }));\nconsole.log(classificar({ prateleira: 3 }));"
      },
      "en": {
-      "/main.ts": "export type Entry = { code?: string | null; shelf?: number | null; cracks?: number };\n\nexport type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number }\n  | { status: 'unknownPiece'; bruto: string };\n\nexport function classify(r: Entry): Piece {\n  return { status: 'unknownPiece', bruto: JSON.stringify(r) };\n}\n\nconsole.log(classify({ code: 'V-1', shelf: 0 }));\nconsole.log(classify({ code: 'V-2', shelf: 3, cracks: 2 }));\nconsole.log(classify({ shelf: 3 }));"
+      "/main.ts": "export type Entry = { code?: string | null; shelf?: number | null; cracks?: number };\n\nexport type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number }\n  | { status: 'unknownPiece'; raw: string };\n\nexport function classify(r: Entry): Piece {\n  return { status: 'unknownPiece', raw: JSON.stringify(r) };\n}\n\nconsole.log(classify({ code: 'V-1', shelf: 0 }));\nconsole.log(classify({ code: 'V-2', shelf: 3, cracks: 2 }));\nconsole.log(classify({ shelf: 3 }));"
      }
     },
     "solucao": {
@@ -1480,7 +1480,7 @@
       "/main.ts": "export type Registro = { codigo?: string | null; prateleira?: number | null; trincas?: number };\n\nexport type Peca =\n  | { estado: 'disponivel'; codigo: string; prateleira: number }\n  | { estado: 'quebrada'; codigo: string; trincas: number }\n  | { estado: 'desconhecida'; bruto: string };\n\nexport function classificar(r: Registro): Peca {\n  const { codigo, prateleira, trincas = 0 } = r;\n  if (codigo) {\n    if (trincas > 0) return { estado: 'quebrada', codigo, trincas };\n    if (prateleira != null) return { estado: 'disponivel', codigo, prateleira };\n  }\n  return { estado: 'desconhecida', bruto: JSON.stringify(r) };\n}\n\nconsole.log(classificar({ codigo: 'V-1', prateleira: 0 }));\nconsole.log(classificar({ codigo: 'V-2', prateleira: 3, trincas: 2 }));\nconsole.log(classificar({ prateleira: 3 }));"
      },
      "en": {
-      "/main.ts": "export type Entry = { code?: string | null; shelf?: number | null; cracks?: number };\n\nexport type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number }\n  | { status: 'unknownPiece'; bruto: string };\n\nexport function classify(r: Entry): Piece {\n  const { code, shelf, cracks = 0 } = r;\n  if (code) {\n    if (cracks > 0) return { status: 'broken', code, cracks };\n    if (shelf != null) return { status: 'available', code, shelf };\n  }\n  return { status: 'unknownPiece', bruto: JSON.stringify(r) };\n}\n\nconsole.log(classify({ code: 'V-1', shelf: 0 }));\nconsole.log(classify({ code: 'V-2', shelf: 3, cracks: 2 }));\nconsole.log(classify({ shelf: 3 }));"
+      "/main.ts": "export type Entry = { code?: string | null; shelf?: number | null; cracks?: number };\n\nexport type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number }\n  | { status: 'unknownPiece'; raw: string };\n\nexport function classify(r: Entry): Piece {\n  const { code, shelf, cracks = 0 } = r;\n  if (code) {\n    if (cracks > 0) return { status: 'broken', code, cracks };\n    if (shelf != null) return { status: 'available', code, shelf };\n  }\n  return { status: 'unknownPiece', raw: JSON.stringify(r) };\n}\n\nconsole.log(classify({ code: 'V-1', shelf: 0 }));\nconsole.log(classify({ code: 'V-2', shelf: 3, cracks: 2 }));\nconsole.log(classify({ shelf: 3 }));"
      }
     },
     "principal": {
@@ -1538,7 +1538,7 @@
       },
       {
        "tipo": "teste",
-       "codigo": "for (const r of [{}, { shelf: 3 }, { code: null, cracks: 1 }, { code: '', shelf: 1 }, { code: 'a' }, { code: 'a', shelf: null }]) expect(classify(r)).toEqual({ status: 'unknownPiece', bruto: JSON.stringify(r) });",
+       "codigo": "for (const r of [{}, { shelf: 3 }, { code: null, cracks: 1 }, { code: '', shelf: 1 }, { code: 'a' }, { code: 'a', shelf: null }]) expect(classify(r)).toEqual({ status: 'unknownPiece', raw: JSON.stringify(r) });",
        "fb": "With no code (or an empty one), or with neither shelf nor cracks, it cannot be decided: return unknownPiece with the record as text."
       }
      ]
@@ -1575,7 +1575,7 @@
       "/main.ts": "export type Peca =\n  | { estado: 'disponivel'; codigo: string; prateleira: number }\n  | { estado: 'quebrada'; codigo: string; trincas: number }\n  | { estado: 'desconhecida'; bruto: string };\n\nexport function aviso(peca: Peca): string {\n  // disponivel   -> V-1: prateleira 3\n  // quebrada     -> V-2: 1 trinca / 2 trincas\n  // desconhecida -> Peça não reconhecida\n  return '';\n}\n\nconsole.log(aviso({ estado: 'quebrada', codigo: 'V-2', trincas: 1 }));"
      },
      "en": {
-      "/main.ts": "export type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number }\n  | { status: 'unknownPiece'; bruto: string };\n\nexport function notice(piece: Piece): string {\n  // available    -> V-1: shelf 3\n  // broken       -> V-2: 1 crack / 2 cracks\n  // unknownPiece -> Piece not recognised\n  return '';\n}\n\nconsole.log(notice({ status: 'broken', code: 'V-2', cracks: 1 }));"
+      "/main.ts": "export type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number }\n  | { status: 'unknownPiece'; raw: string };\n\nexport function notice(piece: Piece): string {\n  // available    -> V-1: shelf 3\n  // broken       -> V-2: 1 crack / 2 cracks\n  // unknownPiece -> Piece not recognised\n  return '';\n}\n\nconsole.log(notice({ status: 'broken', code: 'V-2', cracks: 1 }));"
      }
     },
     "solucao": {
@@ -1583,7 +1583,7 @@
       "/main.ts": "export type Peca =\n  | { estado: 'disponivel'; codigo: string; prateleira: number }\n  | { estado: 'quebrada'; codigo: string; trincas: number }\n  | { estado: 'desconhecida'; bruto: string };\n\nexport function aviso(peca: Peca): string {\n  switch (peca.estado) {\n    case 'disponivel': return `${peca.codigo}: prateleira ${peca.prateleira}`;\n    case 'quebrada': return `${peca.codigo}: ${peca.trincas} ${peca.trincas === 1 ? 'trinca' : 'trincas'}`;\n    case 'desconhecida': return 'Peça não reconhecida';\n  }\n  const faltou: never = peca;\n  throw new Error(`caso não tratado: ${JSON.stringify(faltou)}`);\n}\n\nconsole.log(aviso({ estado: 'quebrada', codigo: 'V-2', trincas: 1 }));"
      },
      "en": {
-      "/main.ts": "export type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number }\n  | { status: 'unknownPiece'; bruto: string };\n\nexport function notice(piece: Piece): string {\n  switch (piece.status) {\n    case 'available': return `${piece.code}: shelf ${piece.shelf}`;\n    case 'broken': return `${piece.code}: ${piece.cracks} ${piece.cracks === 1 ? 'crack' : 'cracks'}`;\n    case 'unknownPiece': return 'Piece not recognised';\n  }\n  const missing: never = piece;\n  throw new Error(`unhandled case: ${JSON.stringify(missing)}`);\n}\n\nconsole.log(notice({ status: 'broken', code: 'V-2', cracks: 1 }));"
+      "/main.ts": "export type Piece =\n  | { status: 'available'; code: string; shelf: number }\n  | { status: 'broken'; code: string; cracks: number }\n  | { status: 'unknownPiece'; raw: string };\n\nexport function notice(piece: Piece): string {\n  switch (piece.status) {\n    case 'available': return `${piece.code}: shelf ${piece.shelf}`;\n    case 'broken': return `${piece.code}: ${piece.cracks} ${piece.cracks === 1 ? 'crack' : 'cracks'}`;\n    case 'unknownPiece': return 'Piece not recognised';\n  }\n  const missing: never = piece;\n  throw new Error(`unhandled case: ${JSON.stringify(missing)}`);\n}\n\nconsole.log(notice({ status: 'broken', code: 'V-2', cracks: 1 }));"
      }
     },
     "principal": {
@@ -1641,7 +1641,7 @@
       },
       {
        "tipo": "roda",
-       "codigo": "notice({ status: 'unknownPiece', bruto: '{}' }) === 'Piece not recognised'",
+       "codigo": "notice({ status: 'unknownPiece', raw: '{}' }) === 'Piece not recognised'",
        "fb": "Unknown: `Piece not recognised`, without showing the raw record."
       },
       {
@@ -1688,7 +1688,7 @@
       "/main.ts": "type Leitura = { certo: boolean; preco?: number; motivo?: string };\n\nexport function lerPreco(bruto: string): Leitura {\n  return { certo: true, preco: Number(bruto) };\n}\n\nfor (const x of ['120', ' ', 'caro', '-5']) console.log(lerPreco(x));"
      },
      "en": {
-      "/main.ts": "type Reading = { ok: boolean; price?: number; reason?: string };\n\nexport function readPrice(bruto: string): Reading {\n  return { ok: true, price: Number(bruto) };\n}\n\nfor (const x of ['120', ' ', 'pricey', '-5']) console.log(readPrice(x));"
+      "/main.ts": "type Reading = { ok: boolean; price?: number; reason?: string };\n\nexport function readPrice(raw: string): Reading {\n  return { ok: true, price: Number(raw) };\n}\n\nfor (const x of ['120', ' ', 'pricey', '-5']) console.log(readPrice(x));"
      }
     },
     "solucao": {
@@ -1696,7 +1696,7 @@
       "/main.ts": "type Leitura =\n  | { certo: true; preco: number }\n  | { certo: false; motivo: 'vazio' | 'ilegivel' | 'negativo' };\n\nexport function lerPreco(bruto: string): Leitura {\n  if (bruto.trim() === '') return { certo: false, motivo: 'vazio' };\n  const preco = Number(bruto);\n  if (!Number.isFinite(preco)) return { certo: false, motivo: 'ilegivel' };\n  if (preco < 0) return { certo: false, motivo: 'negativo' };\n  return { certo: true, preco };\n}\n\nfor (const x of ['120', ' ', 'caro', '-5']) console.log(lerPreco(x));"
      },
      "en": {
-      "/main.ts": "type Reading =\n  | { ok: true; price: number }\n  | { ok: false; reason: 'empty' | 'unreadable' | 'negative' };\n\nexport function readPrice(bruto: string): Reading {\n  if (bruto.trim() === '') return { ok: false, reason: 'empty' };\n  const price = Number(bruto);\n  if (!Number.isFinite(price)) return { ok: false, reason: 'unreadable' };\n  if (price < 0) return { ok: false, reason: 'negative' };\n  return { ok: true, price };\n}\n\nfor (const x of ['120', ' ', 'pricey', '-5']) console.log(readPrice(x));"
+      "/main.ts": "type Reading =\n  | { ok: true; price: number }\n  | { ok: false; reason: 'empty' | 'unreadable' | 'negative' };\n\nexport function readPrice(raw: string): Reading {\n  if (raw.trim() === '') return { ok: false, reason: 'empty' };\n  const price = Number(raw);\n  if (!Number.isFinite(price)) return { ok: false, reason: 'unreadable' };\n  if (price < 0) return { ok: false, reason: 'negative' };\n  return { ok: true, price };\n}\n\nfor (const x of ['120', ' ', 'pricey', '-5']) console.log(readPrice(x));"
      }
     },
     "principal": {

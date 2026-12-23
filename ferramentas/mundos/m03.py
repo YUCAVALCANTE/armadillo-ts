@@ -1,7 +1,7 @@
 """Mundo 03 · Joints: funções como contrato. Entradas e saídas, funções que recebem funções, testes que acham defeito, e o que muda com async."""
 from base import P, T, banca, classificar, codigo, encaixe, escolha, glossario, ideia, licao, linha, op, ordenar
 
-glossario({"encaixe": "fit", "encaixa": "fits", "folga": "gap", "moldura": "frame", "opcoes": "options", "margem": "margin", "cortar": "cut", "corte": "slice", "arredondar": "round", "medir": "measureAll", "calcular": "calculate", "calcularEncaixe": "calculateFit",
+glossario({"bruto": "gross", "casa": "place", "precoFinal": "finalPrice", "cabe": "fits", "FOLGA_MINIMA": "MIN_GAP", "reta": "straight", "deLado": "sideways", "folha": "leaf", "lua": "moon", "sol": "sun", "espera": "wait", "rede": "network", "encaixe": "fit", "encaixa": "fits", "folga": "gap", "moldura": "frame", "opcoes": "options", "margem": "margin", "cortar": "cut", "corte": "slice", "arredondar": "round", "medir": "measureAll", "calcular": "calculate", "calcularEncaixe": "calculateFit",
            "aoTerminar": "onDone", "aoClicar": "onClick", "transformar": "transform", "filtrar": "keep", "criterio": "criterion", "aplicar": "apply", "dobro": "double", "numeros": "numbers", "formatar": "format", "casas": "places", "moeda": "currency",
            "imposto": "tax", "comImposto": "withTax", "carregar": "load", "carregada": "loaded", "salvar": "save", "salvas": "saved", "banco": "store", "tentar": "retry", "tentativas": "attempts", "ultimo": "last", "acao": "action", "vezes": "times", "ate": "until", "fatia": "slice", "dividir": "split", "lotes": "batches", "tamanhoLote": "batchSize",
            "largo": "wide", "justo": "snug", "apertado": "tight", "vao": "opening", "sobra": "spare", "girar": "rotate", "girada": "rotated", "alvo": "target", "resposta": "response", "feito": "done", "contador": "counter", "evento": "event", "desconto": "discount", "faixa": "bracket", "limite": "limit", "media": "average", "notas": "grades", "arquivo": "file", "arquivos": "files",
@@ -37,7 +37,6 @@ export function calcularEncaixe(peca: Medida, vao: Medida): Encaixe {
   return { cabe: false, girada: false, folga: Math.max(reta, deLado) };
 }
 """
-glossario({"precoFinal": "finalPrice", "cabe": "fits", "FOLGA_MINIMA": "MIN_GAP", "reta": "straight", "deLado": "sideways"})
 
 LICOES = [
     licao(("A assinatura conta a história", "The signature tells the story"), 10, [

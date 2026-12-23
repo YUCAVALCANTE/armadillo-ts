@@ -2,6 +2,17 @@
  {
   "onde": "m01-1.cartao2",
   "codigo": {
+   "pt": "const dobro = (n: number) => n * 2;              // função em seta\nconst vidro = { nome: 'lua', altura: 25 };\nconst { nome, altura } = vidro;                  // tira os campos para variáveis\nconst maior = { ...vidro, altura: 30 };          // cópia com um campo trocado\nconst rotulo = altura > 40 ? 'A' : 'B';          // se, senão, numa linha só\n\nconst alturas = [30, 25, 45];\nconst grandes = alturas.filter(a => a > 28).map(dobro);    // [60, 90]\nconst soma = alturas.reduce((total, a) => total + a, 0);   // 100, começando de 0",
+   "en": "const double = (n: number) => n * 2;              // arrow function\nconst glass = { name: 'moon', height: 25 };\nconst { name, height } = glass;                  // takes the fields out into variables\nconst bigger = { ...glass, height: 30 };          // a copy with one field replaced\nconst caption = height > 40 ? 'A' : 'B';          // if, else, on a single line\n\nconst heights = [30, 25, 45];\nconst tall = heights.filter(a => a > 28).map(double);    // [60, 90]\nconst sum = heights.reduce((total, a) => total + a, 0);   // 100, starting from 0"
+  },
+  "erra": [],
+  "react": false,
+  "opcoes": null,
+  "arquivo": "/main.ts"
+ },
+ {
+  "onde": "m01-1.cartao3",
+  "codigo": {
    "pt": "function somaFrete(preco: number, frete: number) {\n  return preco + frete;\n}\n\nsomaFrete('120', 10);",
    "en": "function addShipping(price: number, shipping: number) {\n  return price + shipping;\n}\n\naddShipping('120', 10);"
   },
@@ -28,7 +39,7 @@
   "onde": "m01-2.cartao2",
   "codigo": {
    "pt": "const cor = 'azul';            // tipo: 'azul'\nlet outra = 'azul';            // tipo: string\nconst vidro = { cor: 'azul' }; // tipo: { cor: string }\nconst fixo = { cor: 'azul' } as const; // tipo: { readonly cor: 'azul' }",
-   "en": "const color = 'blue';            // type: 'blue'\nlet outra = 'blue';            // type: string\nconst glass = { color: 'blue' }; // type: { color: string }\nconst fixo = { color: 'blue' } as const; // type: { readonly color: 'blue' }"
+   "en": "const color = 'blue';            // type: 'blue'\nlet other = 'blue';            // type: string\nconst glass = { color: 'blue' }; // type: { color: string }\nconst fixed = { color: 'blue' } as const; // type: { readonly color: 'blue' }"
   },
   "erra": [],
   "react": false,
@@ -39,7 +50,7 @@
   "onde": "m01-2.cartao3",
   "codigo": {
    "pt": "const paleta = {\n  azul: '#2f6fb0',\n  ambar: '#f0b44a',\n} satisfies Record<string, `#${string}`>;\n\npaleta.azul;  // existe\npaleta.roxo;  // erro: não existe",
-   "en": "const palette = {\n  blue: '#2f6fb0',\n  amber: '#f0b44a',\n} satisfies Record<string, `#${string}`>;\n\npalette.blue;  // exists\npalette.roxo;  // error: does not exist"
+   "en": "const palette = {\n  blue: '#2f6fb0',\n  amber: '#f0b44a',\n} satisfies Record<string, `#${string}`>;\n\npalette.blue;  // exists\npalette.purple;  // error: does not exist"
   },
   "erra": [
    2339
@@ -63,7 +74,7 @@
   "onde": "m01-2.2",
   "codigo": {
    "pt": "const corPadrao = 'ambar';\nlet escolhida = 'azul';\nconst vidro = { cor: 'azul' };\nconst fixo = { cor: 'verde' } as const;",
-   "en": "const defaultColor = 'amber';\nlet escolhida = 'blue';\nconst glass = { color: 'blue' };\nconst fixo = { color: 'green' } as const;"
+   "en": "const defaultColor = 'amber';\nlet chosen = 'blue';\nconst glass = { color: 'blue' };\nconst fixed = { color: 'green' } as const;"
   },
   "erra": [],
   "react": false,
@@ -85,12 +96,36 @@
   "onde": "m01-3.cartao2",
   "codigo": {
    "pt": "const dado: unknown = JSON.parse('\"azul\"');\n\nif (typeof dado === 'string') {\n  dado.toUpperCase(); // aqui dentro é string\n}",
-   "en": "const dado: unknown = JSON.parse('\"blue\"');\n\nif (typeof dado === 'string') {\n  dado.toUpperCase(); // in here it is a string\n}"
+   "en": "const incoming: unknown = JSON.parse('\"blue\"');\n\nif (typeof incoming === 'string') {\n  incoming.toUpperCase(); // in here it is a string\n}"
   },
   "erra": [],
   "react": false,
   "opcoes": null,
   "arquivo": "/main.ts"
+ },
+ {
+  "onde": "m01-4.cartao3",
+  "codigo": {
+   "pt": "enum CorAntiga { Azul = 'azul', Rubi = 'rubi' }  // gera um objeto\ntype Cor = 'azul' | 'rubi';                      // some por inteiro\n\nconst a: CorAntiga = CorAntiga.Azul;\nconst b: Cor = 'azul';\nconst c: CorAntiga = 'azul'; // erro: enum de texto só aceita o próprio nome",
+   "en": "enum OldColor { Blue = 'blue', Ruby = 'ruby' }  // generates an object\ntype Color = 'blue' | 'ruby';                      // vanishes entirely\n\nconst a: OldColor = OldColor.Blue;\nconst b: Color = 'blue';\nconst c: OldColor = 'blue'; // error: a string enum only takes its own names"
+  },
+  "erra": [
+   2322
+  ],
+  "react": false,
+  "opcoes": null,
+  "arquivo": "/main.ts"
+ },
+ {
+  "onde": "m01-4.cartao4",
+  "codigo": {
+   "pt": "import type { ReactNode } from 'react';   // só o tipo: some ao rodar\nimport { useState } from 'react';         // valor: continua no programa\n\ndeclare const VERSAO: string;             // “existe, confie”: ninguém confere",
+   "en": "import type { ReactNode } from 'react';   // only the type: gone at run time\nimport { useState } from 'react';         // a value: stays in the program\n\ndeclare const VERSION: string;             // “it exists, trust me”: nobody checks"
+  },
+  "erra": [],
+  "react": true,
+  "opcoes": null,
+  "arquivo": "/App.tsx"
  },
  {
   "onde": "m01-missao.1",
@@ -108,7 +143,7 @@
   "onde": "m02-1.cartao2",
   "codigo": {
    "pt": "type Peca = { nome: string; borda?: string };\n\nconst vinda = { nome: 'folha', peso: 2 };\nconst a: Peca = vinda;                           // cabe: sobra um campo\nconst b: Peca = { nome: 'folha', borde: 'fina' }; // erro: digitação",
-   "en": "type Piece = { name: string; border?: string };\n\nconst vinda = { name: 'leaf', weight: 2 };\nconst a: Piece = vinda;                           // fits: one field to spare\nconst b: Piece = { name: 'leaf', bordr: 'fina' }; // error: typo"
+   "en": "type Piece = { name: string; border?: string };\n\nconst incoming = { name: 'leaf', weight: 2 };\nconst a: Piece = incoming;                           // fits: one field to spare\nconst b: Piece = { name: 'leaf', bordr: 'thin' }; // error: typo"
   },
   "erra": [
    2561
@@ -132,7 +167,7 @@
   "onde": "m02-1.2",
   "codigo": {
    "pt": "type Peca = {\n  readonly codigo: string;\n  readonly cores: string[];\n  nota?: string;\n};\n\nconst peca: Peca = { codigo: 'V-01', cores: ['azul'] };\n\npeca.cores.push('verde');\npeca.nota = 'trincada';\npeca.codigo = 'V-02';",
-   "en": "type Piece = {\n  readonly code: string;\n  readonly colors: string[];\n  note?: string;\n};\n\nconst piece: Piece = { code: 'V-01', colors: ['blue'] };\n\npiece.colors.push('green');\npiece.note = 'trincada';\npiece.code = 'V-02';"
+   "en": "type Piece = {\n  readonly code: string;\n  readonly colors: string[];\n  note?: string;\n};\n\nconst piece: Piece = { code: 'V-01', colors: ['blue'] };\n\npiece.colors.push('green');\npiece.note = 'cracked';\npiece.code = 'V-02';"
   },
   "linha": 11,
   "erra": 2540,
@@ -144,7 +179,7 @@
   "onde": "m02-2.cartao2",
   "codigo": {
    "pt": "const pecas = ['folha', 'lua', 'sol'];\n\nconst quarta = pecas[3];        // string | undefined\nquarta.toUpperCase();           // erro: pode não existir\nfor (const p of pecas) p.toUpperCase(); // aqui existe sempre",
-   "en": "const pieces = ['leaf', 'moon', 'sun'];\n\nconst quarta = pieces[3];        // string | undefined\nquarta.toUpperCase();           // error: may not exist\nfor (const p of pieces) p.toUpperCase(); // always exists here"
+   "en": "const pieces = ['leaf', 'moon', 'sun'];\n\nconst fourth = pieces[3];        // string | undefined\nfourth.toUpperCase();           // error: may not exist\nfor (const p of pieces) p.toUpperCase(); // always exists here"
   },
   "erra": [
    18048
@@ -159,7 +194,7 @@
   "onde": "m02-3.cartao1",
   "codigo": {
    "pt": "interface Peca { codigo: string; altura: number }\ninterface PecaRedonda extends Peca { raio: number }\n\nconst rosacea: PecaRedonda = { codigo: 'R-1', altura: 90, raio: 45 };",
-   "en": "interface Piece { code: string; height: number }\ninterface PieceRound extends Piece { radius: number }\n\nconst rosacea: PieceRound = { code: 'R-1', height: 90, radius: 45 };"
+   "en": "interface Piece { code: string; height: number }\ninterface RoundPiece extends Piece { radius: number }\n\nconst roseWindow: RoundPiece = { code: 'R-1', height: 90, radius: 45 };"
   },
   "erra": [],
   "react": false,
@@ -183,7 +218,7 @@
   "onde": "m02-3.1",
   "codigo": {
    "pt": "interface Peca {\n  codigo: string;\n  altura: number;\n}\n\ninterface PecaRedonda extends Peca {\n  raio: number;\n}\n\nconst redonda: PecaRedonda = { codigo: 'R-1', altura: 90, raio: 45 };\nconst comum: Peca = redonda;\nconst outra: PecaRedonda = comum;",
-   "en": "interface Piece {\n  code: string;\n  height: number;\n}\n\ninterface PieceRound extends Piece {\n  radius: number;\n}\n\nconst round: PieceRound = { code: 'R-1', height: 90, radius: 45 };\nconst comum: Piece = round;\nconst outra: PieceRound = comum;"
+   "en": "interface Piece {\n  code: string;\n  height: number;\n}\n\ninterface RoundPiece extends Piece {\n  radius: number;\n}\n\nconst round: RoundPiece = { code: 'R-1', height: 90, radius: 45 };\nconst common: Piece = round;\nconst other: RoundPiece = common;"
   },
   "linha": 12,
   "erra": 2741,
@@ -195,9 +230,22 @@
   "onde": "m02-4.cartao2",
   "codigo": {
    "pt": "const CORES = ['azul', 'ambar', 'verde'] as const;\ntype Cor = (typeof CORES)[number];      // 'azul' | 'ambar' | 'verde'\n\ntype Peca = { codigo: string; cor: Cor; altura: number };\ntype Campo = keyof Peca;                // 'codigo' | 'cor' | 'altura'\ntype Edicao = Partial<Omit<Peca, 'codigo'>>; // cor? e altura?",
-   "en": "const COLORS = ['blue', 'amber', 'green'] as const;\ntype Color = (typeof COLORS)[number];      // 'blue' | 'amber' | 'green'\n\ntype Piece = { code: string; color: Color; height: number };\ntype Field = keyof Piece;                // 'code' | 'color' | 'height'\ntype Edicao = Partial<Omit<Piece, 'code'>>; // color? and height?"
+   "en": "const COLORS = ['blue', 'amber', 'green'] as const;\ntype Color = (typeof COLORS)[number];      // 'blue' | 'amber' | 'green'\n\ntype Piece = { code: string; color: Color; height: number };\ntype Field = keyof Piece;                // 'code' | 'color' | 'height'\ntype Edit = Partial<Omit<Piece, 'code'>>; // color? and height?"
   },
   "erra": [],
+  "react": false,
+  "opcoes": null,
+  "arquivo": "/main.ts"
+ },
+ {
+  "onde": "m02-4.cartao3",
+  "codigo": {
+   "pt": "const CORES = ['azul', 'ambar', 'verde'] as const;\ntype Cor = (typeof CORES)[number];\nconst estoque: Record<Cor, number> = { azul: 4, ambar: 0, verde: 7 };\n\nfor (const cor of Object.keys(estoque)) estoque[cor]; // erro: cor é string\nfor (const cor of CORES) estoque[cor];                // number",
+   "en": "const COLORS = ['blue', 'amber', 'green'] as const;\ntype Color = (typeof COLORS)[number];\nconst stock: Record<Color, number> = { blue: 4, amber: 0, green: 7 };\n\nfor (const color of Object.keys(stock)) stock[color]; // error: color is a string\nfor (const color of COLORS) stock[color];                // number"
+  },
+  "erra": [
+   7053
+  ],
   "react": false,
   "opcoes": null,
   "arquivo": "/main.ts"
@@ -206,7 +254,18 @@
   "onde": "m03-1.cartao2",
   "codigo": {
    "pt": "type Opcoes = { margem?: number; girada?: boolean };\n\nfunction cortar(largura: number, { margem = 2, girada = false }: Opcoes = {}): string {\n  return `${largura - margem} mm${girada ? ' (girada)' : ''}`;\n}\n\ncortar(120);\ncortar(120, { girada: true });",
-   "en": "type Opcoes = { margem?: number; girada?: boolean };\n\nfunction cortar(width: number, { margem = 2, girada = false }: Opcoes = {}): string {\n  return `${width - margem} mm${girada ? ' (rotated)' : ''}`;\n}\n\ncortar(120);\ncortar(120, { girada: true });"
+   "en": "type Options = { margin?: number; rotated?: boolean };\n\nfunction cut(width: number, { margin = 2, rotated = false }: Options = {}): string {\n  return `${width - margin} mm${rotated ? ' (rotated)' : ''}`;\n}\n\ncut(120);\ncut(120, { rotated: true });"
+  },
+  "erra": [],
+  "react": false,
+  "opcoes": null,
+  "arquivo": "/main.ts"
+ },
+ {
+  "onde": "m03-1.cartao3",
+  "codigo": {
+   "pt": "type CodigoPeca = string & { readonly __marca: 'peca' };\ntype CodigoCliente = string & { readonly __marca: 'cliente' };\n\nfunction codigoPeca(texto: string): CodigoPeca {\n  if (!/^V-[0-9]+$/.test(texto)) throw new Error(`código inválido: ${texto}`);\n  return texto as CodigoPeca; // o único “as”, depois da prova\n}",
+   "en": "type PieceCode = string & { readonly __brand: 'piece' };\ntype CustomerCode = string & { readonly __brand: 'customer' };\n\nfunction pieceCode(text: string): PieceCode {\n  if (!/^V-[0-9]+$/.test(text)) throw new Error(`invalid code: ${text}`);\n  return text as PieceCode; // the only “as”, after the proof\n}"
   },
   "erra": [],
   "react": false,
@@ -217,7 +276,7 @@
   "onde": "m03-1.1",
   "codigo": {
    "pt": "function cortar(largura: number, altura: number): string {\n  return `${largura} x ${altura}`;\n}\n\ncortar(40, 90); // o pedido era 90 de largura por 40 de altura",
-   "en": "function cortar(width: number, height: number): string {\n  return `${width} x ${height}`;\n}\n\ncortar(40, 90); // the order was 90 wide by 40 high"
+   "en": "function cut(width: number, height: number): string {\n  return `${width} x ${height}`;\n}\n\ncut(40, 90); // the order was 90 wide by 40 high"
   },
   "erra": [],
   "react": false,
@@ -228,7 +287,7 @@
   "onde": "m03-1.2",
   "codigo": {
    "pt": "type Peca = { nome: string; preco: number };\n\nexport function precoDe(pecas: Peca[], nome: string): number {\n  const achada = pecas.find(p => p.nome === nome);\n  if (achada === undefined) {\n    return null;\n  }\n  return achada.preco;\n}",
-   "en": "type Piece = { name: string; price: number };\n\nexport function priceDe(pieces: Piece[], name: string): number {\n  const achada = pieces.find(p => p.name === name);\n  if (achada === undefined) {\n    return null;\n  }\n  return achada.price;\n}"
+   "en": "type Piece = { name: string; price: number };\n\nexport function priceOf(pieces: Piece[], name: string): number {\n  const found = pieces.find(p => p.name === name);\n  if (found === undefined) {\n    return null;\n  }\n  return found.price;\n}"
   },
   "linha": 6,
   "erra": 2322,
@@ -240,7 +299,7 @@
   "onde": "m03-2.cartao2",
   "codigo": {
    "pt": "type Aviso = (nome: string, altura: number) => void;\n\nconst curto: Aviso = nome => console.log(nome);        // ignora o segundo\nconst longo: Aviso = (nome, altura, cor) => {};        // erro: pede três",
-   "en": "type Aviso = (name: string, height: number) => void;\n\nconst curto: Aviso = name => console.log(name);        // ignores the second\nconst longo: Aviso = (name, height, color) => {};        // error: asks for three"
+   "en": "type Notice = (name: string, height: number) => void;\n\nconst short: Notice = name => console.log(name);        // ignores the second\nconst long: Notice = (name, height, color) => {};        // error: asks for three"
   },
   "erra": [
    2322,
@@ -254,7 +313,7 @@
   "onde": "m03-3.cartao1",
   "codigo": {
    "pt": "import { expect, test } from 'vitest';\n\nconst comImposto = (preco: number) => preco * 1.1;\n\ntest('soma 10% de imposto', () => {\n  expect(comImposto(200)).toBeCloseTo(220); // 200 * 1.1 dá 220.00000000000003\n});",
-   "en": "import { expect, test } from 'vitest';\n\nconst comImposto = (price: number) => price * 1.1;\n\ntest('soma 10% de imposto', () => {\n  expect(comImposto(200)).toBeCloseTo(220); // 200 * 1.1 gives 220.00000000000003\n});"
+   "en": "import { expect, test } from 'vitest';\n\nconst withTax = (price: number) => price * 1.1;\n\ntest('adds 10% tax', () => {\n  expect(withTax(200)).toBeCloseTo(220); // 200 * 1.1 gives 220.00000000000003\n});"
   },
   "erra": [],
   "react": false,
@@ -265,7 +324,18 @@
   "onde": "m03-4.cartao2",
   "codigo": {
    "pt": "declare function salvar(nome: string): Promise<void>;\nconst nomes = ['folha', 'lua'];\n\nnomes.forEach(async n => { await salvar(n); }); // compila e não espera\n\nfor (const n of nomes) await salvar(n);         // uma de cada vez\nawait Promise.all(nomes.map(n => salvar(n)));   // todas juntas",
-   "en": "declare function salvar(name: string): Promise<void>;\nconst nomes = ['folha', 'lua'];\n\nnomes.forEach(async n => { await salvar(n); }); // compiles and does not wait\n\nfor (const n of nomes) await salvar(n);         // one at a time\nawait Promise.all(nomes.map(n => salvar(n)));   // all together"
+   "en": "declare function save(name: string): Promise<void>;\nconst names = ['leaf', 'moon'];\n\nnames.forEach(async n => { await save(n); }); // compiles and does not wait\n\nfor (const n of names) await save(n);         // one at a time\nawait Promise.all(names.map(n => save(n)));   // all together"
+  },
+  "erra": [],
+  "react": false,
+  "opcoes": null,
+  "arquivo": "/main.ts"
+ },
+ {
+  "onde": "m03-4.cartao3",
+  "codigo": {
+   "pt": "declare function baixar(codigo: string): Promise<string>;\n\nasync function carregar(codigo: string): Promise<string> {\n  try {\n    return await baixar(codigo); // sem o await, o catch não vê a falha\n  } catch (e) {\n    throw new Error(`não carregou ${codigo}`, { cause: e });\n  }\n}",
+   "en": "declare function download(code: string): Promise<string>;\n\nasync function load(code: string): Promise<string> {\n  try {\n    return await download(code); // without await, the catch misses the failure\n  } catch (e) {\n    throw new Error(`could not load ${code}`, { cause: e });\n  }\n}"
   },
   "erra": [],
   "react": false,
@@ -276,7 +346,7 @@
   "onde": "m03-4.1",
   "codigo": {
    "pt": "type Peca = { nome: string; altura: number };\n\ndeclare function carregar(codigo: string): Promise<Peca>;\n\nexport async function etiqueta(codigo: string): Promise<string> {\n  const peca = carregar(codigo);\n  console.log('ok');\n  return `${peca.nome}: ${codigo}`;\n}",
-   "en": "type Piece = { name: string; height: number };\n\ndeclare function carregar(code: string): Promise<Piece>;\n\nexport async function label(code: string): Promise<string> {\n  const piece = carregar(code);\n  console.log('ok');\n  return `${piece.name}: ${code}`;\n}"
+   "en": "type Piece = { name: string; height: number };\n\ndeclare function load(code: string): Promise<Piece>;\n\nexport async function label(code: string): Promise<string> {\n  const piece = load(code);\n  console.log('ok');\n  return `${piece.name}: ${code}`;\n}"
   },
   "linha": 8,
   "erra": 2339,
@@ -288,7 +358,7 @@
   "onde": "m04-1.cartao2",
   "codigo": {
    "pt": "function rotulo(altura: number | undefined): string {\n  if (altura) return `${altura} mm`;  // 0 não entra aqui\n  return 'sem medida';               // e cai aqui\n}",
-   "en": "function rotulo(height: number | undefined): string {\n  if (height) return `${height} mm`;  // 0 does not get in here\n  return 'no measure';               // and lands here\n}"
+   "en": "function caption(height: number | undefined): string {\n  if (height) return `${height} mm`;  // 0 does not get in here\n  return 'no measure';               // and lands here\n}"
   },
   "erra": [],
   "react": false,
@@ -311,7 +381,7 @@
   "onde": "m04-2.cartao2",
   "codigo": {
    "pt": "type Cliente = { nome: string; apelido?: string; endereco?: { rua: string; andar?: number } };\n\nconst andarDe = (c: Cliente) => c.endereco?.andar ?? 'térreo'; // andar 0 continua 0",
-   "en": "type Customer = { name: string; nickname?: string; address?: { street: string; floor?: number } };\n\nconst floorDe = (c: Customer) => c.address?.floor ?? 'ground'; // floor 0 stays 0"
+   "en": "type Customer = { name: string; nickname?: string; address?: { street: string; floor?: number } };\n\nconst floorOf = (c: Customer) => c.address?.floor ?? 'ground'; // floor 0 stays 0"
   },
   "erra": [],
   "react": false,
@@ -322,7 +392,7 @@
   "onde": "m04-2.2",
   "codigo": {
    "pt": "type Cliente = { nome: string; contato?: { telefone: string | null } };\n\nexport function ligar(cliente: Cliente): string {\n  const telefone = cliente.contato?.telefone;\n  if (telefone === undefined) return 'sem contato';\n  return telefone.trim();\n}",
-   "en": "type Customer = { name: string; contact?: { phone: string | null } };\n\nexport function ligar(customer: Customer): string {\n  const phone = customer.contact?.phone;\n  if (phone === undefined) return 'no contact';\n  return phone.trim();\n}"
+   "en": "type Customer = { name: string; contact?: { phone: string | null } };\n\nexport function call(customer: Customer): string {\n  const phone = customer.contact?.phone;\n  if (phone === undefined) return 'no contact';\n  return phone.trim();\n}"
   },
   "linha": 6,
   "erra": 18047,
@@ -344,8 +414,8 @@
  {
   "onde": "m04-3.cartao2",
   "codigo": {
-   "pt": "type Encomenda =\n  | { situacao: 'aberta'; previsao: number }\n  | { situacao: 'emObra'; artesao: string }\n  | { situacao: 'entregue'; entregueEm: string };\n\nfunction descricao(e: Encomenda): string {\n  switch (e.situacao) {\n    case 'aberta': return `${e.previsao} dias`;\n    case 'emObra': return e.artesao;\n  }\n  const faltou: never = e; // erro: falta 'entregue'\n  return faltou;\n}",
-   "en": "type Job =\n  | { stage: 'open'; forecast: number }\n  | { stage: 'inProgress'; artisan: string }\n  | { stage: 'delivered'; deliveredAt: string };\n\nfunction description(e: Job): string {\n  switch (e.stage) {\n    case 'open': return `${e.forecast} days`;\n    case 'inProgress': return e.artisan;\n  }\n  const missing: never = e; // error: 'delivered' is missing\n  return missing;\n}"
+   "pt": "type Encomenda =\n  | { situacao: 'aberta'; previsao: number }\n  | { situacao: 'emObra'; artesao: string }\n  | { situacao: 'entregue'; entregueEm: string };\n\nfunction descricao(e: Encomenda): string {\n  switch (e.situacao) {\n    case 'aberta': return `${e.previsao} dias`;\n    case 'emObra': return e.artesao;\n  }\n  const faltou: never = e; // erro: falta 'entregue'\n  throw new Error(`caso não tratado: ${JSON.stringify(faltou)}`);\n}",
+   "en": "type Job =\n  | { stage: 'open'; forecast: number }\n  | { stage: 'inProgress'; artisan: string }\n  | { stage: 'delivered'; deliveredAt: string };\n\nfunction description(e: Job): string {\n  switch (e.stage) {\n    case 'open': return `${e.forecast} days`;\n    case 'inProgress': return e.artisan;\n  }\n  const missing: never = e; // error: 'delivered' is missing\n  throw new Error(`unhandled case: ${JSON.stringify(missing)}`);\n}"
   },
   "erra": [
    2322
@@ -355,7 +425,7 @@
   "arquivo": "/main.ts"
  },
  {
-  "onde": "m04-4.cartao2",
+  "onde": "m04-4.cartao4",
   "codigo": {
    "pt": "type Peca = { nome: string };\n\nfunction ehPeca(x: unknown): x is Peca {\n  return typeof x === 'object' && x !== null && 'nome' in x && typeof x.nome === 'string';\n}",
    "en": "type Piece = { name: string };\n\nfunction isPiece(x: unknown): x is Piece {\n  return typeof x === 'object' && x !== null && 'name' in x && typeof x.name === 'string';\n}"
@@ -380,7 +450,7 @@
   "onde": "m05-2.cartao1",
   "codigo": {
    "pt": "function maior<T extends { altura: number }>(a: T, b: T): T {\n  return a.altura >= b.altura ? a : b;\n}\nconst m = maior({ nome: 'lua', altura: 25 }, { nome: 'sol', altura: 80 });\nm.nome; // o nome não se perdeu",
-   "en": "function tallest<T extends { height: number }>(a: T, b: T): T {\n  return a.height >= b.height ? a : b;\n}\nconst m = tallest({ name: 'lua', height: 25 }, { name: 'sol', height: 80 });\nm.name; // the name was not lost"
+   "en": "function tallest<T extends { height: number }>(a: T, b: T): T {\n  return a.height >= b.height ? a : b;\n}\nconst m = tallest({ name: 'moon', height: 25 }, { name: 'sun', height: 80 });\nm.name; // the name was not lost"
   },
   "erra": [],
   "react": false,
@@ -391,7 +461,7 @@
   "onde": "m05-2.cartao2",
   "codigo": {
    "pt": "function campo<T, K extends keyof T>(objeto: T, chave: K): T[K] {\n  return objeto[chave];\n}\nconst alt = campo({ nome: 'lua', altura: 25 }, 'altura'); // number",
-   "en": "function field<T, K extends keyof T>(object: T, key: K): T[K] {\n  return object[key];\n}\nconst tall = field({ name: 'lua', height: 25 }, 'height'); // number"
+   "en": "function field<T, K extends keyof T>(object: T, key: K): T[K] {\n  return object[key];\n}\nconst tall = field({ name: 'moon', height: 25 }, 'height'); // number"
   },
   "erra": [],
   "react": false,
@@ -402,7 +472,7 @@
   "onde": "m05-2.1",
   "codigo": {
    "pt": "type Peca = { nome: string; altura: number };\nfunction campo<T, K extends keyof T>(de: T, chave: K): T[K] { return de[chave]; }\n\nconst lua: Peca = { nome: 'lua', altura: 25 };\nexport const a: number = campo(lua, 'altura') * 2;\nexport const b: string = campo(lua, 'nome').toUpperCase();\nexport const c: number = campo(lua, 'nome');\nexport const d: number = campo([10, 20], 'length');",
-   "en": "type Piece = { name: string; height: number };\nfunction field<T, K extends keyof T>(from: T, key: K): T[K] { return from[key]; }\n\nconst moon: Piece = { name: 'lua', height: 25 };\nexport const a: number = field(moon, 'height') * 2;\nexport const b: string = field(moon, 'name').toUpperCase();\nexport const c: number = field(moon, 'name');\nexport const d: number = field([10, 20], 'length');"
+   "en": "type Piece = { name: string; height: number };\nfunction field<T, K extends keyof T>(from: T, key: K): T[K] { return from[key]; }\n\nconst moon: Piece = { name: 'moon', height: 25 };\nexport const a: number = field(moon, 'height') * 2;\nexport const b: string = field(moon, 'name').toUpperCase();\nexport const c: number = field(moon, 'name');\nexport const d: number = field([10, 20], 'length');"
   },
   "linha": 7,
   "erra": 2322,
@@ -415,6 +485,30 @@
   "codigo": {
    "pt": "type Resultado<T, E = string> =\n  | { certo: true; valor: T }\n  | { certo: false; erro: E };\n\ntype Leitura = Resultado<number>;\ntype Busca = Resultado<string[], 404 | 500>;",
    "en": "type Result<T, E = string> =\n  | { ok: true; value: T }\n  | { ok: false; error: E };\n\ntype Reading = Result<number>;\ntype Lookup = Result<string[], 404 | 500>;"
+  },
+  "erra": [],
+  "react": false,
+  "opcoes": null,
+  "arquivo": "/main.ts"
+ },
+ {
+  "onde": "m05-3.cartao3",
+  "codigo": {
+   "pt": "type Peca = { nome: string; altura: number; nota?: string };\n\ntype Par = { [K in keyof Peca]-?: [K, Peca[K]] }[keyof Peca];\n// ['nome', string] | ['altura', number] | ['nota', string | undefined]\n\nconst certo: Par = ['altura', 25];\nconst errado: Par = ['altura', 'lua']; // erro: altura guarda número",
+   "en": "type Piece = { name: string; height: number; note?: string };\n\ntype Pair = { [K in keyof Piece]-?: [K, Piece[K]] }[keyof Piece];\n// ['name', string] | ['height', number] | ['note', string | undefined]\n\nconst good: Pair = ['height', 25];\nconst bad: Pair = ['height', 'moon']; // error: height holds a number"
+  },
+  "erra": [
+   2322
+  ],
+  "react": false,
+  "opcoes": null,
+  "arquivo": "/main.ts"
+ },
+ {
+  "onde": "m05-3.cartao4",
+  "codigo": {
+   "pt": "type Encomenda =\n  | { situacao: 'emObra'; artesao: string }\n  | { situacao: 'entregue'; prazo: string };\n\ntype EmObra = Extract<Encomenda, { situacao: 'emObra' }>;   // só o caso com artesao\ntype Situacao = Encomenda['situacao'];                       // 'emObra' | 'entregue'\n\ndeclare function carregar(id: string): Promise<Encomenda[]>;\ntype Carregada = Awaited<ReturnType<typeof carregar>>;       // Encomenda[]",
+   "en": "type Job =\n  | { stage: 'inProgress'; artisan: string }\n  | { stage: 'delivered'; deadline: string };\n\ntype InProgress = Extract<Job, { stage: 'inProgress' }>;   // only the case with artisan\ntype Stage = Job['stage'];                       // 'inProgress' | 'delivered'\n\ndeclare function load(id: string): Promise<Job[]>;\ntype Loaded = Awaited<ReturnType<typeof load>>;       // Job[]"
   },
   "erra": [],
   "react": false,
@@ -478,6 +572,17 @@
   "arquivo": "/App.tsx"
  },
  {
+  "onde": "m06-3.cartao3",
+  "codigo": {
+   "pt": "import type { ReactNode } from 'react';\n\ntype SeletorProps<T> = {\n  opcoes: readonly T[];\n  escolhida: T | null;\n  rotulo: (opcao: T) => ReactNode;\n  aoEscolher: (opcao: T) => void;\n};",
+   "en": "import type { ReactNode } from 'react';\n\ntype PickerProps<T> = {\n  options: readonly T[];\n  chosen: T | null;\n  label: (option: T) => ReactNode;\n  onChoose: (option: T) => void;\n};"
+  },
+  "erra": [],
+  "react": true,
+  "opcoes": null,
+  "arquivo": "/App.tsx"
+ },
+ {
   "onde": "m06-3.1",
   "codigo": {
    "pt": "type Acao = { href: string; onClick?: never } | { onClick: () => void; href?: never };\ndeclare function Botao(props: Acao & { disabled?: boolean; children: string }): import('react').ReactNode;\nconst abrir = () => {};\n\nexport const a = <Botao href=\"/pecas\">Ver</Botao>;\nexport const b = <Botao onClick={abrir}>Abrir</Botao>;\nexport const c = <Botao onClick={abrir} disabled>Abrir</Botao>;\nexport const d = <Botao disabled>Abrir</Botao>;",
@@ -514,6 +619,17 @@
   "arquivo": "/App.tsx"
  },
  {
+  "onde": "m07-1.cartao3",
+  "codigo": {
+   "pt": "import { useState } from 'react';\n\nexport function Painel({ nome }: { nome: string | null }) {\n  const [aceso, setAceso] = useState(false); // antes de qualquer return\n  if (nome === null) return null;\n  return <button type=\"button\" onClick={() => setAceso(!aceso)}>{nome}: {aceso ? 'on' : 'off'}</button>;\n}",
+   "en": "import { useState } from 'react';\n\nexport function Pane({ name }: { name: string | null }) {\n  const [lit, setLit] = useState(false); // before any return\n  if (name === null) return null;\n  return <button type=\"button\" onClick={() => setLit(!lit)}>{name}: {lit ? 'on' : 'off'}</button>;\n}"
+  },
+  "erra": [],
+  "react": true,
+  "opcoes": null,
+  "arquivo": "/App.tsx"
+ },
+ {
   "onde": "m07-2.cartao2",
   "codigo": {
    "pt": "type Pedido = { cliente: string; endereco: { rua: string; cidade: string } };\n\nconst mudarCidade = (pedido: Pedido, cidade: string): Pedido => ({\n  ...pedido,\n  endereco: { ...pedido.endereco, cidade },\n});",
@@ -526,6 +642,17 @@
  },
  {
   "onde": "m07-4.cartao2",
+  "codigo": {
+   "pt": "import { useReducer } from 'react';\n\ntype Acao = { tipo: 'subir' } | { tipo: 'zerar' };\n\nfunction reduzir(brilho: number, acao: Acao): number {\n  switch (acao.tipo) {\n    case 'subir': return Math.min(10, brilho + 1);\n    case 'zerar': return 0;\n  }\n}\n\nexport function Lampada() {\n  const [brilho, dispatch] = useReducer(reduzir, 0);\n  return (\n    <p>\n      {brilho} <button type=\"button\" onClick={() => dispatch({ tipo: 'subir' })}>+</button>\n      <button type=\"button\" onClick={() => dispatch({ tipo: 'zerar' })}>Zerar</button>\n    </p>\n  );\n}",
+   "en": "import { useReducer } from 'react';\n\ntype Action = { kind: 'raise' } | { kind: 'reset' };\n\nfunction reducer(brightness: number, action: Action): number {\n  switch (action.kind) {\n    case 'raise': return Math.min(10, brightness + 1);\n    case 'reset': return 0;\n  }\n}\n\nexport function Lamp() {\n  const [brightness, dispatch] = useReducer(reducer, 0);\n  return (\n    <p>\n      {brightness} <button type=\"button\" onClick={() => dispatch({ kind: 'raise' })}>+</button>\n      <button type=\"button\" onClick={() => dispatch({ kind: 'reset' })}>Reset</button>\n    </p>\n  );\n}"
+  },
+  "erra": [],
+  "react": true,
+  "opcoes": null,
+  "arquivo": "/App.tsx"
+ },
+ {
+  "onde": "m07-4.cartao3",
   "codigo": {
    "pt": "type Acao = { tipo: 'subir' } | { tipo: 'ajustar'; brilho: number };\n\nfunction reduzir(brilho: number, acao: Acao): number {\n  switch (acao.tipo) {\n    case 'subir': return Math.min(10, brilho + 1);\n    case 'ajustar': return acao.brilho;\n  }\n}\n\nconst depois = [{ tipo: 'subir' } as const, { tipo: 'subir' } as const].reduce(reduzir, 0); // 2",
    "en": "type Action = { kind: 'raise' } | { kind: 'set'; brightness: number };\n\nfunction reducer(brightness: number, action: Action): number {\n  switch (action.kind) {\n    case 'raise': return Math.min(10, brightness + 1);\n    case 'set': return action.brightness;\n  }\n}\n\nconst after = [{ kind: 'raise' } as const, { kind: 'raise' } as const].reduce(reducer, 0); // 2"
@@ -570,6 +697,17 @@
   "arquivo": "/main.ts"
  },
  {
+  "onde": "m08-2.cartao3",
+  "codigo": {
+   "pt": "import type { KeyboardEvent, MouseEventHandler } from 'react';\n\ntype Props = { aoGuardar: MouseEventHandler<HTMLButtonElement> };\n\nexport function Barra({ aoGuardar }: Props) {\n  const teclado = (e: KeyboardEvent<HTMLInputElement>) => {\n    if (e.key === 'Escape') e.currentTarget.value = '';\n  };\n  return (\n    <p>\n      <input aria-label=\"Recado\" onKeyDown={teclado} />\n      <button type=\"button\" onClick={aoGuardar}>Guardar</button>\n    </p>\n  );\n}",
+   "en": "import type { KeyboardEvent, MouseEventHandler } from 'react';\n\ntype Props = { onSave: MouseEventHandler<HTMLButtonElement> };\n\nexport function Bar({ onSave }: Props) {\n  const keyboard = (e: KeyboardEvent<HTMLInputElement>) => {\n    if (e.key === 'Escape') e.currentTarget.value = '';\n  };\n  return (\n    <p>\n      <input aria-label=\"Note\" onKeyDown={keyboard} />\n      <button type=\"button\" onClick={onSave}>Save</button>\n    </p>\n  );\n}"
+  },
+  "erra": [],
+  "react": true,
+  "opcoes": null,
+  "arquivo": "/App.tsx"
+ },
+ {
   "onde": "m08-2.1",
   "codigo": {
    "pt": "import { useState, type ChangeEvent } from 'react';\n\nexport function Campo() {\n  const [quantidade, setQuantidade] = useState(1);\n  const mudar = (e: ChangeEvent<HTMLInputElement>) => {\n    if (e.target.value === '') return;\n    setQuantidade(e.target.value);\n  };\n  return <input type=\"number\" aria-label=\"Quantidade\" value={quantidade} onChange={mudar} />;\n}",
@@ -577,6 +715,18 @@
   },
   "linha": 7,
   "erra": 2345,
+  "opcoes": null,
+  "react": true,
+  "arquivo": "/App.tsx"
+ },
+ {
+  "onde": "m08-2.2",
+  "codigo": {
+   "pt": "import type { KeyboardEvent, MouseEvent } from 'react';\n\nexport function aoTeclar(e: KeyboardEvent<HTMLInputElement>) {\n  if (e.key === 'Enter') console.log(e.currentTarget.value);\n}\nexport function aoTocar(e: MouseEvent<HTMLButtonElement>) {\n  console.log(e.currentTarget.name, e.clientX);\n}\nexport function aoSoltar(e: KeyboardEvent<HTMLInputElement>) {\n  console.log(e.target.value);\n}",
+   "en": "import type { KeyboardEvent, MouseEvent } from 'react';\n\nexport function onType(e: KeyboardEvent<HTMLInputElement>) {\n  if (e.key === 'Enter') console.log(e.currentTarget.value);\n}\nexport function onTouch(e: MouseEvent<HTMLButtonElement>) {\n  console.log(e.currentTarget.name, e.clientX);\n}\nexport function onRelease(e: KeyboardEvent<HTMLInputElement>) {\n  console.log(e.target.value);\n}"
+  },
+  "linha": 10,
+  "erra": 2339,
   "opcoes": null,
   "react": true,
   "arquivo": "/App.tsx"
@@ -593,10 +743,32 @@
   "arquivo": "/App.tsx"
  },
  {
+  "onde": "m08-3.cartao3",
+  "codigo": {
+   "pt": "import { useRef } from 'react';\n\nexport function Busca() {\n  const campoRef = useRef<HTMLInputElement>(null);\n  return (\n    <p>\n      <input ref={campoRef} aria-label=\"Buscar\" />\n      <button type=\"button\" onClick={() => campoRef.current?.focus()}>Voltar à busca</button>\n    </p>\n  );\n}",
+   "en": "import { useRef } from 'react';\n\nexport function SearchBox() {\n  const fieldRef = useRef<HTMLInputElement>(null);\n  return (\n    <p>\n      <input ref={fieldRef} aria-label=\"Search\" />\n      <button type=\"button\" onClick={() => fieldRef.current?.focus()}>Back to the search</button>\n    </p>\n  );\n}"
+  },
+  "erra": [],
+  "react": true,
+  "opcoes": null,
+  "arquivo": "/App.tsx"
+ },
+ {
   "onde": "m08-4.cartao1",
   "codigo": {
    "pt": "import { useActionState } from 'react';\n\ntype Resposta = { mensagem: string } | null;\n\nexport function App() {\n  const [resposta, enviar, enviando] = useActionState(async (_anterior: Resposta, dados: FormData): Promise<Resposta> => {\n    const nome = dados.get('nome');\n    if (typeof nome !== 'string' || nome.trim() === '') return { mensagem: 'Falta o nome.' };\n    return { mensagem: `Anotado, ${nome}.` };\n  }, null);\n  return (\n    <form action={enviar}>\n      <label>Nome <input name=\"nome\" /></label>\n      <button disabled={enviando}>Enviar</button>\n      <p role=\"status\">{resposta?.mensagem}</p>\n    </form>\n  );\n}",
-   "en": "import { useActionState } from 'react';\n\ntype Reply = { message: string } | null;\n\nexport function App() {\n  const [reply, submit, pending] = useActionState(async (_anterior: Reply, data: FormData): Promise<Reply> => {\n    const name = data.get('name');\n    if (typeof name !== 'string' || name.trim() === '') return { message: 'The name is missing.' };\n    return { message: `Noted, ${name}.` };\n  }, null);\n  return (\n    <form action={submit}>\n      <label>Name <input name=\"name\" /></label>\n      <button disabled={pending}>Send</button>\n      <p role=\"status\">{reply?.message}</p>\n    </form>\n  );\n}"
+   "en": "import { useActionState } from 'react';\n\ntype Reply = { message: string } | null;\n\nexport function App() {\n  const [reply, submit, pending] = useActionState(async (_previous: Reply, data: FormData): Promise<Reply> => {\n    const name = data.get('name');\n    if (typeof name !== 'string' || name.trim() === '') return { message: 'The name is missing.' };\n    return { message: `Noted, ${name}.` };\n  }, null);\n  return (\n    <form action={submit}>\n      <label>Name <input name=\"name\" /></label>\n      <button disabled={pending}>Send</button>\n      <p role=\"status\">{reply?.message}</p>\n    </form>\n  );\n}"
+  },
+  "erra": [],
+  "react": true,
+  "opcoes": null,
+  "arquivo": "/App.tsx"
+ },
+ {
+  "onde": "m08-4.cartao3",
+  "codigo": {
+   "pt": "import { startTransition, useOptimistic, useState } from 'react';\n\nexport function Nome({ guardar }: { guardar: (nome: string) => Promise<string> }) {\n  const [nome, setNome] = useState('Lua');\n  const [visto, mostrar] = useOptimistic(nome);\n  const trocar = () => startTransition(async () => {\n    mostrar('Luar');\n    const novo = await guardar('Luar');\n    startTransition(() => setNome(novo));\n  });\n  return <button type=\"button\" onClick={trocar}>{visto}</button>;\n}",
+   "en": "import { startTransition, useOptimistic, useState } from 'react';\n\nexport function Name({ save }: { save: (name: string) => Promise<string> }) {\n  const [name, setName] = useState('Moon');\n  const [shown, show] = useOptimistic(name);\n  const swap = () => startTransition(async () => {\n    show('Moonlight');\n    const updated = await save('Moonlight');\n    startTransition(() => setName(updated));\n  });\n  return <button type=\"button\" onClick={swap}>{shown}</button>;\n}"
   },
   "erra": [],
   "react": true,
@@ -648,6 +820,17 @@
   "arquivo": "/App.tsx"
  },
  {
+  "onde": "m09-4.cartao2",
+  "codigo": {
+   "pt": "import { Component, type ReactNode } from 'react';\n\nclass Rede extends Component<{ children: ReactNode }, { erro: Error | null }> {\n  state = { erro: null };\n  static getDerivedStateFromError(erro: Error) {\n    return { erro };\n  }\n  render() {\n    return this.state.erro ? <p>Este pedaço falhou.</p> : this.props.children;\n  }\n}",
+   "en": "import { Component, type ReactNode } from 'react';\n\nclass SafetyNet extends Component<{ children: ReactNode }, { error: Error | null }> {\n  state = { error: null };\n  static getDerivedStateFromError(error: Error) {\n    return { error };\n  }\n  render() {\n    return this.state.error ? <p>This part failed.</p> : this.props.children;\n  }\n}"
+  },
+  "erra": [],
+  "react": true,
+  "opcoes": null,
+  "arquivo": "/App.tsx"
+ },
+ {
   "onde": "m10-1.cartao2",
   "codigo": {
    "pt": "const alturas = [25, 80];\nconst a = alturas[5];     // number | undefined\na.toFixed(1);             // erro, com razão\nfor (const x of alturas) x.toFixed(1); // for...of não precisa de prova",
@@ -661,5 +844,27 @@
    "noUncheckedIndexedAccess": true
   },
   "arquivo": "/main.ts"
+ },
+ {
+  "onde": "m10-2.cartao3",
+  "codigo": {
+   "pt": "import { memo, useCallback, useState } from 'react';\n\nconst Item = memo(function Item({ nome, aoTocar }: { nome: string; aoTocar: (nome: string) => void }) {\n  return <li><button type=\"button\" onClick={() => aoTocar(nome)}>{nome}</button></li>;\n});\n\nexport function Lista() {\n  const [ultimo, setUltimo] = useState('');\n  const tocar = useCallback((nome: string) => setUltimo(nome), []); // a mesma função em todo render\n  return <><p>{ultimo}</p><ul><Item nome=\"Lua\" aoTocar={tocar} /><Item nome=\"Sol\" aoTocar={tocar} /></ul></>;\n}",
+   "en": "import { memo, useCallback, useState } from 'react';\n\nconst Item = memo(function Item({ name, onTouch }: { name: string; onTouch: (name: string) => void }) {\n  return <li><button type=\"button\" onClick={() => onTouch(name)}>{name}</button></li>;\n});\n\nexport function List() {\n  const [last, setLast] = useState('');\n  const touch = useCallback((name: string) => setLast(name), []); // the same function on every render\n  return <><p>{last}</p><ul><Item name=\"Moon\" onTouch={touch} /><Item name=\"Sun\" onTouch={touch} /></ul></>;\n}"
+  },
+  "erra": [],
+  "react": true,
+  "opcoes": null,
+  "arquivo": "/App.tsx"
+ },
+ {
+  "onde": "m10-4.cartao2",
+  "codigo": {
+   "pt": "import { lazy, Suspense } from 'react';\n\n// fora do componente: uma vez só\nconst Relatorio = lazy(async () => ({ default: () => <p>Relatório</p> }));\n\nexport const Pagina = () => (\n  <Suspense fallback={<p role=\"status\">Abrindo...</p>}>\n    <Relatorio />\n  </Suspense>\n);",
+   "en": "import { lazy, Suspense } from 'react';\n\n// outside the component: only once\nconst Report = lazy(async () => ({ default: () => <p>Report</p> }));\n\nexport const Page = () => (\n  <Suspense fallback={<p role=\"status\">Opening...</p>}>\n    <Report />\n  </Suspense>\n);"
+  },
+  "erra": [],
+  "react": true,
+  "opcoes": null,
+  "arquivo": "/App.tsx"
  }
 ]

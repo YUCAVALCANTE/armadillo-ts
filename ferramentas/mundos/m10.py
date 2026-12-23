@@ -1,7 +1,7 @@
 """Mundo 10 · Cathedral: a planta, o contexto, os testes, a esteira e o projeto final, A janela viva."""
 from base import P, T, banca, classificar, codigo, encaixe, escolha, glossario, ideia, licao, linha, op, ordenar
 
-glossario({"encomenda": "job", "encomendas": "jobs", "situacao": "stage", "situacoes": "stages", "aberta": "open", "emObra": "inProgress", "entregue": "delivered", "prazo": "deadline", "filtro": "filter", "filtros": "filters", "filtrar": "filterJobs", "avancar": "advance", "aoAvancar": "onAdvance", "aoMudar": "onChange", "aoGuardar": "onSave", "lerEncomendas": "readJobs", "nova": "newJob",
+glossario({"mudar": "change", "parte": "part", "encomenda": "job", "encomendas": "jobs", "situacao": "stage", "situacoes": "stages", "aberta": "open", "emObra": "inProgress", "entregue": "delivered", "prazo": "deadline", "filtro": "filter", "filtros": "filters", "filtrar": "filterJobs", "avancar": "advance", "aoAvancar": "onAdvance", "aoMudar": "onChange", "aoGuardar": "onSave", "lerEncomendas": "readJobs", "nova": "newJob",
            "fonte": "source", "buscar": "load", "guardar": "save", "sinal": "signal", "invalidos": "invalid", "todas": "all", "busca": "query", "nomes": "names", "atrasada": "late", "estaAtrasada": "isLate", "hoje": "today", "ambiente": "env", "lerAmbiente": "readEnv", "limite": "limit", "endereco": "address", "medidas": "measures", "mediana": "median", "alturas": "heights", "tema": "theme", "claro": "light", "escuro": "dark", "alternar": "toggle",
            "formulario": "jobForm", "leitura": "reading", "bruto": "raw", "motivo": "reason", "campo": "field", "campos": "fields", "mensagem": "message", "tentar": "retry", "tentativa": "attempt", "controle": "controller", "carregando": "loading", "falhou": "failed", "pronto": "ready", "tela": "screenState", "tipo": "kind", "simulada": "simulated", "fonteSimulada": "simulatedSource", "proxima": "next", "rascunho": "draft", "erro": "error", "enviando": "pending", "certo": "ok", "id": "id", "ehTexto": "isText", "dataReal": "realDate", "meio": "middle", "ordenadas": "sorted", "agora": "now", "useEncomendas": "useJobs", "aviso": "notice", "mover": "move", "recuar": "stepBack", "falhas": "failures", "acesa": "lit", "aoTocar": "onTouch", "painel": "panel", "recado": "note", "linha": "row", "mapa": "map", "barreira": "boundary", "quebrou": "broke", "aberto": "opened"})
 
@@ -500,6 +500,7 @@ FONTE = """
 export type Fonte = {
   buscar(sinal: AbortSignal): Promise<string>;
   guardar(nova: { cliente: string; peca: string; prazo: string }): Promise<{ id: string }>;
+  avancar(id: string): Promise<void>;
 };
 
 const ITENS = [
@@ -520,6 +521,10 @@ export const fonteSimulada: Fonte = {
     if (nova.cliente.toLowerCase() === '«ninguém|nobody»') throw new Error('«Este cliente não tem conta.|This customer has no account.»');
     return { id: crypto.randomUUID() };
   },
+  async avancar(id) {
+    await espera(700);
+    if (id === 'e2') throw new Error('409'); // a porta do coro ainda está no forno || the choir door is still in the kiln
+  },
 };
 """.replace("espera", "«espera|wait»").replace("ITENS", "«ITENS|ITEMS»").replace("(pronto)", "(«pronto|done»)").replace("(pronto,", "(«pronto|done»,").replace("setTimeout(pronto", "setTimeout(«pronto|done»")
 
@@ -531,6 +536,12 @@ export type Nova = Omit<Encomenda, 'id' | 'situacao'>;
 export type Filtro = { busca: string; situacao: Situacao | 'todas' };
 
 export const NOMES: Record<Situacao, string> = { aberta: '«Aberta|Open»', emObra: '«Em obra|In progress»', entregue: '«Entregue|Delivered»' };
+
+// O dia de hoje no fuso da pessoa: você a escreveu na lição 3. || Today's day in the person's time zone: you wrote it in lesson 3.
+export function diaLocal(d: Date): string {
+  const dois = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}`;
+}
 
 const ehTexto = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';
 const ehSituacao = (x: unknown): x is Situacao => SITUACOES.some((s) => s === x);
@@ -580,7 +591,11 @@ export function avancar(encomendas: readonly Encomenda[], id: string): Encomenda
     return proxima ? { ...e, situacao: proxima } : e;
   });
 }
-""".replace("ehSituacao", "«ehSituacao|isStage»").replace("lerEncomenda(", "«lerEncomenda|readJob»(").replace("lida", "«lida|parsed»").replace("const data ", "const «data|date» ").replace("(data.", "(«data|date».").replace(" data.", " «data|date».")
+
+export function estaAtrasada(encomenda: Encomenda, hoje: string): boolean {
+  return encomenda.situacao !== 'entregue' && encomenda.prazo < hoje;
+}
+""".replace("diaLocal", "«diaLocal|localDay»").replace("dois", "«dois|two»").replace("ehSituacao", "«ehSituacao|isStage»").replace("lerEncomenda(", "«lerEncomenda|readJob»(").replace("lida", "«lida|parsed»").replace("const data ", "const «data|date» ").replace("(data.", "(«data|date».").replace(" data.", " «data|date».")
 
 FILTROS = """
 import { NOMES, SITUACOES, type Filtro } from './encomendas';
@@ -603,15 +618,18 @@ export function Filtros({ filtro, aoMudar }: { filtro: Filtro; aoMudar: (filtro:
 }
 """
 LISTA = """
-import { NOMES, type Encomenda } from './encomendas';
+import { estaAtrasada, NOMES, type Encomenda } from './encomendas';
 
-export function Lista({ encomendas, aoAvancar }: { encomendas: readonly Encomenda[]; aoAvancar: (id: string) => void }) {
+export type ListaProps = { encomendas: readonly Encomenda[]; hoje: string; aoAvancar: (id: string) => void };
+
+export function Lista({ encomendas, hoje, aoAvancar }: ListaProps) {
   if (encomendas.length === 0) return <p>«Nenhuma encomenda com esse filtro.|No jobs match this filter.»</p>;
   return (
     <ul aria-label="«Encomendas|Jobs»">
       {encomendas.map((e) => (
         <li key={e.id}>
-          <strong>{e.peca}</strong> «para|for» {e.cliente}, «prazo|deadline» <time dateTime={e.prazo}>{e.prazo}</time>: {NOMES[e.situacao]}{' '}
+          <strong>{e.peca}</strong> «para|for» {e.cliente}, «prazo|deadline» <time dateTime={e.prazo}>{e.prazo}</time>: {NOMES[e.situacao]}
+          {estaAtrasada(e, hoje) && <b>, «atrasada|late»</b>}{' '}
           {e.situacao !== 'entregue' && (
             <button type="button" onClick={() => aoAvancar(e.id)}>«Avançar|Advance» {e.peca}</button>
           )}
@@ -622,7 +640,7 @@ export function Lista({ encomendas, aoAvancar }: { encomendas: readonly Encomend
 }
 """
 FORM = """
-import { useRef, useState, type FormEvent } from 'react';
+import { useId, useRef, useState, type ComponentProps, type SubmitEvent } from 'react';
 import { dataReal, type Nova } from './encomendas';
 
 const VAZIA: Nova = { cliente: '', peca: '', prazo: '' };
@@ -636,23 +654,37 @@ function validar(nova: Nova): Erros {
   return erros;
 }
 
+type CampoProps = Omit<ComponentProps<'input'>, 'id' | 'aria-invalid' | 'aria-describedby'> & { rotulo: string; erro?: string };
+
+function Campo({ rotulo, erro, ...resto }: CampoProps) {
+  const id = useId();
+  return (
+    <p>
+      <label htmlFor={id}>{rotulo}</label>
+      <input {...resto} id={id} aria-invalid={erro !== undefined} aria-describedby={erro ? `${id}-erro` : undefined} />
+      {erro && <span id={`${id}-erro`} className="erro">{erro}</span>}
+    </p>
+  );
+}
+
 export function Formulario({ aoGuardar }: { aoGuardar: (nova: Nova) => Promise<void> }) {
   const [nova, setNova] = useState(VAZIA);
   const [tentou, setTentou] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [falha, setFalha] = useState<string | null>(null);
-  const form = useRef<HTMLFormElement>(null);
+  const clienteRef = useRef<HTMLInputElement>(null);
+  const pecaRef = useRef<HTMLInputElement>(null);
+  const prazoRef = useRef<HTMLInputElement>(null);
   const todos = validar(nova);
   const erros = tentou ? todos : {};
-  const focar = (campo: string) => form.current?.querySelector<HTMLInputElement>(`[name="${campo}"]`)?.focus();
+  const mudar = (parte: Partial<Nova>) => setNova((n) => ({ ...n, ...parte }));
 
-  async function enviar(e: FormEvent) {
+  async function enviar(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     if (enviando) return;
-    const primeiro = Object.keys(todos)[0];
-    if (primeiro) {
+    if (Object.keys(todos).length > 0) {
       setTentou(true);
-      focar(primeiro);
+      (todos.cliente ? clienteRef : todos.peca ? pecaRef : prazoRef).current?.focus();
       return;
     }
     setEnviando(true);
@@ -661,7 +693,7 @@ export function Formulario({ aoGuardar }: { aoGuardar: (nova: Nova) => Promise<v
       await aoGuardar({ cliente: nova.cliente.trim(), peca: nova.peca.trim(), prazo: nova.prazo });
       setNova(VAZIA);
       setTentou(false);
-      focar('cliente');
+      clienteRef.current?.focus();
     } catch (x) {
       setFalha(x instanceof Error ? x.message : String(x));
     } finally {
@@ -669,44 +701,36 @@ export function Formulario({ aoGuardar }: { aoGuardar: (nova: Nova) => Promise<v
     }
   }
 
-  const campo = (nome: keyof Nova, rotulo: string) => (
-    <p>
-      <label htmlFor={`campo-${nome}`}>{rotulo}</label>
-      <input id={`campo-${nome}`} name={nome} value={nova[nome]} onChange={(e) => setNova({ ...nova, [nome]: e.target.value })}
-        aria-invalid={erros[nome] !== undefined} aria-describedby={erros[nome] ? `erro-${nome}` : undefined} />
-      {erros[nome] && <span id={`erro-${nome}`} className="erro">{erros[nome]}</span>}
-    </p>
-  );
-
   return (
-    <form ref={form} onSubmit={enviar} noValidate aria-label="«Nova encomenda|New job»">
-      {campo('cliente', '«Cliente|Customer»')}
-      {campo('peca', '«Peça|Piece»')}
-      {campo('prazo', '«Prazo (aaaa-mm-dd)|Deadline (yyyy-mm-dd)»')}
+    <form onSubmit={enviar} noValidate aria-label="«Nova encomenda|New job»">
+      <Campo ref={clienteRef} rotulo="«Cliente|Customer»" value={nova.cliente} erro={erros.cliente} onChange={(e) => mudar({ cliente: e.target.value })} />
+      <Campo ref={pecaRef} rotulo="«Peça|Piece»" value={nova.peca} erro={erros.peca} onChange={(e) => mudar({ peca: e.target.value })} />
+      <Campo ref={prazoRef} rotulo="«Prazo (aaaa-mm-dd)|Deadline (yyyy-mm-dd)»" value={nova.prazo} erro={erros.prazo} onChange={(e) => mudar({ prazo: e.target.value })} />
       <button type="submit" disabled={enviando}>{enviando ? '«Guardando...|Saving...»' : '«Encomendar|Order»'}</button>
       {falha && <p role="alert">{falha}</p>}
     </form>
   );
 }
-""".replace("validar", "«validar|validate»").replace("VAZIA", "«VAZIA|EMPTY»").replace("setTentou", "«setTentou|setTried»").replace("tentou", "«tentou|tried»").replace("setFalha", "«setFalha|setFailure»").replace("falha", "«falha|failure»").replace("todos", "«todos|allErrors»").replace("focar", "«focar|focusOn»").replace("primeiro", "«primeiro|first»").replace("enviar", "«enviar|submit»").replace("rotulo", "«rotulo|label»")
+""".replace("validar", "«validar|validate»").replace("VAZIA", "«VAZIA|EMPTY»").replace("setTentou", "«setTentou|setTried»").replace("tentou", "«tentou|tried»").replace("setFalha", "«setFalha|setFailure»").replace("falha", "«falha|failure»").replace("todos", "«todos|allErrors»").replace("enviar", "«enviar|submit»").replace("rotulo", "«rotulo|label»").replace("resto", "«resto|rest»")
 
-APP = """
+HOOK = """
 import { useEffect, useState } from 'react';
-import { avancar, filtrar, lerEncomendas, type Encomenda, type Filtro, type Nova } from './encomendas';
-import { Filtros } from './Filtros';
-import { fonteSimulada, type Fonte } from './fonte';
-import { Formulario } from './Formulario';
-import { Lista } from './Lista';
+import { avancar, lerEncomendas, SITUACOES, type Encomenda, type Nova } from './encomendas';
+import type { Fonte } from './fonte';
 
-type Tela =
+export type Tela =
   | { tipo: 'carregando' }
-  | { tipo: 'falhou'; mensagem: string }
+  | { tipo: 'falhou' }
   | { tipo: 'pronto'; encomendas: readonly Encomenda[]; invalidos: readonly number[] };
 
-export function App({ fonte = fonteSimulada }: { fonte?: Fonte }) {
+function recuar(encomendas: readonly Encomenda[], id: string): Encomenda[] {
+  return encomendas.map((e) => (e.id === id ? { ...e, situacao: SITUACOES[SITUACOES.indexOf(e.situacao) - 1] ?? e.situacao } : e));
+}
+
+export function useEncomendas(fonte: Fonte) {
   const [tela, setTela] = useState<Tela>({ tipo: 'carregando' });
   const [tentativa, setTentativa] = useState(0);
-  const [filtro, setFiltro] = useState<Filtro>({ busca: '', situacao: 'todas' });
+  const [aviso, setAviso] = useState<string | null>(null);
 
   useEffect(() => {
     const controle = new AbortController();
@@ -716,39 +740,80 @@ export function App({ fonte = fonteSimulada }: { fonte?: Fonte }) {
         if (!controle.signal.aborted) setTela({ tipo: 'pronto', ...lidas });
       })
       .catch((e: unknown) => {
-        if (!controle.signal.aborted) setTela({ tipo: 'falhou', mensagem: e instanceof Error ? e.message : String(e) });
+        if (controle.signal.aborted) return;
+        console.error(e);
+        setTela({ tipo: 'falhou' });
       });
     return () => controle.abort();
   }, [fonte, tentativa]);
+
+  const trocar = (fn: (e: readonly Encomenda[]) => readonly Encomenda[]) =>
+    setTela((t) => (t.tipo === 'pronto' ? { ...t, encomendas: fn(t.encomendas) } : t));
 
   function tentar() {
     setTela({ tipo: 'carregando' });
     setTentativa((n) => n + 1);
   }
-  const trocar = (fn: (e: readonly Encomenda[]) => readonly Encomenda[]) =>
-    setTela((t) => (t.tipo === 'pronto' ? { ...t, encomendas: fn(t.encomendas) } : t));
+
   async function guardar(nova: Nova) {
     const { id } = await fonte.guardar(nova);
     trocar((todas) => [...todas, { ...nova, id, situacao: 'aberta' }]);
   }
+
+  async function mover(id: string) {
+    setAviso(null);
+    trocar((todas) => avancar(todas, id)); // já no clique || right at the click
+    try {
+      await fonte.avancar(id);
+    } catch (e) {
+      console.error(e);
+      trocar((todas) => recuar(todas, id));
+      setAviso('«A fonte recusou, e a encomenda voltou à situação anterior.|The source refused, and the job went back to its earlier stage.»');
+    }
+  }
+
+  return { tela, aviso, tentar, guardar, mover };
+}
+""".replace("lidas", "«lidas|parsed»").replace("trocar", "«trocar|swap»")
+
+APP = """
+import { useRef, useState } from 'react';
+import { diaLocal, filtrar, type Filtro } from './encomendas';
+import { Filtros } from './Filtros';
+import { fonteSimulada, type Fonte } from './fonte';
+import { Formulario } from './Formulario';
+import { Lista } from './Lista';
+import { useEncomendas } from './useEncomendas';
+
+export function App({ fonte = fonteSimulada, hoje = diaLocal(new Date()) }: { fonte?: Fonte; hoje?: string }) {
+  const { tela, aviso, tentar, guardar, mover } = useEncomendas(fonte);
+  const [filtro, setFiltro] = useState<Filtro>({ busca: '', situacao: 'todas' });
+  const tituloRef = useRef<HTMLHeadingElement>(null);
 
   function corpo() {
     if (tela.tipo === 'carregando') return <p role="status">«Abrindo as encomendas...|Opening the jobs...»</p>;
     if (tela.tipo === 'falhou') {
       return (
         <div role="alert">
-          <p>«Não conseguimos abrir as encomendas.|We could not open the jobs.» {tela.mensagem}</p>
+          <p>«Não conseguimos abrir as encomendas. Tente de novo em instantes.|We could not open the jobs. Try again in a moment.»</p>
           <button type="button" onClick={tentar}>«Tentar de novo|Try again»</button>
         </div>
       );
     }
-    const visiveis = filtrar(tela.encomendas, filtro);
+    const { encomendas, invalidos } = tela;
+    const visiveis = filtrar(encomendas, filtro);
+    function aoAvancar(id: string) {
+      const some = filtro.situacao !== 'todas' || encomendas.find((e) => e.id === id)?.situacao === 'emObra';
+      if (some) tituloRef.current?.focus(); // o botão com o foco vai sumir || the focused button is about to vanish
+      void mover(id);
+    }
     return (
       <>
-        {tela.invalidos.length > 0 && <p>«Registros com problema, fora da lista|Records with problems, left out»: {tela.invalidos.join(', ')}</p>}
+        {invalidos.length > 0 && <p>«Registros com problema, fora da lista|Records with problems, left out»: {invalidos.join(', ')}</p>}
+        {aviso && <p role="alert">{aviso}</p>}
         <Filtros filtro={filtro} aoMudar={setFiltro} />
-        <p role="status">{visiveis.length} «de|of» {tela.encomendas.length} «encomendas|jobs»</p>
-        <Lista encomendas={visiveis} aoAvancar={(id) => trocar((e) => avancar(e, id))} />
+        <p role="status">{visiveis.length} «de|of» {encomendas.length} «encomendas|jobs»</p>
+        <Lista encomendas={visiveis} hoje={hoje} aoAvancar={aoAvancar} />
         <h2>«Nova encomenda|New job»</h2>
         <Formulario aoGuardar={guardar} />
       </>
@@ -757,16 +822,16 @@ export function App({ fonte = fonteSimulada }: { fonte?: Fonte }) {
 
   return (
     <main>
-      <h1>«Encomendas do ateliê|Workshop jobs»</h1>
+      <h1 ref={tituloRef} tabIndex={-1}>«Encomendas do ateliê|Workshop jobs»</h1>
       {corpo()}
     </main>
   );
 }
-""".replace("lidas", "«lidas|parsed»").replace("trocar", "«trocar|swap»").replace("corpo", "«corpo|body»").replace("visiveis", "«visiveis|visible»")
+""".replace("diaLocal", "«diaLocal|localDay»").replace("corpo", "«corpo|body»").replace("visiveis", "«visiveis|visible»").replace("const some ", "const «some|vanishes» ").replace("(some)", "(«some|vanishes»)")
 
 TESTES = """
 import { expect, test } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App';
 import type { Fonte } from './fonte';
@@ -774,6 +839,7 @@ import type { Fonte } from './fonte';
 const fonte = (encomendas: unknown[]): Fonte => ({
   buscar: async () => JSON.stringify({ encomendas }),
   guardar: async () => ({ id: 'n1' }),
+  avancar: async () => {},
 });
 const LUA = { id: 'a', cliente: 'Rosa', peca: '«Lua|Moon»', prazo: '2026-05-20', situacao: 'aberta' };
 const SOL = { id: 'b', cliente: 'Bento', peca: '«Sol|Sun»', prazo: '2026-05-02', situacao: 'emObra' };
@@ -786,17 +852,19 @@ test('«mostra as encomendas da fonte|shows the jobs from the source»', async (
 """.replace("LUA", "«LUA|MOON»").replace("SOL", "«SOL|SUN»")
 TESTES_OK = TESTES + """
 test('«filtra pelo texto|filters by text»', async () => {
+  const user = userEvent.setup();
   const f = fonte([LUA, SOL]);
   render(<App fonte={f} />);
-  await userEvent.type(await screen.findByLabelText('«Buscar|Search»'), 'bento');
+  await user.type(await screen.findByLabelText('«Buscar|Search»'), 'bento');
   expect(screen.getAllByRole('listitem')).toHaveLength(1);
   expect(screen.getByRole('status')).toHaveTextContent('1 «de|of» 2');
 });
 
 test('«avança a situação|advances the stage»', async () => {
+  const user = userEvent.setup();
   const f = fonte([LUA]);
   render(<App fonte={f} />);
-  await userEvent.click(await screen.findByRole('button', { name: '«Avançar Lua|Advance Moon»' }));
+  await user.click(await screen.findByRole('button', { name: '«Avançar Lua|Advance Moon»' }));
   expect(screen.getByRole('listitem')).toHaveTextContent('«Em obra|In progress»');
 });
 
@@ -806,23 +874,34 @@ test('«avisa do registro sem prazo|reports the record with no deadline»', asyn
   expect(await screen.findByText(/«Registros com problema|Records with problems».*2/)).toBeInTheDocument();
 });
 
+test('«se a fonte recusa, desfaz e avisa|if the source refuses, it undoes and says so»', async () => {
+  const user = userEvent.setup();
+  const f: Fonte = { ...fonte([LUA]), avancar: async () => { throw new Error('409'); } };
+  render(<App fonte={f} />);
+  await user.click(await screen.findByRole('button', { name: '«Avançar Lua|Advance Moon»' }));
+  expect(await screen.findByRole('alert')).toBeInTheDocument();
+  expect(screen.getByRole('listitem')).toHaveTextContent('«Aberta|Open»');
+});
+
 test('«a falha tem saída|failure has a way out»', async () => {
+  const user = userEvent.setup();
   let ruim = true;
   const f: Fonte = { ...fonte([LUA]), buscar: async () => { if (ruim) throw new Error('x'); return JSON.stringify({ encomendas: [LUA] }); } };
   render(<App fonte={f} />);
   expect(await screen.findByRole('alert')).toBeInTheDocument();
   ruim = false;
-  await userEvent.click(screen.getByRole('button', { name: '«Tentar de novo|Try again»' }));
+  await user.click(screen.getByRole('button', { name: '«Tentar de novo|Try again»' }));
   expect(await screen.findByRole('list', { name: '«Encomendas|Jobs»' })).toBeInTheDocument();
 });
 
 test('«guarda uma encomenda nova|saves a new job»', async () => {
+  const user = userEvent.setup();
   const f = fonte([LUA]);
   render(<App fonte={f} />);
-  await userEvent.type(await screen.findByLabelText('«Cliente|Customer»'), 'Clara');
-  await userEvent.type(screen.getByLabelText('«Peça|Piece»'), '«Mar|Sea»');
-  await userEvent.type(screen.getByLabelText(/«Prazo|Deadline»/), '2026-06-01');
-  await userEvent.click(screen.getByRole('button', { name: '«Encomendar|Order»' }));
+  await user.type(await screen.findByLabelText('«Cliente|Customer»'), 'Clara');
+  await user.type(screen.getByLabelText('«Peça|Piece»'), '«Mar|Sea»');
+  await user.type(screen.getByLabelText(/«Prazo|Deadline»/), '2026-06-01');
+  await user.click(screen.getByRole('button', { name: '«Encomendar|Order»' }));
   expect(await screen.findByText('«Mar|Sea»')).toBeInTheDocument();
 });
 """.replace("LUA", "«LUA|MOON»").replace("SOL", "«SOL|SUN»").replace("ruim", "«ruim|down»")
@@ -874,7 +953,7 @@ Para conferir os tipos, `npm run typecheck`. Para os testes, `npm test`. Para mo
 ## Decisões
 
 - As regras ficam em `src/encomendas.ts`, sem React, porque assim se testam sem tela.
-- O JSON é tratado como `unknown` e provado registro a registro. O que não presta é avisado, nunca corrigido em silêncio.
+- Um registro com problema é avisado em vez de corrigido em silêncio: um dado inventado parece verdadeiro.
 
 ## Limites conhecidos
 
@@ -904,7 +983,7 @@ To check types, `npm run typecheck`. For the tests, `npm test`. To build the sit
 ## Decisions
 
 - The rules live in `src/jobs.ts`, with no React, because that way they are tested without a screen.
-- The JSON is treated as `unknown` and proved record by record. What is no good is reported, never silently fixed.
+- A record with a problem is reported instead of silently fixed: invented data looks true.
 
 ## Known limits
 
@@ -922,7 +1001,9 @@ export function Filtros({ filtro, aoMudar }: { filtro: Filtro; aoMudar: (filtro:
 _tarefa_lista = """
 import type { Encomenda } from './encomendas';
 
-export function Lista({ encomendas, aoAvancar }: { encomendas: readonly Encomenda[]; aoAvancar: (id: string) => void }) {
+export type ListaProps = { encomendas: readonly Encomenda[]; hoje: string; aoAvancar: (id: string) => void };
+
+export function Lista({ encomendas, hoje, aoAvancar }: ListaProps) {
   return null;
 }
 """
@@ -944,19 +1025,40 @@ export function App({ fonte = fonteSimulada }: { fonte?: Fonte }) {
   );
 }
 """
+_tarefa_hook = """
+import type { Encomenda, Nova } from './encomendas';
+import type { Fonte } from './fonte';
+
+export type Tela =
+  | { tipo: 'carregando' }
+  | { tipo: 'falhou' }
+  | { tipo: 'pronto'; encomendas: readonly Encomenda[]; invalidos: readonly number[] };
+
+type Gancho = {
+  tela: Tela;
+  aviso: string | null;
+  tentar: () => void;
+  guardar: (nova: Nova) => Promise<void>;
+  mover: (id: string) => Promise<void>;
+};
+
+export function useEncomendas(fonte: Fonte): Gancho {
+  return { tela: { tipo: 'carregando' }, aviso: null, tentar: () => {}, guardar: async () => {}, mover: async () => {} };
+}
+""".replace("Gancho", "«Gancho|JobsHook»")
 _L = "[{ id: 'a', cliente: 'Rosa', peca: '«Lua|Moon»', prazo: '2026-05-20', situacao: 'aberta' }, { id: 'b', cliente: 'Bento', peca: '«Sol|Sun»', prazo: '2026-05-02', situacao: 'emObra' }, { id: 'c', cliente: 'Ana', peca: '«Mar|Sea»', prazo: '2026-04-11', situacao: 'entregue' }]"
-_F = "(l: unknown[], g: any = async () => ({ id: 'n' })) => ({ buscar: async () => JSON.stringify({ encomendas: l }), guardar: g })"
+_F = "(l: unknown[], g: any = async () => ({ id: 'n' }), a: any = async () => {}) => ({ buscar: async () => JSON.stringify({ encomendas: l }), guardar: g, avancar: a })"
 
 DESAFIO = licao(("A janela viva", "The living window"), 60, [
     ideia(("A encomenda", "The commission"), [
-        ("O ateliê quer um **painel de encomendas**: ver o que há para fazer, filtrar, avançar cada peça e anotar pedidos novos. São seis etapas, e cada uma continua com os arquivos que **você** escreveu na anterior.",
-         "The workshop wants a **jobs panel**: see what there is to do, filter, move each piece forward and note new orders. There are six steps, and each one goes on with the files **you** wrote in the one before."),
+        ("O ateliê quer um **painel de encomendas**: ver o que há para fazer, filtrar, avançar cada peça e anotar pedidos novos. São seis etapas, e cada uma continua com os arquivos que **você** escreveu na anterior. O projeto usa `noUncheckedIndexedAccess`, como a lição 1 recomendou.",
+         "The workshop wants a **jobs panel**: see what there is to do, filter, move each piece forward and note new orders. There are six steps, and each one goes on with the files **you** wrote in the one before. The project uses `noUncheckedIndexedAccess`, as lesson 1 recommended."),
         ("A nota segue a rubrica: modelagem 25, componentes 30, validação e testes 25, acessibilidade e documentação 20. Tente quantas vezes quiser. No fim, baixe o projeto inteiro e rode no seu computador.",
          "The mark follows the rubric: modelling 25, components 30, validation and tests 25, accessibility and documentation 20. Try as many times as you like. At the end, download the whole project and run it on your computer.")],
         quem="lumen"),
 ], [
-    codigo(("**Etapa 1, os dados.** Complete `encomendas.ts`: `Situacao` sai de `SITUACOES`; `Nova` é a encomenda sem `id` nem `situacao`; `lerEncomendas` prova o texto recebido e devolve as boas e as **posições** das ruins; `filtrar` busca em cliente e peça e ordena por prazo; `avancar` leva `aberta` a `emObra` e depois a `entregue`.",
-            "**Step 1, the data.** Complete `jobs.ts`: `Stage` comes from `STAGES`; `NewJob` is the job without `id` or `stage`; `readJobs` proves the text received and returns the good ones and the **positions** of the bad ones; `filterJobs` searches customer and piece and sorts by deadline; `advance` takes `open` to `inProgress` and then to `delivered`."), {
+    codigo(("**Etapa 1, os dados.** Complete `encomendas.ts`: `Situacao` sai de `SITUACOES`; `Nova` é a encomenda sem `id` nem `situacao`; `lerEncomendas` recebe o texto `{ \"encomendas\": [...] }`, prova cada registro e devolve as boas e as **posições** das ruins, a partir de 1 (se o texto não tiver essa forma, lança um erro com uma frase clara); `filtrar` busca em cliente e peça, sem ligar para maiúsculas nem para espaços nas pontas, e ordena por prazo; `avancar` leva `aberta` a `emObra` e depois a `entregue`; `estaAtrasada` é a da lição 3.",
+            "**Step 1, the data.** Complete `jobs.ts`: `Stage` comes from `STAGES`; `NewJob` is the job without `id` or `stage`; `readJobs` receives the text `{ \"jobs\": [...] }`, proves each record and returns the good ones and the **positions** of the bad ones, from 1 (if the text does not have that shape, it throws an error with a clear sentence); `filterJobs` searches customer and piece, ignoring case and spaces at the ends, and sorts by deadline; `advance` takes `open` to `inProgress` and then to `delivered`; `isLate` is the one from lesson 3."), {
         "/encomendas.ts": """
 export const SITUACOES = ['aberta', 'emObra', 'entregue'] as const;
 export type Situacao = string;
@@ -982,27 +1084,39 @@ export function filtrar(encomendas: readonly Encomenda[], filtro: Filtro): Encom
 export function avancar(encomendas: readonly Encomenda[], id: string): Encomenda[] {
   return [];
 }
-"""}, {"/encomendas.ts": DOMINIO}, [
+
+export function estaAtrasada(encomenda: Encomenda, hoje: string): boolean {
+  return false;
+}
+
+// Já pronta: você a escreveu na lição 3. || Ready: you wrote it in lesson 3.
+export function diaLocal(d: Date): string {
+  const dois = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}`;
+}
+""".replace("diaLocal", "«diaLocal|localDay»").replace("dois", "«dois|two»")}, {"/encomendas.ts": DOMINIO}, [
         ("tipo", "type _a = Vale<Igual<Situacao, 'aberta' | 'emObra' | 'entregue'>>;\ntype _b = Vale<Igual<keyof Nova, 'cliente' | 'peca' | 'prazo'>>;", "Derive os tipos: `Situacao` de `(typeof SITUACOES)[number]`, e `Nova` com `Omit`.", "Derive the types: `Stage` from `(typeof STAGES)[number]`, and `NewJob` with `Omit`."),
         ("teste", "expect(['2026-05-31', '2028-02-29'].every(dataReal)).toBe(true); expect(['2026-02-31', '31/05/2026', '', '2026-13-01'].some(dataReal)).toBe(false);", "`dataReal`: 31 de fevereiro e `31/05/2026` não valem; 29 de fevereiro de 2028, sim. Você já escreveu esta no mundo 8.", "`realDate`: 31 February and `31/05/2026` do not count; 29 February 2028 does. You already wrote this one in world 8."),
         ("teste", f"const r = lerEncomendas(JSON.stringify({{ encomendas: {_L} }})); expect(r.encomendas).toHaveLength(3); expect(r.invalidos).toEqual([]);", "Três registros bons precisam passar.", "Three good records must pass."),
         ("teste", "const b = { id: 'a', cliente: 'R', peca: 'L', prazo: '2026-05-20', situacao: 'aberta' }; const r = lerEncomendas(JSON.stringify({ encomendas: [{ ...b, prazo: undefined }, b, { ...b, situacao: '«perdida|lost»' }, { ...b, cliente: '' }, null, { ...b, prazo: '2026-02-31' }] })); expect(r.encomendas).toHaveLength(1); expect(r.invalidos).toEqual([1, 3, 4, 5, 6]);", "Sem prazo, situação desconhecida, cliente vazio, `null` e data que não existe são inválidos: guarde as posições, a partir de 1.", "No deadline, an unknown stage, an empty customer, `null` and a date that does not exist are invalid: keep the positions, from 1."),
         ("teste", "for (const t of ['', '<html>', 'null', '[]', '{}']) expect(() => lerEncomendas(t)).toThrow();", "Resposta que não é JSON, ou sem a lista `encomendas`: lance um erro.", "A reply that is not JSON, or has no `jobs` list: throw an error."),
-        ("teste", f"const l = {_L} as Encomenda[]; const ids = (f: Filtro) => filtrar(l, f).map(e => e.id); expect(ids({{ busca: '', situacao: 'todas' }})).toEqual(['c', 'b', 'a']); expect(ids({{ busca: ' ROSA ', situacao: 'todas' }})).toEqual(['a']); expect(ids({{ busca: '«sol|sun»', situacao: 'emObra' }})).toEqual(['b']); expect(ids({{ busca: '«sol|sun»', situacao: 'aberta' }})).toEqual([]); expect(l[0].id).toBe('a');", "`filtrar`: por prazo, do mais próximo ao mais distante, buscando em cliente e peça, sem ligar para maiúsculas e sem mexer na lista.", "`filterJobs`: by deadline, soonest first, searching customer and piece, ignoring case and leaving the list alone."),
-        ("teste", f"const l = {_L} as Encomenda[]; const s = (x: Encomenda[]) => x.map(e => e.situacao); expect(s(avancar(l, 'a'))).toEqual(['emObra', 'emObra', 'entregue']); expect(s(avancar(l, 'b'))).toEqual(['aberta', 'entregue', 'entregue']); expect(s(avancar(l, 'c'))).toEqual(['aberta', 'emObra', 'entregue']); expect(l[0].situacao).toBe('aberta');", "`avancar`: aberta, em obra, entregue, e dali não passa. A lista recebida não muda.", "`advance`: open, in progress, delivered, and no further. The list received does not change.")],
+        ("teste", f"const l = {_L} as Encomenda[]; const ids = (f: Filtro) => filtrar(l, f).map(e => e.id); expect(ids({{ busca: '', situacao: 'todas' }})).toEqual(['c', 'b', 'a']); expect(ids({{ busca: ' ROSA ', situacao: 'todas' }})).toEqual(['a']); expect(ids({{ busca: '«sol|sun»', situacao: 'emObra' }})).toEqual(['b']); expect(ids({{ busca: '«sol|sun»', situacao: 'aberta' }})).toEqual([]); expect(l[0]?.id).toBe('a');", "`filtrar`: por prazo, do mais próximo ao mais distante, buscando em cliente e peça, sem ligar para maiúsculas nem para espaços nas pontas (`' ROSA '` acha Rosa), e sem mexer na lista.", "`filterJobs`: by deadline, soonest first, searching customer and piece, ignoring case and spaces at the ends (`' ROSA '` finds Rosa), and leaving the list alone."),
+        ("teste", f"const l = {_L} as Encomenda[]; const s = (x: Encomenda[]) => x.map(e => e.situacao); expect(s(avancar(l, 'a'))).toEqual(['emObra', 'emObra', 'entregue']); expect(s(avancar(l, 'b'))).toEqual(['aberta', 'entregue', 'entregue']); expect(s(avancar(l, 'c'))).toEqual(['aberta', 'emObra', 'entregue']); expect(l[0]?.situacao).toBe('aberta');", "`avancar`: aberta, em obra, entregue, e dali não passa. A lista recebida não muda.", "`advance`: open, in progress, delivered, and no further. The list received does not change."),
+        ("teste", f"const l = {_L} as Encomenda[]; expect(l.map(e => estaAtrasada(e, '2026-05-10'))).toEqual([false, true, false]); expect(estaAtrasada(l[0]!, '2026-05-20')).toBe(false); expect(estaAtrasada(l[0]!, '2026-05-21')).toBe(true);", "`estaAtrasada`: o prazo já passou e a peça não foi entregue. No próprio dia do prazo ainda está em dia.", "`isLate`: the deadline has passed and the piece was not delivered. On the deadline day itself it is still on time.")],
            [("Resolva uma função por vez, na ordem das provas. Tudo aqui você já fez nos mundos 3, 4, 7 e 9.", "Solve one function at a time, in the order of the checks. You have done all of this in worlds 3, 4, 7 and 9."), ("Para provar a situação sem `as`: `const ehSituacao = (x: unknown): x is Situacao => SITUACOES.some(s => s === x)`.", "To prove the stage without `as`: `const isStage = (x: unknown): x is Stage => STAGES.some(s => s === x)`."), ("`avancar`: `const proxima = SITUACOES[SITUACOES.indexOf(e.situacao) + 1]; return proxima ? { ...e, situacao: proxima } : e;`", "`advance`: `const next = STAGES[STAGES.indexOf(j.stage) + 1]; return next ? { ...j, stage: next } : j;`")],
-           ("O coração do projeto está pronto, sem uma linha de React.", "The heart of the project is ready, without a line of React."), criterio="dados", exporta=True, quem="lumen"),
-    codigo(("**Etapa 2, os componentes.** `Filtros`: um campo `Buscar` e uma seleção `Situação` com `Todas` e os três nomes; cada mudança chama `aoMudar` com o filtro inteiro. `Lista`: uma lista chamada `Encomendas`, com peça, cliente, prazo e situação, e um botão `Avançar Lua` nas que não foram entregues. Vazia: `Nenhuma encomenda com esse filtro.`",
-            "**Step 2, the components.** `Filters`: a `Search` field and a `Stage` select with `All` and the three names; each change calls `onChange` with the whole filter. `List`: a list named `Jobs`, with piece, customer, deadline and stage, and an `Advance Moon` button on those not delivered. Empty: `No jobs match this filter.`"), {
+           ("O coração do projeto está pronto, sem uma linha de React.", "The heart of the project is ready, without a line of React."), criterio="dados", opcoes={"noUncheckedIndexedAccess": True}, exporta=True, quem="lumen"),
+    codigo(("**Etapa 2, os componentes.** `Filtros`: um campo `Buscar` e uma seleção `Situação` com `Todas` e os três nomes; cada mudança chama `aoMudar` com o filtro inteiro. `Lista`: uma lista chamada `Encomendas`, com peça, cliente, prazo do jeito que veio (`2026-05-20`) e situação, a palavra `atrasada` quando `estaAtrasada(e, hoje)`, e um botão `Avançar Lua` nas que não foram entregues. Vazia: `Nenhuma encomenda com esse filtro.`",
+            "**Step 2, the components.** `Filters`: a `Search` field and a `Stage` select with `All` and the three names; each change calls `onChange` with the whole filter. `List`: a list named `Jobs`, with piece, customer, the deadline as it came (`2026-05-20`) and stage, the word `late` when `isLate(j, today)`, and an `Advance Moon` button on those not delivered. Empty: `No jobs match this filter.`"), {
         "/Filtros.tsx": _tarefa_filtros, "/Lista.tsx": _tarefa_lista, "/encomendas.ts": DOMINIO}, {"/Filtros.tsx": FILTROS, "/Lista.tsx": LISTA}, [
-        ("teste", "const f = vi.fn(); render(<Filtros filtro={{ busca: '', situacao: 'aberta' }} aoMudar={f} />); await user.type(screen.getByRole('textbox', { name: '«Buscar|Search»' }), 'x'); expect(f).toHaveBeenLastCalledWith({ busca: 'x', situacao: 'aberta' });", "Digitar em `Buscar` chama `aoMudar` com o filtro inteiro, guardando a situação.", "Typing in `Search` calls `onChange` with the whole filter, keeping the stage."),
+        ("teste", "const f = vi.fn(); render(<Filtros filtro={{ busca: '', situacao: 'aberta' }} aoMudar={f} />); await user.type(screen.getByLabelText('«Buscar|Search»'), 'x'); expect(f).toHaveBeenLastCalledWith({ busca: 'x', situacao: 'aberta' });", "Digitar em `Buscar` chama `aoMudar` com o filtro inteiro, guardando a situação.", "Typing in `Search` calls `onChange` with the whole filter, keeping the stage."),
         ("teste", "const f = vi.fn(); render(<Filtros filtro={{ busca: 'x', situacao: 'todas' }} aoMudar={f} />); const s = screen.getByRole('combobox', { name: '«Situação|Stage»' }); expect(within(s).getAllByRole('option').map(o => o.textContent)).toEqual(['«Todas|All»', '«Aberta|Open»', '«Em obra|In progress»', '«Entregue|Delivered»']); await user.selectOptions(s, '«Em obra|In progress»'); expect(f).toHaveBeenLastCalledWith({ busca: 'x', situacao: 'emObra' });", "`Situação` tem quatro opções, e escolher `Em obra` manda `'emObra'`.", "`Stage` has four options, and choosing `In progress` sends `'inProgress'`."),
-        ("teste", f"render(<Lista encomendas={{{_L}}} aoAvancar={{() => {{}}}} />); const l = screen.getByRole('list', {{ name: '«Encomendas|Jobs»' }}); const i = within(l).getAllByRole('listitem'); expect(i).toHaveLength(3); for (const t of ['«Lua|Moon»', 'Rosa', '2026-05-20', '«Aberta|Open»']) expect(i[0]).toHaveTextContent(t);", "A lista tem o nome `Encomendas`, e cada item mostra peça, cliente, prazo e situação pelo nome.", "The list is named `Jobs`, and each item shows piece, customer, deadline and the stage by name."),
-        ("teste", f"const f = vi.fn(); render(<Lista encomendas={{{_L}}} aoAvancar={{f}} />); await user.click(screen.getByRole('button', {{ name: '«Avançar Sol|Advance Sun»' }})); expect(f).toHaveBeenCalledWith('b'); expect(screen.queryByRole('button', {{ name: '«Avançar Mar|Advance Sea»' }})).toBeNull();", "`Avançar Sol` avisa com o `id`, e a entregue não tem botão.", "`Advance Sun` reports the `id`, and the delivered one has no button."),
-        ("teste", "render(<Lista encomendas={[]} aoAvancar={() => {}} />); expect(screen.getByText('«Nenhuma encomenda com esse filtro.|No jobs match this filter.»')).toBeInTheDocument(); expect(screen.queryByRole('list')).toBeNull();", "Vazia: a frase, sem lista.", "Empty: the sentence, with no list."),
-        ("teste", f"const {{ container }} = render(<main><Filtros filtro={{{{ busca: '', situacao: 'todas' }}}} aoMudar={{() => {{}}}} /><Lista encomendas={{{_L}}} aoAvancar={{() => {{}}}} /></main>); expect(await _axe(container)).toEqual([]);", "A verificação de acessibilidade achou um problema.", "The accessibility check found a problem.")],
+        ("teste", f"render(<Lista encomendas={{{_L}}} hoje='2026-05-10' aoAvancar={{() => {{}}}} />); const l = screen.getByRole('list', {{ name: '«Encomendas|Jobs»' }}); const i = within(l).getAllByRole('listitem'); expect(i).toHaveLength(3); for (const t of ['«Lua|Moon»', 'Rosa', '2026-05-20', '«Aberta|Open»']) expect(i[0]).toHaveTextContent(t);", "A lista tem o nome `Encomendas`, e cada item mostra peça, cliente, prazo e situação pelo nome.", "The list is named `Jobs`, and each item shows piece, customer, deadline and the stage by name."),
+        ("teste", f"const f = vi.fn(); render(<Lista encomendas={{{_L}}} hoje='2026-05-10' aoAvancar={{f}} />); await user.click(screen.getByRole('button', {{ name: '«Avançar Sol|Advance Sun»' }})); expect(f).toHaveBeenCalledWith('b'); expect(screen.queryByRole('button', {{ name: '«Avançar Mar|Advance Sea»' }})).toBeNull();", "`Avançar Sol` avisa com o `id`, e a entregue não tem botão.", "`Advance Sun` reports the `id`, and the delivered one has no button."),
+        ("teste", f"const {{ rerender }} = render(<Lista encomendas={{{_L}}} hoje='2026-05-10' aoAvancar={{() => {{}}}} />); const t = () => screen.getAllByRole('listitem').map(x => /«atrasada|late»/i.test(x.textContent ?? '')); expect(t()).toEqual([false, true, false]); rerender(<Lista encomendas={{{_L}}} hoje='2026-06-30' aoAvancar={{() => {{}}}} />); expect(t()).toEqual([true, true, false]);", "Em 10 de maio, só o Sol está atrasado; em 30 de junho, a Lua também, e o Mar, entregue, nunca. Escreva `atrasada` em **texto**: só a cor não chega a todo mundo.", "On 10 May only the Sun is late; on 30 June the Moon is too, and the Sea, delivered, never. Write `late` as **text**: colour alone does not reach everyone."),
+        ("teste", "render(<Lista encomendas={[]} hoje='2026-05-10' aoAvancar={() => {}} />); expect(screen.getByText('«Nenhuma encomenda com esse filtro.|No jobs match this filter.»')).toBeInTheDocument(); expect(screen.queryByRole('list')).toBeNull();", "Vazia: a frase, sem lista.", "Empty: the sentence, with no list."),
+        ("teste", f"const {{ container }} = render(<main><Filtros filtro={{{{ busca: '', situacao: 'todas' }}}} aoMudar={{() => {{}}}} /><Lista encomendas={{{_L}}} hoje='2026-05-10' aoAvancar={{() => {{}}}} /></main>); expect(await _axe(container)).toEqual([]);", "A verificação de acessibilidade achou um problema.", "The accessibility check found a problem.")],
            [("Os dois são controlados: recebem tudo por props e não guardam estado.", "Both are controlled: they get everything through props and keep no state."), ("`e.target.value` do `<select>` é `string`. Prove: `SITUACOES.find(s => s === e.target.value) ?? 'todas'`.", "The `<select>`'s `e.target.value` is a `string`. Prove it: `STAGES.find(s => s === e.target.value) ?? 'all'`."), ("`aoMudar({ ...filtro, busca: e.target.value })`, e na lista `<ul aria-label=\"Encomendas\">` com `key={e.id}`.", "`onChange({ ...filter, query: e.target.value })`, and in the list `<ul aria-label=\"Jobs\">` with `key={j.id}`.")],
-           ("Duas peças que não sabem de onde vêm os dados. Por isso servem em qualquer tela.", "Two pieces that do not know where the data comes from. That is why they fit any screen."), react=True, editaveis=["/Filtros.tsx", "/Lista.tsx"], principal="/Filtros.tsx", importa="import { Filtros } from './Filtros'; import { Lista } from './Lista';", criterio="componentes", continua=True, exporta=True, mostra=False, quem="rosa"),
+           ("Duas peças que não sabem de onde vêm os dados. Por isso servem em qualquer tela.", "Two pieces that do not know where the data comes from. That is why they fit any screen."), react=True, editaveis=["/Filtros.tsx", "/Lista.tsx"], principal="/Filtros.tsx", importa="import { Filtros } from './Filtros'; import { Lista } from './Lista';", criterio="componentes", opcoes={"noUncheckedIndexedAccess": True}, continua=True, exporta=True, mostra=False, quem="rosa"),
     codigo(("**Etapa 3, o formulário.** Campos `Cliente`, `Peça` e `Prazo (aaaa-mm-dd)`, e o botão `Encomendar`. Com erro: campo marcado, mensagem ligada a ele e foco no primeiro. Certo: chama `aoGuardar` com os textos sem espaço nas pontas; enquanto espera, o botão diz `Guardando...` e fica desabilitado. Deu certo, limpa os campos. Falhou, mostra o motivo num `role=\"alert\"` e **não** apaga nada.",
             "**Step 3, the form.** Fields `Customer`, `Piece` and `Deadline (yyyy-mm-dd)`, and the `Order` button. With errors: field marked, message linked to it and focus on the first. Right: calls `onSave` with the texts trimmed; while waiting, the button says `Saving...` and is disabled. It worked: clear the fields. It failed: show the reason in a `role=\"alert\"` and erase **nothing**."), {
         "/Formulario.tsx": _tarefa_form, "/encomendas.ts": DOMINIO}, {"/Formulario.tsx": FORM}, [
@@ -1012,41 +1126,48 @@ export function avancar(encomendas: readonly Encomenda[], id: string): Encomenda
         ("teste", "render(<Formulario aoGuardar={async () => { throw new Error('«sem conta|no account»'); }} />); await user.type(screen.getByLabelText('«Cliente|Customer»'), 'Rosa'); await user.type(screen.getByLabelText('«Peça|Piece»'), '«Lua|Moon»'); await user.type(screen.getByLabelText(/^«Prazo|Deadline»/), '2026-05-31{Enter}'); expect(await screen.findByRole('alert')).toHaveTextContent('«sem conta|no account»'); expect(screen.getByLabelText('«Cliente|Customer»')).toHaveValue('Rosa'); expect(screen.getByRole('button', { name: '«Encomendar|Order»' })).toBeEnabled();", "Falhou: o motivo num `role=\"alert\"`, o texto continua nos campos, e dá para tentar de novo.", "Failed: the reason in a `role=\"alert\"`, the text stays in the fields, and you can try again."),
         ("teste", "const { container } = render(<main><Formulario aoGuardar={async () => {}} /></main>); await user.click(screen.getByRole('button', { name: '«Encomendar|Order»' })); expect(await _axe(container)).toEqual([]);", "A verificação de acessibilidade achou um problema no formulário com erros.", "The accessibility check found a problem in the form with errors.")],
            [("São os mundos 8 e 9 juntos: rascunho, erros calculados, espera e falha.", "It is worlds 8 and 9 together: draft, computed errors, waiting and failure."), ("Três estados além do rascunho: `tentou`, `enviando` e `falha`. Ou um `useActionState`, se preferir.", "Three states besides the draft: `tried`, `pending` and `failure`. Or a `useActionState`, if you prefer."), ("`setEnviando(true); try { await aoGuardar(...); setNova(VAZIA); setTentou(false); } catch (x) { setFalha(...); } finally { setEnviando(false); }`", "`setPending(true); try { await onSave(...); setNewJob(EMPTY); setTried(false); } catch (x) { setFailure(...); } finally { setPending(false); }`")],
-           ("Quem usa nunca perde o que digitou, e sempre sabe o que está acontecendo.", "Whoever uses it never loses what they typed, and always knows what is going on."), react=True, editaveis=["/Formulario.tsx"], principal="/Formulario.tsx", importa="import { Formulario } from './Formulario';", criterio="componentes", continua=True, exporta=True, mostra=False, quem="rosa"),
-    codigo(("**Etapa 4, a janela inteira.** `App` recebe `fonte`, busca, prova com `lerEncomendas` e trata: `Abrindo as encomendas...` (`role=\"status\"`); falha (`role=\"alert\"`, com `Tentar de novo`); e pronto, com filtros, `1 de 3 encomendas` num `role=\"status\"`, lista e formulário. Registros ruins viram o aviso `Registros com problema, fora da lista: 3`. Guardar soma a encomenda, como aberta.",
-            "**Step 4, the whole window.** `App` takes `source`, fetches, proves with `readJobs` and handles: `Opening the jobs...` (`role=\"status\"`); failure (`role=\"alert\"`, with `Try again`); and ready, with filters, `1 of 3 jobs` in a `role=\"status\"`, list and form. Bad records become the notice `Records with problems, left out: 3`. Saving adds the job, as open."), {
-        "/App.tsx": _tarefa_app, "/Filtros.tsx": FILTROS, "/Formulario.tsx": FORM, "/Lista.tsx": LISTA, "/encomendas.ts": DOMINIO, "/fonte.ts": FONTE}, {"/App.tsx": APP}, [
-        ("teste", "const f = { buscar: () => new Promise<string>(() => {}), guardar: async () => ({ id: 'n' }) }; render(<App fonte={f} />); expect(screen.getByRole('status')).toHaveTextContent('«Abrindo as encomendas|Opening the jobs»'); expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();", "Enquanto espera, o título e `Abrindo as encomendas...` num `role=\"status\"`.", "While waiting, the heading and `Opening the jobs...` in a `role=\"status\"`."),
+           ("Quem usa nunca perde o que digitou, e sempre sabe o que está acontecendo. Num produto, `<input type=\"date\">` abre o calendário do aparelho e entrega o mesmo `aaaa-mm-dd`, mas ainda vale provar: o valor pode vir vazio.", "Whoever uses it never loses what they typed, and always knows what is going on. In a product, `<input type=\"date\">` opens the device's calendar and hands over the same `yyyy-mm-dd`, but proving is still worth it: the value may come empty."), react=True, editaveis=["/Formulario.tsx"], principal="/Formulario.tsx", importa="import { Formulario } from './Formulario';", criterio="componentes", opcoes={"noUncheckedIndexedAccess": True}, continua=True, exporta=True, mostra=False, quem="rosa"),
+    codigo(("**Etapa 4, a janela inteira.** Primeiro o gancho, em `useEncomendas.ts`: `useEncomendas(fonte)` busca, prova com `lerEncomendas` e devolve `{ tela, aviso, tentar, guardar, mover }`. `mover(id)` avança **já no clique** e chama `fonte.avancar(id)`; se ela recusar, desfaz e põe uma frase em `aviso`. Depois o `App`: `Abrindo as encomendas...` (`role=\"status\"`); falha (`role=\"alert\"`, com `Tentar de novo` e sem o erro cru); e pronto, com filtros, `1 de 3 encomendas` num `role=\"status\"`, lista, formulário e o `aviso` num `role=\"alert\"`. Registros ruins viram `Registros com problema, fora da lista: 3`. Guardar soma a encomenda, como aberta. Se o botão que tinha o foco sumir, leve o foco a algo que fica, como o título.",
+            "**Step 4, the whole window.** First the hook, in `useJobs.ts`: `useJobs(source)` fetches, proves with `readJobs` and returns `{ screenState, notice, retry, save, move }`. `move(id)` advances **right at the click** and calls `source.advance(id)`; if it refuses, it undoes and puts a sentence in `notice`. Then `App`: `Opening the jobs...` (`role=\"status\"`); failure (`role=\"alert\"`, with `Try again` and without the raw error); and ready, with filters, `1 of 3 jobs` in a `role=\"status\"`, list, form and the `notice` in a `role=\"alert\"`. Bad records become `Records with problems, left out: 3`. Saving adds the job, as open. If the button that had focus vanishes, move focus to something that stays, such as the heading."), {
+        "/useEncomendas.ts": _tarefa_hook, "/App.tsx": _tarefa_app, "/Filtros.tsx": FILTROS, "/Formulario.tsx": FORM, "/Lista.tsx": LISTA, "/encomendas.ts": DOMINIO, "/fonte.ts": FONTE}, {"/useEncomendas.ts": HOOK, "/App.tsx": APP}, [
+        ("teste", f"const f = ({_F})([...{_L}, {{ id: 'd' }}]); const {{ result }} = renderHook(() => useEncomendas(f)); expect(result.current.tela).toEqual({{ tipo: 'carregando' }}); await waitFor(() => expect(result.current.tela.tipo).toBe('pronto')); if (result.current.tela.tipo === 'pronto') {{ expect(result.current.tela.encomendas).toHaveLength(3); expect(result.current.tela.invalidos).toEqual([4]); }}", "`useEncomendas(fonte)` começa em `carregando` e termina em `pronto`, com as três encomendas boas e a posição da ruim.", "`useJobs(source)` starts in `loading` and ends in `ready`, with the three good jobs and the position of the bad one."),
+        ("teste", f"let no = () => {{}}; const f = ({_F})({_L}, undefined, () => new Promise<void>((_, r) => {{ no = () => r(new Error('409')); }})); const {{ result }} = renderHook(() => useEncomendas(f)); const s = () => result.current.tela.tipo === 'pronto' ? result.current.tela.encomendas.find(e => e.id === 'a')?.situacao : null; await waitFor(() => expect(s()).toBe('aberta')); act(() => {{ void result.current.mover('a'); }}); expect(s()).toBe('emObra'); await act(async () => no()); expect(s()).toBe('aberta'); expect(result.current.aviso).toMatch(/\\w{{4}}/); expect(result.current.aviso).not.toMatch(/409/);", "`mover('a')` precisa mudar a tela **antes** da resposta. Quando a fonte recusou, a encomenda não voltou a `aberta`, ou faltou uma frase em `aviso` (sem o erro cru).", "`move('a')` must change the screen **before** the reply. When the source refused, the job did not go back to `open`, or there was no sentence in `notice` (without the raw error)."),
+        ("teste", "const f = { buscar: () => new Promise<string>(() => {}), guardar: async () => ({ id: 'n' }), avancar: async () => {} }; render(<App fonte={f} />); expect(screen.getByRole('status')).toHaveTextContent('«Abrindo as encomendas|Opening the jobs»'); expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();", "Enquanto espera, o título e `Abrindo as encomendas...` num `role=\"status\"`.", "While waiting, the heading and `Opening the jobs...` in a `role=\"status\"`."),
         ("teste", f"const f = ({_F})({_L}); render(<App fonte={{f}} />); expect(await screen.findByRole('list', {{ name: '«Encomendas|Jobs»' }})).toBeInTheDocument(); expect(screen.getByRole('status')).toHaveTextContent('3 «de|of» 3'); await user.type(screen.getByLabelText('«Buscar|Search»'), 'rosa'); expect(screen.getAllByRole('listitem')).toHaveLength(1); expect(screen.getByRole('status')).toHaveTextContent('1 «de|of» 3');", "Com os dados, a lista aparece, e buscar `rosa` mostra `1 de 3 encomendas`.", "With the data, the list appears, and searching `rosa` shows `1 of 3 jobs`."),
         ("teste", f"const f = ({_F})({_L}); render(<App fonte={{f}} />); await user.click(await screen.findByRole('button', {{ name: '«Avançar Lua|Advance Moon»' }})); await user.click(screen.getByRole('button', {{ name: '«Avançar Lua|Advance Moon»' }})); expect(screen.queryByRole('button', {{ name: '«Avançar Lua|Advance Moon»' }})).toBeNull();", "Dois avanços levam a Lua de aberta a entregue.", "Two advances take the Moon from open to delivered."),
+        ("teste", f"const f = ({_F})({_L}); render(<App fonte={{f}} />); const b = await screen.findByRole('button', {{ name: '«Avançar Sol|Advance Sun»' }}); await user.click(b); await waitFor(() => expect(screen.queryByRole('button', {{ name: '«Avançar Sol|Advance Sun»' }})).toBeNull()); expect(document.body).not.toHaveFocus(); await user.selectOptions(screen.getByLabelText('«Situação|Stage»'), '«Aberta|Open»'); await user.click(screen.getByRole('button', {{ name: '«Avançar Lua|Advance Moon»' }})); await waitFor(() => expect(screen.queryByRole('listitem')).toBeNull()); expect(document.body).not.toHaveFocus();", "O botão `Avançar` sumiu e levou o foco junto: quem usa teclado volta ao topo da página. Ponha `tabIndex={-1}` e um ref no título, e foque nele quando o botão for sumir (na última situação, ou com o filtro ligado).", "The `Advance` button vanished and took focus with it: keyboard users go back to the top of the page. Put `tabIndex={-1}` and a ref on the heading, and focus it when the button is about to vanish (at the last stage, or with the filter on)."),
+        ("teste", f"const f = ({_F})({_L}, undefined, async () => {{ throw new Error('409'); }}); render(<App fonte={{f}} />); await user.click(await screen.findByRole('button', {{ name: '«Avançar Lua|Advance Moon»' }})); expect(await screen.findByRole('alert')).not.toHaveTextContent('409'); expect(screen.getAllByRole('listitem').find(x => x.textContent?.includes('«Lua|Moon»'))).toHaveTextContent('«Aberta|Open»');", "A fonte recusou o avanço: mostre o `aviso` num `role=\"alert\"`, e a Lua volta a `Aberta`.", "The source refused the advance: show the `notice` in a `role=\"alert\"`, and the Moon goes back to `Open`."),
         ("teste", f"const f = ({_F})([...{_L}, {{ id: 'd' }}]); render(<App fonte={{f}} />); expect(await screen.findByText(/«Registros com problema|Records with problems»/)).toHaveTextContent('4'); expect(screen.getAllByRole('listitem')).toHaveLength(3);", "O registro ruim vira um aviso com a posição, e as outras três continuam na lista.", "The bad record becomes a notice with its position, and the other three stay in the list."),
-        ("teste", f"let n = 0; const f = {{ ...({_F})({_L}), buscar: async () => {{ if (n++ === 0) throw new Error('x'); return JSON.stringify({{ encomendas: {_L} }}); }} }}; render(<App fonte={{f}} />); expect(await screen.findByRole('alert')).toBeInTheDocument(); await user.click(screen.getByRole('button', {{ name: '«Tentar de novo|Try again»' }})); expect(await screen.findByRole('list', {{ name: '«Encomendas|Jobs»' }})).toBeInTheDocument();", "Falhou: `role=\"alert\"`, e `Tentar de novo` busca outra vez.", "Failed: `role=\"alert\"`, and `Try again` fetches again."),
+        ("teste", f"let n = 0; const f = {{ ...({_F})({_L}), buscar: async () => {{ if (n++ === 0) throw new Error('E_CRU'); return JSON.stringify({{ encomendas: {_L} }}); }} }}; render(<App fonte={{f}} />); expect(await screen.findByRole('alert')).not.toHaveTextContent('E_CRU'); await user.click(screen.getByRole('button', {{ name: '«Tentar de novo|Try again»' }})); expect(await screen.findByRole('list', {{ name: '«Encomendas|Jobs»' }})).toBeInTheDocument();", "Falhou: `role=\"alert\"` com uma frase para gente (o erro cru vai para o `console.error`), e `Tentar de novo` busca outra vez.", "Failed: `role=\"alert\"` with a sentence for people (the raw error goes to `console.error`), and `Try again` fetches again."),
         ("teste", f"const f = ({_F})({_L}); render(<App fonte={{f}} />); await user.type(await screen.findByLabelText('«Cliente|Customer»'), 'Clara'); await user.type(screen.getByLabelText('«Peça|Piece»'), '«Torre|Tower»'); await user.type(screen.getByLabelText(/^«Prazo|Deadline»/), '2026-06-01{{Enter}}'); expect(await screen.findByRole('button', {{ name: '«Avançar Torre|Advance Tower»' }})).toBeInTheDocument(); expect(screen.getByRole('status')).toHaveTextContent('4 «de|of» 4');", "Guardar chama `fonte.guardar`, usa o `id` que ela devolve e soma a encomenda como aberta: `4 de 4`.", "Saving calls `source.save`, uses the `id` it returns and adds the job as open: `4 of 4`."),
-        ("teste", "let s: AbortSignal | null = null; const f = { buscar: (x: AbortSignal) => { s = x; return new Promise<string>(() => {}); }, guardar: async () => ({ id: 'n' }) }; const { unmount } = render(<App fonte={f} />); unmount(); expect(s!.aborted).toBe(true);", "Quando a tela sai, a busca precisa ser cancelada.", "When the screen leaves, the fetch must be cancelled."),
+        ("teste", "let s: AbortSignal | null = null; const f = { buscar: (x: AbortSignal) => { s = x; return new Promise<string>(() => {}); }, guardar: async () => ({ id: 'n' }), avancar: async () => {} }; const { unmount } = render(<App fonte={f} />); unmount(); expect(s!.aborted).toBe(true);", "Quando a tela sai, a busca precisa ser cancelada.", "When the screen leaves, the fetch must be cancelled."),
         ("teste", f"const f = ({_F})({_L}); const {{ container }} = render(<App fonte={{f}} />); await screen.findByRole('list', {{ name: '«Encomendas|Jobs»' }}); expect(await _axe(container)).toEqual([]);", "A verificação de acessibilidade achou um problema na tela inteira.", "The accessibility check found a problem on the whole screen.")],
-           [("Comece pela união `Tela`, depois o efeito, depois cada caso.", "Start with the `ScreenState` union, then the effect, then each case."), ("O que é estado: `tela`, `tentativa` e `filtro`. A lista visível é uma conta: `filtrar(tela.encomendas, filtro)`.", "What is state: `screenState`, `attempt` and `filter`. The visible list is a calculation: `filterJobs(screenState.jobs, filter)`."), ("Para mudar a lista: `setTela(t => t.tipo === 'pronto' ? { ...t, encomendas: avancar(t.encomendas, id) } : t)`.", "To change the list: `setScreenState(t => t.kind === 'ready' ? { ...t, jobs: advance(t.jobs, id) } : t)`.")],
-           ("A janela está viva: busca, prova, filtra, muda e recebe. Tente o cliente `ninguém` na prévia, para ver a recusa do servidor.", "The window is alive: it fetches, proves, filters, changes and receives. Try the customer `nobody` in the preview, to see the server refuse."), react=True, editaveis=["/App.tsx"], principal="/App.tsx", criterio="validacao", continua=True, exporta=True, quem="lumen"),
-    codigo(("**Etapa 5, os testes.** Escreva ao menos **quatro** testes do `App`, com a sua fonte falsa. Cinco versões quebradas esperam: o filtro que não filtra, o `Avançar` que não avança, o registro ruim que some calado, a falha sem saída e a encomenda nova que se perde.",
-            "**Step 5, the tests.** Write at least **four** tests for `App`, with your own fake source. Five broken versions await: the filter that does not filter, the `Advance` that does not advance, the bad record that vanishes silently, the failure with no way out and the new job that gets lost."), {
-        "/App.test.tsx": TESTES, "/App.tsx": APP, "/Filtros.tsx": FILTROS, "/Formulario.tsx": FORM, "/Lista.tsx": LISTA, "/encomendas.ts": DOMINIO, "/fonte.ts": FONTE}, {"/App.test.tsx": TESTES_OK}, [],
-           [("Um teste por promessa da tela: filtrar, avançar, avisar, recuperar, guardar.", "One test per promise the screen makes: filter, advance, report, recover, save."), ("Crie a fonte **fora** do JSX: `const f = fonte([LUA]); render(<App fonte={f} />)`. Uma fonte nova a cada render recomeça a busca.", "Create the source **outside** the JSX: `const f = source([MOON]); render(<App source={f} />)`. A new source on each render restarts the fetch."), ("Falha: `{ ...fonte([LUA]), buscar: async () => { throw new Error('x'); } }`, e `await screen.findByRole('alert')`.", "Failure: `{ ...source([MOON]), load: async () => { throw new Error('x'); } }`, and `await screen.findByRole('alert')`.")],
-           ("Cinco promessas com guarda. Agora dá para mudar o miolo sem medo.", "Five promises under guard. Now you can change the insides without fear."), react=True, editaveis=["/App.test.tsx"], principal="/App.test.tsx", testes=["/App.test.tsx"], minTestes=4, criterio="validacao", continua=True, exporta=True, mostra=False, quem="lumen", mutantes=[
-               ("/App.tsx", APP.replace("= filtrar(tela.encomendas, filtro);", "= filtrar(tela.encomendas, { busca: '', situacao: 'todas' });"), "O filtro não filtra mais, e os testes passaram. Digite em `Buscar` e conte os itens.", "The filter no longer filters, and the tests passed. Type in `Search` and count the items."),
-               ("/App.tsx", APP.replace("avancar(e, id))", "e)"), "`Avançar` não faz nada, e nenhum teste viu. Clique e confira a situação.", "`Advance` does nothing, and no test saw it. Click it and check the stage."),
-               ("/App.tsx", APP.replace("tela.invalidos.length > 0 &&", "false &&"), "O aviso dos registros com problema sumiu. Use uma fonte com um registro sem prazo.", "The notice about bad records is gone. Use a source with a record that has no deadline."),
-               ("/App.tsx", APP.replace("setTela({ tipo: 'falhou', mensagem: e instanceof Error ? e.message : String(e) })", "console.error(e)"), "A busca falha e a tela fica em “Abrindo” para sempre. Teste uma fonte que lança erro.", "The fetch fails and the screen says “Opening” forever. Test a source that throws."),
-               ("/App.tsx", APP.replace("    const { id } = await fonte.guardar(nova);\n", "    await fonte.guardar(nova);\n").replace("[...todas, { ...nova, id, situacao: 'aberta' }]", "todas"), "A encomenda nova foi guardada e não apareceu na lista. Preencha o formulário no teste.", "The new job was saved and never appeared in the list. Fill in the form in the test.")]),
-    codigo(("**Etapa 6, a placa na porta.** Escreva o `README.md` para quem nunca viu o projeto: o que é e para quem, como instalar, rodar e testar (`npm install`, `npm run dev`, `npm test`), o que faz, **por que** você decidiu ao menos duas coisas, e o que ainda não funciona. Diga que os dados são simulados.",
-            "**Step 6, the sign on the door.** Write the `README.md` for someone who has never seen the project: what it is and who it is for, how to install, run and test (`npm install`, `npm run dev`, `npm test`), what it does, **why** you decided at least two things, and what does not work yet. Say that the data is simulated."), {
-        "/README.md": LEIAME, "/App.tsx": APP, "/Filtros.tsx": FILTROS, "/Formulario.tsx": FORM, "/Lista.tsx": LISTA, "/encomendas.ts": DOMINIO, "/fonte.ts": FONTE, "/App.test.tsx": TESTES_OK}, {"/README.md": LEIAME_OK}, [
+           [("Comece pelo gancho: a união `Tela`, o efeito da missão 9, e as três funções. Só depois a tela.", "Start with the hook: the `ScreenState` union, mission 9's effect, and the three functions. Only then the screen."), ("O que é estado: `tela`, `tentativa` e `aviso` no gancho, `filtro` no `App`. A lista visível é uma conta: `filtrar(tela.encomendas, filtro)`.", "What is state: `screenState`, `attempt` and `notice` in the hook, `filter` in `App`. The visible list is a calculation: `filterJobs(screenState.jobs, filter)`."), ("Para mudar a lista: `setTela(t => t.tipo === 'pronto' ? { ...t, encomendas: avancar(t.encomendas, id) } : t)`. No `catch` de `fonte.avancar`, a mesma coisa um passo para trás.", "To change the list: `setScreenState(t => t.kind === 'ready' ? { ...t, jobs: advance(t.jobs, id) } : t)`. In `source.advance`'s `catch`, the same thing one step back.")],
+           ("A janela está viva: busca, prova, filtra, muda e recebe. Tente o cliente `ninguém` na prévia, para ver a recusa do servidor, e avance a `Porta do coro`, que ainda está no forno. Um passo a mais, por sua conta: leve o filtro ao endereço com o que fez na lição 2.", "The window is alive: it fetches, proves, filters, changes and receives. Try the customer `nobody` in the preview, to see the server refuse, and advance the `Choir door`, still in the kiln. One step further, on your own: take the filter to the address with what you did in lesson 2."), react=True, editaveis=["/useEncomendas.ts", "/App.tsx"], principal="/App.tsx", importa="import { App } from './App'; import { useEncomendas } from './useEncomendas';", criterio="validacao", opcoes={"noUncheckedIndexedAccess": True}, continua=True, exporta=True, quem="lumen"),
+    codigo(("**Etapa 5, os testes.** Um teste para cada promessa do `App`, com a sua fonte falsa: **seis**, além do que já está lá. Seis versões quebradas esperam: o filtro que não filtra, o `Avançar` que não avança, a recusa que não desfaz, o registro ruim que some calado, a falha sem saída e a encomenda nova que se perde. Aja com `const user = userEvent.setup()`.",
+            "**Step 5, the tests.** One test for each promise `App` makes, with your own fake source: **six**, besides the one already there. Six broken versions await: the filter that does not filter, the `Advance` that does not advance, the refusal that is not undone, the bad record that vanishes silently, the failure with no way out and the new job that gets lost. Act with `const user = userEvent.setup()`."), {
+        "/App.test.tsx": TESTES, "/App.tsx": APP, "/useEncomendas.ts": HOOK, "/Filtros.tsx": FILTROS, "/Formulario.tsx": FORM, "/Lista.tsx": LISTA, "/encomendas.ts": DOMINIO, "/fonte.ts": FONTE}, {"/App.test.tsx": TESTES_OK}, [],
+           [("Um teste por promessa da tela: filtrar, avançar, desfazer, avisar, recuperar, guardar.", "One test per promise the screen makes: filter, advance, undo, report, recover, save."), ("Crie a fonte **fora** do JSX: `const f = fonte([LUA]); render(<App fonte={f} />)`. Uma fonte nova a cada render recomeça a busca.", "Create the source **outside** the JSX: `const f = source([MOON]); render(<App source={f} />)`. A new source on each render restarts the fetch."), ("Falha: `{ ...fonte([LUA]), buscar: async () => { throw new Error('x'); } }`, e `await screen.findByRole('alert')`.", "Failure: `{ ...source([MOON]), load: async () => { throw new Error('x'); } }`, and `await screen.findByRole('alert')`.")],
+           ("Todas as promessas com guarda. Agora dá para mudar o miolo sem medo.", "Every promise under guard. Now you can change the insides without fear."), react=True, editaveis=["/App.test.tsx"], principal="/App.test.tsx", testes=["/App.test.tsx"], minTestes=7, criterio="validacao", opcoes={"noUncheckedIndexedAccess": True}, continua=True, exporta=True, mostra=False, quem="lumen", mutantes=[
+               ("/App.tsx", APP.replace("= filtrar(encomendas, filtro);", "= filtrar(encomendas, { busca: '', situacao: 'todas' });"), "O filtro não filtra mais, e os testes passaram. Digite em `Buscar` e conte os itens.", "The filter no longer filters, and the tests passed. Type in `Search` and count the items."),
+               ("/App.tsx", APP.replace("void mover(id);", ""), "`Avançar` não faz nada, e nenhum teste viu. Clique e confira a situação.", "`Advance` does nothing, and no test saw it. Click it and check the stage."),
+               ("/App.tsx", APP.replace("invalidos.length > 0 &&", "false &&"), "O aviso dos registros com problema sumiu. Use uma fonte com um registro sem prazo.", "The notice about bad records is gone. Use a source with a record that has no deadline."),
+               ("/useEncomendas.ts", HOOK.replace("setTela({ tipo: 'falhou' });", ""), "A busca falha e a tela fica em “Abrindo” para sempre. Teste uma fonte que lança erro.", "The fetch fails and the screen says “Opening” forever. Test a source that throws."),
+               ("/useEncomendas.ts", HOOK.replace("      «trocar|swap»((todas) => recuar(todas, id));\n", ""), "A fonte recusou o avanço, e a tela continuou dizendo que avançou. Teste uma fonte cujo `avancar` lança erro.", "The source refused the advance, and the screen went on saying it advanced. Test a source whose `advance` throws."),
+               ("/useEncomendas.ts", HOOK.replace("    const { id } = await fonte.guardar(nova);\n", "    await fonte.guardar(nova);\n").replace("[...todas, { ...nova, id, situacao: 'aberta' }]", "todas"), "A encomenda nova foi guardada e não apareceu na lista. Preencha o formulário no teste.", "The new job was saved and never appeared in the list. Fill in the form in the test.")]),
+    codigo(("**Etapa 6, a placa na porta.** Escreva o `README.md` para quem nunca viu o projeto: o que é e para quem, como instalar, rodar e testar (`npm install`, `npm run dev`, `npm test`), o que faz, **por que** você decidiu ao menos duas coisas, e o que ainda não funciona. Diga que os dados são simulados. A máquina confere só a estrutura, não lê o sentido: essa parte é com você.",
+            "**Step 6, the sign on the door.** Write the `README.md` for someone who has never seen the project: what it is and who it is for, how to install, run and test (`npm install`, `npm run dev`, `npm test`), what it does, **why** you decided at least two things, and what does not work yet. Say that the data is simulated. The machine only checks the structure, it does not read the meaning: that part is up to you."), {
+        "/README.md": LEIAME, "/App.tsx": APP, "/useEncomendas.ts": HOOK, "/Filtros.tsx": FILTROS, "/Formulario.tsx": FORM, "/Lista.tsx": LISTA, "/encomendas.ts": DOMINIO, "/fonte.ts": FONTE, "/App.test.tsx": TESTES_OK}, {"/README.md": LEIAME_OK}, [
         ("!texto", ("Escreva uma ou duas frases", "Write one or two sentences"), "A apresentação ainda é o texto do modelo. Troque por uma ou duas frases suas.", "The introduction is still the template's text. Replace it with a sentence or two of your own."),
         ("texto", r"npm install.*npm run dev", "Em “Como rodar”, ponha `npm install` e depois `npm run dev`.", "Under “How to run”, put `npm install` and then `npm run dev`."),
         ("texto", r"npm (run )?test\b", "Falta dizer como rodar os testes: `npm test`.", "How to run the tests is missing: `npm test`."),
         ("texto", r"\n[-*] [^\n]{10,}\n+[-*] [^\n]{10,}", "Liste o que a janela faz em ao menos dois itens, com `- `.", "List what the window does in at least two items, with `- `."),
-        ("texto", (r"\b(porque|por isso|para que|assim|em vez de)\b", r"\b(because|so that|instead of|that way|therefore)\b"), "Em “Decisões”, conte o motivo: use um “porque”. O código mostra o quê; só você sabe o porquê.", "Under “Decisions”, give the reason: use a “because”. The code shows what; only you know why."),
+        ("texto", (r"(\n## [^\n]+.*?){4}", r"(\n## [^\n]+.*?){4}"), "Mantenha as quatro seções do modelo, cada uma com o seu título `## `: quem procura “Como rodar” vai direto.", "Keep the template's four sections, each with its `## ` heading: whoever looks for “How to run” goes straight to it."),
+        ("texto", (r"## Decis[^\n]*\n(?:(?!\n## ).)*?[-*] (?:(?!\n[-*] |\n## ).)*?\b(porque|por isso|para que|em vez de)\b(?:(?!\n## ).)*?\n[-*] (?:(?!\n[-*] |\n## ).)*?\b(porque|por isso|para que|em vez de)\b", r"## Decis[^\n]*\n(?:(?!\n## ).)*?[-*] (?:(?!\n[-*] |\n## ).)*?\b(because|so that|instead of|therefore)\b(?:(?!\n## ).)*?\n[-*] (?:(?!\n[-*] |\n## ).)*?\b(because|so that|instead of|therefore)\b"), "Em “Decisões”, dois itens com `- `, cada um com o motivo: `porque`, `por isso`, `para que` ou `em vez de`. O código mostra o quê; só você sabe o porquê.", "Under “Decisions”, two items with `- `, each with its reason: `because`, `so that`, `therefore` or `instead of`. The code shows what; only you know why."),
+        ("texto", (r"## Limites[^\n]*\n(?:(?!\n## ).)*?[-*] [^\n]{10,}", r"## Known[^\n]*\n(?:(?!\n## ).)*?[-*] [^\n]{10,}"), "Em “Limites conhecidos”, ponha ao menos um item com `- `. Quem usa prefere saber antes.", "Under “Known limits”, put at least one item with `- `. People would rather know beforehand."),
         ("texto", ("simulad", "simulated"), "Diga em “Limites conhecidos” que a fonte de dados é simulada. Esconder isso engana quem lê.", "Say under “Known limits” that the data source is simulated. Hiding it misleads the reader."),
         ("texto", r"^(?=(.*?\w+){70})", "Está curto demais para quem nunca viu o projeto. Conte um pouco mais, em 70 palavras ou mais.", "It is too short for someone who has never seen the project. Say a little more, in 70 words or more.")],
            [("Imagine a pessoa com a pasta aberta e nenhuma explicação. Qual é a primeira pergunta dela?", "Picture someone with the folder open and no explanation. What is their first question?"), ("Um título, uma frase, e as seções do modelo, cada uma com duas ou três linhas.", "A heading, a sentence, and the template's sections, each with two or three lines."), ("Decisão com motivo: “As regras ficam em `encomendas.ts`, sem React, porque assim se testam sem tela.”", "A decision with a reason: “The rules live in `jobs.ts`, with no React, because that way they are tested without a screen.”")],
-           ("Projeto pronto: compila, funciona, se explica e se defende sozinho. Baixe e rode no seu computador. Esta janela é sua.", "Project finished: it compiles, works, explains itself and defends itself. Download it and run it on your computer. This window is yours."), react=True, editaveis=["/README.md"], principal="/App.tsx", criterio="clareza", continua=True, exporta=True, quem="lumen"),
+           ("Projeto pronto: compila, funciona, se explica e se defende sozinho. Baixe e rode no seu computador. Antes de mostrar a alguém, releia e pergunte: quem nunca viu entende a primeira frase? Os comandos funcionam numa pasta limpa? Os motivos são os seus de verdade? Falta algum limite que você conhece? Esta janela é sua.", "Project finished: it compiles, works, explains itself and defends itself. Download it and run it on your computer. Before showing it to anyone, read it again and ask: does a newcomer understand the first sentence? Do the commands work in a clean folder? Are the reasons really yours? Is there a limit you know and left out? This window is yours."), react=True, editaveis=["/README.md"], principal="/App.tsx", criterio="clareza", continua=True, exporta=True, quem="lumen"),
 ], ("Uma obra termina quando outra pessoa consegue abrir, entender e mudar.", "A work is finished when someone else can open it, understand it and change it."), quem="lumen")
 DESAFIO["projeto"] = True

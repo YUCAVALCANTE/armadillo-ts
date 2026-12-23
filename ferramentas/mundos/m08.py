@@ -1,7 +1,7 @@
 """Mundo 08 · Frames: listas, chaves, formulários, erros que se leem e testes pela mão de quem usa."""
 from base import P, T, banca, classificar, codigo, encaixe, escolha, glossario, ideia, licao, linha, op, ordenar
 
-glossario({"campos": "fields", "campo": "field", "enviar": "submit", "enviado": "sent", "validar": "validate", "rascunho": "draft", "mudar": "change", "cliente": "customer", "quantidade": "quantity", "prazo": "deadline", "mensagem": "message", "aviso": "notice", "tarefa": "task", "tarefas": "tasks", "feita": "done", "remover": "remove", "adicionar": "add",
+glossario({"anterior": "previous", "novo": "updated", "solta": "release", "falha": "reject", "campos": "fields", "campo": "field", "enviar": "submit", "enviado": "sent", "validar": "validate", "rascunho": "draft", "mudar": "change", "cliente": "customer", "quantidade": "quantity", "prazo": "deadline", "mensagem": "message", "aviso": "notice", "tarefa": "task", "tarefas": "tasks", "feita": "done", "remover": "remove", "adicionar": "add",
            "guardar": "save", "aoEnviar": "onSend", "aoGuardar": "onSave", "limpar": "clear", "peso": "weight", "tentou": "tried", "resposta": "reply", "enviando": "pending", "vazio": "empty", "chave": "key", "novos": "next", "linhas": "rows", "linhaPedido": "orderRow", "email": "email", "senha": "password", "lerPedido": "readOrder", "id": "id", "dica": "hint", "campoTexto": "textField", "recado": "message", "nova": "updated", "certo": "ok", "tipo": "kind", "contador": "counter", "aoMudar": "onChange", "inicial": "initial", "ir": "go", "linha": "row", "linhas": "rows", "alvo": "target", "adicionar": "add", "formulario": "orderForm", "focar": "focusOn", "leitura": "reading", "parte": "part", "marca": "mark", "duplicada": "repeated", "teclado": "keyboard", "marcado": "marked", "reservada": "reserved", "reserva": "booking", "vista": "shown", "mostrar": "show"})
 
 MUNDO = {"numero": "08", "nome": "Frames", "lugar": "m08",
@@ -433,7 +433,7 @@ import { useActionState } from 'react';
 type Resposta = { mensagem: string } | null;
 
 export function App() {
-  const [resposta, enviar, enviando] = useActionState(async (_anterior: Resposta, dados: FormData): Promise<Resposta> => {
+  const [resposta, enviar, enviando] = useActionState(async («_anterior|_previous»: Resposta, dados: FormData): Promise<Resposta> => {
     const nome = dados.get('nome');
     if (typeof nome !== 'string' || nome.trim() === '') return { mensagem: '«Falta o nome.|The name is missing.»' };
     return { mensagem: `«Anotado|Noted», ${nome}.` };

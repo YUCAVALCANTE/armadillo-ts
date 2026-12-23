@@ -38,20 +38,34 @@ export function zip(arquivos) {
   return new Blob([...partes, ...centro, cab(0x06054b50, [[2, 0], [2, 0], [2, q], [2, q], [4, tam], [4, pos], [2, 0]])], { type: 'application/zip' });
 }
 
-// O que falta em volta do código para ele rodar fora daqui: Vite, TypeScript estrito, Vitest e a esteira de conferência
+// O que falta em volta do código para ele rodar fora daqui: Vite, TypeScript estrito, ESLint, Vitest e a esteira de conferência.
+// Versões conferidas em dezembro de 2026. O TypeScript fica no 6 porque o typescript-eslint ainda não aceita o 7.
 const EM_VOLTA = {
-  'package.json': JSON.stringify({ name: 'janela-viva', private: true, version: '1.0.0', type: 'module', scripts: { dev: 'vite', typecheck: 'tsc --noEmit', test: 'vitest run', build: 'npm run typecheck && vite build' }, dependencies: { react: '^19.0.0', 'react-dom': '^19.0.0' }, devDependencies: { '@testing-library/jest-dom': '^6.0.0', '@testing-library/react': '^16.0.0', '@testing-library/user-event': '^14.0.0', '@types/react': '^19.0.0', '@types/react-dom': '^19.0.0', '@vitejs/plugin-react': 'latest', jsdom: 'latest', typescript: 'latest', vite: 'latest', vitest: 'latest' } }, null, 2) + '\n',
-  'tsconfig.json': JSON.stringify({ compilerOptions: { target: 'es2023', lib: ['es2023', 'dom', 'dom.iterable'], module: 'esnext', moduleResolution: 'bundler', jsx: 'react-jsx', strict: true, noUncheckedIndexedAccess: true, noEmit: true, skipLibCheck: true, types: ['vitest/globals', '@testing-library/jest-dom'] }, include: ['src'] }, null, 2) + '\n',
-  'vite.config.ts': "import { defineConfig } from 'vitest/config';\nimport react from '@vitejs/plugin-react';\n\nexport default defineConfig({\n  plugins: [react()],\n  test: { environment: 'jsdom', globals: true, setupFiles: './src/preparar-testes.ts' },\n});\n",
-  'src/preparar-testes.ts': "import '@testing-library/jest-dom/vitest';\n",
-  '.github/workflows/ci.yml': 'name: ci\non: [push, pull_request]\njobs:\n  conferir:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: { node-version: 22 }\n      - run: npm install\n      - run: npm run typecheck\n      - run: npm test\n      - run: npm run build\n',
-  '.gitignore': 'node_modules\ndist\n',
+  'package.json': JSON.stringify({
+    name: 'janela-viva', private: true, version: '1.0.0', type: 'module', engines: { node: '>=22.12' },
+    scripts: { dev: 'vite', typecheck: 'tsc -b', lint: 'eslint .', test: 'vitest run', build: 'npm run typecheck && vite build' },
+    dependencies: { react: '^19.3.1', 'react-dom': '^19.3.1' },
+    devDependencies: {
+      '@testing-library/dom': '^10.4.1', '@testing-library/jest-dom': '^8.0.0', '@testing-library/react': '^16.3.3', '@testing-library/user-event': '^14.6.15',
+      '@types/react': '^19.3.4', '@types/react-dom': '^19.3.0', '@vitejs/plugin-react': '^6.4.0', eslint: '^10.17.0', 'eslint-plugin-react-hooks': '^7.1.1',
+      jsdom: '^31.3.0', typescript: '~6.0.3', 'typescript-eslint': '^8.77.0', vite: '^8.4.5', vitest: '^5.1.2',
+    },
+  }, null, 2) + '\n',
+  'tsconfig.json': JSON.stringify({ compilerOptions: { target: 'es2023', lib: ['es2023', 'dom', 'dom.iterable'], module: 'esnext', moduleResolution: 'bundler', jsx: 'react-jsx', strict: true, noUncheckedIndexedAccess: true, noEmit: true, skipLibCheck: true, types: ['vite/client', '@testing-library/jest-dom'] }, include: ['src'] }, null, 2) + '\n',
+  'eslint.config.js': "import reactHooks from 'eslint-plugin-react-hooks';\nimport { defineConfig, globalIgnores } from 'eslint/config';\nimport tseslint from 'typescript-eslint';\n\nexport default defineConfig([\n  globalIgnores(['dist']),\n  { files: ['src/**/*.{ts,tsx}'], extends: [tseslint.configs.recommended, reactHooks.configs.flat.recommended] },\n]);\n",
+  'vite.config.ts': "import react from '@vitejs/plugin-react';\nimport { defineConfig } from 'vitest/config';\n\nexport default defineConfig({\n  plugins: [react()],\n  test: { environment: 'jsdom', globals: true, setupFiles: './src/setup-tests.ts' },\n});\n",
+  'src/setup-tests.ts': "import '@testing-library/jest-dom/vitest';\n",
+  '.github/workflows/ci.yml': 'name: ci\non:\n  push:\n    branches: [main]\n  pull_request:\npermissions:\n  contents: read\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-node@v7\n        with: { node-version: 24, cache: npm }\n      - run: npm ci # npm install creates package-lock.json: commit it\n      - run: npm run typecheck\n      - run: npm run lint\n      - run: npm test\n      - run: npx vite build\n',
+  '.gitignore': 'node_modules\ndist\n*.tsbuildinfo\n',
 };
 export function montarProjeto(obra) {
-  const lang = L('pt-BR', 'en'), src = Object.fromEntries(Object.entries(obra).map(([k, v]) => [/\.tsx?$/.test(k) ? `src${k}` : k.slice(1), v]));
+  const lang = L('pt-BR', 'en'), src = Object.fromEntries(Object.entries(obra).map(([k, v]) => [/\.tsx?$/.test(k) ? `src${k}` : k.slice(1), v.endsWith('\n') ? v : `${v}\n`]));
+  const barreira = L('Barreira', 'Boundary'), quebrou = L('quebrou', 'broke');
   return { ...EM_VOLTA, ...src,
+    'package.json': EM_VOLTA['package.json'].replace('janela-viva', L('janela-viva', 'living-window')),
     'index.html': `<!doctype html>\n<html lang="${lang}">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>${L('A janela viva', 'The living window')}</title>\n  </head>\n  <body>\n    <div id="root"></div>\n    <script type="module" src="/src/main.tsx"></script>\n  </body>\n</html>\n`,
-    'src/main.tsx': "import { StrictMode } from 'react';\nimport { createRoot } from 'react-dom/client';\nimport { App } from './App';\n\nconst raiz = document.getElementById('root');\nif (!raiz) throw new Error('#root');\ncreateRoot(raiz).render(\n  <StrictMode>\n    <App />\n  </StrictMode>,\n);\n" };
+    [`src/${barreira}.tsx`]: `import { Component, type ReactNode } from 'react';\n\nexport class ${barreira} extends Component<{ children: ReactNode }, { ${quebrou}: boolean }> {\n  state = { ${quebrou}: false };\n\n  static getDerivedStateFromError() {\n    return { ${quebrou}: true };\n  }\n\n  render() {\n    if (!this.state.${quebrou}) return this.props.children;\n    return (\n      <div role="alert">\n        <p>${L('A janela não abriu.', 'The window did not open.')}</p>\n        <button type="button" onClick={() => this.setState({ ${quebrou}: false })}>${L('Tentar de novo', 'Try again')}</button>\n      </div>\n    );\n  }\n}\n`,
+    'src/main.tsx': `import { StrictMode } from 'react';\nimport { createRoot } from 'react-dom/client';\nimport { App } from './App';\nimport { ${barreira} } from './${barreira}';\n\nconst root = document.getElementById('root');\nif (!root) throw new Error('${L('Falta o #root no index.html', '#root is missing from index.html')}');\n\ncreateRoot(root).render(\n  <StrictMode>\n    <${barreira}>\n      <App />\n    </${barreira}>\n  </StrictMode>,\n);\n` };
 }
 
 export function botoesProjeto(obra) {
@@ -61,5 +75,5 @@ export function botoesProjeto(obra) {
   };
   return h('div', { class: 'obra-arquivos', role: 'group', 'aria-label': L('Baixar o projeto', 'Download the project') },
     h('button', { class: 'btn alt mini', type: 'button', onclick: levar }, icone('baixar'), L('Baixar o projeto (.zip)', 'Download the project (.zip)')),
-    h('p', { class: 'small' }, L('Vem com Vite, TypeScript estrito, Vitest e a conferência automática do GitHub. Abra a pasta e rode npm install e npm run dev.', 'It comes with Vite, strict TypeScript, Vitest and a GitHub check. Open the folder and run npm install and npm run dev.')));
+    h('p', { class: 'small' }, L('Vem com Vite, TypeScript estrito, ESLint, Vitest e a conferência automática do GitHub. Abra a pasta e rode npm install e npm run dev. O npm install cria o package-lock.json: envie-o junto com o código.', 'It comes with Vite, strict TypeScript, ESLint, Vitest and a GitHub check. Open the folder and run npm install and npm run dev. npm install creates package-lock.json: commit it with the code.')));
 }

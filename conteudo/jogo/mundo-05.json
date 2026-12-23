@@ -370,7 +370,7 @@
     ],
     "trecho": {
      "pt": "function maior<T extends { altura: number }>(a: T, b: T): T {\n  return a.altura >= b.altura ? a : b;\n}\nconst m = maior({ nome: 'lua', altura: 25 }, { nome: 'sol', altura: 80 });\nm.nome; // o nome não se perdeu",
-     "en": "function tallest<T extends { height: number }>(a: T, b: T): T {\n  return a.height >= b.height ? a : b;\n}\nconst m = tallest({ name: 'lua', height: 25 }, { name: 'sol', height: 80 });\nm.name; // the name was not lost"
+     "en": "function tallest<T extends { height: number }>(a: T, b: T): T {\n  return a.height >= b.height ? a : b;\n}\nconst m = tallest({ name: 'moon', height: 25 }, { name: 'sun', height: 80 });\nm.name; // the name was not lost"
     }
    },
    {
@@ -401,7 +401,7 @@
     },
     "trecho": {
      "pt": "function campo<T, K extends keyof T>(objeto: T, chave: K): T[K] {\n  return objeto[chave];\n}\nconst alt = campo({ nome: 'lua', altura: 25 }, 'altura'); // number",
-     "en": "function field<T, K extends keyof T>(object: T, key: K): T[K] {\n  return object[key];\n}\nconst tall = field({ name: 'lua', height: 25 }, 'height'); // number"
+     "en": "function field<T, K extends keyof T>(object: T, key: K): T[K] {\n  return object[key];\n}\nconst tall = field({ name: 'moon', height: 25 }, 'height'); // number"
     }
    }
   ],
@@ -416,7 +416,7 @@
      "tipo": "linha",
      "codigo": {
       "pt": "type Peca = { nome: string; altura: number };\nfunction campo<T, K extends keyof T>(de: T, chave: K): T[K] { return de[chave]; }\n\nconst lua: Peca = { nome: 'lua', altura: 25 };\nexport const a: number = campo(lua, 'altura') * 2;\nexport const b: string = campo(lua, 'nome').toUpperCase();\nexport const c: number = campo(lua, 'nome');\nexport const d: number = campo([10, 20], 'length');",
-      "en": "type Piece = { name: string; height: number };\nfunction field<T, K extends keyof T>(from: T, key: K): T[K] { return from[key]; }\n\nconst moon: Piece = { name: 'lua', height: 25 };\nexport const a: number = field(moon, 'height') * 2;\nexport const b: string = field(moon, 'name').toUpperCase();\nexport const c: number = field(moon, 'name');\nexport const d: number = field([10, 20], 'length');"
+      "en": "type Piece = { name: string; height: number };\nfunction field<T, K extends keyof T>(from: T, key: K): T[K] { return from[key]; }\n\nconst moon: Piece = { name: 'moon', height: 25 };\nexport const a: number = field(moon, 'height') * 2;\nexport const b: string = field(moon, 'name').toUpperCase();\nexport const c: number = field(moon, 'name');\nexport const d: number = field([10, 20], 'length');"
      },
      "certa": 7,
      "erro": {
@@ -465,7 +465,7 @@
       "/main.ts": "export function ordenarPor(lista: object[], chave: string): object[] {\n  return lista;\n}\n\nexport function agrupar(lista: object[], chaveDe: (item: object) => string): Map<string, object[]> {\n  return new Map();\n}\n\nconst pecas = [\n  { nome: 'sol', altura: 80, cor: 'ambar' },\n  { nome: 'lua', altura: 25, cor: 'azul' },\n  { nome: 'mar', altura: 40, cor: 'azul' },\n];\nconsole.log(ordenarPor(pecas, 'altura'));"
      },
      "en": {
-      "/main.ts": "export function sortBy(list: object[], key: string): object[] {\n  return list;\n}\n\nexport function groupBy(list: object[], keyOf: (item: object) => string): Map<string, object[]> {\n  return new Map();\n}\n\nconst pieces = [\n  { name: 'sol', height: 80, color: 'amber' },\n  { name: 'lua', height: 25, color: 'blue' },\n  { name: 'mar', height: 40, color: 'blue' },\n];\nconsole.log(sortBy(pieces, 'height'));"
+      "/main.ts": "export function sortBy(list: object[], key: string): object[] {\n  return list;\n}\n\nexport function groupBy(list: object[], keyOf: (item: object) => string): Map<string, object[]> {\n  return new Map();\n}\n\nconst pieces = [\n  { name: 'sun', height: 80, color: 'amber' },\n  { name: 'moon', height: 25, color: 'blue' },\n  { name: 'mar', height: 40, color: 'blue' },\n];\nconsole.log(sortBy(pieces, 'height'));"
      }
     },
     "solucao": {
@@ -473,7 +473,7 @@
       "/main.ts": "export function ordenarPor<T>(lista: readonly T[], chave: keyof T): T[] {\n  return [...lista].sort((a, b) => (a[chave] < b[chave] ? -1 : a[chave] > b[chave] ? 1 : 0));\n}\n\nexport function agrupar<T, C>(lista: readonly T[], chaveDe: (item: T) => C): Map<C, T[]> {\n  const grupos = new Map<C, T[]>();\n  for (const item of lista) {\n    const chave = chaveDe(item);\n    const grupo = grupos.get(chave);\n    if (grupo) grupo.push(item);\n    else grupos.set(chave, [item]);\n  }\n  return grupos;\n}\n\nconst pecas = [\n  { nome: 'sol', altura: 80, cor: 'ambar' },\n  { nome: 'lua', altura: 25, cor: 'azul' },\n  { nome: 'mar', altura: 40, cor: 'azul' },\n];\nconsole.log(ordenarPor(pecas, 'altura'));"
      },
      "en": {
-      "/main.ts": "export function sortBy<T>(list: readonly T[], key: keyof T): T[] {\n  return [...list].sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0));\n}\n\nexport function groupBy<T, C>(list: readonly T[], keyOf: (item: T) => C): Map<C, T[]> {\n  const groups = new Map<C, T[]>();\n  for (const item of list) {\n    const key = keyOf(item);\n    const group = groups.get(key);\n    if (group) group.push(item);\n    else groups.set(key, [item]);\n  }\n  return groups;\n}\n\nconst pieces = [\n  { name: 'sol', height: 80, color: 'amber' },\n  { name: 'lua', height: 25, color: 'blue' },\n  { name: 'mar', height: 40, color: 'blue' },\n];\nconsole.log(sortBy(pieces, 'height'));"
+      "/main.ts": "export function sortBy<T>(list: readonly T[], key: keyof T): T[] {\n  return [...list].sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0));\n}\n\nexport function groupBy<T, C>(list: readonly T[], keyOf: (item: T) => C): Map<C, T[]> {\n  const groups = new Map<C, T[]>();\n  for (const item of list) {\n    const key = keyOf(item);\n    const group = groups.get(key);\n    if (group) group.push(item);\n    else groups.set(key, [item]);\n  }\n  return groups;\n}\n\nconst pieces = [\n  { name: 'sun', height: 80, color: 'amber' },\n  { name: 'moon', height: 25, color: 'blue' },\n  { name: 'mar', height: 40, color: 'blue' },\n];\nconsole.log(sortBy(pieces, 'height'));"
      }
     },
     "principal": {
@@ -516,7 +516,7 @@
      "en": [
       {
        "tipo": "tipo",
-       "codigo": "const _p = [{ name: 'a', height: 1 }];\n// @ts-expect-error\nsortBy(_p, 'altra');",
+       "codigo": "const _p = [{ name: 'a', height: 1 }];\n// @ts-expect-error\nsortBy(_p, 'heigth');",
        "fb": "`sortBy(pieces, 'altra')` compiled. Constrain the key: `key: keyof T`."
       },
       {
@@ -600,6 +600,17 @@
      },
      {
       "texto": {
+       "pt": "Quando quem chama usa os outros campos do resultado",
+       "en": "When the caller uses the other fields of the result"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A simples aceita as mesmas peças, mas devolve só a altura. A genérica devolve a peça.",
+       "en": "Yes. The plain one accepts the same pieces, but gives back only the height. The generic one gives back the piece."
+      }
+     },
+     {
+      "texto": {
        "pt": "Quando a função é chamada muitas vezes, porque o genérico roda mais rápido",
        "en": "When the function is called a lot, because the generic one runs faster"
       },
@@ -618,17 +629,6 @@
       "fb": {
        "pt": "Na entrada, quase. Na saída, não: `{ altura: number }` esquece o resto.",
        "en": "On the input, almost. On the output, no: `{ height: number }` forgets the rest."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Quando quem chama usa os outros campos do resultado",
-       "en": "When the caller uses the other fields of the result"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. A simples aceita as mesmas peças, mas devolve só a altura. A genérica devolve a peça.",
-       "en": "Yes. The plain one accepts the same pieces, but gives back only the height. The generic one gives back the piece."
       }
      }
     ],
@@ -730,7 +730,7 @@
     "quem": "lumen",
     "trecho": {
      "pt": "type Peca = { nome: string; altura: number; nota?: string };\n\ntype Par = { [K in keyof Peca]-?: [K, Peca[K]] }[keyof Peca];\n// ['nome', string] | ['altura', number] | ['nota', string | undefined]\n\nconst certo: Par = ['altura', 25];\nconst errado: Par = ['altura', 'lua']; // erro: altura guarda número",
-     "en": "type Piece = { name: string; height: number; note?: string };\n\ntype Pair = { [K in keyof Piece]-?: [K, Piece[K]] }[keyof Piece];\n// ['name', string] | ['height', number] | ['note', string | undefined]\n\nconst good: Pair = ['height', 25];\nconst bad: Pair = ['height', 'lua']; // error: height holds a number"
+     "en": "type Piece = { name: string; height: number; note?: string };\n\ntype Pair = { [K in keyof Piece]-?: [K, Piece[K]] }[keyof Piece];\n// ['name', string] | ['height', number] | ['note', string | undefined]\n\nconst good: Pair = ['height', 25];\nconst bad: Pair = ['height', 'moon']; // error: height holds a number"
     }
    },
    {
@@ -805,7 +805,7 @@
       {
        "codigo": {
         "pt": "{ telefone: 'inválido' }",
-        "en": "{ telefone: 'invalid' }"
+        "en": "{ phone: 'invalid' }"
        },
        "cabe": false,
        "fb": {
@@ -1097,17 +1097,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "`Erros` aceita `prazo` sozinho, sem ninguém lembrar de editar",
-       "en": "`Errors` accepts `deadline` by itself, with nobody remembering to edit"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Uma fonte só. Repare: ele não obriga a **mostrar** o erro na tela; para isso, percorra as chaves.",
-       "en": "Yes. A single source. Note that it does not force you to **show** the error on screen; for that, walk the keys."
-      }
-     },
-     {
-      "texto": {
        "pt": "A tela mostra o erro do prazo sem nenhuma outra mudança no código",
        "en": "The screen shows the deadline error with no other change to the code"
       },
@@ -1137,6 +1126,17 @@
       "fb": {
        "pt": "O tipo mapeado troca o tipo de cada campo por `string`.",
        "en": "The mapped type swaps each field's type for `string`."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`Erros` aceita `prazo` sozinho, sem ninguém lembrar de editar",
+       "en": "`Errors` accepts `deadline` by itself, with nobody remembering to edit"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Uma fonte só. Repare: ele não obriga a **mostrar** o erro na tela; para isso, percorra as chaves.",
+       "en": "Yes. A single source. Note that it does not force you to **show** the error on screen; for that, walk the keys."
       }
      }
     ],
@@ -1703,7 +1703,7 @@
      "en": [
       {
        "tipo": "tipo",
-       "codigo": "const _l = [{ name: 'a', height: 1 }];\n// @ts-expect-error\nbuildTable(_l, [{ field: 'altra', title: 'x' }]);",
+       "codigo": "const _l = [{ name: 'a', height: 1 }];\n// @ts-expect-error\nbuildTable(_l, [{ field: 'heigth', title: 'x' }]);",
        "fb": "A column with a field that does not exist should be refused."
       },
       {
@@ -1718,7 +1718,7 @@
       },
       {
        "tipo": "teste",
-       "codigo": "expect(buildTable([{ name: 'lua', height: 25 }], [{ field: 'name', title: 'N' }, { field: 'height', title: 'A', format: v => `${v / 10} cm` }])).toEqual([['N', 'A'], ['lua', '2.5 cm']]);",
+       "codigo": "expect(buildTable([{ name: 'moon', height: 25 }], [{ field: 'name', title: 'N' }, { field: 'height', title: 'A', format: v => `${v / 10} cm` }])).toEqual([['N', 'A'], ['moon', '2.5 cm']]);",
        "fb": "Titles on the first row, and each cell formatted when there is a `format`: `[['N', 'A'], ['lua', '2.5 cm']]`."
       },
       {
@@ -1763,6 +1763,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "“Hoje quem usa um não usa os outros. Separados, cada um muda sem mexer nos demais”",
+       "en": "“Today whoever uses one does not use the others. Apart, each changes without touching the rest”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Quatro parâmetros de tipo que nunca variam juntos são três moldes grudados.",
+       "en": "Yes. Four type parameters that never vary together are three molds stuck to each other."
+      }
+     },
+     {
+      "texto": {
        "pt": "“Ótimo: quanto mais parâmetros de tipo, mais lugares o molde consegue atender”",
        "en": "“Great: the more type parameters, the more places the mold can serve”"
       },
@@ -1792,17 +1803,6 @@
       "fb": {
        "pt": "Aí ninguém percebe quando esquece um, e a informação some.",
        "en": "Then nobody notices when they forget one, and the information vanishes."
-      }
-     },
-     {
-      "texto": {
-       "pt": "“Hoje quem usa um não usa os outros. Separados, cada um muda sem mexer nos demais”",
-       "en": "“Today whoever uses one does not use the others. Apart, each changes without touching the rest”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Quatro parâmetros de tipo que nunca variam juntos são três moldes grudados.",
-       "en": "Yes. Four type parameters that never vary together are three molds stuck to each other."
       }
      }
     ],

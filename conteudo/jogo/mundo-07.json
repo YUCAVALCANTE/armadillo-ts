@@ -110,17 +110,6 @@
      },
      {
       "texto": {
-       "pt": "6",
-       "en": "6"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. A fila é “troque por 5” e depois “some 1 ao que houver”: 0, 5, 6.",
-       "en": "Yes. The queue is “replace with 5” and then “add 1 to whatever is there”: 0, 5, 6."
-      }
-     },
-     {
-      "texto": {
        "pt": "1",
        "en": "1"
       },
@@ -128,6 +117,17 @@
       "fb": {
        "pt": "Seria assim se a função recebesse a foto. Ela recebe o valor da fila.",
        "en": "It would be so if the function received the snapshot. It receives the queue's value."
+      }
+     },
+     {
+      "texto": {
+       "pt": "6",
+       "en": "6"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A fila é “troque por 5” e depois “some 1 ao que houver”: 0, 5, 6.",
+       "en": "Yes. The queue is “replace with 5” and then “add 1 to whatever is there”: 0, 5, 6."
       }
      },
      {
@@ -1477,17 +1477,6 @@
      },
      {
       "texto": {
-       "pt": "Deixar como está: não há regra comum para juntar",
-       "en": "Leave it as it is: there is no shared rule to gather"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Reducer paga o próprio custo quando várias ações mexem no mesmo estado.",
-       "en": "Yes. A reducer pays for itself when several actions touch the same state."
-      }
-     },
-     {
-      "texto": {
        "pt": "Juntar os dois num objeto só, que é o meio do caminho entre eles",
        "en": "Merge the two into one object, which is halfway between them"
       },
@@ -1495,6 +1484,17 @@
       "fb": {
        "pt": "Aí mudar um exige copiar o outro, sem ganhar nada.",
        "en": "Then changing one means copying the other, for no gain."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Deixar como está: não há regra comum para juntar",
+       "en": "Leave it as it is: there is no shared rule to gather"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Reducer paga o próprio custo quando várias ações mexem no mesmo estado.",
+       "en": "Yes. A reducer pays for itself when several actions touch the same state."
       }
      }
     ],

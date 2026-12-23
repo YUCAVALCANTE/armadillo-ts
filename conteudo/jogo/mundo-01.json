@@ -54,7 +54,7 @@
     "quem": "rosa",
     "trecho": {
      "pt": "const dobro = (n: number) => n * 2;              // função em seta\nconst vidro = { nome: 'lua', altura: 25 };\nconst { nome, altura } = vidro;                  // tira os campos para variáveis\nconst maior = { ...vidro, altura: 30 };          // cópia com um campo trocado\nconst rotulo = altura > 40 ? 'A' : 'B';          // se, senão, numa linha só\n\nconst alturas = [30, 25, 45];\nconst grandes = alturas.filter(a => a > 28).map(dobro);    // [60, 90]\nconst soma = alturas.reduce((total, a) => total + a, 0);   // 100, começando de 0",
-     "en": "const double = (n: number) => n * 2;              // arrow function\nconst glass = { name: 'lua', height: 25 };\nconst { name, height } = glass;                  // takes the fields out into variables\nconst bigger = { ...glass, height: 30 };          // a copy with one field replaced\nconst caption = height > 40 ? 'A' : 'B';          // if, else, on a single line\n\nconst heights = [30, 25, 45];\nconst tall = heights.filter(a => a > 28).map(double);    // [60, 90]\nconst sum = heights.reduce((total, a) => total + a, 0);   // 100, starting from 0"
+     "en": "const double = (n: number) => n * 2;              // arrow function\nconst glass = { name: 'moon', height: 25 };\nconst { name, height } = glass;                  // takes the fields out into variables\nconst bigger = { ...glass, height: 30 };          // a copy with one field replaced\nconst caption = height > 40 ? 'A' : 'B';          // if, else, on a single line\n\nconst heights = [30, 25, 45];\nconst tall = heights.filter(a => a > 28).map(double);    // [60, 90]\nconst sum = heights.reduce((total, a) => total + a, 0);   // 100, starting from 0"
     }
    },
    {
@@ -389,7 +389,7 @@
     ],
     "trecho": {
      "pt": "const paleta = {\n  azul: '#2f6fb0',\n  ambar: '#f0b44a',\n} satisfies Record<string, `#${string}`>;\n\npaleta.azul;  // existe\npaleta.roxo;  // erro: não existe",
-     "en": "const palette = {\n  blue: '#2f6fb0',\n  amber: '#f0b44a',\n} satisfies Record<string, `#${string}`>;\n\npalette.blue;  // exists\npalette.roxo;  // error: does not exist"
+     "en": "const palette = {\n  blue: '#2f6fb0',\n  amber: '#f0b44a',\n} satisfies Record<string, `#${string}`>;\n\npalette.blue;  // exists\npalette.purple;  // error: does not exist"
     }
    }
   ],
@@ -1538,8 +1538,8 @@
       "en": "`measure?: { height: number }` says it may be missing. After that the compiler shows where the gap hurts."
      },
      {
-      "pt": "Na função: `if (!peca.medida) return `${peca.nome}: sem medida`;` antes do retorno normal.",
-      "en": "In the function: `if (!piece.measure) return `${piece.name}: no measure`;` before the normal return."
+      "pt": "Na função: `` if (!peca.medida) return `${peca.nome}: sem medida`; `` antes do retorno normal.",
+      "en": "In the function: `` if (!piece.measure) return `${piece.name}: no measure`; `` before the normal return."
      }
     ],
     "certo": {
@@ -1854,8 +1854,8 @@
       "en": "Trim the text before testing for emptiness: `'   '.trim()` is `''`."
      },
      {
-      "pt": "`if (typeof entrada === 'number' && Number.isFinite(entrada)) return `Nº ${entrada}`;`",
-      "en": "`if (typeof input === 'number' && Number.isFinite(input)) return `No. ${input}`;`"
+      "pt": "`` if (typeof entrada === 'number' && Number.isFinite(entrada)) return `Nº ${entrada}`; ``",
+      "en": "`` if (typeof input === 'number' && Number.isFinite(input)) return `No. ${input}`; ``"
      }
     ],
     "certo": {
