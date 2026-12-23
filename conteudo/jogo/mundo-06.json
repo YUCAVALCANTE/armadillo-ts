@@ -239,17 +239,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "A função precisa ser escrita como seta para o React reconhecer",
-       "en": "The function must be an arrow function for React to recognise it"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Os dois jeitos funcionam igual.",
-       "en": "Both ways work the same."
-      }
-     },
-     {
-      "texto": {
        "pt": "Com minúscula, o JSX procura uma etiqueta HTML chamada `cartao`",
        "en": "In lower case, JSX looks for an HTML tag called `card`"
       },
@@ -257,6 +246,17 @@
       "fb": {
        "pt": "Isso. O TypeScript avisa que ela não existe em `JSX.IntrinsicElements`; a função nunca é chamada.",
        "en": "Yes. TypeScript says it does not exist in `JSX.IntrinsicElements`; the function is never called."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A função precisa ser escrita como seta para o React reconhecer",
+       "en": "The function must be an arrow function for React to recognise it"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os dois jeitos funcionam igual.",
+       "en": "Both ways work the same."
       }
      },
      {
@@ -911,17 +911,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Criar `BotaoIcone`, em que `aria-label: string` é obrigatório",
-       "en": "Create `IconButton`, where `aria-label: string` is required"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Quem esquecer o nome não compila. O tipo carrega uma regra de acessibilidade.",
-       "en": "Yes. Forgetting the name does not compile. The type carries an accessibility rule."
-      }
-     },
-     {
-      "texto": {
        "pt": "Trocar `children` por `string`, para o ícone deixar de ser aceito",
        "en": "Change `children` to `string`, so the icon is no longer accepted"
       },
@@ -940,6 +929,17 @@
       "fb": {
        "pt": "Boa parte sim, por isso testamos por papel e nome. Mas esta regra cabe num tipo.",
        "en": "Much of it does, which is why we test by role and name. But this rule fits in a type."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Criar `BotaoIcone`, em que `aria-label: string` é obrigatório",
+       "en": "Create `IconButton`, where `aria-label: string` is required"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Quem esquecer o nome não compila. O tipo carrega uma regra de acessibilidade.",
+       "en": "Yes. Forgetting the name does not compile. The type carries an accessibility rule."
       }
      },
      {
@@ -1282,17 +1282,6 @@
      },
      {
       "texto": {
-       "pt": "“Envolva o `console.log` num `if`, para o modo estrito não repetir”",
-       "en": "“Wrap the `console.log` in an `if`, so strict mode does not repeat it”"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Esconde o sintoma. A função continua sendo chamada duas vezes.",
-       "en": "It hides the symptom. The function is still called twice."
-      }
-     },
-     {
-      "texto": {
        "pt": "“A chamada dupla é o teste: se algo muda, o defeito é nosso”",
        "en": "“The double call is the test: if something changes, the defect is ours”"
       },
@@ -1300,6 +1289,17 @@
       "fb": {
        "pt": "Isso. Tirar o modo estrito só apaga o alarme.",
        "en": "Yes. Removing strict mode only turns off the alarm."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Envolva o `console.log` num `if`, para o modo estrito não repetir”",
+       "en": "“Wrap the `console.log` in an `if`, so strict mode does not repeat it”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esconde o sintoma. A função continua sendo chamada duas vezes.",
+       "en": "It hides the symptom. The function is still called twice."
       }
      },
      {
@@ -1615,6 +1615,17 @@
      },
      {
       "texto": {
+       "pt": "Deixar quem usa passar como cada peça é desenhada, com uma função tipada",
+       "en": "Let the caller say how each piece is drawn, with a typed function"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: `renderPeca?: (peca: Peca) => ReactNode`. Os três booleanos viram um ponto de encaixe só.",
+       "en": "Yes: `renderPiece?: (piece: Piece) => ReactNode`. The three booleans become a single joint."
+      }
+     },
+     {
+      "texto": {
        "pt": "Copiar o componente e criar `JanelaCompacta`, sem as três props",
        "en": "Copy the component and create `CompactWindow`, without the three props"
       },
@@ -1633,17 +1644,6 @@
       "fb": {
        "pt": "Se fosse uma união de poucos modos reais, sim. Texto solto não ajuda.",
        "en": "If it were a union of a few real modes, yes. Loose text does not help."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Deixar quem usa passar como cada peça é desenhada, com uma função tipada",
-       "en": "Let the caller say how each piece is drawn, with a typed function"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso: `renderPeca?: (peca: Peca) => ReactNode`. Os três booleanos viram um ponto de encaixe só.",
-       "en": "Yes: `renderPiece?: (piece: Piece) => ReactNode`. The three booleans become a single joint."
       }
      }
     ],

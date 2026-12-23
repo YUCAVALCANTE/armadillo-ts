@@ -603,17 +603,6 @@
      },
      {
       "texto": {
-       "pt": "Doze `useRef`, para não desenhar a tela a cada letra digitada",
-       "en": "Twelve `useRef`s, to avoid redrawing the screen at each letter"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Troca um problema de escrita por outro, e a tela deixa de saber o que foi digitado.",
-       "en": "It trades one writing problem for another, and the screen no longer knows what was typed."
-      }
-     },
-     {
-      "texto": {
        "pt": "Um estado `Rascunho` e `mudar(campo: keyof Rascunho, valor: string)`",
        "en": "One `Draft` state and `change(field: keyof Draft, value: string)`"
       },
@@ -621,6 +610,17 @@
       "fb": {
        "pt": "Isso: `setRascunho(r => ({ ...r, [campo]: valor }))`. Com `keyof`, `mudar('clinete', ...)` não compila.",
        "en": "Yes: `setDraft(d => ({ ...d, [field]: value }))`. With `keyof`, `change('custmer', ...)` does not compile."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Doze `useRef`, para não desenhar a tela a cada letra digitada",
+       "en": "Twelve `useRef`s, to avoid redrawing the screen at each letter"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Troca um problema de escrita por outro, e a tela deixa de saber o que foi digitado.",
+       "en": "It trades one writing problem for another, and the screen no longer knows what was typed."
       }
      }
     ],

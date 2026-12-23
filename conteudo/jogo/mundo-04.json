@@ -257,17 +257,6 @@
      },
      {
       "texto": {
-       "pt": "Os tipos batem dos dois lados; a confusão é entre falso e ausente",
-       "en": "The types match on both sides; the mix-up is between falsy and missing"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. `0` é `number`, e nos dois ramos o tipo está certo. Só um teste com estoque 0 mostra o defeito.",
-       "en": "Yes. `0` is a `number`, and both branches have the right type. Only a test with stock 0 shows the defect."
-      }
-     },
-     {
-      "texto": {
        "pt": "O modo `strict` só confere ausência quando o campo é `null`",
        "en": "The `strict` mode only checks absence when the field is `null`"
       },
@@ -275,6 +264,17 @@
       "fb": {
        "pt": "`strictNullChecks` cobre os dois, `null` e `undefined`.",
        "en": "`strictNullChecks` covers both, `null` and `undefined`."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os tipos batem dos dois lados; a confusão é entre falso e ausente",
+       "en": "The types match on both sides; the mix-up is between falsy and missing"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. `0` é `number`, e nos dois ramos o tipo está certo. Só um teste com estoque 0 mostra o defeito.",
+       "en": "Yes. `0` is a `number`, and both branches have the right type. Only a test with stock 0 shows the defect."
       }
      },
      {
@@ -968,6 +968,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Compila, e a cancelada aparece como entregue",
+       "en": "It compiles, and the cancelled job shows as delivered"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O `default` com resposta engole casos futuros. Com `never`, o build pararia bem ali.",
+       "en": "Yes. A `default` with an answer swallows future cases. With `never`, the build would stop right there."
+      }
+     },
+     {
+      "texto": {
        "pt": "O compilador acusa o `default`, porque agora falta um caso no `switch`",
        "en": "The compiler flags the `default`, because the `switch` now lacks a case"
       },
@@ -997,17 +1008,6 @@
       "fb": {
        "pt": "Sem `default` seria assim. Com ele, a tela mostra “Entregue”.",
        "en": "Without a `default` it would be so. With it, the screen shows “Delivered”."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Compila, e a cancelada aparece como entregue",
-       "en": "It compiles, and the cancelled job shows as delivered"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. O `default` com resposta engole casos futuros. Com `never`, o build pararia bem ali.",
-       "en": "Yes. A `default` with an answer swallows future cases. With `never`, the build would stop right there."
       }
      }
     ],
@@ -1333,17 +1333,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "“O teste não prova o que o retorno afirma: até `null` vira Admin”",
-       "en": "“The test does not prove what the return claims: even `null` becomes Admin”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. O compilador confia no predicado sem conferir. Aqui um visitante vira administrador.",
-       "en": "Yes. The compiler trusts the predicate without checking. Here a visitor becomes an administrator."
-      }
-     },
-     {
-      "texto": {
        "pt": "“Troque por uma função com `function`, porque predicado em seta não estreita”",
        "en": "“Use a `function` declaration, because arrow predicates do not narrow”"
       },
@@ -1373,6 +1362,17 @@
       "fb": {
        "pt": "Dá a mesma garantia que este predicado: nenhuma.",
        "en": "It gives the same guarantee as this predicate: none."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“O teste não prova o que o retorno afirma: até `null` vira Admin”",
+       "en": "“The test does not prove what the return claims: even `null` becomes Admin”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O compilador confia no predicado sem conferir. Aqui um visitante vira administrador.",
+       "en": "Yes. The compiler trusts the predicate without checking. Here a visitor becomes an administrator."
       }
      }
     ],

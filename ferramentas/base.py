@@ -19,12 +19,17 @@ GLOSSARIO = {
 }
 
 
-def glossario(novos):
-    """Acrescenta nomes ao glossário (chame no topo do mundo, antes de qualquer codigo()).
+COMUNS = dict(GLOSSARIO)
 
-    Um nome que já existe não pode mudar de tradução: o mesmo nome em português vira sempre o mesmo nome em inglês."""
+
+def glossario(novos):
+    """Os nomes deste mundo, somados aos comuns (chame no topo do mundo, antes de qualquer codigo()).
+
+    Um nome comum não pode mudar de tradução; os dos outros mundos não entram."""
     for k, v in novos.items():
-        assert GLOSSARIO.get(k, v) == v, f"glossário: {k!r} já traduz para {GLOSSARIO[k]!r}, não para {v!r}"
+        assert COMUNS.get(k, v) == v, f"glossário: {k!r} já traduz para {COMUNS[k]!r}, não para {v!r}"
+    GLOSSARIO.clear()
+    GLOSSARIO.update(COMUNS)
     GLOSSARIO.update(novos)
 
 

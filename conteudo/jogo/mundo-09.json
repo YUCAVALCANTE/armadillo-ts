@@ -1371,17 +1371,6 @@
      },
      {
       "texto": {
-       "pt": "A seta nasce de novo a cada render, e muda a dependência do efeito",
-       "en": "The arrow is born again on each render, and changes the effect's dependency"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. `useCallback(() => buscar(id), [id])` dá a ela uma identidade que só muda com o `id`.",
-       "en": "Yes. `useCallback(() => load(id), [id])` gives it an identity that changes only with the `id`."
-      }
-     },
-     {
-      "texto": {
        "pt": "Falta um `await` antes de `buscar`, e a promessa nunca termina",
        "en": "An `await` is missing before `load`, and the promise never settles"
       },
@@ -1389,6 +1378,17 @@
       "fb": {
        "pt": "Se nunca terminasse, haveria um pedido só, eterno.",
        "en": "If it never settled, there would be a single, eternal request."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A seta nasce de novo a cada render, e muda a dependência do efeito",
+       "en": "The arrow is born again on each render, and changes the effect's dependency"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. `useCallback(() => buscar(id), [id])` dá a ela uma identidade que só muda com o `id`.",
+       "en": "Yes. `useCallback(() => load(id), [id])` gives it an identity that changes only with the `id`."
       }
      }
     ],

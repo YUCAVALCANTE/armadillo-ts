@@ -660,6 +660,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Tirar a busca do contexto e deixá-la na tela que a usa",
+       "en": "Take the search out of the context and keep it on the screen that uses it"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Cada letra criava um valor novo, e todo leitor do contexto era desenhado de novo.",
+       "en": "Yes. Each letter made a new value, and every reader of the context was drawn again."
+      }
+     },
+     {
+      "texto": {
        "pt": "Envolver todos os componentes que leem o contexto em `memo`",
        "en": "Wrap every component that reads the context in `memo`"
       },
@@ -689,17 +700,6 @@
       "fb": {
        "pt": "Disfarça, e quem digita sente o campo atrasado.",
        "en": "It masks it, and whoever types feels the field lag."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Tirar a busca do contexto e deixá-la na tela que a usa",
-       "en": "Take the search out of the context and keep it on the screen that uses it"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Cada letra criava um valor novo, e todo leitor do contexto era desenhado de novo.",
-       "en": "Yes. Each letter made a new value, and every reader of the context was drawn again."
       }
      }
     ],
@@ -1036,17 +1036,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Achar o que varia, tempo, ordem ou rede, e passar a controlá-lo no teste",
-       "en": "Find what varies, time, order or network, and control it in the test"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Às vezes o que varia é uma corrida de verdade, e as pessoas a encontram antes de você.",
-       "en": "Yes. Sometimes what varies is a real race, and people run into it before you do."
-      }
-     },
-     {
-      "texto": {
        "pt": "Deixar: passar em três tentativas prova que o código funciona",
        "en": "Leave it: passing within three tries proves the code works"
       },
@@ -1065,6 +1054,17 @@
       "fb": {
        "pt": "Pode ser parte do conserto, se a máquina é lenta. Sem saber a causa, é outro disfarce.",
        "en": "It may be part of the fix, if the machine is slow. Without knowing the cause, it is another disguise."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Achar o que varia, tempo, ordem ou rede, e passar a controlá-lo no teste",
+       "en": "Find what varies, time, order or network, and control it in the test"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Às vezes o que varia é uma corrida de verdade, e as pessoas a encontram antes de você.",
+       "en": "Yes. Sometimes what varies is a real race, and people run into it before you do."
       }
      },
      {
@@ -1387,17 +1387,6 @@
      },
      {
       "texto": {
-       "pt": "O passo `tsc --noEmit`: nem o Vite nem o Vitest conferem tipos",
-       "en": "The `tsc --noEmit` step: neither Vite nor Vitest checks types"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Os dois apagam os tipos e seguem. Só o `tsc` reclama.",
-       "en": "Yes. Both strip the types and move on. Only `tsc` complains."
-      }
-     },
-     {
-      "texto": {
        "pt": "A opção `sourcemap`, para o build mostrar o nome certo do campo",
        "en": "The `sourcemap` option, so the build shows the right field name"
       },
@@ -1405,6 +1394,17 @@
       "fb": {
        "pt": "Ela ajuda a investigar depois. Não impede de subir.",
        "en": "It helps investigate afterwards. It does not stop the release."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O passo `tsc --noEmit`: nem o Vite nem o Vitest conferem tipos",
+       "en": "The `tsc --noEmit` step: neither Vite nor Vitest checks types"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Os dois apagam os tipos e seguem. Só o `tsc` reclama.",
+       "en": "Yes. Both strip the types and move on. Only `tsc` complains."
       }
      }
     ],

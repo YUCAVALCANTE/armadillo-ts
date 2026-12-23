@@ -5,7 +5,7 @@
   "tipo": "licao",
   "titulo": {
    "pt": "O molde que não esquece",
-   "en": "The mould that does not forget"
+   "en": "The mold that does not forget"
   },
   "minutos": 10,
   "quem": "armadillo",
@@ -352,7 +352,7 @@
   "tipo": "licao",
   "titulo": {
    "pt": "O que o molde exige",
-   "en": "What the mould demands"
+   "en": "What the mold demands"
   },
   "minutos": 12,
   "quem": "rosa",
@@ -600,6 +600,17 @@
      },
      {
       "texto": {
+       "pt": "Quando quem chama usa os outros campos do resultado",
+       "en": "When the caller uses the other fields of the result"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A simples aceita as mesmas peças, mas devolve só a altura. A genérica devolve a peça.",
+       "en": "Yes. The plain one accepts the same pieces, but gives back only the height. The generic one gives back the piece."
+      }
+     },
+     {
+      "texto": {
        "pt": "Quando a função é chamada muitas vezes, porque o genérico roda mais rápido",
        "en": "When the function is called a lot, because the generic one runs faster"
       },
@@ -618,17 +629,6 @@
       "fb": {
        "pt": "Na entrada, quase. Na saída, não: `{ altura: number }` esquece o resto.",
        "en": "On the input, almost. On the output, no: `{ height: number }` forgets the rest."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Quando quem chama usa os outros campos do resultado",
-       "en": "When the caller uses the other fields of the result"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. A simples aceita as mesmas peças, mas devolve só a altura. A genérica devolve a peça.",
-       "en": "Yes. The plain one accepts the same pieces, but gives back only the height. The generic one gives back the piece."
       }
      }
     ],
@@ -656,7 +656,7 @@
   ],
   "diario": {
    "pt": "`extends` é o mínimo que o molde exige; `T[K]` é o tipo que mora naquele campo.",
-   "en": "`extends` is the least the mould demands; `T[K]` is the type living in that field."
+   "en": "`extends` is the least the mold demands; `T[K]` is the type living in that field."
   }
  },
  {
@@ -960,17 +960,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "`Erros` aceita `prazo` sozinho, sem ninguém lembrar de editar",
-       "en": "`Errors` accepts `deadline` by itself, with nobody remembering to edit"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Uma fonte só. Repare: ele não obriga a **mostrar** o erro na tela; para isso, percorra as chaves.",
-       "en": "Yes. A single source. Note that it does not force you to **show** the error on screen; for that, walk the keys."
-      }
-     },
-     {
-      "texto": {
        "pt": "A tela mostra o erro do prazo sem nenhuma outra mudança no código",
        "en": "The screen shows the deadline error with no other change to the code"
       },
@@ -1000,6 +989,17 @@
       "fb": {
        "pt": "O tipo mapeado troca o tipo de cada campo por `string`.",
        "en": "The mapped type swaps each field's type for `string`."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`Erros` aceita `prazo` sozinho, sem ninguém lembrar de editar",
+       "en": "`Errors` accepts `deadline` by itself, with nobody remembering to edit"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Uma fonte só. Repare: ele não obriga a **mostrar** o erro na tela; para isso, percorra as chaves.",
+       "en": "Yes. A single source. Note that it does not force you to **show** the error on screen; for that, walk the keys."
       }
      }
     ],
@@ -1036,7 +1036,7 @@
   "tipo": "licao",
   "titulo": {
    "pt": "Quando não moldar",
-   "en": "When not to mould"
+   "en": "When not to mold"
   },
   "minutos": 11,
   "quem": "lumen",
@@ -1054,7 +1054,7 @@
     ],
     "trecho": {
      "pt": "type ItemDe<T> = T extends readonly (infer U)[] ? U : never;\ntype A = ItemDe<string[]>;            // string\ntype B = ItemDe<typeof lista>;        // { nome: string; altura: number }\ndeclare const lista: { nome: string; altura: number }[];\ntype C = (typeof lista)[number];      // o mesmo, sem molde nenhum",
-     "en": "type ItemOf<T> = T extends readonly (infer U)[] ? U : never;\ntype A = ItemOf<string[]>;            // string\ntype B = ItemOf<typeof list>;        // { name: string; height: number }\ndeclare const list: { name: string; height: number }[];\ntype C = (typeof list)[number];      // the same, with no mould at all"
+     "en": "type ItemOf<T> = T extends readonly (infer U)[] ? U : never;\ntype A = ItemOf<string[]>;            // string\ntype B = ItemOf<typeof list>;        // { name: string; height: number }\ndeclare const list: { name: string; height: number }[];\ntype C = (typeof list)[number];      // the same, with no mold at all"
     }
    },
    {
@@ -1069,7 +1069,7 @@
      },
      {
       "pt": "Antes de criar um molde, pergunte: já existem **dois** usos de verdade? Uma união ou uma função comum resolveriam? A mensagem de erro ajuda quem chama? Na dúvida, repita uma vez e espere a terceira.",
-      "en": "Before making a mould, ask: are there already **two** real uses? Would a union or an ordinary function do? Does the error message help the caller? When in doubt, repeat once and wait for the third."
+      "en": "Before making a mold, ask: are there already **two** real uses? Would a union or an ordinary function do? Does the error message help the caller? When in doubt, repeat once and wait for the third."
      }
     ],
     "quem": "lumen"
@@ -1092,7 +1092,7 @@
        },
        "fb": {
         "pt": "Sem isso, você não sabe se o molde mudou o comportamento.",
-        "en": "Without this, you cannot tell whether the mould changed the behaviour."
+        "en": "Without this, you cannot tell whether the mold changed the behaviour."
        }
       },
       {
@@ -1160,7 +1160,7 @@
     ],
     "explicacao": {
      "pt": "Molde bom nasce de casos reais, não de previsão.",
-     "en": "A good mould is born from real cases, not from prediction."
+     "en": "A good mold is born from real cases, not from prediction."
     },
     "id": "m05-4.1"
    },
@@ -1366,7 +1366,7 @@
   ],
   "diario": {
    "pt": "Molde é para o que já se repetiu. Se um objeto ou uma união resolve, pare ali.",
-   "en": "A mould is for what has already repeated. If an object or a union does the job, stop there."
+   "en": "A mold is for what has already repeated. If an object or a union does the job, stop there."
   }
  },
  {
@@ -1375,7 +1375,7 @@
   "tipo": "desafio",
   "titulo": {
    "pt": "O molde das listas",
-   "en": "The list mould"
+   "en": "The list mold"
   },
   "minutos": 18,
   "quem": "lumen",
@@ -1489,7 +1489,7 @@
     ],
     "certo": {
      "pt": "Um molde, três listas, e nenhum `any`. Guarde a ideia de devolver um novo: é a regra de ouro do mundo 7.",
-     "en": "One mould, three lists, and no `any`. Keep the idea of returning a new one: it is the golden rule of world 7."
+     "en": "One mold, three lists, and no `any`. Keep the idea of returning a new one: it is the golden rule of world 7."
     },
     "quem": "lumen",
     "id": "m05-missao.1"
@@ -1606,8 +1606,19 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "“Hoje quem usa um não usa os outros. Separados, cada um muda sem mexer nos demais”",
+       "en": "“Today whoever uses one does not use the others. Apart, each changes without touching the rest”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Quatro parâmetros de tipo que nunca variam juntos são três moldes grudados.",
+       "en": "Yes. Four type parameters that never vary together are three molds stuck to each other."
+      }
+     },
+     {
+      "texto": {
        "pt": "“Ótimo: quanto mais parâmetros de tipo, mais lugares o molde consegue atender”",
-       "en": "“Great: the more type parameters, the more places the mould can serve”"
+       "en": "“Great: the more type parameters, the more places the mold can serve”"
       },
       "ok": false,
       "fb": {
@@ -1636,17 +1647,6 @@
        "pt": "Aí ninguém percebe quando esquece um, e a informação some.",
        "en": "Then nobody notices when they forget one, and the information vanishes."
       }
-     },
-     {
-      "texto": {
-       "pt": "“Hoje quem usa um não usa os outros. Separados, cada um muda sem mexer nos demais”",
-       "en": "“Today whoever uses one does not use the others. Apart, each changes without touching the rest”"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Quatro parâmetros de tipo que nunca variam juntos são três moldes grudados.",
-       "en": "Yes. Four type parameters that never vary together are three moulds stuck to each other."
-      }
      }
     ],
     "pistas": [
@@ -1665,7 +1665,7 @@
     ],
     "explicacao": {
      "pt": "Peças pequenas que se combinam valem mais que um molde que faz tudo.",
-     "en": "Small pieces that combine are worth more than one mould that does everything."
+     "en": "Small pieces that combine are worth more than one mold that does everything."
     },
     "quem": "lumen",
     "id": "m05-missao.3"
@@ -1673,7 +1673,7 @@
   ],
   "diario": {
    "pt": "Um molde bom liga entrada e saída, exige o mínimo e não junta o que muda por motivos diferentes.",
-   "en": "A good mould links input and output, demands the minimum and does not join what changes for different reasons."
+   "en": "A good mold links input and output, demands the minimum and does not join what changes for different reasons."
   }
  }
 ]

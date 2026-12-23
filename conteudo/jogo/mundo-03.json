@@ -54,7 +54,7 @@
     "quem": "rosa",
     "trecho": {
      "pt": "type Opcoes = { margem?: number; girada?: boolean };\n\nfunction cortar(largura: number, { margem = 2, girada = false }: Opcoes = {}): string {\n  return `${largura - margem} mm${girada ? ' (girada)' : ''}`;\n}\n\ncortar(120);\ncortar(120, { girada: true });",
-     "en": "type Options = { margin?: number; rotated?: boolean };\n\nfunction cut(width: number, { margin = 2, rotated = false }: Options = {}): string {\n  return `${width - margin} mm${rotated ? ' (rotated)' : ''}`;\n}\n\ncut(120);\ncut(120, { rotated: true });"
+     "en": "type Opcoes = { margem?: number; girada?: boolean };\n\nfunction cortar(width: number, { margem = 2, girada = false }: Opcoes = {}): string {\n  return `${width - margem} mm${girada ? ' (rotated)' : ''}`;\n}\n\ncortar(120);\ncortar(120, { girada: true });"
     }
    }
   ],
@@ -79,17 +79,6 @@
      },
      {
       "texto": {
-       "pt": "Receber `{ largura, altura }` em vez de dois números soltos",
-       "en": "Take `{ width, height }` instead of two loose numbers"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Com nome, `cortar({ altura: 40, largura: 90 })` está certo em qualquer ordem, e o olho pega a troca na revisão.",
-       "en": "Yes. With names, `cut({ height: 40, width: 90 })` is right in any order, and the eye catches a swap in review."
-      }
-     },
-     {
-      "texto": {
        "pt": "Criar `type Largura = number` e `type Altura = number` e usar nos parâmetros",
        "en": "Create `type Width = number` and `type Height = number` and use them on the parameters"
       },
@@ -108,6 +97,17 @@
       "fb": {
        "pt": "Nenhuma opção sabe que 40 devia ser a altura. Para o compilador, número é número.",
        "en": "No option knows 40 should be the height. To the compiler, a number is a number."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Receber `{ largura, altura }` em vez de dois números soltos",
+       "en": "Take `{ width, height }` instead of two loose numbers"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Com nome, `cortar({ altura: 40, largura: 90 })` está certo em qualquer ordem, e o olho pega a troca na revisão.",
+       "en": "Yes. With names, `cut({ height: 40, width: 90 })` is right in any order, and the eye catches a swap in review."
       }
      }
     ],
@@ -132,7 +132,7 @@
     "quem": "lumen",
     "trecho": {
      "pt": "function cortar(largura: number, altura: number): string {\n  return `${largura} x ${altura}`;\n}\n\ncortar(40, 90); // o pedido era 90 de largura por 40 de altura",
-     "en": "function cut(width: number, height: number): string {\n  return `${width} x ${height}`;\n}\n\ncut(40, 90); // the order was 90 wide by 40 high"
+     "en": "function cortar(width: number, height: number): string {\n  return `${width} x ${height}`;\n}\n\ncortar(40, 90); // the order was 90 wide by 40 high"
     },
     "id": "m03-1.1"
    },
@@ -195,7 +195,7 @@
       "/main.ts": "export function formatar(valor: number, casas: number, moeda: string): string {\n  return valor.toFixed(casas);\n}\n\nconsole.log(formatar(12.5, 2, 'R$'));"
      },
      "en": {
-      "/main.ts": "export function format(value: number, places: number, currency: string): string {\n  return value.toFixed(places);\n}\n\nconsole.log(format(12.5, 2, 'R$'));"
+      "/main.ts": "export function formatar(value: number, casas: number, moeda: string): string {\n  return value.toFixed(casas);\n}\n\nconsole.log(formatar(12.5, 2, 'R$'));"
      }
     },
     "solucao": {
@@ -203,7 +203,7 @@
       "/main.ts": "type Opcoes = { casas?: number; moeda?: string };\n\nexport function formatar(valor: number, { casas = 2, moeda = 'R$' }: Opcoes = {}): string {\n  return `${moeda} ${valor.toFixed(casas).replace('.', ',')}`;\n}\n\nconsole.log(formatar(12.5));"
      },
      "en": {
-      "/main.ts": "type Options = { places?: number; currency?: string };\n\nexport function format(value: number, { places = 2, currency = 'R$' }: Options = {}): string {\n  return `${currency} ${value.toFixed(places)}`;\n}\n\nconsole.log(format(12.5));"
+      "/main.ts": "type Opcoes = { casas?: number; moeda?: string };\n\nexport function formatar(value: number, { casas = 2, moeda = 'R$' }: Opcoes = {}): string {\n  return `${moeda} ${value.toFixed(casas)}`;\n}\n\nconsole.log(formatar(12.5));"
      }
     },
     "principal": {
@@ -241,27 +241,27 @@
      "en": [
       {
        "tipo": "tipo",
-       "codigo": "format(1); format(1, {}); format(1, { places: 0 }); format(1, { currency: 'US$' });",
+       "codigo": "formatar(1); formatar(1, {}); formatar(1, { casas: 0 }); formatar(1, { moeda: 'US$' });",
        "fb": "The options are optional, all of them: `format(1)`, `format(1, {})` and `format(1, { places: 0 })` must compile."
       },
       {
        "tipo": "tipo",
-       "codigo": "// @ts-expect-error\nformat(1, { casa: 0 });",
+       "codigo": "// @ts-expect-error\nformatar(1, { casa: 0 });",
        "fb": "`{ place: 0 }`, with a typo, should be refused. Write the options type with both fields."
       },
       {
        "tipo": "roda",
-       "codigo": "format(12.5) === 'R$ 12.50'",
+       "codigo": "formatar(12.5) === 'R$ 12.50'",
        "fb": "With no options, 12.5 becomes `R$ 12.50`."
       },
       {
        "tipo": "roda",
-       "codigo": "format(12.5, { currency: 'US$' }) === 'US$ 12.50'",
+       "codigo": "formatar(12.5, { moeda: 'US$' }) === 'US$ 12.50'",
        "fb": "Changing only the currency keeps the two places."
       },
       {
        "tipo": "roda",
-       "codigo": "format(12, { places: 0 }) === 'R$ 12'",
+       "codigo": "formatar(12, { casas: 0 }) === 'R$ 12'",
        "fb": "With `places: 0`, nothing after the point. Was the 0 swapped for the default? `||` does that; a parameter default does not."
       }
      ]
@@ -292,9 +292,9 @@
       "= {}"
      ],
      "en": [
-      "type Options = ",
-      "places?: number",
-      "currency?: string",
+      "type Opcoes = ",
+      "casas?: number",
+      "moeda?: string",
       "= {}"
      ]
     },
@@ -376,7 +376,7 @@
      "tipo": "encaixe",
      "alvo": {
       "pt": "type Peca = { nome: string; altura: number };\ntype Criterio = (peca: Peca, posicao: number) => boolean;",
-      "en": "type Piece = { name: string; height: number };\ntype Criterion = (piece: Piece, posicao: number) => boolean;"
+      "en": "type Piece = { name: string; height: number };\ntype Criterio = (piece: Piece, posicao: number) => boolean;"
      },
      "itens": [
       {
@@ -478,7 +478,7 @@
       "/main.ts": "export function aplicar(alturas: readonly number[], transformar: unknown) {\n  return alturas;\n}\n\nconst arredondar = (valor: number, casas = 0) => Number(valor.toFixed(casas));\nconsole.log(aplicar([10.126, 10.126, 10.126], arredondar));"
      },
      "en": {
-      "/main.ts": "export function apply(alturas: readonly number[], transform: unknown) {\n  return alturas;\n}\n\nconst round = (value: number, places = 0) => Number(value.toFixed(places));\nconsole.log(apply([10.126, 10.126, 10.126], round));"
+      "/main.ts": "export function aplicar(alturas: readonly number[], transformar: unknown) {\n  return alturas;\n}\n\nconst arredondar = (value: number, casas = 0) => Number(value.toFixed(casas));\nconsole.log(aplicar([10.126, 10.126, 10.126], arredondar));"
      }
     },
     "solucao": {
@@ -486,7 +486,7 @@
       "/main.ts": "export function aplicar(alturas: readonly number[], transformar: (altura: number) => number): number[] {\n  return alturas.map(a => transformar(a));\n}\n\nconst arredondar = (valor: number, casas = 0) => Number(valor.toFixed(casas));\nconsole.log(aplicar([10.126, 10.126, 10.126], arredondar));"
      },
      "en": {
-      "/main.ts": "export function apply(alturas: readonly number[], transform: (height: number) => number): number[] {\n  return alturas.map(a => transform(a));\n}\n\nconst round = (value: number, places = 0) => Number(value.toFixed(places));\nconsole.log(apply([10.126, 10.126, 10.126], round));"
+      "/main.ts": "export function aplicar(alturas: readonly number[], transformar: (height: number) => number): number[] {\n  return alturas.map(a => transformar(a));\n}\n\nconst arredondar = (value: number, casas = 0) => Number(value.toFixed(casas));\nconsole.log(aplicar([10.126, 10.126, 10.126], arredondar));"
      }
     },
     "principal": {
@@ -519,22 +519,22 @@
      "en": [
       {
        "tipo": "tipo",
-       "codigo": "type _p = Parameters<typeof apply>[1]; type _a = Vale<Igual<Parameters<_p>['length'], 1>>; type _b = Vale<Igual<ReturnType<_p>, number>>;",
+       "codigo": "type _p = Parameters<typeof aplicar>[1]; type _a = Vale<Igual<Parameters<_p>['length'], 1>>; type _b = Vale<Igual<ReturnType<_p>, number>>;",
        "fb": "`transform` takes a single number and returns a number."
       },
       {
        "tipo": "tipo",
-       "codigo": "type _a = Vale<Igual<ReturnType<typeof apply>, number[]>>;",
+       "codigo": "type _a = Vale<Igual<ReturnType<typeof aplicar>, number[]>>;",
        "fb": "The return of `apply` is `number[]`."
       },
       {
        "tipo": "roda",
-       "codigo": "apply([1, 2, 3], x => x * 2).join() === '2,4,6'",
+       "codigo": "aplicar([1, 2, 3], x => x * 2).join() === '2,4,6'",
        "fb": "Every height must go through the function."
       },
       {
        "tipo": "roda",
-       "codigo": "apply([10.126, 10.126, 10.126], round).join() === '10,10,10'",
+       "codigo": "aplicar([10.126, 10.126, 10.126], arredondar).join() === '10,10,10'",
        "fb": "The index leaked: `heights.map(transform)` hands over three arguments, and `round` used the second as places. Call `transform(a)` yourself."
       }
      ]
@@ -602,17 +602,6 @@
      },
      {
       "texto": {
-       "pt": "Um número cabe em qualquer tipo quando a função vem de outra pessoa",
-       "en": "A number fits any type when the function comes from someone else"
-      },
-      "ok": false,
-      "fb": {
-       "pt": "Não existe essa regra. O que manda é o contrato do parâmetro.",
-       "en": "There is no such rule. What rules is the parameter's contract."
-      }
-     },
-     {
-      "texto": {
        "pt": "`void` num callback quer dizer “o retorno será ignorado”",
        "en": "`void` in a callback means “the return will be ignored”"
       },
@@ -620,6 +609,17 @@
       "fb": {
        "pt": "Certo. Por isso `lista.forEach(x => outra.push(x))` compila, mesmo com `push` devolvendo um número.",
        "en": "Right. That is why `list.forEach(x => other.push(x))` compiles, even though `push` returns a number."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Um número cabe em qualquer tipo quando a função vem de outra pessoa",
+       "en": "A number fits any type when the function comes from someone else"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não existe essa regra. O que manda é o contrato do parâmetro.",
+       "en": "There is no such rule. What rules is the parameter's contract."
       }
      }
     ],
@@ -688,7 +688,7 @@
     },
     "trecho": {
      "pt": "import { expect, test } from 'vitest';\n\nconst comImposto = (preco: number) => preco * 1.1;\n\ntest('soma 10% de imposto', () => {\n  expect(comImposto(200)).toBeCloseTo(220); // 200 * 1.1 dá 220.00000000000003\n});",
-     "en": "import { expect, test } from 'vitest';\n\nconst withTax = (price: number) => price * 1.1;\n\ntest('soma 10% de tax', () => {\n  expect(withTax(200)).toBeCloseTo(220); // 200 * 1.1 gives 220.00000000000003\n});"
+     "en": "import { expect, test } from 'vitest';\n\nconst comImposto = (price: number) => price * 1.1;\n\ntest('soma 10% de imposto', () => {\n  expect(comImposto(200)).toBeCloseTo(220); // 200 * 1.1 gives 220.00000000000003\n});"
     }
    },
    {
@@ -729,17 +729,6 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "9 peças sem desconto e 10 peças com desconto",
-       "en": "9 pieces with no discount and 10 pieces with it"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Os dois lados da virada: pegam `>` no lugar de `>=`, limite 9 ou 11 e desconto que nunca acontece.",
-       "en": "Yes. Both sides of the turn: they catch `>` instead of `>=`, a limit of 9 or 11, and a discount that never happens."
-      }
-     },
-     {
-      "texto": {
        "pt": "1 peça sem desconto e 100 peças com desconto",
        "en": "1 piece with no discount and 100 pieces with it"
       },
@@ -747,6 +736,17 @@
       "fb": {
        "pt": "Passariam com o limite em 2, em 50 ou em 99. Longe da borda, quase tudo passa.",
        "en": "They would pass with the limit at 2, at 50 or at 99. Far from the edge, nearly anything passes."
+      }
+     },
+     {
+      "texto": {
+       "pt": "9 peças sem desconto e 10 peças com desconto",
+       "en": "9 pieces with no discount and 10 pieces with it"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Os dois lados da virada: pegam `>` no lugar de `>=`, limite 9 ou 11 e desconto que nunca acontece.",
+       "en": "Yes. Both sides of the turn: they catch `>` instead of `>=`, a limit of 9 or 11, and a discount that never happens."
       }
      },
      {
@@ -1060,7 +1060,7 @@
     "quem": "rosa",
     "trecho": {
      "pt": "declare function salvar(nome: string): Promise<void>;\nconst nomes = ['folha', 'lua'];\n\nnomes.forEach(async n => { await salvar(n); }); // compila e não espera\n\nfor (const n of nomes) await salvar(n);         // uma de cada vez\nawait Promise.all(nomes.map(n => salvar(n)));   // todas juntas",
-     "en": "declare function save(name: string): Promise<void>;\nconst nomes = ['folha', 'lua'];\n\nnomes.forEach(async n => { await save(n); }); // compiles and does not wait\n\nfor (const n of nomes) await save(n);         // one at a time\nawait Promise.all(nomes.map(n => save(n)));   // all together"
+     "en": "declare function salvar(name: string): Promise<void>;\nconst nomes = ['folha', 'lua'];\n\nnomes.forEach(async n => { await salvar(n); }); // compiles and does not wait\n\nfor (const n of nomes) await salvar(n);         // one at a time\nawait Promise.all(nomes.map(n => salvar(n)));   // all together"
     }
    }
   ],
@@ -1075,7 +1075,7 @@
      "tipo": "linha",
      "codigo": {
       "pt": "type Peca = { nome: string; altura: number };\n\ndeclare function carregar(codigo: string): Promise<Peca>;\n\nexport async function etiqueta(codigo: string): Promise<string> {\n  const peca = carregar(codigo);\n  console.log('ok');\n  return `${peca.nome}: ${codigo}`;\n}",
-      "en": "type Piece = { name: string; height: number };\n\ndeclare function load(code: string): Promise<Piece>;\n\nexport async function label(code: string): Promise<string> {\n  const piece = load(code);\n  console.log('ok');\n  return `${piece.name}: ${code}`;\n}"
+      "en": "type Piece = { name: string; height: number };\n\ndeclare function carregar(code: string): Promise<Piece>;\n\nexport async function label(code: string): Promise<string> {\n  const piece = carregar(code);\n  console.log('ok');\n  return `${piece.name}: ${code}`;\n}"
      },
      "certa": 8,
      "erro": {
@@ -1219,7 +1219,7 @@
       "/main.ts": "type Salvar = (nome: string) => Promise<void>;\n\nexport async function salvarTudo(nomes: readonly string[], salvar: Salvar, tamanhoLote: number): Promise<number> {\n  nomes.forEach(async n => {\n    await salvar(n);\n  });\n  return nomes.length;\n}\n\nconst registro: string[] = [];\nsalvarTudo(['folha', 'lua', 'sol'], async n => { registro.push(n); }, 2)\n  .then(total => console.log(total, registro));"
      },
      "en": {
-      "/main.ts": "type Save = (name: string) => Promise<void>;\n\nexport async function saveTudo(nomes: readonly string[], save: Save, batchSize: number): Promise<number> {\n  nomes.forEach(async n => {\n    await save(n);\n  });\n  return nomes.length;\n}\n\nconst registro: string[] = [];\nsaveTudo(['folha', 'lua', 'sol'], async n => { registro.push(n); }, 2)\n  .then(total => console.log(total, registro));"
+      "/main.ts": "type Salvar = (name: string) => Promise<void>;\n\nexport async function salvarTudo(nomes: readonly string[], salvar: Salvar, tamanhoLote: number): Promise<number> {\n  nomes.forEach(async n => {\n    await salvar(n);\n  });\n  return nomes.length;\n}\n\nconst registro: string[] = [];\nsalvarTudo(['folha', 'lua', 'sol'], async n => { registro.push(n); }, 2)\n  .then(total => console.log(total, registro));"
      }
     },
     "solucao": {
@@ -1227,7 +1227,7 @@
       "/main.ts": "type Salvar = (nome: string) => Promise<void>;\n\nexport async function salvarTudo(nomes: readonly string[], salvar: Salvar, tamanhoLote: number): Promise<number> {\n  for (let i = 0; i < nomes.length; i += tamanhoLote) {\n    const lote = nomes.slice(i, i + tamanhoLote);\n    await Promise.all(lote.map(n => salvar(n)));\n  }\n  return nomes.length;\n}\n\nconst registro: string[] = [];\nsalvarTudo(['folha', 'lua', 'sol'], async n => { registro.push(n); }, 2)\n  .then(total => console.log(total, registro));"
      },
      "en": {
-      "/main.ts": "type Save = (name: string) => Promise<void>;\n\nexport async function saveTudo(nomes: readonly string[], save: Save, batchSize: number): Promise<number> {\n  for (let i = 0; i < nomes.length; i += batchSize) {\n    const lote = nomes.slice(i, i + batchSize);\n    await Promise.all(lote.map(n => save(n)));\n  }\n  return nomes.length;\n}\n\nconst registro: string[] = [];\nsaveTudo(['folha', 'lua', 'sol'], async n => { registro.push(n); }, 2)\n  .then(total => console.log(total, registro));"
+      "/main.ts": "type Salvar = (name: string) => Promise<void>;\n\nexport async function salvarTudo(nomes: readonly string[], salvar: Salvar, tamanhoLote: number): Promise<number> {\n  for (let i = 0; i < nomes.length; i += tamanhoLote) {\n    const lote = nomes.slice(i, i + tamanhoLote);\n    await Promise.all(lote.map(n => salvar(n)));\n  }\n  return nomes.length;\n}\n\nconst registro: string[] = [];\nsalvarTudo(['folha', 'lua', 'sol'], async n => { registro.push(n); }, 2)\n  .then(total => console.log(total, registro));"
      }
     },
     "principal": {
@@ -1265,27 +1265,27 @@
      "en": [
       {
        "tipo": "teste",
-       "codigo": "const _f: string[] = []; await saveTudo(['a', 'b', 'c'], async n => { await _espera(5); _f.push(n); }, 2); expect(_f).toHaveLength(3);",
+       "codigo": "const _f: string[] = []; await salvarTudo(['a', 'b', 'c'], async n => { await _espera(5); _f.push(n); }, 2); expect(_f).toHaveLength(3);",
        "fb": "The function finished before saving: there is a floating promise. `forEach` does not wait."
       },
       {
        "tipo": "teste",
-       "codigo": "let _v = 0, _m = 0; await saveTudo(['a', 'b', 'c', 'd', 'e'], async () => { _m = Math.max(_m, ++_v); await _espera(5); _v--; }, 2); expect(_m).toBeLessThanOrEqual(2);",
+       "codigo": "let _v = 0, _m = 0; await salvarTudo(['a', 'b', 'c', 'd', 'e'], async () => { _m = Math.max(_m, ++_v); await _espera(5); _v--; }, 2); expect(_m).toBeLessThanOrEqual(2);",
        "fb": "More than two requests went out at once with a batch of 2. Wait for one batch to finish before the next."
       },
       {
        "tipo": "teste",
-       "codigo": "let _v = 0, _m = 0; await saveTudo(['a', 'b', 'c', 'd'], async () => { _m = Math.max(_m, ++_v); await _espera(5); _v--; }, 2); expect(_m).toBe(2);",
+       "codigo": "let _v = 0, _m = 0; await salvarTudo(['a', 'b', 'c', 'd'], async () => { _m = Math.max(_m, ++_v); await _espera(5); _v--; }, 2); expect(_m).toBe(2);",
        "fb": "The pieces are going one by one. Within a batch they should go out together, with `Promise.all`."
       },
       {
        "tipo": "teste",
-       "codigo": "await expect(saveTudo(['a', 'b'], async n => { if (n === 'b') throw new Error('x'); }, 1)).rejects.toThrow('x');",
+       "codigo": "await expect(salvarTudo(['a', 'b'], async n => { if (n === 'b') throw new Error('x'); }, 1)).rejects.toThrow('x');",
        "fb": "A failure while saving vanished. It must reject the promise from `saveAll`: do not swallow it with an empty `catch`."
       },
       {
        "tipo": "roda",
-       "codigo": "(await saveTudo([], async () => {}, 3)) === 0",
+       "codigo": "(await salvarTudo([], async () => {}, 3)) === 0",
        "fb": "An empty list returns 0."
       }
      ]
@@ -1316,8 +1316,8 @@
      ],
      "en": [
       "await Promise.all(",
-      ".slice(i, i + batchSize)",
-      ".map(n => save(n))"
+      ".slice(i, i + tamanhoLote)",
+      ".map(n => salvar(n))"
      ]
     },
     "id": "m03-4.3"
@@ -1351,7 +1351,7 @@
       "/main.ts": "export type Medida = { largura: number; altura: number };\nexport type Encaixe = { cabe: boolean; girada: boolean; folga: number };\n\nexport function calcularEncaixe(peca: Medida, vao: Medida): Encaixe {\n  // comece pela peça de pé\n  return { cabe: false, girada: false, folga: 0 };\n}\n\nconsole.log(calcularEncaixe({ largura: 40, altura: 90 }, { largura: 45, altura: 95 }));\nconsole.log(calcularEncaixe({ largura: 90, altura: 40 }, { largura: 45, altura: 95 }));"
      },
      "en": {
-      "/main.ts": "export type Medida = { width: number; height: number };\nexport type Fit = { fits: boolean; rotated: boolean; gap: number };\n\nexport function calculateFit(piece: Medida, opening: Medida): Fit {\n  // start with the piece upright\n  return { fits: false, rotated: false, gap: 0 };\n}\n\nconsole.log(calculateFit({ width: 40, height: 90 }, { width: 45, height: 95 }));\nconsole.log(calculateFit({ width: 90, height: 40 }, { width: 45, height: 95 }));"
+      "/main.ts": "export type Medida = { width: number; height: number };\nexport type Encaixe = { fits: boolean; girada: boolean; folga: number };\n\nexport function calcularEncaixe(piece: Medida, vao: Medida): Encaixe {\n  // start with the piece upright\n  return { fits: false, girada: false, folga: 0 };\n}\n\nconsole.log(calcularEncaixe({ width: 40, height: 90 }, { width: 45, height: 95 }));\nconsole.log(calcularEncaixe({ width: 90, height: 40 }, { width: 45, height: 95 }));"
      }
     },
     "solucao": {
@@ -1359,7 +1359,7 @@
       "/main.ts": "export type Medida = { largura: number; altura: number };\nexport type Encaixe = { cabe: boolean; girada: boolean; folga: number };\n\nconst FOLGA_MINIMA = 2; // milímetros em cada eixo\n\nfunction sobra(peca: Medida, vao: Medida): number {\n  return Math.min(vao.largura - peca.largura, vao.altura - peca.altura);\n}\n\nexport function calcularEncaixe(peca: Medida, vao: Medida): Encaixe {\n  const reta = sobra(peca, vao);\n  if (reta >= FOLGA_MINIMA) return { cabe: true, girada: false, folga: reta };\n  const deLado = sobra({ largura: peca.altura, altura: peca.largura }, vao);\n  if (deLado >= FOLGA_MINIMA) return { cabe: true, girada: true, folga: deLado };\n  return { cabe: false, girada: false, folga: Math.max(reta, deLado) };\n}\n\nconsole.log(calcularEncaixe({ largura: 40, altura: 90 }, { largura: 45, altura: 95 }));\nconsole.log(calcularEncaixe({ largura: 90, altura: 40 }, { largura: 45, altura: 95 }));"
      },
      "en": {
-      "/main.ts": "export type Medida = { width: number; height: number };\nexport type Fit = { fits: boolean; rotated: boolean; gap: number };\n\nconst MIN_GAP = 2; // millimetres on each axis\n\nfunction spare(piece: Medida, opening: Medida): number {\n  return Math.min(opening.width - piece.width, opening.height - piece.height);\n}\n\nexport function calculateFit(piece: Medida, opening: Medida): Fit {\n  const straight = spare(piece, opening);\n  if (straight >= MIN_GAP) return { fits: true, rotated: false, gap: straight };\n  const sideways = spare({ width: piece.height, height: piece.width }, opening);\n  if (sideways >= MIN_GAP) return { fits: true, rotated: true, gap: sideways };\n  return { fits: false, rotated: false, gap: Math.max(straight, sideways) };\n}\n\nconsole.log(calculateFit({ width: 40, height: 90 }, { width: 45, height: 95 }));\nconsole.log(calculateFit({ width: 90, height: 40 }, { width: 45, height: 95 }));"
+      "/main.ts": "export type Medida = { width: number; height: number };\nexport type Encaixe = { fits: boolean; girada: boolean; folga: number };\n\nconst MIN_GAP = 2; // millimetres on each axis\n\nfunction sobra(piece: Medida, vao: Medida): number {\n  return Math.min(vao.width - piece.width, vao.height - piece.height);\n}\n\nexport function calcularEncaixe(piece: Medida, vao: Medida): Encaixe {\n  const straight = sobra(piece, vao);\n  if (straight >= MIN_GAP) return { fits: true, girada: false, folga: straight };\n  const sideways = sobra({ width: piece.height, height: piece.width }, vao);\n  if (sideways >= MIN_GAP) return { fits: true, girada: true, folga: sideways };\n  return { fits: false, girada: false, folga: Math.max(straight, sideways) };\n}\n\nconsole.log(calcularEncaixe({ width: 40, height: 90 }, { width: 45, height: 95 }));\nconsole.log(calcularEncaixe({ width: 90, height: 40 }, { width: 45, height: 95 }));"
      }
     },
     "principal": {
@@ -1402,32 +1402,32 @@
      "en": [
       {
        "tipo": "tipo",
-       "codigo": "type _a = Vale<Igual<typeof calculateFit, (piece: Medida, opening: Medida) => Fit>>;",
+       "codigo": "type _a = Vale<Igual<typeof calcularEncaixe, (piece: Medida, vao: Medida) => Encaixe>>;",
        "fb": "The signature must stay the same: other parts of the job already use it."
       },
       {
        "tipo": "teste",
-       "codigo": "expect(calculateFit({ width: 40, height: 90 }, { width: 45, height: 95 })).toEqual({ fits: true, rotated: false, gap: 5 });",
+       "codigo": "expect(calcularEncaixe({ width: 40, height: 90 }, { width: 45, height: 95 })).toEqual({ fits: true, girada: false, folga: 5 });",
        "fb": "40 × 90 in a 45 × 95 opening fits upright, with a gap of 5."
       },
       {
        "tipo": "teste",
-       "codigo": "expect(calculateFit({ width: 40, height: 90 }, { width: 42, height: 99 })).toEqual({ fits: true, rotated: false, gap: 2 });",
+       "codigo": "expect(calcularEncaixe({ width: 40, height: 90 }, { width: 42, height: 99 })).toEqual({ fits: true, girada: false, folga: 2 });",
        "fb": "2 are left on one side and 9 on the other: the gap is the **smaller**, 2, and with exactly 2 the piece fits."
       },
       {
        "tipo": "teste",
-       "codigo": "expect(calculateFit({ width: 90, height: 40 }, { width: 45, height: 95 })).toEqual({ fits: true, rotated: true, gap: 5 });",
+       "codigo": "expect(calcularEncaixe({ width: 90, height: 40 }, { width: 45, height: 95 })).toEqual({ fits: true, girada: true, folga: 5 });",
        "fb": "90 × 40 does not fit upright in 45 × 95, but rotated it does."
       },
       {
        "tipo": "teste",
-       "codigo": "expect(calculateFit({ width: 40, height: 40 }, { width: 41, height: 80 }).fits).toBe(false);",
+       "codigo": "expect(calcularEncaixe({ width: 40, height: 40 }, { width: 41, height: 80 }).fits).toBe(false);",
        "fb": "1 mm is left on the width: less than 2, it does not fit."
       },
       {
        "tipo": "teste",
-       "codigo": "expect(calculateFit({ width: 60, height: 100 }, { width: 50, height: 95 })).toEqual({ fits: false, rotated: false, gap: -10 });",
+       "codigo": "expect(calcularEncaixe({ width: 60, height: 100 }, { width: 50, height: 95 })).toEqual({ fits: false, girada: false, folga: -10 });",
        "fb": "When it does not fit, the gap is that of the better position (the least negative): upright 10 are missing, rotated 50 are."
       }
      ]
@@ -1464,8 +1464,8 @@
       "/encaixe.test.ts": "import { expect, test } from 'vitest';\nimport { calcularEncaixe } from './encaixe';\n\ntest('cabe de pé com folga sobrando', () => {\n  expect(calcularEncaixe({ largura: 40, altura: 90 }, { largura: 60, altura: 120 }).cabe).toBe(true);\n});"
      },
      "en": {
-      "/fit.ts": "export type Medida = { width: number; height: number };\nexport type Fit = { fits: boolean; rotated: boolean; gap: number };\n\nconst MIN_GAP = 2; // millimetres on each axis\n\nfunction spare(piece: Medida, opening: Medida): number {\n  return Math.min(opening.width - piece.width, opening.height - piece.height);\n}\n\nexport function calculateFit(piece: Medida, opening: Medida): Fit {\n  const straight = spare(piece, opening);\n  if (straight >= MIN_GAP) return { fits: true, rotated: false, gap: straight };\n  const sideways = spare({ width: piece.height, height: piece.width }, opening);\n  if (sideways >= MIN_GAP) return { fits: true, rotated: true, gap: sideways };\n  return { fits: false, rotated: false, gap: Math.max(straight, sideways) };\n}",
-      "/fit.test.ts": "import { expect, test } from 'vitest';\nimport { calculateFit } from './fit';\n\ntest('fits upright with room to spare', () => {\n  expect(calculateFit({ width: 40, height: 90 }, { width: 60, height: 120 }).fits).toBe(true);\n});"
+      "/encaixe.ts": "export type Medida = { width: number; height: number };\nexport type Encaixe = { fits: boolean; girada: boolean; folga: number };\n\nconst MIN_GAP = 2; // millimetres on each axis\n\nfunction sobra(piece: Medida, vao: Medida): number {\n  return Math.min(vao.width - piece.width, vao.height - piece.height);\n}\n\nexport function calcularEncaixe(piece: Medida, vao: Medida): Encaixe {\n  const straight = sobra(piece, vao);\n  if (straight >= MIN_GAP) return { fits: true, girada: false, folga: straight };\n  const sideways = sobra({ width: piece.height, height: piece.width }, vao);\n  if (sideways >= MIN_GAP) return { fits: true, girada: true, folga: sideways };\n  return { fits: false, girada: false, folga: Math.max(straight, sideways) };\n}",
+      "/encaixe.test.ts": "import { expect, test } from 'vitest';\nimport { calcularEncaixe } from './encaixe';\n\ntest('fits upright with room to spare', () => {\n  expect(calcularEncaixe({ width: 40, height: 90 }, { width: 60, height: 120 }).fits).toBe(true);\n});"
      }
     },
     "solucao": {
@@ -1474,20 +1474,20 @@
       "/encaixe.test.ts": "import { expect, test } from 'vitest';\nimport { calcularEncaixe } from './encaixe';\n\ntest('com exatamente 2 mm de folga, cabe', () => {\n  expect(calcularEncaixe({ largura: 40, altura: 90 }, { largura: 42, altura: 99 })).toEqual({ cabe: true, girada: false, folga: 2 });\n});\n\ntest('com 1 mm num dos eixos, não cabe', () => {\n  expect(calcularEncaixe({ largura: 40, altura: 40 }, { largura: 41, altura: 80 }).cabe).toBe(false);\n});\n\ntest('gira quando só cabe deitada', () => {\n  expect(calcularEncaixe({ largura: 90, altura: 40 }, { largura: 45, altura: 95 })).toEqual({ cabe: true, girada: true, folga: 5 });\n});"
      },
      "en": {
-      "/fit.ts": "export type Medida = { width: number; height: number };\nexport type Fit = { fits: boolean; rotated: boolean; gap: number };\n\nconst MIN_GAP = 2; // millimetres on each axis\n\nfunction spare(piece: Medida, opening: Medida): number {\n  return Math.min(opening.width - piece.width, opening.height - piece.height);\n}\n\nexport function calculateFit(piece: Medida, opening: Medida): Fit {\n  const straight = spare(piece, opening);\n  if (straight >= MIN_GAP) return { fits: true, rotated: false, gap: straight };\n  const sideways = spare({ width: piece.height, height: piece.width }, opening);\n  if (sideways >= MIN_GAP) return { fits: true, rotated: true, gap: sideways };\n  return { fits: false, rotated: false, gap: Math.max(straight, sideways) };\n}",
-      "/fit.test.ts": "import { expect, test } from 'vitest';\nimport { calculateFit } from './fit';\n\ntest('with exactly 2 mm of gap, it fits', () => {\n  expect(calculateFit({ width: 40, height: 90 }, { width: 42, height: 99 })).toEqual({ fits: true, rotated: false, gap: 2 });\n});\n\ntest('with 1 mm on one axis, it does not fit', () => {\n  expect(calculateFit({ width: 40, height: 40 }, { width: 41, height: 80 }).fits).toBe(false);\n});\n\ntest('rotates when it only fits sideways', () => {\n  expect(calculateFit({ width: 90, height: 40 }, { width: 45, height: 95 })).toEqual({ fits: true, rotated: true, gap: 5 });\n});"
+      "/encaixe.ts": "export type Medida = { width: number; height: number };\nexport type Encaixe = { fits: boolean; girada: boolean; folga: number };\n\nconst MIN_GAP = 2; // millimetres on each axis\n\nfunction sobra(piece: Medida, vao: Medida): number {\n  return Math.min(vao.width - piece.width, vao.height - piece.height);\n}\n\nexport function calcularEncaixe(piece: Medida, vao: Medida): Encaixe {\n  const straight = sobra(piece, vao);\n  if (straight >= MIN_GAP) return { fits: true, girada: false, folga: straight };\n  const sideways = sobra({ width: piece.height, height: piece.width }, vao);\n  if (sideways >= MIN_GAP) return { fits: true, girada: true, folga: sideways };\n  return { fits: false, girada: false, folga: Math.max(straight, sideways) };\n}",
+      "/encaixe.test.ts": "import { expect, test } from 'vitest';\nimport { calcularEncaixe } from './encaixe';\n\ntest('with exactly 2 mm of gap, it fits', () => {\n  expect(calcularEncaixe({ width: 40, height: 90 }, { width: 42, height: 99 })).toEqual({ fits: true, girada: false, folga: 2 });\n});\n\ntest('with 1 mm on one axis, it does not fit', () => {\n  expect(calcularEncaixe({ width: 40, height: 40 }, { width: 41, height: 80 }).fits).toBe(false);\n});\n\ntest('rotates when it only fits sideways', () => {\n  expect(calcularEncaixe({ width: 90, height: 40 }, { width: 45, height: 95 })).toEqual({ fits: true, girada: true, folga: 5 });\n});"
      }
     },
     "principal": {
      "pt": "/encaixe.test.ts",
-     "en": "/fit.test.ts"
+     "en": "/encaixe.test.ts"
     },
     "editaveis": {
      "pt": [
       "/encaixe.test.ts"
      ],
      "en": [
-      "/fit.test.ts"
+      "/encaixe.test.ts"
      ]
     },
     "provas": {
@@ -1517,7 +1517,7 @@
       "/encaixe.test.ts"
      ],
      "en": [
-      "/fit.test.ts"
+      "/encaixe.test.ts"
      ]
     },
     "mutantes": {
@@ -1550,28 +1550,28 @@
      ],
      "en": [
       {
-       "arquivo": "/fit.ts",
-       "codigo": "export type Medida = { width: number; height: number };\nexport type Fit = { fits: boolean; rotated: boolean; gap: number };\n\nconst MIN_GAP = 2; // millimetres on each axis\n\nfunction spare(piece: Medida, opening: Medida): number {\n  return Math.min(opening.width - piece.width, opening.height - piece.height);\n}\n\nexport function calculateFit(piece: Medida, opening: Medida): Fit {\n  const straight = spare(piece, opening);\n  if (straight > MIN_GAP) return { fits: true, rotated: false, gap: straight };\n  const sideways = spare({ width: piece.height, height: piece.width }, opening);\n  if (sideways >= MIN_GAP) return { fits: true, rotated: true, gap: sideways };\n  return { fits: false, rotated: false, gap: Math.max(straight, sideways) };\n}",
+       "arquivo": "/encaixe.ts",
+       "codigo": "export type Medida = { width: number; height: number };\nexport type Encaixe = { fits: boolean; girada: boolean; folga: number };\n\nconst MIN_GAP = 2; // millimetres on each axis\n\nfunction sobra(piece: Medida, vao: Medida): number {\n  return Math.min(vao.width - piece.width, vao.height - piece.height);\n}\n\nexport function calcularEncaixe(piece: Medida, vao: Medida): Encaixe {\n  const straight = sobra(piece, vao);\n  if (straight > MIN_GAP) return { fits: true, girada: false, folga: straight };\n  const sideways = sobra({ width: piece.height, height: piece.width }, vao);\n  if (sideways >= MIN_GAP) return { fits: true, girada: true, folga: sideways };\n  return { fits: false, girada: false, folga: Math.max(straight, sideways) };\n}",
        "fb": "With a gap of exactly 2 mm the upright piece is now refused, and nobody saw."
       },
       {
-       "arquivo": "/fit.ts",
-       "codigo": "export type Medida = { width: number; height: number };\nexport type Fit = { fits: boolean; rotated: boolean; gap: number };\n\nconst MIN_GAP = 1; // millimetres on each axis\n\nfunction spare(piece: Medida, opening: Medida): number {\n  return Math.min(opening.width - piece.width, opening.height - piece.height);\n}\n\nexport function calculateFit(piece: Medida, opening: Medida): Fit {\n  const straight = spare(piece, opening);\n  if (straight >= MIN_GAP) return { fits: true, rotated: false, gap: straight };\n  const sideways = spare({ width: piece.height, height: piece.width }, opening);\n  if (sideways >= MIN_GAP) return { fits: true, rotated: true, gap: sideways };\n  return { fits: false, rotated: false, gap: Math.max(straight, sideways) };\n}",
+       "arquivo": "/encaixe.ts",
+       "codigo": "export type Medida = { width: number; height: number };\nexport type Encaixe = { fits: boolean; girada: boolean; folga: number };\n\nconst MIN_GAP = 1; // millimetres on each axis\n\nfunction sobra(piece: Medida, vao: Medida): number {\n  return Math.min(vao.width - piece.width, vao.height - piece.height);\n}\n\nexport function calcularEncaixe(piece: Medida, vao: Medida): Encaixe {\n  const straight = sobra(piece, vao);\n  if (straight >= MIN_GAP) return { fits: true, girada: false, folga: straight };\n  const sideways = sobra({ width: piece.height, height: piece.width }, vao);\n  if (sideways >= MIN_GAP) return { fits: true, girada: true, folga: sideways };\n  return { fits: false, girada: false, folga: Math.max(straight, sideways) };\n}",
        "fb": "I lowered the minimum gap to 1 mm. A case that **narrowly** does not fit is missing."
       },
       {
-       "arquivo": "/fit.ts",
-       "codigo": "export type Medida = { width: number; height: number };\nexport type Fit = { fits: boolean; rotated: boolean; gap: number };\n\nconst MIN_GAP = 2; // millimetres on each axis\n\nfunction spare(piece: Medida, opening: Medida): number {\n  return Math.max(opening.width - piece.width, opening.height - piece.height);\n}\n\nexport function calculateFit(piece: Medida, opening: Medida): Fit {\n  const straight = spare(piece, opening);\n  if (straight >= MIN_GAP) return { fits: true, rotated: false, gap: straight };\n  const sideways = spare({ width: piece.height, height: piece.width }, opening);\n  if (sideways >= MIN_GAP) return { fits: true, rotated: true, gap: sideways };\n  return { fits: false, rotated: false, gap: Math.max(straight, sideways) };\n}",
+       "arquivo": "/encaixe.ts",
+       "codigo": "export type Medida = { width: number; height: number };\nexport type Encaixe = { fits: boolean; girada: boolean; folga: number };\n\nconst MIN_GAP = 2; // millimetres on each axis\n\nfunction sobra(piece: Medida, vao: Medida): number {\n  return Math.max(vao.width - piece.width, vao.height - piece.height);\n}\n\nexport function calcularEncaixe(piece: Medida, vao: Medida): Encaixe {\n  const straight = sobra(piece, vao);\n  if (straight >= MIN_GAP) return { fits: true, girada: false, folga: straight };\n  const sideways = sobra({ width: piece.height, height: piece.width }, vao);\n  if (sideways >= MIN_GAP) return { fits: true, girada: true, folga: sideways };\n  return { fits: false, girada: false, folga: Math.max(straight, sideways) };\n}",
        "fb": "I started using the larger leftover: a piece too wide passes if there is spare height. Use different leftovers on the two axes."
       },
       {
-       "arquivo": "/fit.ts",
-       "codigo": "export type Medida = { width: number; height: number };\nexport type Fit = { fits: boolean; rotated: boolean; gap: number };\n\nconst MIN_GAP = 2; // millimetres on each axis\n\nfunction spare(piece: Medida, opening: Medida): number {\n  return Math.min(opening.width - piece.width, opening.height - piece.height);\n}\n\nexport function calculateFit(piece: Medida, opening: Medida): Fit {\n  const straight = spare(piece, opening);\n  if (straight >= MIN_GAP) return { fits: true, rotated: false, gap: straight };\n  const sideways = spare({ width: piece.height, height: piece.width }, opening);\n  if (sideways >= MIN_GAP) return { fits: true, rotated: false, gap: sideways };\n  return { fits: false, rotated: false, gap: Math.max(straight, sideways) };\n}",
+       "arquivo": "/encaixe.ts",
+       "codigo": "export type Medida = { width: number; height: number };\nexport type Encaixe = { fits: boolean; girada: boolean; folga: number };\n\nconst MIN_GAP = 2; // millimetres on each axis\n\nfunction sobra(piece: Medida, vao: Medida): number {\n  return Math.min(vao.width - piece.width, vao.height - piece.height);\n}\n\nexport function calcularEncaixe(piece: Medida, vao: Medida): Encaixe {\n  const straight = sobra(piece, vao);\n  if (straight >= MIN_GAP) return { fits: true, girada: false, folga: straight };\n  const sideways = sobra({ width: piece.height, height: piece.width }, vao);\n  if (sideways >= MIN_GAP) return { fits: true, girada: false, folga: sideways };\n  return { fits: false, girada: false, folga: Math.max(straight, sideways) };\n}",
        "fb": "The rotated piece now claims to be upright. Check the `rotated` field."
       },
       {
-       "arquivo": "/fit.ts",
-       "codigo": "export type Medida = { width: number; height: number };\nexport type Fit = { fits: boolean; rotated: boolean; gap: number };\n\nconst MIN_GAP = 2; // millimetres on each axis\n\nfunction spare(piece: Medida, opening: Medida): number {\n  return Math.min(opening.width - piece.width, opening.height - piece.height);\n}\n\nexport function calculateFit(piece: Medida, opening: Medida): Fit {\n  const straight = spare(piece, opening);\n  if (straight >= MIN_GAP) return { fits: true, rotated: false, gap: straight };\n  const sideways = spare(piece, opening);\n  if (sideways >= MIN_GAP) return { fits: true, rotated: true, gap: sideways };\n  return { fits: false, rotated: false, gap: Math.max(straight, sideways) };\n}",
+       "arquivo": "/encaixe.ts",
+       "codigo": "export type Medida = { width: number; height: number };\nexport type Encaixe = { fits: boolean; girada: boolean; folga: number };\n\nconst MIN_GAP = 2; // millimetres on each axis\n\nfunction sobra(piece: Medida, vao: Medida): number {\n  return Math.min(vao.width - piece.width, vao.height - piece.height);\n}\n\nexport function calcularEncaixe(piece: Medida, vao: Medida): Encaixe {\n  const straight = sobra(piece, vao);\n  if (straight >= MIN_GAP) return { fits: true, girada: false, folga: straight };\n  const sideways = sobra(piece, vao);\n  if (sideways >= MIN_GAP) return { fits: true, girada: true, folga: sideways };\n  return { fits: false, girada: false, folga: Math.max(straight, sideways) };\n}",
        "fb": "I removed the rotation: the piece is never tried sideways."
       }
      ]
@@ -1587,6 +1587,17 @@
      "en": "A colleague wants to return just the `gap`, because “you can tell whether it fits: just check if it is at least 2”. What do you answer in review?"
     },
     "opcoes": [
+     {
+      "texto": {
+       "pt": "A regra dos 2 mm sairia da função e se repetiria em cada tela",
+       "en": "The 2 mm rule would leave the function and repeat in every screen"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O retorno carrega a decisão junto com a medida. No dia em que o mínimo for 3, muda um lugar.",
+       "en": "Yes. The return carries the decision along with the measure. The day the minimum becomes 3, one place changes."
+      }
+     },
      {
       "texto": {
        "pt": "Um número é mais lento de comparar do que ler um campo booleano pronto",
@@ -1607,17 +1618,6 @@
       "fb": {
        "pt": "Não precisam. Muita função boa devolve só um número.",
        "en": "They do not. Many good functions return just a number."
-      }
-     },
-     {
-      "texto": {
-       "pt": "A regra dos 2 mm sairia da função e se repetiria em cada tela",
-       "en": "The 2 mm rule would leave the function and repeat in every screen"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. O retorno carrega a decisão junto com a medida. No dia em que o mínimo for 3, muda um lugar.",
-       "en": "Yes. The return carries the decision along with the measure. The day the minimum becomes 3, one place changes."
       }
      },
      {
