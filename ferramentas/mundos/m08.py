@@ -2,7 +2,7 @@
 from base import P, T, banca, classificar, codigo, encaixe, escolha, glossario, ideia, licao, linha, op, ordenar
 
 glossario({"campos": "fields", "campo": "field", "enviar": "submit", "enviado": "sent", "validar": "validate", "rascunho": "draft", "mudar": "change", "cliente": "customer", "quantidade": "quantity", "prazo": "deadline", "mensagem": "message", "aviso": "notice", "tarefa": "task", "tarefas": "tasks", "feita": "done", "remover": "remove", "adicionar": "add",
-           "guardar": "save", "aoEnviar": "onSend", "aoGuardar": "onSave", "limpar": "clear", "peso": "weight", "tentou": "tried", "resposta": "reply", "enviando": "pending", "vazio": "empty", "chave": "key", "novos": "next", "linhas": "rows", "linhaPedido": "orderRow", "email": "email", "senha": "password", "lerPedido": "readOrder", "id": "id", "dica": "hint", "campoTexto": "textField", "recado": "message", "nova": "updated", "certo": "ok", "tipo": "kind", "contador": "counter", "aoMudar": "onChange", "inicial": "initial", "ir": "go", "linha": "row", "linhas": "rows", "alvo": "target", "adicionar": "add", "formulario": "orderForm", "focar": "focusOn", "leitura": "reading", "parte": "part", "marca": "mark", "duplicada": "repeated", "teclado": "keyboard", "marcado": "marked"})
+           "guardar": "save", "aoEnviar": "onSend", "aoGuardar": "onSave", "limpar": "clear", "peso": "weight", "tentou": "tried", "resposta": "reply", "enviando": "pending", "vazio": "empty", "chave": "key", "novos": "next", "linhas": "rows", "linhaPedido": "orderRow", "email": "email", "senha": "password", "lerPedido": "readOrder", "id": "id", "dica": "hint", "campoTexto": "textField", "recado": "message", "nova": "updated", "certo": "ok", "tipo": "kind", "contador": "counter", "aoMudar": "onChange", "inicial": "initial", "ir": "go", "linha": "row", "linhas": "rows", "alvo": "target", "adicionar": "add", "formulario": "orderForm", "focar": "focusOn", "leitura": "reading", "parte": "part", "marca": "mark", "duplicada": "repeated", "teclado": "keyboard", "marcado": "marked", "reservada": "reserved", "reserva": "booking", "vista": "shown", "mostrar": "show"})
 
 MUNDO = {"numero": "08", "nome": "Frames", "lugar": "m08",
          "titulo": P("Molduras", "Frames"),
@@ -453,6 +453,25 @@ export function App() {
             ("Uma região `role=\"status\"` só é anunciada com segurança se **já existe** quando o texto muda: deixe-a sempre na tela, vazia, e mude o que está dentro. Evite conferir classe, estado interno ou nome de componente: isso quebra numa refatoração que não mudou nada para quem usa. `getBy` falha se não acha; `queryBy` devolve `null`, para provar que algo **não** está lá; `findBy` espera aparecer. Para agir, comece com `const user = userEvent.setup()`: ele repete os eventos que um clique ou uma tecla de verdade causam.",
              "A `role=\"status\"` region is only reliably announced if it **already exists** when its text changes: keep it on screen, empty, and change what is inside. Avoid checking classes, internal state or component names: that breaks on a refactor that changed nothing for users. `getBy` fails if not found; `queryBy` returns `null`, to prove something is **not** there; `findBy` waits for it to appear. To act, start with `const user = userEvent.setup()`: it reproduces the events a real click or key press causes.")],
             quem="lumen", termo=(("Papel (role)", "Role"), ("O que um elemento é para as tecnologias de apoio: botão, título, lista.", "What an element is to assistive technology: button, heading, list."))),
+        ideia(("O palpite otimista", "The optimistic guess"), [
+            ("Um clique em “Reservar” leva meio segundo para voltar do servidor. `useOptimistic` mostra o resultado **esperado** já no clique, só enquanto a ação corre. Terminou? O palpite some e vale o estado de verdade: se você guardou a resposta, nada muda na tela; se falhou, ela volta sozinha ao que era.",
+             "A click on “Reserve” takes half a second to come back from the server. `useOptimistic` shows the **expected** result right at the click, only while the action runs. Finished? The guess goes away and the real state counts: if you stored the reply, nothing changes on screen; if it failed, it goes back by itself."),
+            ("O palpite só vale dentro de uma ação: um `startTransition(async () => ...)` ou a função de um `<form action>`. Depois de um `await`, embrulhe o `set` do estado de verdade em outro `startTransition`: o React ainda pede isso. E otimismo pede honestidade: se voltou atrás, **diga por quê**.",
+             "The guess only counts inside an action: a `startTransition(async () => ...)` or the function of a `<form action>`. After an `await`, wrap the real state's `set` in another `startTransition`: React still asks for that. And optimism calls for honesty: if it went back, **say why**.")],
+            quem="rosa", **T("""
+import { startTransition, useOptimistic, useState } from 'react';
+
+export function Nome({ guardar }: { guardar: (nome: string) => Promise<string> }) {
+  const [nome, setNome] = useState('«Lua|Moon»');
+  const [visto, mostrar] = useOptimistic(nome);
+  const trocar = () => startTransition(async () => {
+    mostrar('«Luar|Moonlight»');
+    const novo = await guardar('«Luar|Moonlight»');
+    startTransition(() => setNome(novo));
+  });
+  return <button type="button" onClick={trocar}>{visto}</button>;
+}
+""".replace("mostrar", "«mostrar|show»").replace("visto", "«visto|shown»").replace("trocar", "«trocar|swap»").replace("Nome(", "«Nome|Name»("), react=True)),
     ], [
         classificar(("Qual consulta usar em cada prova?", "Which query should each check use?"),
                     [("get", "`getByRole`", "`getByRole`"), ("query", "`queryByRole`", "`queryByRole`"), ("find", "`findByRole`", "`findByRole`")], [
@@ -516,6 +535,56 @@ export const Mostra = () => <Encomenda guardar={servidor} />;
         ("teste", "const f = vi.fn().mockResolvedValue({ certo: true, id: 7 }); render(<Encomenda guardar={f} />); await user.type(screen.getByRole('textbox'), '   '); await user.click(screen.getByRole('button')); expect(await screen.findByRole('alert')).toBeInTheDocument(); expect(f).not.toHaveBeenCalled();".replace("Encomenda", "«Encomenda|JobForm»"), "Nome vazio, ou só espaços: avise num `role=\"alert\"`, sem chamar o servidor.", "An empty name, or just spaces: warn in a `role=\"alert\"`, without calling the server.")],
                [("O que precisa sobreviver entre um envio e outro? A resposta e o texto digitado.", "What must survive between one submission and the next? The reply and the typed text."), ("`const [estado, enviar, enviando] = useActionState(async (_, dados: FormData) => {...}, inicial)` e `<form action={enviar}>`.", "`const [state, submit, pending] = useActionState(async (_, data: FormData) => {...}, initial)` and `<form action={submit}>`."), ("`const bruto = dados.get('cliente'); const cliente = typeof bruto === 'string' ? bruto.trim() : '';` e devolva `{ cliente, resposta }`, com `defaultValue={estado.cliente}`.", "`const raw = data.get('customer'); const customer = typeof raw === 'string' ? raw.trim() : '';` and return `{ customer, reply }`, with `defaultValue={state.customer}`.")],
                ("Envio, espera, recusa e acerto num só estado, e ninguém perde o que digitou.", "Sending, waiting, refusal and success in a single state, and nobody loses what they typed."), pecas=["useActionState(", "<form action={enviar}>", "defaultValue={", "typeof bruto === 'string'".replace("bruto", "«bruto|raw»")], react=True),
+        codigo(("`Reserva` só muda depois que o servidor responde, e quem usa clica duas vezes. Com `useOptimistic`, mostre `Reservada` já no clique. Se `guardar` falhar, o botão volta a `Reservar`, e um `role=\"alert\"` diz `Não deu para reservar. Tente de novo.`",
+                "`Booking` only changes after the server replies, and people click twice. With `useOptimistic`, show `Reserved` right at the click. If `save` fails, the button goes back to `Reserve`, and a `role=\"alert\"` says `Could not reserve. Try again.`"), """
+import { useState } from 'react';
+
+export function Reserva({ guardar }: { guardar: (reservada: boolean) => Promise<boolean> }) {
+  const [reservada, setReservada] = useState(false);
+  const mudar = async () => setReservada(await guardar(!reservada));
+  return (
+    <p>
+      <button type="button" aria-pressed={reservada} onClick={mudar}>{reservada ? '«Reservada|Reserved»' : '«Reservar|Reserve»'}</button>
+    </p>
+  );
+}
+
+const demo = (r: boolean) => new Promise<boolean>((ok, falha) => setTimeout(() => (Math.random() < 0.5 ? ok(r) : falha(new Error('x'))), 1200));
+export const Mostra = () => <Reserva guardar={demo} />;
+""", """
+import { startTransition, useOptimistic, useState } from 'react';
+
+export function Reserva({ guardar }: { guardar: (reservada: boolean) => Promise<boolean> }) {
+  const [reservada, setReservada] = useState(false);
+  const [vista, mostrar] = useOptimistic(reservada);
+  const [erro, setErro] = useState(false);
+
+  const mudar = () => startTransition(async () => {
+    setErro(false);
+    mostrar(!vista);
+    try {
+      const nova = await guardar(!vista);
+      startTransition(() => setReservada(nova));
+    } catch {
+      startTransition(() => setErro(true));
+    }
+  });
+
+  return (
+    <p>
+      <button type="button" aria-pressed={vista} onClick={mudar}>{vista ? '«Reservada|Reserved»' : '«Reservar|Reserve»'}</button>
+      {erro && <span role="alert">«Não deu para reservar. Tente de novo.|Could not reserve. Try again.»</span>}
+    </p>
+  );
+}
+
+const demo = (r: boolean) => new Promise<boolean>((ok, falha) => setTimeout(() => (Math.random() < 0.5 ? ok(r) : falha(new Error('x'))), 1200));
+export const Mostra = () => <Reserva guardar={demo} />;
+""", [("teste", "let ok = (_v: boolean) => {}; render(<Reserva guardar={() => new Promise<boolean>(r => { ok = r; })} />); const b = screen.getByRole('button'); expect(b).toHaveTextContent('«Reservar|Reserve»'); await user.click(b); expect(b).toHaveTextContent('«Reservada|Reserved»'); await act(async () => ok(true));", "Cliquei, e o botão ficou parado esperando o servidor. Chame o `mostrar` do `useOptimistic` antes do `await`.", "I clicked, and the button stood still waiting for the server. Call `useOptimistic`'s setter before the `await`."),
+      ("teste", "const f = vi.fn(async (r: boolean) => r); render(<Reserva guardar={f} />); const b = screen.getByRole('button'); await user.click(b); await waitFor(() => expect(b).toHaveAttribute('aria-pressed', 'true')); await act(async () => { await _espera(20); }); expect(b).toHaveTextContent('«Reservada|Reserved»'); expect(f).toHaveBeenCalledWith(true); await user.click(b); await act(async () => { await _espera(20); }); expect(b).toHaveTextContent('«Reservar|Reserve»');", "Deu certo no servidor, e a tela voltou atrás. O palpite some no fim da ação: guarde a resposta com `setReservada`.", "It worked on the server, and the screen went back. The guess goes away when the action ends: store the reply with `setReserved`."),
+      ("teste", "let no = () => {}; render(<Reserva guardar={() => new Promise<boolean>((_, r) => { no = () => r(new Error('x')); })} />); const b = screen.getByRole('button'); await user.click(b); await act(async () => no()); await waitFor(() => expect(b).toHaveTextContent('«Reservar|Reserve»')); expect(b).toHaveAttribute('aria-pressed', 'false'); expect(screen.getByRole('alert')).toHaveTextContent('«Não deu para reservar|Could not reserve»');", "O servidor recusou: o botão precisa voltar a `Reservar`, e um `role=\"alert\"` conta que não deu.", "The server refused: the button must go back to `Reserve`, and a `role=\"alert\"` must say it failed.")],
+               [("São dois valores: o que o servidor confirmou e o que a tela mostra enquanto espera.", "There are two values: what the server confirmed and what the screen shows while waiting."), ("`const [vista, mostrar] = useOptimistic(reservada);`, e o botão desenha `vista`.", "`const [shown, show] = useOptimistic(reserved);`, and the button draws `shown`."), ("`startTransition(async () => { mostrar(!vista); try { const nova = await guardar(!vista); startTransition(() => setReservada(nova)); } catch { startTransition(() => setErro(true)); } })`", "`startTransition(async () => { show(!shown); try { const next = await save(!shown); startTransition(() => setReserved(next)); } catch { startTransition(() => setFailed(true)); } })`")],
+               ("O desfazer veio de graça: era só o palpite que tinha mudado. Use em ações que quase sempre dão certo. Para um pagamento, espere a resposta.", "The undo came for free: only the guess had changed. Use it for actions that nearly always succeed. For a payment, wait for the reply."), pecas=["useOptimistic(reservada)", "startTransition(async () => {", "mostrar(!vista);", "catch {"], react=True, quem="rosa"),
         codigo(("Escreva os testes de `Contador`, um campo de quantidade com `Menos` e `Mais`: começa em `inicial` (opcional, vale 1), vai de 1 a 99 e avisa `aoMudar` a cada mudança. Quatro versões quebradas esperam os seus testes. Procure pelos papéis, como quem usa.",
                 "Write the tests for `Counter`, a quantity field with `Less` and `More`: it starts at `initial` (optional, 1 by default), goes from 1 to 99 and calls `onChange` on each change. Four broken versions await your tests. Find things by role, as a user would."), {
             "/Contador.test.tsx": """

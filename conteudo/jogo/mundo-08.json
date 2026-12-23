@@ -1171,6 +1171,27 @@
       "en": "What an element is to assistive technology: button, heading, list."
      }
     }
+   },
+   {
+    "titulo": {
+     "pt": "O palpite otimista",
+     "en": "The optimistic guess"
+    },
+    "texto": [
+     {
+      "pt": "Um clique em “Reservar” leva meio segundo para voltar do servidor. `useOptimistic` mostra o resultado **esperado** já no clique, só enquanto a ação corre. Terminou? O palpite some e vale o estado de verdade: se você guardou a resposta, nada muda na tela; se falhou, ela volta sozinha ao que era.",
+      "en": "A click on “Reserve” takes half a second to come back from the server. `useOptimistic` shows the **expected** result right at the click, only while the action runs. Finished? The guess goes away and the real state counts: if you stored the reply, nothing changes on screen; if it failed, it goes back by itself."
+     },
+     {
+      "pt": "O palpite só vale dentro de uma ação: um `startTransition(async () => ...)` ou a função de um `<form action>`. Depois de um `await`, embrulhe o `set` do estado de verdade em outro `startTransition`: o React ainda pede isso. E otimismo pede honestidade: se voltou atrás, **diga por quê**.",
+      "en": "The guess only counts inside an action: a `startTransition(async () => ...)` or the function of a `<form action>`. After an `await`, wrap the real state's `set` in another `startTransition`: React still asks for that. And optimism calls for honesty: if it went back, **say why**."
+     }
+    ],
+    "quem": "rosa",
+    "trecho": {
+     "pt": "import { startTransition, useOptimistic, useState } from 'react';\n\nexport function Nome({ guardar }: { guardar: (nome: string) => Promise<string> }) {\n  const [nome, setNome] = useState('Lua');\n  const [visto, mostrar] = useOptimistic(nome);\n  const trocar = () => startTransition(async () => {\n    mostrar('Luar');\n    const novo = await guardar('Luar');\n    startTransition(() => setNome(novo));\n  });\n  return <button type=\"button\" onClick={trocar}>{visto}</button>;\n}",
+     "en": "import { startTransition, useOptimistic, useState } from 'react';\n\nexport function Name({ save }: { save: (name: string) => Promise<string> }) {\n  const [name, setName] = useState('Moon');\n  const [shown, show] = useOptimistic(name);\n  const swap = () => startTransition(async () => {\n    show('Moonlight');\n    const novo = await save('Moonlight');\n    startTransition(() => setName(novo));\n  });\n  return <button type=\"button\" onClick={swap}>{shown}</button>;\n}"
+    }
    }
   ],
   "exercicios": [
@@ -1394,6 +1415,105 @@
    {
     "tipo": "codigo",
     "pergunta": {
+     "pt": "`Reserva` só muda depois que o servidor responde, e quem usa clica duas vezes. Com `useOptimistic`, mostre `Reservada` já no clique. Se `guardar` falhar, o botão volta a `Reservar`, e um `role=\"alert\"` diz `Não deu para reservar. Tente de novo.`",
+     "en": "`Booking` only changes after the server replies, and people click twice. With `useOptimistic`, show `Reserved` right at the click. If `save` fails, the button goes back to `Reserve`, and a `role=\"alert\"` says `Could not reserve. Try again.`"
+    },
+    "base": {
+     "pt": {
+      "/App.tsx": "import { useState } from 'react';\n\nexport function Reserva({ guardar }: { guardar: (reservada: boolean) => Promise<boolean> }) {\n  const [reservada, setReservada] = useState(false);\n  const mudar = async () => setReservada(await guardar(!reservada));\n  return (\n    <p>\n      <button type=\"button\" aria-pressed={reservada} onClick={mudar}>{reservada ? 'Reservada' : 'Reservar'}</button>\n    </p>\n  );\n}\n\nconst demo = (r: boolean) => new Promise<boolean>((ok, falha) => setTimeout(() => (Math.random() < 0.5 ? ok(r) : falha(new Error('x'))), 1200));\nexport const Mostra = () => <Reserva guardar={demo} />;"
+     },
+     "en": {
+      "/App.tsx": "import { useState } from 'react';\n\nexport function Booking({ save }: { save: (reserved: boolean) => Promise<boolean> }) {\n  const [reserved, setReserved] = useState(false);\n  const change = async () => setReserved(await save(!reserved));\n  return (\n    <p>\n      <button type=\"button\" aria-pressed={reserved} onClick={change}>{reserved ? 'Reserved' : 'Reserve'}</button>\n    </p>\n  );\n}\n\nconst demo = (r: boolean) => new Promise<boolean>((ok, falha) => setTimeout(() => (Math.random() < 0.5 ? ok(r) : falha(new Error('x'))), 1200));\nexport const Demo = () => <Booking save={demo} />;"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/App.tsx": "import { startTransition, useOptimistic, useState } from 'react';\n\nexport function Reserva({ guardar }: { guardar: (reservada: boolean) => Promise<boolean> }) {\n  const [reservada, setReservada] = useState(false);\n  const [vista, mostrar] = useOptimistic(reservada);\n  const [erro, setErro] = useState(false);\n\n  const mudar = () => startTransition(async () => {\n    setErro(false);\n    mostrar(!vista);\n    try {\n      const nova = await guardar(!vista);\n      startTransition(() => setReservada(nova));\n    } catch {\n      startTransition(() => setErro(true));\n    }\n  });\n\n  return (\n    <p>\n      <button type=\"button\" aria-pressed={vista} onClick={mudar}>{vista ? 'Reservada' : 'Reservar'}</button>\n      {erro && <span role=\"alert\">Não deu para reservar. Tente de novo.</span>}\n    </p>\n  );\n}\n\nconst demo = (r: boolean) => new Promise<boolean>((ok, falha) => setTimeout(() => (Math.random() < 0.5 ? ok(r) : falha(new Error('x'))), 1200));\nexport const Mostra = () => <Reserva guardar={demo} />;"
+     },
+     "en": {
+      "/App.tsx": "import { startTransition, useOptimistic, useState } from 'react';\n\nexport function Booking({ save }: { save: (reserved: boolean) => Promise<boolean> }) {\n  const [reserved, setReserved] = useState(false);\n  const [shown, show] = useOptimistic(reserved);\n  const [error, setError] = useState(false);\n\n  const change = () => startTransition(async () => {\n    setError(false);\n    show(!shown);\n    try {\n      const updated = await save(!shown);\n      startTransition(() => setReserved(updated));\n    } catch {\n      startTransition(() => setError(true));\n    }\n  });\n\n  return (\n    <p>\n      <button type=\"button\" aria-pressed={shown} onClick={change}>{shown ? 'Reserved' : 'Reserve'}</button>\n      {error && <span role=\"alert\">Could not reserve. Try again.</span>}\n    </p>\n  );\n}\n\nconst demo = (r: boolean) => new Promise<boolean>((ok, falha) => setTimeout(() => (Math.random() < 0.5 ? ok(r) : falha(new Error('x'))), 1200));\nexport const Demo = () => <Booking save={demo} />;"
+     }
+    },
+    "principal": {
+     "pt": "/App.tsx",
+     "en": "/App.tsx"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "teste",
+       "codigo": "let ok = (_v: boolean) => {}; render(<Reserva guardar={() => new Promise<boolean>(r => { ok = r; })} />); const b = screen.getByRole('button'); expect(b).toHaveTextContent('Reservar'); await user.click(b); expect(b).toHaveTextContent('Reservada'); await act(async () => ok(true));",
+       "fb": "Cliquei, e o botão ficou parado esperando o servidor. Chame o `mostrar` do `useOptimistic` antes do `await`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const f = vi.fn(async (r: boolean) => r); render(<Reserva guardar={f} />); const b = screen.getByRole('button'); await user.click(b); await waitFor(() => expect(b).toHaveAttribute('aria-pressed', 'true')); await act(async () => { await _espera(20); }); expect(b).toHaveTextContent('Reservada'); expect(f).toHaveBeenCalledWith(true); await user.click(b); await act(async () => { await _espera(20); }); expect(b).toHaveTextContent('Reservar');",
+       "fb": "Deu certo no servidor, e a tela voltou atrás. O palpite some no fim da ação: guarde a resposta com `setReservada`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let no = () => {}; render(<Reserva guardar={() => new Promise<boolean>((_, r) => { no = () => r(new Error('x')); })} />); const b = screen.getByRole('button'); await user.click(b); await act(async () => no()); await waitFor(() => expect(b).toHaveTextContent('Reservar')); expect(b).toHaveAttribute('aria-pressed', 'false'); expect(screen.getByRole('alert')).toHaveTextContent('Não deu para reservar');",
+       "fb": "O servidor recusou: o botão precisa voltar a `Reservar`, e um `role=\"alert\"` conta que não deu."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "teste",
+       "codigo": "let ok = (_v: boolean) => {}; render(<Booking save={() => new Promise<boolean>(r => { ok = r; })} />); const b = screen.getByRole('button'); expect(b).toHaveTextContent('Reserve'); await user.click(b); expect(b).toHaveTextContent('Reserved'); await act(async () => ok(true));",
+       "fb": "I clicked, and the button stood still waiting for the server. Call `useOptimistic`'s setter before the `await`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const f = vi.fn(async (r: boolean) => r); render(<Booking save={f} />); const b = screen.getByRole('button'); await user.click(b); await waitFor(() => expect(b).toHaveAttribute('aria-pressed', 'true')); await act(async () => { await _espera(20); }); expect(b).toHaveTextContent('Reserved'); expect(f).toHaveBeenCalledWith(true); await user.click(b); await act(async () => { await _espera(20); }); expect(b).toHaveTextContent('Reserve');",
+       "fb": "It worked on the server, and the screen went back. The guess goes away when the action ends: store the reply with `setReserved`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let no = () => {}; render(<Booking save={() => new Promise<boolean>((_, r) => { no = () => r(new Error('x')); })} />); const b = screen.getByRole('button'); await user.click(b); await act(async () => no()); await waitFor(() => expect(b).toHaveTextContent('Reserve')); expect(b).toHaveAttribute('aria-pressed', 'false'); expect(screen.getByRole('alert')).toHaveTextContent('Could not reserve');",
+       "fb": "The server refused: the button must go back to `Reserve`, and a `role=\"alert\"` must say it failed."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "São dois valores: o que o servidor confirmou e o que a tela mostra enquanto espera.",
+      "en": "There are two values: what the server confirmed and what the screen shows while waiting."
+     },
+     {
+      "pt": "`const [vista, mostrar] = useOptimistic(reservada);`, e o botão desenha `vista`.",
+      "en": "`const [shown, show] = useOptimistic(reserved);`, and the button draws `shown`."
+     },
+     {
+      "pt": "`startTransition(async () => { mostrar(!vista); try { const nova = await guardar(!vista); startTransition(() => setReservada(nova)); } catch { startTransition(() => setErro(true)); } })`",
+      "en": "`startTransition(async () => { show(!shown); try { const next = await save(!shown); startTransition(() => setReserved(next)); } catch { startTransition(() => setFailed(true)); } })`"
+     }
+    ],
+    "certo": {
+     "pt": "O desfazer veio de graça: era só o palpite que tinha mudado. Use em ações que quase sempre dão certo. Para um pagamento, espere a resposta.",
+     "en": "The undo came for free: only the guess had changed. Use it for actions that nearly always succeed. For a payment, wait for the reply."
+    },
+    "pecas": {
+     "pt": [
+      "useOptimistic(reservada)",
+      "startTransition(async () => {",
+      "mostrar(!vista);",
+      "catch {"
+     ],
+     "en": [
+      "useOptimistic(reserved)",
+      "startTransition(async () => {",
+      "show(!shown);",
+      "catch {"
+     ]
+    },
+    "react": true,
+    "mostra": true,
+    "quem": "rosa",
+    "id": "m08-4.3"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
      "pt": "Escreva os testes de `Contador`, um campo de quantidade com `Menos` e `Mais`: começa em `inicial` (opcional, vale 1), vai de 1 a 99 e avisa `aoMudar` a cada mudança. Quatro versões quebradas esperam os seus testes. Procure pelos papéis, como quem usa.",
      "en": "Write the tests for `Counter`, a quantity field with `Less` and `More`: it starts at `initial` (optional, 1 by default), goes from 1 to 99 and calls `onChange` on each change. Four broken versions await your tests. Find things by role, as a user would."
     },
@@ -1524,7 +1644,7 @@
      ]
     },
     "minTestes": 3,
-    "id": "m08-4.3"
+    "id": "m08-4.4"
    }
   ],
   "diario": {

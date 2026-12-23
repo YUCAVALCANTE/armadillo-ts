@@ -266,8 +266,8 @@
      }
     ],
     "certo": {
-     "pt": "Uma opção do `tsconfig` achou três defeitos numa função de quatro linhas: vazio, ordem de texto e a lista alheia mexida.",
-     "en": "One `tsconfig` option led to three defects in a four-line function: empty, text order and someone else's list altered."
+     "pt": "Uma opção do `tsconfig` achou um defeito, a lista vazia, e olhar com calma achou mais dois: a ordem de texto e a lista alheia mexida.",
+     "en": "One `tsconfig` option found one defect, the empty list, and a calm look found two more: text order and someone else's list altered."
     },
     "pecas": {
      "pt": [
@@ -420,6 +420,58 @@
      }
     ],
     "quem": "rosa"
+   },
+   {
+    "titulo": {
+     "pt": "Quem desenhou de novo, e por quê",
+     "en": "Who drew again, and why"
+    },
+    "texto": [
+     {
+      "pt": "Quando um componente desenha, **todos os filhos** desenham junto, mesmo com as mesmas props. Quase sempre isso custa pouco: calcular é barato, e o React só mexe no que mudou na página. Antes de otimizar, **meça**: a aba Profiler do React DevTools mostra quem desenhou, quanto demorou e por quê.",
+      "en": "When a component draws, **all its children** draw too, even with the same props. This is nearly always cheap: computing is cheap, and React only touches what changed on the page. Before optimising, **measure**: the Profiler tab of React DevTools shows who drew, how long it took and why."
+     },
+     {
+      "pt": "Se doeu, primeiro mude o lugar: desça o estado para quem o usa, ou passe o pedaço caro como `children`. Só depois, `memo(Componente)`, que pula o desenho se as props forem iguais pelo `Object.is`. Ele não serve de nada se você cria uma função, um objeto ou uma lista nova a cada render: é para isso que existem `useCallback` e `useMemo`.",
+      "en": "If it hurts, first change the place: move the state down to whoever uses it, or pass the costly part as `children`. Only then, `memo(Component)`, which skips drawing if the props are equal by `Object.is`. It is useless if you create a new function, object or list on every render: that is what `useCallback` and `useMemo` are for."
+     },
+     {
+      "pt": "O **React Compiler**, estável desde o fim de 2025, põe essas três coisas sozinho na hora de montar. Com ele, você quase não as escreve. Mas ele não conserta estado no lugar errado, e em código sem ele você precisa ler o que elas fazem.",
+      "en": "The **React Compiler**, stable since late 2025, adds these three by itself at build time. With it, you hardly write them. But it does not fix state in the wrong place, and in code without it you need to read what they do."
+     }
+    ],
+    "quem": "lumen",
+    "termo": {
+     "termo": {
+      "pt": "Memorizar",
+      "en": "Memoise"
+     },
+     "def": {
+      "pt": "Guardar o resultado e devolvê-lo enquanto as entradas forem as mesmas.",
+      "en": "Keep the result and return it while the inputs are the same."
+     }
+    },
+    "trecho": {
+     "pt": "import { memo, useCallback, useState } from 'react';\n\nconst Item = memo(function Item({ nome, aoTocar }: { nome: string; aoTocar: (nome: string) => void }) {\n  return <li><button type=\"button\" onClick={() => aoTocar(nome)}>{nome}</button></li>;\n});\n\nexport function Lista() {\n  const [ultimo, setUltimo] = useState('');\n  const tocar = useCallback((nome: string) => setUltimo(nome), []); // a mesma função em todo render\n  return <><p>{ultimo}</p><ul><Item nome=\"Lua\" aoTocar={tocar} /><Item nome=\"Sol\" aoTocar={tocar} /></ul></>;\n}",
+     "en": "import { memo, useCallback, useState } from 'react';\n\nconst Item = memo(function Item({ name, onTouch }: { name: string; onTouch: (name: string) => void }) {\n  return <li><button type=\"button\" onClick={() => onTouch(name)}>{name}</button></li>;\n});\n\nexport function List() {\n  const [last, setLast] = useState('');\n  const touch = useCallback((name: string) => setLast(name), []); // the same function on every render\n  return <><p>{last}</p><ul><Item name=\"Moon\" onTouch={touch} /><Item name=\"Sun\" onTouch={touch} /></ul></>;\n}"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O filtro no endereço",
+     "en": "The filter in the address"
+    },
+    "texto": [
+     {
+      "pt": "`new URLSearchParams(location.search)` lê o que vem depois do `?`, e `history.replaceState` escreve sem recarregar. São textos que qualquer pessoa pode editar: prove na entrada, como sempre.",
+      "en": "`new URLSearchParams(location.search)` reads what comes after the `?`, and `history.replaceState` writes without reloading. They are texts anyone can edit: prove them on entry, as always."
+     },
+     {
+      "pt": "Com mais de uma tela, use um **roteador**: React Router ou TanStack Router ligam cada endereço a um componente e já trazem um hook para os parâmetros. O princípio é este.",
+      "en": "With more than one screen, use a **router**: React Router or TanStack Router link each address to a component and ship a hook for the parameters. The principle is this one."
+     }
+    ],
+    "quem": "rosa"
    }
   ],
   "exercicios": [
@@ -554,7 +606,7 @@
       "/App.tsx": "import { createContext, useContext, useState, type ReactNode } from 'react';\n\ntype Tema = 'claro' | 'escuro';\ntype Valor = { tema: Tema; alternar: () => void };\n\nconst TemaContexto = createContext({} as Valor);\n\nexport function ProvedorTema({ children }: { children: ReactNode }) {\n  return children;\n}\n\nexport function useTema() {\n  return useContext(TemaContexto);\n}\n\nexport function Botao() {\n  const { tema, alternar } = useTema();\n  return <button type=\"button\" onClick={alternar}>Tema: {tema}</button>;\n}\n\nexport const Mostra = () => <ProvedorTema><Botao /></ProvedorTema>;"
      },
      "en": {
-      "/App.tsx": "import { createContext, useContext, useState, type ReactNode } from 'react';\n\ntype Theme = 'light' | 'dark';\ntype Value = { theme: Theme; toggle: () => void };\n\nconst ThemeContext = createContext({} as Value);\n\nexport function ThemeProvider({ children }: { children: ReactNode }) {\n  return children;\n}\n\nexport function useTheme() {\n  return useContext(ThemeContext);\n}\n\nexport function Button() {\n  const { theme, toggle } = useTheme();\n  return <button type=\"button\" onClick={toggle}>Theme: {theme}</button>;\n}\n\nexport const Mostra = () => <ThemeProvider><Button /></ThemeProvider>;"
+      "/App.tsx": "import { createContext, useContext, useState, type ReactNode } from 'react';\n\ntype Theme = 'light' | 'dark';\ntype Value = { theme: Theme; toggle: () => void };\n\nconst ThemeContext = createContext({} as Value);\n\nexport function ThemeProvider({ children }: { children: ReactNode }) {\n  return children;\n}\n\nexport function useTheme() {\n  return useContext(ThemeContext);\n}\n\nexport function Button() {\n  const { theme, toggle } = useTheme();\n  return <button type=\"button\" onClick={toggle}>Theme: {theme}</button>;\n}\n\nexport const Demo = () => <ThemeProvider><Button /></ThemeProvider>;"
      }
     },
     "solucao": {
@@ -562,7 +614,7 @@
       "/App.tsx": "import { createContext, useContext, useState, type ReactNode } from 'react';\n\ntype Tema = 'claro' | 'escuro';\ntype Valor = { tema: Tema; alternar: () => void };\n\nconst TemaContexto = createContext<Valor | null>(null);\n\nexport function ProvedorTema({ children }: { children: ReactNode }) {\n  const [tema, setTema] = useState<Tema>('claro');\n  const alternar = () => setTema((t) => (t === 'claro' ? 'escuro' : 'claro'));\n  return <TemaContexto value={{ tema, alternar }}>{children}</TemaContexto>;\n}\n\nexport function useTema(): Valor {\n  const valor = useContext(TemaContexto);\n  if (valor === null) throw new Error('useTema precisa estar dentro de ProvedorTema');\n  return valor;\n}\n\nexport function Botao() {\n  const { tema, alternar } = useTema();\n  return <button type=\"button\" onClick={alternar}>Tema: {tema}</button>;\n}\n\nexport const Mostra = () => <ProvedorTema><Botao /></ProvedorTema>;"
      },
      "en": {
-      "/App.tsx": "import { createContext, useContext, useState, type ReactNode } from 'react';\n\ntype Theme = 'light' | 'dark';\ntype Value = { theme: Theme; toggle: () => void };\n\nconst ThemeContext = createContext<Value | null>(null);\n\nexport function ThemeProvider({ children }: { children: ReactNode }) {\n  const [theme, setTheme] = useState<Theme>('light');\n  const toggle = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'));\n  return <ThemeContext value={{ theme, toggle }}>{children}</ThemeContext>;\n}\n\nexport function useTheme(): Value {\n  const value = useContext(ThemeContext);\n  if (value === null) throw new Error('useTheme must be used inside ThemeProvider');\n  return value;\n}\n\nexport function Button() {\n  const { theme, toggle } = useTheme();\n  return <button type=\"button\" onClick={toggle}>Theme: {theme}</button>;\n}\n\nexport const Mostra = () => <ThemeProvider><Button /></ThemeProvider>;"
+      "/App.tsx": "import { createContext, useContext, useState, type ReactNode } from 'react';\n\ntype Theme = 'light' | 'dark';\ntype Value = { theme: Theme; toggle: () => void };\n\nconst ThemeContext = createContext<Value | null>(null);\n\nexport function ThemeProvider({ children }: { children: ReactNode }) {\n  const [theme, setTheme] = useState<Theme>('light');\n  const toggle = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'));\n  return <ThemeContext value={{ theme, toggle }}>{children}</ThemeContext>;\n}\n\nexport function useTheme(): Value {\n  const value = useContext(ThemeContext);\n  if (value === null) throw new Error('useTheme must be used inside ThemeProvider');\n  return value;\n}\n\nexport function Button() {\n  const { theme, toggle } = useTheme();\n  return <button type=\"button\" onClick={toggle}>Theme: {theme}</button>;\n}\n\nexport const Demo = () => <ThemeProvider><Button /></ThemeProvider>;"
      }
     },
     "principal": {
@@ -600,7 +652,7 @@
       },
       {
        "tipo": "teste",
-       "codigo": "render(<Mostra />); const b = screen.getByRole('button'); expect(b).toHaveTextContent('light'); await user.click(b); expect(b).toHaveTextContent('dark'); await user.click(b); expect(b).toHaveTextContent('light');",
+       "codigo": "render(<Demo />); const b = screen.getByRole('button'); expect(b).toHaveTextContent('light'); await user.click(b); expect(b).toHaveTextContent('dark'); await user.click(b); expect(b).toHaveTextContent('light');",
        "fb": "It starts in `light`, and each click toggles."
       },
       {
@@ -630,8 +682,8 @@
      }
     ],
     "certo": {
-     "pt": "Quem esquecer o provedor lê uma frase com a solução, no lugar de “undefined is not a function”.",
-     "en": "Whoever forgets the provider reads a sentence with the solution, instead of “undefined is not a function”."
+     "pt": "Quem esquecer o provedor lê uma frase com a solução, no lugar de “undefined is not a function”. Um detalhe: `value={{ tema, alternar }}` é um objeto novo sempre que o **provedor** desenha, e avisa todo mundo. Aqui ele só desenha quando o tema muda; se tivesse outro estado, valeria um `useMemo`.",
+     "en": "Whoever forgets the provider reads a sentence with the solution, instead of “undefined is not a function”. One detail: `value={{ theme, toggle }}` is a new object whenever the **provider** draws, and tells everyone. Here it only draws when the theme changes; with another state in it, a `useMemo` would pay off."
     },
     "pecas": {
      "pt": [
@@ -652,23 +704,216 @@
     "id": "m10-2.2"
    },
    {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Cada letra digitada no recado desenha a lista inteira de novo, e com 500 peças o campo engasga. Faça digitar não desenhar **nenhuma** linha, e tocar numa peça desenhar só as linhas que mudaram. O que a tela faz continua igual.",
+     "en": "Each letter typed in the note draws the whole list again, and with 500 pieces the field stutters. Make typing draw **no** row at all, and touching a piece draw only the rows that changed. What the screen does stays the same."
+    },
+    "base": {
+     "pt": {
+      "/App.tsx": "import { useState } from 'react';\n\nexport type Peca = { id: string; nome: string };\n\nfunction Linha({ peca, acesa, aoTocar }: { peca: Peca; acesa: boolean; aoTocar: (id: string) => void }) {\n  return <li><button type=\"button\" aria-pressed={acesa} onClick={() => aoTocar(peca.id)}>{peca.nome}</button></li>;\n}\n\nexport function Painel({ pecas }: { pecas: readonly Peca[] }) {\n  const [recado, setRecado] = useState('');\n  const [acesa, setAcesa] = useState<string | null>(null);\n  return (\n    <section>\n      <label>Recado <input value={recado} onChange={(e) => setRecado(e.target.value)} /></label>\n      <ul>\n        {pecas.map((p) => <Linha key={p.id} peca={p} acesa={p.id === acesa} aoTocar={(id) => setAcesa(id)} />)}\n      </ul>\n    </section>\n  );\n}\n\nconst PECAS = [{ id: 'a', nome: 'Lua' }, { id: 'b', nome: 'Sol' }, { id: 'c', nome: 'Mar' }];\nexport const Mostra = () => <Painel pecas={PECAS} />;"
+     },
+     "en": {
+      "/App.tsx": "import { useState } from 'react';\n\nexport type Piece = { id: string; name: string };\n\nfunction Row({ piece, lit, onTouch }: { piece: Piece; lit: boolean; onTouch: (id: string) => void }) {\n  return <li><button type=\"button\" aria-pressed={lit} onClick={() => onTouch(piece.id)}>{piece.name}</button></li>;\n}\n\nexport function Panel({ pieces }: { pieces: readonly Piece[] }) {\n  const [note, setNote] = useState('');\n  const [lit, setLit] = useState<string | null>(null);\n  return (\n    <section>\n      <label>Note <input value={note} onChange={(e) => setNote(e.target.value)} /></label>\n      <ul>\n        {pieces.map((p) => <Row key={p.id} piece={p} lit={p.id === lit} onTouch={(id) => setLit(id)} />)}\n      </ul>\n    </section>\n  );\n}\n\nconst PIECES = [{ id: 'a', name: 'Moon' }, { id: 'b', name: 'Sun' }, { id: 'c', name: 'Sea' }];\nexport const Demo = () => <Panel pieces={PIECES} />;"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/App.tsx": "import { memo, useState } from 'react';\n\nexport type Peca = { id: string; nome: string };\n\nconst Linha = memo(function Linha({ peca, acesa, aoTocar }: { peca: Peca; acesa: boolean; aoTocar: (id: string) => void }) {\n  return <li><button type=\"button\" aria-pressed={acesa} onClick={() => aoTocar(peca.id)}>{peca.nome}</button></li>;\n});\n\nfunction Recado() {\n  const [recado, setRecado] = useState('');\n  return <label>Recado <input value={recado} onChange={(e) => setRecado(e.target.value)} /></label>;\n}\n\nexport function Painel({ pecas }: { pecas: readonly Peca[] }) {\n  const [acesa, setAcesa] = useState<string | null>(null);\n  return (\n    <section>\n      <Recado />\n      <ul>\n        {pecas.map((p) => <Linha key={p.id} peca={p} acesa={p.id === acesa} aoTocar={setAcesa} />)}\n      </ul>\n    </section>\n  );\n}\n\nconst PECAS = [{ id: 'a', nome: 'Lua' }, { id: 'b', nome: 'Sol' }, { id: 'c', nome: 'Mar' }];\nexport const Mostra = () => <Painel pecas={PECAS} />;"
+     },
+     "en": {
+      "/App.tsx": "import { memo, useState } from 'react';\n\nexport type Piece = { id: string; name: string };\n\nconst Row = memo(function Row({ piece, lit, onTouch }: { piece: Piece; lit: boolean; onTouch: (id: string) => void }) {\n  return <li><button type=\"button\" aria-pressed={lit} onClick={() => onTouch(piece.id)}>{piece.name}</button></li>;\n});\n\nfunction Note() {\n  const [note, setNote] = useState('');\n  return <label>Note <input value={note} onChange={(e) => setNote(e.target.value)} /></label>;\n}\n\nexport function Panel({ pieces }: { pieces: readonly Piece[] }) {\n  const [lit, setLit] = useState<string | null>(null);\n  return (\n    <section>\n      <Note />\n      <ul>\n        {pieces.map((p) => <Row key={p.id} piece={p} lit={p.id === lit} onTouch={setLit} />)}\n      </ul>\n    </section>\n  );\n}\n\nconst PIECES = [{ id: 'a', name: 'Moon' }, { id: 'b', name: 'Sun' }, { id: 'c', name: 'Sea' }];\nexport const Demo = () => <Panel pieces={PIECES} />;"
+     }
+    },
+    "principal": {
+     "pt": "/App.tsx",
+     "en": "/App.tsx"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "teste",
+       "codigo": "const l = [{ id: 'a', nome: 'x' }, { id: 'b', nome: 'y' }]; render(<Painel pecas={l} />); const c = screen.getByLabelText('Recado'); await user.type(c, 'oi'); expect(c).toHaveValue('oi'); const [a, b] = screen.getAllByRole('button'); await user.click(a); expect(a).toHaveAttribute('aria-pressed', 'true'); await user.click(b); expect(a).toHaveAttribute('aria-pressed', 'false'); expect(b).toHaveAttribute('aria-pressed', 'true');",
+       "fb": "O comportamento não pode mudar: o campo recebe o texto, e só a última peça tocada fica acesa."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let n = 0; const l = ['a', 'b', 'c', 'd'].map(id => ({ id, get nome() { n++; return id; } })); render(<Painel pecas={l} />); n = 0; await user.type(screen.getByLabelText('Recado'), 'ola'); expect(n).toBe(0);",
+       "fb": "Digitei três letras, e as linhas foram desenhadas de novo. Leve o estado do recado para um componente só dele, ou use `memo` com uma função estável."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const v: string[] = []; const l = ['a', 'b', 'c', 'd'].map(id => ({ id, get nome() { v.push(id); return id; } })); render(<Painel pecas={l} />); await user.click(screen.getAllByRole('button')[0]); v.length = 0; await user.click(screen.getAllByRole('button')[1]); expect([...new Set(v)].sort()).toEqual(['a', 'b']);",
+       "fb": "Toquei em `b`, e linhas que não mudaram foram desenhadas. `memo(Linha)` só pula se `aoTocar` for a **mesma** função: passe `setAcesa` direto."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "teste",
+       "codigo": "const l = [{ id: 'a', name: 'x' }, { id: 'b', name: 'y' }]; render(<Panel pieces={l} />); const c = screen.getByLabelText('Note'); await user.type(c, 'oi'); expect(c).toHaveValue('oi'); const [a, b] = screen.getAllByRole('button'); await user.click(a); expect(a).toHaveAttribute('aria-pressed', 'true'); await user.click(b); expect(a).toHaveAttribute('aria-pressed', 'false'); expect(b).toHaveAttribute('aria-pressed', 'true');",
+       "fb": "The behaviour must not change: the field takes the text, and only the last piece touched is lit."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let n = 0; const l = ['a', 'b', 'c', 'd'].map(id => ({ id, get name() { n++; return id; } })); render(<Panel pieces={l} />); n = 0; await user.type(screen.getByLabelText('Note'), 'ola'); expect(n).toBe(0);",
+       "fb": "I typed three letters, and the rows were drawn again. Move the note's state to a component of its own, or use `memo` with a stable function."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const v: string[] = []; const l = ['a', 'b', 'c', 'd'].map(id => ({ id, get name() { v.push(id); return id; } })); render(<Panel pieces={l} />); await user.click(screen.getAllByRole('button')[0]); v.length = 0; await user.click(screen.getAllByRole('button')[1]); expect([...new Set(v)].sort()).toEqual(['a', 'b']);",
+       "fb": "I touched `b`, and rows that did not change were drawn. `memo(Row)` only skips if `onTouch` is the **same** function: pass `setLit` directly."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "São duas causas: um estado que mora alto demais, e uma função nova a cada render.",
+      "en": "There are two causes: a state that lives too high up, and a new function on every render."
+     },
+     {
+      "pt": "O recado não interessa à lista. Faça um componente com o campo **e** o estado dele.",
+      "en": "The note is no business of the list. Make a component with the field **and** its state."
+     },
+     {
+      "pt": "`const Linha = memo(function Linha(...) { ... })`, e `aoTocar={setAcesa}`: a função que o `useState` devolve é sempre a mesma.",
+      "en": "`const Row = memo(function Row(...) { ... })`, and `onTouch={setLit}`: the function `useState` returns is always the same."
+     }
+    ],
+    "certo": {
+     "pt": "Descer o estado resolveu a digitação sem memorizar nada. O `memo` ficou só onde faz diferença: uma lista longa em que uma linha muda.",
+     "en": "Moving the state down solved typing without memoising anything. `memo` stayed only where it matters: a long list where one row changes."
+    },
+    "pecas": {
+     "pt": [
+      "memo(function Linha(",
+      "function Recado() {",
+      "aoTocar={setAcesa}"
+     ],
+     "en": [
+      "memo(function Row(",
+      "function Note() {",
+      "onTouch={setLit}"
+     ]
+    },
+    "react": true,
+    "mostra": true,
+    "quem": "lumen",
+    "id": "m10-2.3"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Leve o filtro para o endereço. `lerFiltro('?busca=lua&situacao=aberta')` devolve o filtro; situação que não existe vira `'todas'`, e o que faltar tem o valor padrão. `escreverFiltro(filtro)` faz a volta, **sem** o que está no padrão: filtro vazio dá `''`.",
+     "en": "Take the filter to the address. `readFilter('?query=moon&stage=open')` returns the filter; a stage that does not exist becomes `'all'`, and whatever is missing gets the default. `writeFilter(filter)` goes the other way, **without** whatever is at its default: an empty filter gives `''`."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "export const SITUACOES = ['aberta', 'emObra', 'entregue'] as const;\nexport type Filtro = { busca: string; situacao: (typeof SITUACOES)[number] | 'todas' };\n\nexport function lerFiltro(endereco: string): Filtro {\n  const [busca, situacao] = endereco.split('&');\n  return { busca, situacao } as Filtro;\n}\n\nexport function escreverFiltro(filtro: Filtro): string {\n  return `?busca=${filtro.busca}&situacao=${filtro.situacao}`;\n}\n\nconsole.log(lerFiltro('?busca=lua&situacao=aberta'), escreverFiltro({ busca: 'a&b', situacao: 'todas' }));"
+     },
+     "en": {
+      "/main.ts": "export const STAGES = ['open', 'inProgress', 'delivered'] as const;\nexport type Filter = { query: string; stage: (typeof STAGES)[number] | 'all' };\n\nexport function readFilter(address: string): Filter {\n  const [query, stage] = address.split('&');\n  return { query, stage } as Filter;\n}\n\nexport function writeFilter(filter: Filter): string {\n  return `?query=${filter.query}&stage=${filter.stage}`;\n}\n\nconsole.log(readFilter('?query=moon&stage=open'), writeFilter({ query: 'a&b', stage: 'all' }));"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "export const SITUACOES = ['aberta', 'emObra', 'entregue'] as const;\nexport type Filtro = { busca: string; situacao: (typeof SITUACOES)[number] | 'todas' };\n\nexport function lerFiltro(endereco: string): Filtro {\n  const p = new URLSearchParams(endereco);\n  const situacao = SITUACOES.find((s) => s === p.get('situacao')) ?? 'todas';\n  return { busca: p.get('busca') ?? '', situacao };\n}\n\nexport function escreverFiltro(filtro: Filtro): string {\n  const p = new URLSearchParams();\n  if (filtro.busca !== '') p.set('busca', filtro.busca);\n  if (filtro.situacao !== 'todas') p.set('situacao', filtro.situacao);\n  return p.size > 0 ? `?${p}` : '';\n}\n\nconsole.log(lerFiltro('?busca=lua&situacao=aberta'), escreverFiltro({ busca: 'a&b', situacao: 'todas' }));"
+     },
+     "en": {
+      "/main.ts": "export const STAGES = ['open', 'inProgress', 'delivered'] as const;\nexport type Filter = { query: string; stage: (typeof STAGES)[number] | 'all' };\n\nexport function readFilter(address: string): Filter {\n  const p = new URLSearchParams(address);\n  const stage = STAGES.find((s) => s === p.get('stage')) ?? 'all';\n  return { query: p.get('query') ?? '', stage };\n}\n\nexport function writeFilter(filter: Filter): string {\n  const p = new URLSearchParams();\n  if (filter.query !== '') p.set('query', filter.query);\n  if (filter.stage !== 'all') p.set('stage', filter.stage);\n  return p.size > 0 ? `?${p}` : '';\n}\n\nconsole.log(readFilter('?query=moon&stage=open'), writeFilter({ query: 'a&b', stage: 'all' }));"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "teste",
+       "codigo": "expect(lerFiltro('?busca=lua&situacao=aberta')).toEqual({ busca: 'lua', situacao: 'aberta' }); expect(lerFiltro('')).toEqual({ busca: '', situacao: 'todas' });",
+       "fb": "Leia os dois parâmetros pelo nome, e use o padrão no que faltar. `new URLSearchParams(texto)` cuida do `?`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "for (const s of ['abacate', 'ABERTA', '', 'toString']) expect(lerFiltro('?situacao=' + s).situacao).toBe('todas');",
+       "fb": "Alguém digitou `abacate` na situação. Procure o texto em `SITUACOES`, e o que não estiver lá vira `'todas'`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(escreverFiltro({ busca: '', situacao: 'todas' })).toBe(''); expect(escreverFiltro({ busca: '', situacao: 'emObra' })).toBe('?situacao=emObra');",
+       "fb": "O que está no padrão fica fora do endereço, e sem nada não sobra nem o `?`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "for (const b of ['a&b=c', 'ação & réplica', '100%', '+1', ' x ']) expect(lerFiltro(escreverFiltro({ busca: b, situacao: 'entregue' }))).toEqual({ busca: b, situacao: 'entregue' });",
+       "fb": "Escrever e ler de volta precisa dar o mesmo filtro, até com `&`, `%`, `+` e acento. Deixe o `URLSearchParams` codificar."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "teste",
+       "codigo": "expect(readFilter('?query=moon&stage=open')).toEqual({ query: 'moon', stage: 'open' }); expect(readFilter('')).toEqual({ query: '', stage: 'all' });",
+       "fb": "Read both parameters by name, and use the default for whatever is missing. `new URLSearchParams(text)` handles the `?`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "for (const s of ['avocado', 'OPEN', '', 'toString']) expect(readFilter('?stage=' + s).stage).toBe('all');",
+       "fb": "Someone typed `avocado` as the stage. Look the text up in `STAGES`, and whatever is not there becomes `'all'`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(writeFilter({ query: '', stage: 'all' })).toBe(''); expect(writeFilter({ query: '', stage: 'inProgress' })).toBe('?stage=inProgress');",
+       "fb": "Whatever is at its default stays out of the address, and with nothing left not even the `?` remains."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "for (const b of ['a&b=c', 'ação & réplica', '100%', '+1', ' x ']) expect(readFilter(writeFilter({ query: b, stage: 'delivered' }))).toEqual({ query: b, stage: 'delivered' });",
+       "fb": "Writing and reading back must give the same filter, even with `&`, `%`, `+` and accents. Let `URLSearchParams` do the encoding."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O navegador já tem quem lê e escreve essa parte do endereço.",
+      "en": "The browser already has something that reads and writes this part of the address."
+     },
+     {
+      "pt": "`p.get('situacao')` devolve `string | null`. Prove com `SITUACOES.find(s => s === ...) ?? 'todas'`.",
+      "en": "`p.get('stage')` returns `string | null`. Prove it with `STAGES.find(s => s === ...) ?? 'all'`."
+     },
+     {
+      "pt": "Na escrita: `if (filtro.busca !== '') p.set('busca', filtro.busca)`, e no fim `` p.size > 0 ? `?${p}` : '' ``.",
+      "en": "When writing: `if (filter.query !== '') p.set('query', filter.query)`, and at the end `` p.size > 0 ? `?${p}` : '' ``."
+     }
+    ],
+    "certo": {
+     "pt": "Na tela: `useState(() => lerFiltro(location.search))` e, a cada mudança, `history.replaceState(null, '', escreverFiltro(novo) || location.pathname)`. Agora dá para mandar o link do que você está vendo.",
+     "en": "On screen: `useState(() => readFilter(location.search))` and, on each change, `history.replaceState(null, '', writeFilter(next) || location.pathname)`. Now you can send the link to what you are seeing."
+    },
+    "pecas": {
+     "pt": [
+      "new URLSearchParams(",
+      "?? 'todas'",
+      "p.set(",
+      "p.size > 0"
+     ],
+     "en": [
+      "new URLSearchParams(",
+      "?? 'all'",
+      "p.set(",
+      "p.size > 0"
+     ]
+    },
+    "quem": "rosa",
+    "id": "m10-2.4"
+   },
+   {
     "tipo": "escolha",
     "pergunta": {
      "pt": "Um `AppContext` guarda tema, pessoa, carrinho e o texto da busca. Digitar ficou lento. Qual mudança ataca a causa?",
      "en": "An `AppContext` holds theme, person, basket and the search text. Typing became slow. Which change tackles the cause?"
     },
     "opcoes": [
-     {
-      "texto": {
-       "pt": "Tirar a busca do contexto e deixá-la na tela que a usa",
-       "en": "Take the search out of the context and keep it on the screen that uses it"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Cada letra criava um valor novo, e todo leitor do contexto era desenhado de novo.",
-       "en": "Yes. Each letter made a new value, and every reader of the context was drawn again."
-      }
-     },
      {
       "texto": {
        "pt": "Envolver todos os componentes que leem o contexto em `memo`",
@@ -701,6 +946,17 @@
        "pt": "Disfarça, e quem digita sente o campo atrasado.",
        "en": "It masks it, and whoever types feels the field lag."
       }
+     },
+     {
+      "texto": {
+       "pt": "Tirar a busca do contexto e deixá-la na tela que a usa",
+       "en": "Take the search out of the context and keep it on the screen that uses it"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Cada letra criava um valor novo, e todo leitor do contexto era desenhado de novo.",
+       "en": "Yes. Each letter made a new value, and every reader of the context was drawn again."
+      }
      }
     ],
     "pistas": [
@@ -722,7 +978,7 @@
      "en": "Context is not a cupboard for everything. It is an announcement to the whole building."
     },
     "quem": "rosa",
-    "id": "m10-2.3"
+    "id": "m10-2.5"
    }
   ],
   "diario": {
@@ -896,7 +1152,7 @@
      },
      {
       "pt": "Os tipos veem nomes e casos; não veem contas.",
-      "en": "Types see names and cases; they do not see sums."
+      "en": "Types see names and cases; they do not see calculations."
      },
      {
       "pt": "Só o caminho base precisa do site montado.",
@@ -912,8 +1168,8 @@
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "`estaAtrasada` usa o relógio por dentro e erra o dia: `new Date('2026-05-10')` é meia-noite em **Londres**, e em São Paulo ainda é dia 9. Refaça: receba `hoje` como `'2026-05-10'`. A encomenda está atrasada se o prazo já **passou** e ela não foi entregue. Escreva também `diaLocal(data)`, que dá o dia de um `Date` no fuso da pessoa.",
-     "en": "`isLate` uses the clock inside and gets the day wrong: `new Date('2026-05-10')` is midnight in **London**, and in São Paulo it is still the 9th. Redo it: take `today` as `'2026-05-10'`. A job is late if its deadline has already **passed** and it was not delivered. Also write `localDay(date)`, which gives a `Date`'s day in the person's time zone."
+     "pt": "`estaAtrasada` usa o relógio por dentro e erra o dia: `new Date('2026-05-10')` é meia-noite em **UTC**, quando em São Paulo ainda são 21h do dia 9. Refaça: receba `hoje` como `'2026-05-10'`. A encomenda está atrasada se o prazo já **passou** e ela não foi entregue. Escreva também `diaLocal(data)`, que dá o dia de um `Date` no fuso da pessoa.",
+     "en": "`isLate` uses the clock inside and gets the day wrong: `new Date('2026-05-10')` is midnight in **UTC**, when in São Paulo it is still 9 pm on the 9th. Redo it: take `today` as `'2026-05-10'`. A job is late if its deadline has already **passed** and it was not delivered. Also write `localDay(date)`, which gives a `Date`'s day in the person's time zone."
     },
     "base": {
      "pt": {
@@ -960,7 +1216,7 @@
       {
        "tipo": "texto",
        "codigo": "toISOString",
-       "fb": "`toISOString` dá o dia em Londres (UTC), não o da pessoa.",
+       "fb": "`toISOString` dá o dia em UTC, não o da pessoa.",
        "nega": true
       }
      ],
@@ -988,7 +1244,7 @@
       {
        "tipo": "texto",
        "codigo": "toISOString",
-       "fb": "`toISOString` gives the day in London (UTC), not the person's.",
+       "fb": "`toISOString` gives the day in UTC, not the person's.",
        "nega": true
       }
      ]
@@ -1036,6 +1292,17 @@
     "opcoes": [
      {
       "texto": {
+       "pt": "Achar o que varia, tempo, ordem ou rede, e passar a controlá-lo no teste",
+       "en": "Find what varies, time, order or network, and control it in the test"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Às vezes o que varia é uma corrida de verdade, e as pessoas a encontram antes de você.",
+       "en": "Yes. Sometimes what varies is a real race, and people run into it before you do."
+      }
+     },
+     {
+      "texto": {
        "pt": "Deixar: passar em três tentativas prova que o código funciona",
        "en": "Leave it: passing within three tries proves the code works"
       },
@@ -1054,17 +1321,6 @@
       "fb": {
        "pt": "Pode ser parte do conserto, se a máquina é lenta. Sem saber a causa, é outro disfarce.",
        "en": "It may be part of the fix, if the machine is slow. Without knowing the cause, it is another disguise."
-      }
-     },
-     {
-      "texto": {
-       "pt": "Achar o que varia, tempo, ordem ou rede, e passar a controlá-lo no teste",
-       "en": "Find what varies, time, order or network, and control it in the test"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Às vezes o que varia é uma corrida de verdade, e as pessoas a encontram antes de você.",
-       "en": "Yes. Sometimes what varies is a real race, and people run into it before you do."
       }
      },
      {
@@ -1124,12 +1380,12 @@
     },
     "texto": [
      {
-      "pt": "O **Vite** monta o site e é muito rápido porque **não confere tipos**: só os apaga. Um projeto com erro de tipo sobe assim mesmo. Quem confere é `tsc --noEmit`, e ele precisa estar na esteira.",
-      "en": "**Vite** builds the site and is very fast because it **does not check types**: it only strips them. A project with a type error ships all the same. The checker is `tsc --noEmit`, and it needs to be in the pipeline."
+      "pt": "O **Vite** monta o site e é muito rápido porque **não confere tipos**: só os apaga. Um projeto com erro de tipo sobe assim mesmo. Quem confere é o `tsc`, e ele precisa estar na esteira. Cuidado: no molde do Vite o `tsconfig.json` da raiz só aponta para outros dois, e lá `tsc --noEmit` passa **sem olhar nada**. O comando certo é `tsc -b`.",
+      "en": "**Vite** builds the site and is very fast because it **does not check types**: it only strips them. A project with a type error ships all the same. The checker is `tsc`, and it needs to be in the pipeline. Beware: in the Vite template the root `tsconfig.json` only points to two others, and there `tsc --noEmit` passes **without looking at anything**. The right command is `tsc -b`."
      },
      {
-      "pt": "Desde julho de 2026 há o TypeScript 7, com o compilador reescrito em Go, várias vezes mais rápido. As regras de tipo são as mesmas. O que mudou foi configuração antiga: `target: es5`, `baseUrl` e `moduleResolution: node` saíram.",
-      "en": "Since July 2026 there is TypeScript 7, with the compiler rewritten in Go, several times faster. The type rules are the same. What changed is old configuration: `target: es5`, `baseUrl` and `moduleResolution: node` are gone."
+      "pt": "Desde julho de 2026 há o TypeScript 7, com o compilador reescrito em Go, várias vezes mais rápido. As regras de tipo são as mesmas. O que mudou foi configuração antiga: `target: es5`, `baseUrl` e `moduleResolution: node` saíram. Um porém: ferramentas que usam o compilador por dentro, como o `typescript-eslint`, ainda pedem o TypeScript 6. Enquanto isso, o projeto fica no 6, ou instala os dois.",
+      "en": "Since July 2026 there is TypeScript 7, with the compiler rewritten in Go, several times faster. The type rules are the same. What changed is old configuration: `target: es5`, `baseUrl` and `moduleResolution: node` are gone. One catch: tools that use the compiler from the inside, such as `typescript-eslint`, still need TypeScript 6. For now, a project stays on 6, or installs both."
      }
     ],
     "termo": {
@@ -1141,6 +1397,41 @@
       "pt": "As conferências que rodam sozinhas a cada envio de código.",
       "en": "The checks that run by themselves on every code push."
      }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Só o que a tela usa",
+     "en": "Only what the screen uses"
+    },
+    "texto": [
+     {
+      "pt": "Um pacote de 2 MB faz quem tem celular simples esperar por telas que talvez nem abra. `lazy(() => import('./Mapa'))` separa aquele componente num arquivo que só é baixado quando ele for desenhado. Enquanto não chega, o `<Suspense fallback={...}>` mais próximo mostra a espera. E se não chegar, isso é um erro de render: quem segura é a barreira.",
+      "en": "A 2 MB bundle makes people on basic phones wait for screens they may never open. `lazy(() => import('./Map'))` splits that component into a file downloaded only when it is drawn. Until it arrives, the nearest `<Suspense fallback={...}>` shows the wait. And if it does not arrive, that is a render error: the boundary catches it."
+     },
+     {
+      "pt": "O `Suspense` também espera dados: `use(promessa)` suspende o componente até ela terminar. A promessa precisa vir de fora, guardada por um cache ou pelo framework: criada dentro do render, ela seria nova a cada vez. Para trocar de tela sem piscar a espera, embrulhe a troca em `startTransition`.",
+      "en": "`Suspense` waits for data too: `use(promise)` suspends the component until it settles. The promise must come from outside, kept by a cache or the framework: created while rendering, it would be new each time. To switch screens without flashing the wait, wrap the switch in `startTransition`."
+     },
+     {
+      "pt": "Este curso é todo **no navegador**. Em frameworks como o Next.js há também os Server Components, que rodam só no servidor e nem entram no pacote. Os tipos, as props e a união de estados que você aprendeu valem lá do mesmo jeito.",
+      "en": "This course is all **in the browser**. Frameworks such as Next.js also have Server Components, which run only on the server and never enter the bundle. The types, props and state unions you learned work there just the same."
+     }
+    ],
+    "quem": "rosa",
+    "termo": {
+     "termo": {
+      "pt": "Divisão de código",
+      "en": "Code splitting"
+     },
+     "def": {
+      "pt": "Partir o pacote em arquivos baixados só quando são necessários.",
+      "en": "Splitting the bundle into files downloaded only when needed."
+     }
+    },
+    "trecho": {
+     "pt": "import { lazy, Suspense } from 'react';\n\n// fora do componente: uma vez só\nconst Relatorio = lazy(async () => ({ default: () => <p>Relatório</p> }));\n\nexport const Pagina = () => (\n  <Suspense fallback={<p role=\"status\">Abrindo...</p>}>\n    <Relatorio />\n  </Suspense>\n);",
+     "en": "import { lazy, Suspense } from 'react';\n\n// outside the component: only once\nconst Report = lazy(async () => ({ default: () => <p>Report</p> }));\n\nexport const Page = () => (\n  <Suspense fallback={<p role=\"status\">Opening...</p>}>\n    <Report />\n  </Suspense>\n);"
     }
    },
    {
@@ -1183,8 +1474,8 @@
       },
       {
        "texto": {
-        "pt": "`tsc --noEmit` e o ESLint",
-        "en": "`tsc --noEmit` and ESLint"
+        "pt": "`tsc -b` e o ESLint",
+        "en": "`tsc -b` and ESLint"
        },
        "fb": {
         "pt": "Segundos, e pega o que nem faz sentido testar.",
@@ -1245,8 +1536,8 @@
      }
     ],
     "explicacao": {
-     "pt": "O projeto que você vai baixar daqui a pouco já vem com uma esteira assim, menos o último passo.",
-     "en": "The project you are about to download comes with a pipeline like this, minus the last step."
+     "pt": "O projeto que você vai baixar daqui a pouco já vem com uma esteira assim, menos a ponta a ponta. O arquivo de trava nasce no seu primeiro `npm install`: envie o `package-lock.json` junto.",
+     "en": "The project you are about to download comes with a pipeline like this, minus the end-to-end tests. The lock file is born on your first `npm install`: commit `package-lock.json` too."
     },
     "id": "m10-4.1"
    },
@@ -1357,6 +1648,141 @@
     "id": "m10-4.2"
    },
    {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "O mapa pesa mais que o resto do aplicativo, e quase ninguém o abre. Carregue `Mapa` só quando a pessoa tocar em `Ver o mapa`. Enquanto o arquivo vem, um `role=\"status\"` diz `Abrindo o mapa...`; se a rede falhar, a `Barreira`, que já está pronta, precisa segurar a queda sem levar o título embora.",
+     "en": "The map weighs more than the rest of the application, and hardly anyone opens it. Load `Map` only when the person touches `See the map`. While the file is coming, a `role=\"status\"` says `Opening the map...`; if the network fails, the `Boundary`, which is ready, must hold the fall without taking the heading away."
+    },
+    "base": {
+     "pt": {
+      "/App.tsx": "import { useState } from 'react';\nimport { Barreira } from './Barreira';\nimport Mapa from './Mapa';\n\nexport function App() {\n  const [aberto, setAberto] = useState(false);\n  return (\n    <main>\n      <h1>Catedral</h1>\n      <button type=\"button\" onClick={() => setAberto(true)}>Ver o mapa</button>\n      {aberto && <Mapa />}\n    </main>\n  );\n}",
+      "/Mapa.tsx": "export default function Mapa() {\n  return <ul aria-label=\"Mapa\"><li>Nave</li><li>Coro</li><li>Torre</li></ul>;\n}",
+      "/Barreira.tsx": "import { Component, type ReactNode } from 'react';\n\nexport class Barreira extends Component<{ children: ReactNode }, { quebrou: boolean }> {\n  state = { quebrou: false };\n  static getDerivedStateFromError() {\n    return { quebrou: true };\n  }\n  render() {\n    return this.state.quebrou ? <p role=\"alert\">Este pedaço não abriu.</p> : this.props.children;\n  }\n}"
+     },
+     "en": {
+      "/App.tsx": "import { useState } from 'react';\nimport { Boundary } from './Boundary';\nimport Map from './Map';\n\nexport function App() {\n  const [opened, setOpened] = useState(false);\n  return (\n    <main>\n      <h1>Cathedral</h1>\n      <button type=\"button\" onClick={() => setOpened(true)}>See the map</button>\n      {opened && <Map />}\n    </main>\n  );\n}",
+      "/Map.tsx": "export default function Map() {\n  return <ul aria-label=\"Map\"><li>Nave</li><li>Choir</li><li>Tower</li></ul>;\n}",
+      "/Boundary.tsx": "import { Component, type ReactNode } from 'react';\n\nexport class Boundary extends Component<{ children: ReactNode }, { broke: boolean }> {\n  state = { broke: false };\n  static getDerivedStateFromError() {\n    return { broke: true };\n  }\n  render() {\n    return this.state.broke ? <p role=\"alert\">This part did not open.</p> : this.props.children;\n  }\n}"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/App.tsx": "import { lazy, Suspense, useState } from 'react';\nimport { Barreira } from './Barreira';\n\nconst Mapa = lazy(() => import('./Mapa'));\n\nexport function App() {\n  const [aberto, setAberto] = useState(false);\n  return (\n    <main>\n      <h1>Catedral</h1>\n      <button type=\"button\" onClick={() => setAberto(true)}>Ver o mapa</button>\n      {aberto && (\n        <Barreira>\n          <Suspense fallback={<p role=\"status\">Abrindo o mapa...</p>}>\n            <Mapa />\n          </Suspense>\n        </Barreira>\n      )}\n    </main>\n  );\n}",
+      "/Mapa.tsx": "export default function Mapa() {\n  return <ul aria-label=\"Mapa\"><li>Nave</li><li>Coro</li><li>Torre</li></ul>;\n}",
+      "/Barreira.tsx": "import { Component, type ReactNode } from 'react';\n\nexport class Barreira extends Component<{ children: ReactNode }, { quebrou: boolean }> {\n  state = { quebrou: false };\n  static getDerivedStateFromError() {\n    return { quebrou: true };\n  }\n  render() {\n    return this.state.quebrou ? <p role=\"alert\">Este pedaço não abriu.</p> : this.props.children;\n  }\n}"
+     },
+     "en": {
+      "/App.tsx": "import { lazy, Suspense, useState } from 'react';\nimport { Boundary } from './Boundary';\n\nconst Map = lazy(() => import('./Map'));\n\nexport function App() {\n  const [opened, setOpened] = useState(false);\n  return (\n    <main>\n      <h1>Cathedral</h1>\n      <button type=\"button\" onClick={() => setOpened(true)}>See the map</button>\n      {opened && (\n        <Boundary>\n          <Suspense fallback={<p role=\"status\">Opening the map...</p>}>\n            <Map />\n          </Suspense>\n        </Boundary>\n      )}\n    </main>\n  );\n}",
+      "/Map.tsx": "export default function Map() {\n  return <ul aria-label=\"Map\"><li>Nave</li><li>Choir</li><li>Tower</li></ul>;\n}",
+      "/Boundary.tsx": "import { Component, type ReactNode } from 'react';\n\nexport class Boundary extends Component<{ children: ReactNode }, { broke: boolean }> {\n  state = { broke: false };\n  static getDerivedStateFromError() {\n    return { broke: true };\n  }\n  render() {\n    return this.state.broke ? <p role=\"alert\">This part did not open.</p> : this.props.children;\n  }\n}"
+     }
+    },
+    "principal": {
+     "pt": "/App.tsx",
+     "en": "/App.tsx"
+    },
+    "editaveis": {
+     "pt": [
+      "/App.tsx"
+     ],
+     "en": [
+      "/App.tsx"
+     ]
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "texto",
+       "codigo": "import\\s+\\w+\\s+from\\s+['\\\"]\\./Mapa",
+       "fb": "O `import` lá em cima põe o mapa no pacote principal. Troque por `lazy(() => import('./Mapa'))`.",
+       "nega": true
+      },
+      {
+       "tipo": "texto",
+       "codigo": "\\n\\s{0,1}(export )?const \\w+ = lazy\\(",
+       "fb": "Crie o componente com `lazy`, **fora** de `App`: dentro, ele seria outro componente a cada render e perderia o estado."
+      },
+      {
+       "tipo": "texto",
+       "codigo": "<Suspense\\s+fallback=.*Abrindo o mapa.*<Mapa\\s*/>.*</Suspense>",
+       "fb": "Falta o `<Suspense fallback={...}>` em volta de `<Mapa />`, com `Abrindo o mapa...`."
+      },
+      {
+       "tipo": "texto",
+       "codigo": "<Barreira>.*<Mapa\\s*/>.*</Barreira>",
+       "fb": "Se o arquivo não chegar, o `lazy` lança um erro. Ponha a `Barreira` por fora do `Suspense`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<App />); expect(screen.queryByRole('list')).toBeNull(); await user.click(screen.getByRole('button', { name: 'Ver o mapa' })); expect(await screen.findByRole('list', { name: 'Mapa' })).toBeInTheDocument(); expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();",
+       "fb": "Antes do toque, nada de mapa. Depois, ele aparece, com o título ainda no lugar."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "texto",
+       "codigo": "import\\s+\\w+\\s+from\\s+['\\\"]\\./Map",
+       "fb": "The `import` at the top puts the map in the main bundle. Swap it for `lazy(() => import('./Map'))`.",
+       "nega": true
+      },
+      {
+       "tipo": "texto",
+       "codigo": "\\n\\s{0,1}(export )?const \\w+ = lazy\\(",
+       "fb": "Create the component with `lazy`, **outside** `App`: inside, it would be another component on every render and lose its state."
+      },
+      {
+       "tipo": "texto",
+       "codigo": "<Suspense\\s+fallback=.*Opening the map.*<Map\\s*/>.*</Suspense>",
+       "fb": "There is no `<Suspense fallback={...}>` around `<Map />`, with `Opening the map...`."
+      },
+      {
+       "tipo": "texto",
+       "codigo": "<Boundary>.*<Map\\s*/>.*</Boundary>",
+       "fb": "If the file does not arrive, `lazy` throws. Put the `Boundary` outside the `Suspense`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<App />); expect(screen.queryByRole('list')).toBeNull(); await user.click(screen.getByRole('button', { name: 'See the map' })); expect(await screen.findByRole('list', { name: 'Map' })).toBeInTheDocument(); expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();",
+       "fb": "Before the touch, no map. After it, it appears, with the heading still in place."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Três peças, de dentro para fora: o componente, a espera, a queda.",
+      "en": "Three parts, from the inside out: the component, the wait, the fall."
+     },
+     {
+      "pt": "`lazy` recebe uma função que devolve `import('./Mapa')`, e o arquivo precisa ter um `export default`.",
+      "en": "`lazy` takes a function returning `import('./Map')`, and the file needs an `export default`."
+     },
+     {
+      "pt": "`<Barreira><Suspense fallback={<p role=\"status\">Abrindo o mapa...</p>}><Mapa /></Suspense></Barreira>`",
+      "en": "`<Boundary><Suspense fallback={<p role=\"status\">Opening the map...</p>}><Map /></Suspense></Boundary>`"
+     }
+    ],
+    "certo": {
+     "pt": "Quem não abre o mapa não paga por ele. Divida por **tela** ou por peça pesada, como editor e gráfico; dividir cada botão só cria espera.",
+     "en": "Whoever does not open the map does not pay for it. Split by **screen** or by heavy part, such as an editor or a chart; splitting every button only creates waiting."
+    },
+    "pecas": {
+     "pt": [
+      "lazy(() => import(",
+      "<Suspense fallback={",
+      "<Barreira>"
+     ],
+     "en": [
+      "lazy(() => import(",
+      "<Suspense fallback={",
+      "<Boundary>"
+     ]
+    },
+    "react": true,
+    "mostra": true,
+    "quem": "rosa",
+    "id": "m10-4.3"
+   },
+   {
     "tipo": "escolha",
     "pergunta": {
      "pt": "O deploy ficou verde e a tela quebrou: `peca.preço` no lugar de `peca.preco`, que o editor sublinhava em vermelho. A esteira roda `npm ci`, `vitest run` e `vite build`. O que faltou?",
@@ -1387,6 +1813,17 @@
      },
      {
       "texto": {
+       "pt": "O passo `tsc -b`: nem o Vite nem o Vitest conferem tipos",
+       "en": "The `tsc -b` step: neither Vite nor Vitest checks types"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Os dois apagam os tipos e seguem. Só o `tsc` reclama.",
+       "en": "Yes. Both strip the types and move on. Only `tsc` complains."
+      }
+     },
+     {
+      "texto": {
        "pt": "A opção `sourcemap`, para o build mostrar o nome certo do campo",
        "en": "The `sourcemap` option, so the build shows the right field name"
       },
@@ -1394,17 +1831,6 @@
       "fb": {
        "pt": "Ela ajuda a investigar depois. Não impede de subir.",
        "en": "It helps investigate afterwards. It does not stop the release."
-      }
-     },
-     {
-      "texto": {
-       "pt": "O passo `tsc --noEmit`: nem o Vite nem o Vitest conferem tipos",
-       "en": "The `tsc --noEmit` step: neither Vite nor Vitest checks types"
-      },
-      "ok": true,
-      "fb": {
-       "pt": "Isso. Os dois apagam os tipos e seguem. Só o `tsc` reclama.",
-       "en": "Yes. Both strip the types and move on. Only `tsc` complains."
       }
      }
     ],
@@ -1427,7 +1853,7 @@
      "en": "World 1 said types vanish before running. Here is the bill."
     },
     "quem": "rosa",
-    "id": "m10-4.3"
+    "id": "m10-4.4"
    }
   ],
   "diario": {
@@ -2001,7 +2427,7 @@
      },
      {
       "pt": "O que é estado: `tela`, `tentativa` e `filtro`. A lista visível é uma conta: `filtrar(tela.encomendas, filtro)`.",
-      "en": "What is state: `screenState`, `attempt` and `filter`. The visible list is a sum: `filterJobs(screenState.jobs, filter)`."
+      "en": "What is state: `screenState`, `attempt` and `filter`. The visible list is a calculation: `filterJobs(screenState.jobs, filter)`."
      },
      {
       "pt": "Para mudar a lista: `setTela(t => t.tipo === 'pronto' ? { ...t, encomendas: avancar(t.encomendas, id) } : t)`.",

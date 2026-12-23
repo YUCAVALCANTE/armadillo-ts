@@ -3,7 +3,7 @@ from base import P, T, banca, classificar, codigo, encaixe, escolha, glossario, 
 
 glossario({"encomenda": "job", "encomendas": "jobs", "situacao": "stage", "situacoes": "stages", "aberta": "open", "emObra": "inProgress", "entregue": "delivered", "prazo": "deadline", "filtro": "filter", "filtros": "filters", "filtrar": "filterJobs", "avancar": "advance", "aoAvancar": "onAdvance", "aoMudar": "onChange", "aoGuardar": "onSave", "lerEncomendas": "readJobs", "nova": "newJob",
            "fonte": "source", "buscar": "load", "guardar": "save", "sinal": "signal", "invalidos": "invalid", "todas": "all", "busca": "query", "nomes": "names", "atrasada": "late", "estaAtrasada": "isLate", "hoje": "today", "ambiente": "env", "lerAmbiente": "readEnv", "limite": "limit", "endereco": "address", "medidas": "measures", "mediana": "median", "alturas": "heights", "tema": "theme", "claro": "light", "escuro": "dark", "alternar": "toggle",
-           "formulario": "jobForm", "leitura": "reading", "bruto": "raw", "motivo": "reason", "campo": "field", "campos": "fields", "mensagem": "message", "tentar": "retry", "tentativa": "attempt", "controle": "controller", "carregando": "loading", "falhou": "failed", "pronto": "ready", "tela": "screenState", "tipo": "kind", "simulada": "simulated", "fonteSimulada": "simulatedSource", "proxima": "next", "rascunho": "draft", "erro": "error", "enviando": "pending", "certo": "ok", "id": "id", "ehTexto": "isText", "dataReal": "realDate", "meio": "middle", "ordenadas": "sorted", "agora": "now"})
+           "formulario": "jobForm", "leitura": "reading", "bruto": "raw", "motivo": "reason", "campo": "field", "campos": "fields", "mensagem": "message", "tentar": "retry", "tentativa": "attempt", "controle": "controller", "carregando": "loading", "falhou": "failed", "pronto": "ready", "tela": "screenState", "tipo": "kind", "simulada": "simulated", "fonteSimulada": "simulatedSource", "proxima": "next", "rascunho": "draft", "erro": "error", "enviando": "pending", "certo": "ok", "id": "id", "ehTexto": "isText", "dataReal": "realDate", "meio": "middle", "ordenadas": "sorted", "agora": "now", "useEncomendas": "useJobs", "aviso": "notice", "mover": "move", "recuar": "stepBack", "falhas": "failures", "acesa": "lit", "aoTocar": "onTouch", "painel": "panel", "recado": "note", "linha": "row", "mapa": "map", "barreira": "boundary", "quebrou": "broke", "aberto": "opened"})
 
 MUNDO = {"numero": "10", "nome": "Cathedral", "lugar": "m10",
          "titulo": P("Catedral", "Cathedral"),
@@ -67,7 +67,7 @@ console.log(mediana([80, 9, 25]), mediana([10, 20]), mediana([]));
             ("teste", "expect(mediana([10, 20])).toBe(15); expect(mediana([0, 0])).toBe(0); expect(mediana([7])).toBe(7);", "Com quantidade par, é a média das duas do meio: 10 e 20 dão 15.", "With an even count it is the mean of the middle two: 10 and 20 give 15."),
             ("teste", "const l = [3, 1, 2]; mediana(l); expect(l).toEqual([3, 1, 2]);", "A lista recebida foi reordenada. Copie antes.", "The list received was reordered. Copy it first.")],
                [("Em que caso `alturas[meio]` não existe?", "When does `heights[middle]` not exist?"), ("Guarde o valor numa `const` e teste `=== undefined`: o compilador estreita a `const`, não a expressão com índice variável.", "Store the value in a `const` and test `=== undefined`: the compiler narrows the `const`, not the expression with a changing index."), ("`const m = ordenadas[meio]; if (m === undefined) return undefined;`, com `[...alturas].sort((a, b) => a - b)`.", "`const m = sorted[middle]; if (m === undefined) return undefined;`, with `[...heights].sort((a, b) => a - b)`.")],
-               ("Uma opção do `tsconfig` achou três defeitos numa função de quatro linhas: vazio, ordem de texto e a lista alheia mexida.", "One `tsconfig` option led to three defects in a four-line function: empty, text order and someone else's list altered."), pecas=["number | undefined", "[...alturas].sort((a, b) => a - b)", "=== undefined", "??"], opcoes={"noUncheckedIndexedAccess": True}),
+               ("Uma opção do `tsconfig` achou um defeito, a lista vazia, e olhar com calma achou mais dois: a ordem de texto e a lista alheia mexida.", "One `tsconfig` option found one defect, the empty list, and a calm look found two more: text order and someone else's list altered."), pecas=["number | undefined", "[...alturas].sort((a, b) => a - b)", "=== undefined", "??"], opcoes={"noUncheckedIndexedAccess": True}),
         escolha(("`encomendas.ts` importou `useEffect` para “já buscar os dados”. O que a equipe perde primeiro?", "`jobs.ts` imported `useEffect` to “fetch the data while at it”. What does the team lose first?"), [
             op("As regras deixam de rodar e de ser testadas sem montar uma tela", "The rules can no longer run or be tested without mounting a screen", "Isso. E um servidor em Node, que usaria as mesmas regras, passa a carregar o React.", "Yes. And a Node server that could use the same rules now loads React.", ok=True),
             op("O TypeScript para de conferir os tipos do arquivo com hooks", "TypeScript stops checking the types in the file with hooks", "Ele confere igual, com ou sem React.", "It checks the same, with or without React."),
@@ -89,6 +89,32 @@ console.log(mediana([80, 9, 25]), mediana([10, 20]), mediana([]));
              "When the value changes, **everyone** reading it is drawn again. For the theme, which changes once a day, great. For the text of a search, which changes at each letter, no."),
             ("Antes dele, tente: deixar o estado perto de quem usa, passar por `children` (mundo 6) ou pôr no endereço da página. Um filtro no endereço sobrevive ao F5 e pode ser enviado a outra pessoa.",
              "Before it, try: keeping state near whoever uses it, passing through `children` (world 6) or putting it in the page address. A filter in the address survives a reload and can be sent to someone else.")],
+            quem="rosa"),
+        ideia(("Quem desenhou de novo, e por quê", "Who drew again, and why"), [
+            ("Quando um componente desenha, **todos os filhos** desenham junto, mesmo com as mesmas props. Quase sempre isso custa pouco: calcular é barato, e o React só mexe no que mudou na página. Antes de otimizar, **meça**: a aba Profiler do React DevTools mostra quem desenhou, quanto demorou e por quê.",
+             "When a component draws, **all its children** draw too, even with the same props. This is nearly always cheap: computing is cheap, and React only touches what changed on the page. Before optimising, **measure**: the Profiler tab of React DevTools shows who drew, how long it took and why."),
+            ("Se doeu, primeiro mude o lugar: desça o estado para quem o usa, ou passe o pedaço caro como `children`. Só depois, `memo(Componente)`, que pula o desenho se as props forem iguais pelo `Object.is`. Ele não serve de nada se você cria uma função, um objeto ou uma lista nova a cada render: é para isso que existem `useCallback` e `useMemo`.",
+             "If it hurts, first change the place: move the state down to whoever uses it, or pass the costly part as `children`. Only then, `memo(Component)`, which skips drawing if the props are equal by `Object.is`. It is useless if you create a new function, object or list on every render: that is what `useCallback` and `useMemo` are for."),
+            ("O **React Compiler**, estável desde o fim de 2025, põe essas três coisas sozinho na hora de montar. Com ele, você quase não as escreve. Mas ele não conserta estado no lugar errado, e em código sem ele você precisa ler o que elas fazem.",
+             "The **React Compiler**, stable since late 2025, adds these three by itself at build time. With it, you hardly write them. But it does not fix state in the wrong place, and in code without it you need to read what they do.")],
+            quem="lumen", termo=(("Memorizar", "Memoise"), ("Guardar o resultado e devolvê-lo enquanto as entradas forem as mesmas.", "Keep the result and return it while the inputs are the same.")), **T("""
+import { memo, useCallback, useState } from 'react';
+
+const Item = memo(function Item({ nome, aoTocar }: { nome: string; aoTocar: (nome: string) => void }) {
+  return <li><button type="button" onClick={() => aoTocar(nome)}>{nome}</button></li>;
+});
+
+export function Lista() {
+  const [ultimo, setUltimo] = useState('');
+  const tocar = useCallback((nome: string) => setUltimo(nome), []); // a mesma função em todo render || the same function on every render
+  return <><p>{ultimo}</p><ul><Item nome="«Lua|Moon»" aoTocar={tocar} /><Item nome="«Sol|Sun»" aoTocar={tocar} /></ul></>;
+}
+""".replace("Lista", "«Lista|List»").replace("ultimo", "«ultimo|last»").replace("setUltimo", "«setUltimo|setLast»").replace("tocar }", "«tocar|touch» }").replace("tocar =", "«tocar|touch» =").replace("{tocar}", "{«tocar|touch»}"), react=True)),
+        ideia(("O filtro no endereço", "The filter in the address"), [
+            ("`new URLSearchParams(location.search)` lê o que vem depois do `?`, e `history.replaceState` escreve sem recarregar. São textos que qualquer pessoa pode editar: prove na entrada, como sempre.",
+             "`new URLSearchParams(location.search)` reads what comes after the `?`, and `history.replaceState` writes without reloading. They are texts anyone can edit: prove them on entry, as always."),
+            ("Com mais de uma tela, use um **roteador**: React Router ou TanStack Router ligam cada endereço a um componente e já trazem um hook para os parâmetros. O princípio é este.",
+             "With more than one screen, use a **router**: React Router or TanStack Router link each address to a component and ship a hook for the parameters. The principle is this one.")],
             quem="rosa"),
     ], [
         classificar(("Onde guardar cada estado?", "Where should each piece of state live?"),
@@ -156,7 +182,106 @@ export const Mostra = () => <ProvedorTema><Botao /></ProvedorTema>;
             ("teste", "render(<PROV><BOT /><BOT /></PROV>); const [a, b] = screen.getAllByRole('button'); await user.click(a); expect(b).toHaveTextContent('escuro');".replace("PROV", "«ProvedorTema|ThemeProvider»").replace("BOT", "«Botao|Button»"), "Dois botões no mesmo provedor precisam mudar juntos.", "Two buttons in the same provider must change together."),
             ("teste", "let m = ''; try { renderHook(() => useTema()); } catch (e) { m = String(e); } expect(m).toMatch(/«ProvedorTema|ThemeProvider»/);", "Fora do provedor, lance um erro que diga o que falta: cite `ProvedorTema`.", "Outside the provider, throw an error saying what is missing: mention `ThemeProvider`.")],
                [("Qual é o valor honesto quando não há provedor?", "What is the honest value when there is no provider?"), ("`createContext<Valor | null>(null)`, e o teste de `null` num lugar só: dentro de `useTema`.", "`createContext<Value | null>(null)`, and the `null` test in a single place: inside `useTheme`."), ("`const v = useContext(TemaContexto); if (v === null) throw new Error('... ProvedorTema'); return v;`", "`const v = useContext(ThemeContext); if (v === null) throw new Error('... ThemeProvider'); return v;`")],
-               ("Quem esquecer o provedor lê uma frase com a solução, no lugar de “undefined is not a function”.", "Whoever forgets the provider reads a sentence with the solution, instead of “undefined is not a function”."), pecas=["createContext<Valor | null>(null)", "value={{ tema, alternar }}", "=== null", "throw new Error("], react=True),
+               ("Quem esquecer o provedor lê uma frase com a solução, no lugar de “undefined is not a function”. Um detalhe: `value={{ tema, alternar }}` é um objeto novo sempre que o **provedor** desenha, e avisa todo mundo. Aqui ele só desenha quando o tema muda; se tivesse outro estado, valeria um `useMemo`.", "Whoever forgets the provider reads a sentence with the solution, instead of “undefined is not a function”. One detail: `value={{ theme, toggle }}` is a new object whenever the **provider** draws, and tells everyone. Here it only draws when the theme changes; with another state in it, a `useMemo` would pay off."), pecas=["createContext<Valor | null>(null)", "value={{ tema, alternar }}", "=== null", "throw new Error("], react=True),
+        codigo(("Cada letra digitada no recado desenha a lista inteira de novo, e com 500 peças o campo engasga. Faça digitar não desenhar **nenhuma** linha, e tocar numa peça desenhar só as linhas que mudaram. O que a tela faz continua igual.",
+                "Each letter typed in the note draws the whole list again, and with 500 pieces the field stutters. Make typing draw **no** row at all, and touching a piece draw only the rows that changed. What the screen does stays the same."), """
+import { useState } from 'react';
+
+export type Peca = { id: string; nome: string };
+
+function Linha({ peca, acesa, aoTocar }: { peca: Peca; acesa: boolean; aoTocar: (id: string) => void }) {
+  return <li><button type="button" aria-pressed={acesa} onClick={() => aoTocar(peca.id)}>{peca.nome}</button></li>;
+}
+
+export function Painel({ pecas }: { pecas: readonly Peca[] }) {
+  const [recado, setRecado] = useState('');
+  const [acesa, setAcesa] = useState<string | null>(null);
+  return (
+    <section>
+      <label>«Recado|Note» <input value={recado} onChange={(e) => setRecado(e.target.value)} /></label>
+      <ul>
+        {pecas.map((p) => <Linha key={p.id} peca={p} acesa={p.id === acesa} aoTocar={(id) => setAcesa(id)} />)}
+      </ul>
+    </section>
+  );
+}
+
+const PECAS = [{ id: 'a', nome: '«Lua|Moon»' }, { id: 'b', nome: '«Sol|Sun»' }, { id: 'c', nome: '«Mar|Sea»' }];
+export const Mostra = () => <Painel pecas={PECAS} />;
+""".replace("PECAS", "«PECAS|PIECES»"), """
+import { memo, useState } from 'react';
+
+export type Peca = { id: string; nome: string };
+
+const Linha = memo(function Linha({ peca, acesa, aoTocar }: { peca: Peca; acesa: boolean; aoTocar: (id: string) => void }) {
+  return <li><button type="button" aria-pressed={acesa} onClick={() => aoTocar(peca.id)}>{peca.nome}</button></li>;
+});
+
+function Recado() {
+  const [recado, setRecado] = useState('');
+  return <label>«Recado|Note» <input value={recado} onChange={(e) => setRecado(e.target.value)} /></label>;
+}
+
+export function Painel({ pecas }: { pecas: readonly Peca[] }) {
+  const [acesa, setAcesa] = useState<string | null>(null);
+  return (
+    <section>
+      <Recado />
+      <ul>
+        {pecas.map((p) => <Linha key={p.id} peca={p} acesa={p.id === acesa} aoTocar={setAcesa} />)}
+      </ul>
+    </section>
+  );
+}
+
+const PECAS = [{ id: 'a', nome: '«Lua|Moon»' }, { id: 'b', nome: '«Sol|Sun»' }, { id: 'c', nome: '«Mar|Sea»' }];
+export const Mostra = () => <Painel pecas={PECAS} />;
+""".replace("PECAS", "«PECAS|PIECES»"), [
+            ("teste", "const l = [{ id: 'a', nome: 'x' }, { id: 'b', nome: 'y' }]; render(<Painel pecas={l} />); const c = screen.getByLabelText('«Recado|Note»'); await user.type(c, 'oi'); expect(c).toHaveValue('oi'); const [a, b] = screen.getAllByRole('button'); await user.click(a); expect(a).toHaveAttribute('aria-pressed', 'true'); await user.click(b); expect(a).toHaveAttribute('aria-pressed', 'false'); expect(b).toHaveAttribute('aria-pressed', 'true');", "O comportamento não pode mudar: o campo recebe o texto, e só a última peça tocada fica acesa.", "The behaviour must not change: the field takes the text, and only the last piece touched is lit."),
+            ("teste", "let n = 0; const l = ['a', 'b', 'c', 'd'].map(id => ({ id, get nome() { n++; return id; } })); render(<Painel pecas={l} />); n = 0; await user.type(screen.getByLabelText('«Recado|Note»'), 'ola'); expect(n).toBe(0);", "Digitei três letras, e as linhas foram desenhadas de novo. Leve o estado do recado para um componente só dele, ou use `memo` com uma função estável.", "I typed three letters, and the rows were drawn again. Move the note's state to a component of its own, or use `memo` with a stable function."),
+            ("teste", "const v: string[] = []; const l = ['a', 'b', 'c', 'd'].map(id => ({ id, get nome() { v.push(id); return id; } })); render(<Painel pecas={l} />); await user.click(screen.getAllByRole('button')[0]); v.length = 0; await user.click(screen.getAllByRole('button')[1]); expect([...new Set(v)].sort()).toEqual(['a', 'b']);", "Toquei em `b`, e linhas que não mudaram foram desenhadas. `memo(Linha)` só pula se `aoTocar` for a **mesma** função: passe `setAcesa` direto.", "I touched `b`, and rows that did not change were drawn. `memo(Row)` only skips if `onTouch` is the **same** function: pass `setLit` directly.")],
+               [("São duas causas: um estado que mora alto demais, e uma função nova a cada render.", "There are two causes: a state that lives too high up, and a new function on every render."), ("O recado não interessa à lista. Faça um componente com o campo **e** o estado dele.", "The note is no business of the list. Make a component with the field **and** its state."), ("`const Linha = memo(function Linha(...) { ... })`, e `aoTocar={setAcesa}`: a função que o `useState` devolve é sempre a mesma.", "`const Row = memo(function Row(...) { ... })`, and `onTouch={setLit}`: the function `useState` returns is always the same.")],
+               ("Descer o estado resolveu a digitação sem memorizar nada. O `memo` ficou só onde faz diferença: uma lista longa em que uma linha muda.", "Moving the state down solved typing without memoising anything. `memo` stayed only where it matters: a long list where one row changes."), pecas=["memo(function Linha(", "function Recado() {", "aoTocar={setAcesa}"], react=True, quem="lumen"),
+        codigo(("Leve o filtro para o endereço. `lerFiltro('?busca=lua&situacao=aberta')` devolve o filtro; situação que não existe vira `'todas'`, e o que faltar tem o valor padrão. `escreverFiltro(filtro)` faz a volta, **sem** o que está no padrão: filtro vazio dá `''`.",
+                "Take the filter to the address. `readFilter('?query=moon&stage=open')` returns the filter; a stage that does not exist becomes `'all'`, and whatever is missing gets the default. `writeFilter(filter)` goes the other way, **without** whatever is at its default: an empty filter gives `''`."), """
+export const SITUACOES = ['aberta', 'emObra', 'entregue'] as const;
+export type Filtro = { busca: string; situacao: (typeof SITUACOES)[number] | 'todas' };
+
+export function lerFiltro(endereco: string): Filtro {
+  const [busca, situacao] = endereco.split('&');
+  return { busca, situacao } as Filtro;
+}
+
+export function escreverFiltro(filtro: Filtro): string {
+  return `?busca=${filtro.busca}&situacao=${filtro.situacao}`;
+}
+
+console.log(lerFiltro('?busca=lua&situacao=aberta'), escreverFiltro({ busca: 'a&b', situacao: 'todas' }));
+""".replace("SITUACOES", "«SITUACOES|STAGES»").replace("lerFiltro", "«lerFiltro|readFilter»").replace("escreverFiltro", "«escreverFiltro|writeFilter»").replace("?busca=lua&situacao=aberta", "«?busca=lua&situacao=aberta|?query=moon&stage=open»").replace("?busca=$", "«?busca|?query»=$").replace("&situacao=$", "&«situacao|stage»=$"), """
+export const SITUACOES = ['aberta', 'emObra', 'entregue'] as const;
+export type Filtro = { busca: string; situacao: (typeof SITUACOES)[number] | 'todas' };
+
+export function lerFiltro(endereco: string): Filtro {
+  const p = new URLSearchParams(endereco);
+  const situacao = SITUACOES.find((s) => s === p.get('situacao')) ?? 'todas';
+  return { busca: p.get('busca') ?? '', situacao };
+}
+
+export function escreverFiltro(filtro: Filtro): string {
+  const p = new URLSearchParams();
+  if (filtro.busca !== '') p.set('busca', filtro.busca);
+  if (filtro.situacao !== 'todas') p.set('situacao', filtro.situacao);
+  return p.size > 0 ? `?${p}` : '';
+}
+
+console.log(lerFiltro('?busca=lua&situacao=aberta'), escreverFiltro({ busca: 'a&b', situacao: 'todas' }));
+""".replace("SITUACOES", "«SITUACOES|STAGES»").replace("lerFiltro", "«lerFiltro|readFilter»").replace("escreverFiltro", "«escreverFiltro|writeFilter»").replace("?busca=lua&situacao=aberta", "«?busca=lua&situacao=aberta|?query=moon&stage=open»").replace("p.get('situacao')", "p.get('«situacao|stage»')").replace("p.get('busca')", "p.get('«busca|query»')").replace("p.set('situacao'", "p.set('«situacao|stage»'").replace("p.set('busca'", "p.set('«busca|query»'"), [
+            ("teste", "expect(LER('«?busca=lua&situacao=aberta|?query=moon&stage=open»')).toEqual({ busca: '«lua|moon»', situacao: 'aberta' }); expect(LER('')).toEqual({ busca: '', situacao: 'todas' });".replace("LER", "«lerFiltro|readFilter»"), "Leia os dois parâmetros pelo nome, e use o padrão no que faltar. `new URLSearchParams(texto)` cuida do `?`.", "Read both parameters by name, and use the default for whatever is missing. `new URLSearchParams(text)` handles the `?`."),
+            ("teste", "for (const s of ['abacate', 'ABERTA', '', 'toString']) expect(LER('?«situacao|stage»=' + s).situacao).toBe('todas');".replace("LER", "«lerFiltro|readFilter»").replace("abacate", "«abacate|avocado»"), "Alguém digitou `abacate` na situação. Procure o texto em `SITUACOES`, e o que não estiver lá vira `'todas'`.", "Someone typed `avocado` as the stage. Look the text up in `STAGES`, and whatever is not there becomes `'all'`."),
+            ("teste", "expect(ESC({ busca: '', situacao: 'todas' })).toBe(''); expect(ESC({ busca: '', situacao: 'emObra' })).toBe('«?situacao=emObra|?stage=inProgress»');".replace("ESC", "«escreverFiltro|writeFilter»"), "O que está no padrão fica fora do endereço, e sem nada não sobra nem o `?`.", "Whatever is at its default stays out of the address, and with nothing left not even the `?` remains."),
+            ("teste", "for (const b of ['a&b=c', 'ação & réplica', '100%', '+1', ' x ']) expect(LER(ESC({ busca: b, situacao: 'entregue' }))).toEqual({ busca: b, situacao: 'entregue' });".replace("LER", "«lerFiltro|readFilter»").replace("ESC", "«escreverFiltro|writeFilter»"), "Escrever e ler de volta precisa dar o mesmo filtro, até com `&`, `%`, `+` e acento. Deixe o `URLSearchParams` codificar.", "Writing and reading back must give the same filter, even with `&`, `%`, `+` and accents. Let `URLSearchParams` do the encoding.")],
+               [("O navegador já tem quem lê e escreve essa parte do endereço.", "The browser already has something that reads and writes this part of the address."), ("`p.get('situacao')` devolve `string | null`. Prove com `SITUACOES.find(s => s === ...) ?? 'todas'`.", "`p.get('stage')` returns `string | null`. Prove it with `STAGES.find(s => s === ...) ?? 'all'`."), ("Na escrita: `if (filtro.busca !== '') p.set('busca', filtro.busca)`, e no fim `` p.size > 0 ? `?${p}` : '' ``.", "When writing: `if (filter.query !== '') p.set('query', filter.query)`, and at the end `` p.size > 0 ? `?${p}` : '' ``.")],
+               ("Na tela: `useState(() => lerFiltro(location.search))` e, a cada mudança, `history.replaceState(null, '', escreverFiltro(novo) || location.pathname)`. Agora dá para mandar o link do que você está vendo.", "On screen: `useState(() => readFilter(location.search))` and, on each change, `history.replaceState(null, '', writeFilter(next) || location.pathname)`. Now you can send the link to what you are seeing."), pecas=["new URLSearchParams(", "?? 'todas'", "p.set(", "p.size > 0"], quem="rosa"),
         escolha(("Um `AppContext` guarda tema, pessoa, carrinho e o texto da busca. Digitar ficou lento. Qual mudança ataca a causa?", "An `AppContext` holds theme, person, basket and the search text. Typing became slow. Which change tackles the cause?"), [
             op("Tirar a busca do contexto e deixá-la na tela que a usa", "Take the search out of the context and keep it on the screen that uses it", "Isso. Cada letra criava um valor novo, e todo leitor do contexto era desenhado de novo.", "Yes. Each letter made a new value, and every reader of the context was drawn again.", ok=True),
             op("Envolver todos os componentes que leem o contexto em `memo`", "Wrap every component that reads the context in `memo`", "`memo` compara props. Quem lê o contexto desenha do mesmo jeito.", "`memo` compares props. Whoever reads the context draws anyway."),
@@ -186,10 +311,10 @@ export const Mostra = () => <ProvedorTema><Botao /></ProvedorTema>;
             ("O site publicado abre em branco por causa do caminho base", "The published site opens blank because of the base path", "e2e", "Só aparece com o site montado e servido.", "It only shows with the site built and served."),
             ("Um caso novo da união que uma tela esqueceu", "A new union case one screen forgot", "tipo", "O alarme de `never`.", "The `never` alarm."),
             ("Depois de enviar, o formulário não limpa os campos", "After submitting, the form does not clear its fields", "tela", "É o comportamento da tela, com cliques e texto.", "It is the screen's behaviour, with clicks and text.")],
-                    [("Desça até o andar mais baixo que ainda enxerga o problema.", "Go down to the lowest floor that can still see the problem."), ("Os tipos veem nomes e casos; não veem contas.", "Types see names and cases; they do not see sums."), ("Só o caminho base precisa do site montado.", "Only the base path needs the built site.")],
+                    [("Desça até o andar mais baixo que ainda enxerga o problema.", "Go down to the lowest floor that can still see the problem."), ("Os tipos veem nomes e casos; não veem contas.", "Types see names and cases; they do not see calculations."), ("Só o caminho base precisa do site montado.", "Only the base path needs the built site.")],
                     ("Dá para pegar todos no navegador. Demora minutos, e a mensagem não diz onde está o erro.", "You could catch them all in the browser. It takes minutes, and the message does not say where the error is.")),
-        codigo(("`estaAtrasada` usa o relógio por dentro e erra o dia: `new Date('2026-05-10')` é meia-noite em **Londres**, e em São Paulo ainda é dia 9. Refaça: receba `hoje` como `'2026-05-10'`. A encomenda está atrasada se o prazo já **passou** e ela não foi entregue. Escreva também `diaLocal(data)`, que dá o dia de um `Date` no fuso da pessoa.",
-                "`isLate` uses the clock inside and gets the day wrong: `new Date('2026-05-10')` is midnight in **London**, and in São Paulo it is still the 9th. Redo it: take `today` as `'2026-05-10'`. A job is late if its deadline has already **passed** and it was not delivered. Also write `localDay(date)`, which gives a `Date`'s day in the person's time zone."), """
+        codigo(("`estaAtrasada` usa o relógio por dentro e erra o dia: `new Date('2026-05-10')` é meia-noite em **UTC**, quando em São Paulo ainda são 21h do dia 9. Refaça: receba `hoje` como `'2026-05-10'`. A encomenda está atrasada se o prazo já **passou** e ela não foi entregue. Escreva também `diaLocal(data)`, que dá o dia de um `Date` no fuso da pessoa.",
+                "`isLate` uses the clock inside and gets the day wrong: `new Date('2026-05-10')` is midnight in **UTC**, when in São Paulo it is still 9 pm on the 9th. Redo it: take `today` as `'2026-05-10'`. A job is late if its deadline has already **passed** and it was not delivered. Also write `localDay(date)`, which gives a `Date`'s day in the person's time zone."), """
 type Encomenda = { prazo: string; situacao: 'aberta' | 'emObra' | 'entregue' };
 
 export function estaAtrasada(encomenda: Encomenda): boolean {
@@ -215,7 +340,7 @@ export function diaLocal(data: Date): string {
             ("teste", "expect(estaAtrasada({ prazo: '2026-05-10', situacao: 'aberta' }, '2026-05-11')).toBe(true); expect(estaAtrasada({ prazo: '2026-05-10', situacao: 'aberta' }, '2026-05-10')).toBe(false); expect(estaAtrasada({ prazo: '2026-12-31', situacao: 'emObra' }, '2027-01-01')).toBe(true);", "No dia do prazo ainda está em dia; no seguinte, atrasou. Datas `aaaa-mm-dd` se comparam como texto.", "On the deadline day it is still on time; the next day, late. `yyyy-mm-dd` dates compare as text."),
             ("teste", "expect(estaAtrasada({ prazo: '2026-05-10', situacao: 'entregue' }, '2026-06-01')).toBe(false);", "Encomenda entregue não está atrasada.", "A delivered job is not late."),
             ("teste", "expect(«diaLocal|localDay»(new Date(2026, 4, 9, 23, 30))).toBe('2026-05-09'); expect(«diaLocal|localDay»(new Date(2026, 0, 1, 0, 5))).toBe('2026-01-01');", "Às 23h30 do dia 9 ainda é dia 9, e aos 5 minutos do dia 1º já é dia 1º: use `getFullYear`, `getMonth` (que começa em 0) e `getDate`.", "At 11:30 pm on the 9th it is still the 9th, and five minutes into the 1st it is already the 1st: use `getFullYear`, `getMonth` (which starts at 0) and `getDate`."),
-            ("!texto", r"toISOString", "`toISOString` dá o dia em Londres (UTC), não o da pessoa.", "`toISOString` gives the day in London (UTC), not the person's.")],
+            ("!texto", r"toISOString", "`toISOString` dá o dia em UTC, não o da pessoa.", "`toISOString` gives the day in UTC, not the person's.")],
                [("O prazo é um **dia**, não um instante. Precisa de `Date` para comparar dias?", "The deadline is a **day**, not an instant. Do you need `Date` to compare days?"), ("No formato `aaaa-mm-dd`, `'2026-05-10' < '2026-05-11'` já dá a ordem certa.", "In `yyyy-mm-dd`, `'2026-05-10' < '2026-05-11'` already gives the right order."), ("`encomenda.situacao !== 'entregue' && encomenda.prazo < hoje`; e no dia local, `String(n).padStart(2, '0')`.", "`job.stage !== 'delivered' && job.deadline < today`; and in the local day, `String(n).padStart(2, '0')`.")],
                ("O teste agora vale em qualquer dia e em qualquer fuso. `new Date()` aparece uma vez só, na borda.", "The test now holds on any day and in any time zone. `new Date()` appears only once, at the edge."), pecas=["hoje: string", "encomenda.prazo < hoje", ".padStart(2, '0')", ".getMonth() + 1"]),
         escolha(("Um teste de componente falha uma vez a cada vinte, só no servidor de integração. Alguém pôs `retry: 3` e a cor voltou a ser verde. O que você faz?", "A component test fails once in twenty, only on the integration server. Someone added `retry: 3` and it went green again. What do you do?"), [
@@ -229,11 +354,30 @@ export function diaLocal(data: Date): string {
 
     licao(("Da bancada para a rua", "From the bench to the street"), 12, [
         ideia(("Quem confere o quê", "Who checks what"), [
-            ("O **Vite** monta o site e é muito rápido porque **não confere tipos**: só os apaga. Um projeto com erro de tipo sobe assim mesmo. Quem confere é `tsc --noEmit`, e ele precisa estar na esteira.",
-             "**Vite** builds the site and is very fast because it **does not check types**: it only strips them. A project with a type error ships all the same. The checker is `tsc --noEmit`, and it needs to be in the pipeline."),
-            ("Desde julho de 2026 há o TypeScript 7, com o compilador reescrito em Go, várias vezes mais rápido. As regras de tipo são as mesmas. O que mudou foi configuração antiga: `target: es5`, `baseUrl` e `moduleResolution: node` saíram.",
-             "Since July 2026 there is TypeScript 7, with the compiler rewritten in Go, several times faster. The type rules are the same. What changed is old configuration: `target: es5`, `baseUrl` and `moduleResolution: node` are gone.")],
+            ("O **Vite** monta o site e é muito rápido porque **não confere tipos**: só os apaga. Um projeto com erro de tipo sobe assim mesmo. Quem confere é o `tsc`, e ele precisa estar na esteira. Cuidado: no molde do Vite o `tsconfig.json` da raiz só aponta para outros dois, e lá `tsc --noEmit` passa **sem olhar nada**. O comando certo é `tsc -b`.",
+             "**Vite** builds the site and is very fast because it **does not check types**: it only strips them. A project with a type error ships all the same. The checker is `tsc`, and it needs to be in the pipeline. Beware: in the Vite template the root `tsconfig.json` only points to two others, and there `tsc --noEmit` passes **without looking at anything**. The right command is `tsc -b`."),
+            ("Desde julho de 2026 há o TypeScript 7, com o compilador reescrito em Go, várias vezes mais rápido. As regras de tipo são as mesmas. O que mudou foi configuração antiga: `target: es5`, `baseUrl` e `moduleResolution: node` saíram. Um porém: ferramentas que usam o compilador por dentro, como o `typescript-eslint`, ainda pedem o TypeScript 6. Enquanto isso, o projeto fica no 6, ou instala os dois.",
+             "Since July 2026 there is TypeScript 7, with the compiler rewritten in Go, several times faster. The type rules are the same. What changed is old configuration: `target: es5`, `baseUrl` and `moduleResolution: node` are gone. One catch: tools that use the compiler from the inside, such as `typescript-eslint`, still need TypeScript 6. For now, a project stays on 6, or installs both.")],
             termo=(("Esteira (CI)", "Pipeline (CI)"), ("As conferências que rodam sozinhas a cada envio de código.", "The checks that run by themselves on every code push."))),
+        ideia(("Só o que a tela usa", "Only what the screen uses"), [
+            ("Um pacote de 2 MB faz quem tem celular simples esperar por telas que talvez nem abra. `lazy(() => import('./Mapa'))` separa aquele componente num arquivo que só é baixado quando ele for desenhado. Enquanto não chega, o `<Suspense fallback={...}>` mais próximo mostra a espera. E se não chegar, isso é um erro de render: quem segura é a barreira.",
+             "A 2 MB bundle makes people on basic phones wait for screens they may never open. `lazy(() => import('./Map'))` splits that component into a file downloaded only when it is drawn. Until it arrives, the nearest `<Suspense fallback={...}>` shows the wait. And if it does not arrive, that is a render error: the boundary catches it."),
+            ("O `Suspense` também espera dados: `use(promessa)` suspende o componente até ela terminar. A promessa precisa vir de fora, guardada por um cache ou pelo framework: criada dentro do render, ela seria nova a cada vez. Para trocar de tela sem piscar a espera, embrulhe a troca em `startTransition`.",
+             "`Suspense` waits for data too: `use(promise)` suspends the component until it settles. The promise must come from outside, kept by a cache or the framework: created while rendering, it would be new each time. To switch screens without flashing the wait, wrap the switch in `startTransition`."),
+            ("Este curso é todo **no navegador**. Em frameworks como o Next.js há também os Server Components, que rodam só no servidor e nem entram no pacote. Os tipos, as props e a união de estados que você aprendeu valem lá do mesmo jeito.",
+             "This course is all **in the browser**. Frameworks such as Next.js also have Server Components, which run only on the server and never enter the bundle. The types, props and state unions you learned work there just the same.")],
+            quem="rosa", termo=(("Divisão de código", "Code splitting"), ("Partir o pacote em arquivos baixados só quando são necessários.", "Splitting the bundle into files downloaded only when needed.")), **T("""
+import { lazy, Suspense } from 'react';
+
+// fora do componente: uma vez só || outside the component: only once
+const Relatorio = lazy(async () => ({ default: () => <p>«Relatório|Report»</p> }));
+
+export const Pagina = () => (
+  <Suspense fallback={<p role="status">«Abrindo...|Opening...»</p>}>
+    <Relatorio />
+  </Suspense>
+);
+""".replace("Relatorio", "«Relatorio|Report»").replace("Pagina", "«Pagina|Page»"), react=True)),
         ideia(("Nada é segredo no navegador", "Nothing is secret in the browser"), [
             ("Tudo o que vai no pacote pode ser lido por qualquer pessoa. No Vite, `VITE_ALGO` é **copiado** para dentro do JavaScript. Endereço de API, tudo bem; chave secreta, nunca: ela mora num servidor.",
              "Everything in the bundle can be read by anyone. In Vite, `VITE_SOMETHING` is **copied** into the JavaScript. An API address, fine; a secret key, never: it lives on a server."),
@@ -243,12 +387,12 @@ export function diaLocal(data: Date): string {
     ], [
         ordenar(("Monte a esteira de um pedido de mudança. O mais rápido e mais básico vem primeiro.", "Build the pipeline for a change request. The fastest and most basic comes first."), [
             ("Instalar com `npm ci`, a partir do arquivo de trava", "Install with `npm ci`, from the lock file", "Todos usam exatamente as mesmas versões.", "Everyone uses exactly the same versions."),
-            ("`tsc --noEmit` e o ESLint", "`tsc --noEmit` and ESLint", "Segundos, e pega o que nem faz sentido testar.", "Seconds, and it catches what is not even worth testing."),
+            ("`tsc -b` e o ESLint", "`tsc -b` and ESLint", "Segundos, e pega o que nem faz sentido testar.", "Seconds, and it catches what is not even worth testing."),
             ("Testes de regra e de componente com o Vitest", "Rule and component tests with Vitest", "Provam o comportamento, ainda sem montar o site.", "They prove behaviour, still without building the site."),
             ("Montar o site com `vite build`", "Build the site with `vite build`", "Só vale montar o que passou.", "Only worth building what passed."),
             ("Dois caminhos de ponta a ponta sobre o site montado", "Two end-to-end paths on the built site", "O mais lento e o mais parecido com a vida real.", "The slowest and the closest to real life.")],
                 [("Que passo depende de qual?", "Which step depends on which?"), ("Ponta a ponta precisa do site montado; tudo precisa da instalação.", "End to end needs the built site; everything needs the install."), ("Instalar, tipos, testes, montar, ponta a ponta.", "Install, types, tests, build, end to end.")],
-                ("O projeto que você vai baixar daqui a pouco já vem com uma esteira assim, menos o último passo.", "The project you are about to download comes with a pipeline like this, minus the last step."), embaralho=[3, 1, 4, 0, 2]),
+                ("O projeto que você vai baixar daqui a pouco já vem com uma esteira assim, menos a ponta a ponta. O arquivo de trava nasce no seu primeiro `npm install`: envie o `package-lock.json` junto.", "The project you are about to download comes with a pipeline like this, minus the end-to-end tests. The lock file is born on your first `npm install`: commit `package-lock.json` too."), embaralho=[3, 1, 4, 0, 2]),
         codigo(("Escreva `lerAmbiente(env)`. `VITE_FONTE` é obrigatória e precisa ser um endereço `https://`. `VITE_LIMITE` é opcional: inteiro de 1 a 100, padrão 20. Se algo estiver errado, lance **um** erro que cite **todas** as variáveis com problema. Devolva `{ fonte, limite }` com os tipos certos.",
                 "Write `readEnv(env)`. `VITE_SOURCE` is required and must be an `https://` address. `VITE_LIMIT` is optional: a whole number from 1 to 100, defaulting to 20. If anything is wrong, throw **one** error naming **all** the variables with problems. Return `{ source, limit }` with the right types."), """
 type Ambiente = { fonte: string; limite: number };
@@ -275,8 +419,73 @@ export function lerAmbiente(env: Record<string, string | undefined>): Ambiente {
             ("teste", "let m = ''; try { lerAmbiente({ VITE_LIMITE: 'x' }); } catch (e) { m = String(e); } expect(m).toMatch(/VITE_FONTE/); expect(m).toMatch(/VITE_LIMITE/);", "Com dois problemas, o erro cita os dois. Ninguém quer descobrir um por deploy.", "With two problems, the error names both. Nobody wants to discover one per deploy.")],
                [("É a leitura do formulário do mundo 8, com outro nome.", "It is world 8's form reading under another name."), ("Junte os problemas numa lista e lance no fim, se houver algum.", "Gather the problems in a list and throw at the end, if any."), ("`URL.canParse(fonte) && new URL(fonte).protocol === 'https:'`; e `env.VITE_LIMITE === undefined ? 20 : Number(env.VITE_LIMITE)`.", "`URL.canParse(source) && new URL(source).protocol === 'https:'`; and `env.VITE_LIMIT === undefined ? 20 : Number(env.VITE_LIMIT)`.")],
                ("A configuração errada para no começo, com a lista completa do que falta.", "The wrong configuration stops at the start, with the full list of what is missing."), pecas=["URL.canParse(fonte)", ".protocol === 'https:'", "Number.isInteger(limite)", ".join('; ')"]),
+        codigo(("O mapa pesa mais que o resto do aplicativo, e quase ninguém o abre. Carregue `Mapa` só quando a pessoa tocar em `Ver o mapa`. Enquanto o arquivo vem, um `role=\"status\"` diz `Abrindo o mapa...`; se a rede falhar, a `Barreira`, que já está pronta, precisa segurar a queda sem levar o título embora.",
+                "The map weighs more than the rest of the application, and hardly anyone opens it. Load `Map` only when the person touches `See the map`. While the file is coming, a `role=\"status\"` says `Opening the map...`; if the network fails, the `Boundary`, which is ready, must hold the fall without taking the heading away."), {
+        "/App.tsx": """
+import { useState } from 'react';
+import { Barreira } from './Barreira';
+import Mapa from './Mapa';
+
+export function App() {
+  const [aberto, setAberto] = useState(false);
+  return (
+    <main>
+      <h1>«Catedral|Cathedral»</h1>
+      <button type="button" onClick={() => setAberto(true)}>«Ver o mapa|See the map»</button>
+      {aberto && <Mapa />}
+    </main>
+  );
+}
+""".replace("Mapa", "«Mapa|Map»").replace("aberto", "«aberto|opened»").replace("setAberto", "«setAberto|setOpened»").replace("Barreira", "«Barreira|Boundary»"),
+        "/Mapa.tsx": """
+export default function Mapa() {
+  return <ul aria-label="«Mapa|Map»"><li>«Nave|Nave»</li><li>«Coro|Choir»</li><li>«Torre|Tower»</li></ul>;
+}
+""".replace("function Mapa", "function «Mapa|Map»"),
+        "/Barreira.tsx": """
+import { Component, type ReactNode } from 'react';
+
+export class Barreira extends Component<{ children: ReactNode }, { quebrou: boolean }> {
+  state = { quebrou: false };
+  static getDerivedStateFromError() {
+    return { quebrou: true };
+  }
+  render() {
+    return this.state.quebrou ? <p role="alert">«Este pedaço não abriu.|This part did not open.»</p> : this.props.children;
+  }
+}
+""".replace("Barreira", "«Barreira|Boundary»")}, {"/App.tsx": """
+import { lazy, Suspense, useState } from 'react';
+import { Barreira } from './Barreira';
+
+const Mapa = lazy(() => import('./Mapa'));
+
+export function App() {
+  const [aberto, setAberto] = useState(false);
+  return (
+    <main>
+      <h1>«Catedral|Cathedral»</h1>
+      <button type="button" onClick={() => setAberto(true)}>«Ver o mapa|See the map»</button>
+      {aberto && (
+        <Barreira>
+          <Suspense fallback={<p role="status">«Abrindo o mapa...|Opening the map...»</p>}>
+            <Mapa />
+          </Suspense>
+        </Barreira>
+      )}
+    </main>
+  );
+}
+""".replace("Mapa", "«Mapa|Map»").replace("aberto", "«aberto|opened»").replace("setAberto", "«setAberto|setOpened»").replace("Barreira", "«Barreira|Boundary»")}, [
+            ("!texto", (r"import\s+\w+\s+from\s+['\"]\./Mapa", r"import\s+\w+\s+from\s+['\"]\./Map"), "O `import` lá em cima põe o mapa no pacote principal. Troque por `lazy(() => import('./Mapa'))`.", "The `import` at the top puts the map in the main bundle. Swap it for `lazy(() => import('./Map'))`."),
+            ("texto", (r"\n\s{0,1}(export )?const \w+ = lazy\(", r"\n\s{0,1}(export )?const \w+ = lazy\("), "Crie o componente com `lazy`, **fora** de `App`: dentro, ele seria outro componente a cada render e perderia o estado.", "Create the component with `lazy`, **outside** `App`: inside, it would be another component on every render and lose its state."),
+            ("texto", (r"<Suspense\s+fallback=.*Abrindo o mapa.*<Mapa\s*/>.*</Suspense>", r"<Suspense\s+fallback=.*Opening the map.*<Map\s*/>.*</Suspense>"), "Falta o `<Suspense fallback={...}>` em volta de `<Mapa />`, com `Abrindo o mapa...`.", "There is no `<Suspense fallback={...}>` around `<Map />`, with `Opening the map...`."),
+            ("texto", (r"<Barreira>.*<Mapa\s*/>.*</Barreira>", r"<Boundary>.*<Map\s*/>.*</Boundary>"), "Se o arquivo não chegar, o `lazy` lança um erro. Ponha a `Barreira` por fora do `Suspense`.", "If the file does not arrive, `lazy` throws. Put the `Boundary` outside the `Suspense`."),
+            ("teste", "render(<App />); expect(screen.queryByRole('list')).toBeNull(); await user.click(screen.getByRole('button', { name: '«Ver o mapa|See the map»' })); expect(await screen.findByRole('list', { name: '«Mapa|Map»' })).toBeInTheDocument(); expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();", "Antes do toque, nada de mapa. Depois, ele aparece, com o título ainda no lugar.", "Before the touch, no map. After it, it appears, with the heading still in place.")],
+               [("Três peças, de dentro para fora: o componente, a espera, a queda.", "Three parts, from the inside out: the component, the wait, the fall."), ("`lazy` recebe uma função que devolve `import('./Mapa')`, e o arquivo precisa ter um `export default`.", "`lazy` takes a function returning `import('./Map')`, and the file needs an `export default`."), ("`<Barreira><Suspense fallback={<p role=\"status\">Abrindo o mapa...</p>}><Mapa /></Suspense></Barreira>`", "`<Boundary><Suspense fallback={<p role=\"status\">Opening the map...</p>}><Map /></Suspense></Boundary>`")],
+               ("Quem não abre o mapa não paga por ele. Divida por **tela** ou por peça pesada, como editor e gráfico; dividir cada botão só cria espera.", "Whoever does not open the map does not pay for it. Split by **screen** or by heavy part, such as an editor or a chart; splitting every button only creates waiting."), pecas=["lazy(() => import(", "<Suspense fallback={", "<«Barreira|Boundary»>"], react=True, editaveis=["/App.tsx"], principal="/App.tsx", quem="rosa"),
         escolha(("O deploy ficou verde e a tela quebrou: `peca.preço` no lugar de `peca.preco`, que o editor sublinhava em vermelho. A esteira roda `npm ci`, `vitest run` e `vite build`. O que faltou?", "The deploy was green and the screen broke: `piece.prce` instead of `piece.price`, which the editor underlined in red. The pipeline runs `npm ci`, `vitest run` and `vite build`. What was missing?"), [
-            op("O passo `tsc --noEmit`: nem o Vite nem o Vitest conferem tipos", "The `tsc --noEmit` step: neither Vite nor Vitest checks types", "Isso. Os dois apagam os tipos e seguem. Só o `tsc` reclama.", "Yes. Both strip the types and move on. Only `tsc` complains.", ok=True),
+            op("O passo `tsc -b`: nem o Vite nem o Vitest conferem tipos", "The `tsc -b` step: neither Vite nor Vitest checks types", "Isso. Os dois apagam os tipos e seguem. Só o `tsc` reclama.", "Yes. Both strip the types and move on. Only `tsc` complains.", ok=True),
             op("O modo `strict`, porque sem ele um campo inexistente é aceito", "The `strict` mode, because without it a missing field is accepted", "Campo que não existe é erro até sem `strict`. Mas alguém precisa rodar o `tsc`.", "A field that does not exist is an error even without `strict`. But someone has to run `tsc`."),
             op("Um teste de ponta a ponta para cada campo de cada tela", "An end-to-end test for each field of every screen", "Pegaria, a um custo enorme, o que o compilador vê em segundos.", "It would catch, at huge cost, what the compiler sees in seconds."),
             op("A opção `sourcemap`, para o build mostrar o nome certo do campo", "The `sourcemap` option, so the build shows the right field name", "Ela ajuda a investigar depois. Não impede de subir.", "It helps investigate afterwards. It does not stop the release.")],
@@ -815,7 +1024,7 @@ export function avancar(encomendas: readonly Encomenda[], id: string): Encomenda
         ("teste", f"const f = ({_F})({_L}); render(<App fonte={{f}} />); await user.type(await screen.findByLabelText('«Cliente|Customer»'), 'Clara'); await user.type(screen.getByLabelText('«Peça|Piece»'), '«Torre|Tower»'); await user.type(screen.getByLabelText(/^«Prazo|Deadline»/), '2026-06-01{{Enter}}'); expect(await screen.findByRole('button', {{ name: '«Avançar Torre|Advance Tower»' }})).toBeInTheDocument(); expect(screen.getByRole('status')).toHaveTextContent('4 «de|of» 4');", "Guardar chama `fonte.guardar`, usa o `id` que ela devolve e soma a encomenda como aberta: `4 de 4`.", "Saving calls `source.save`, uses the `id` it returns and adds the job as open: `4 of 4`."),
         ("teste", "let s: AbortSignal | null = null; const f = { buscar: (x: AbortSignal) => { s = x; return new Promise<string>(() => {}); }, guardar: async () => ({ id: 'n' }) }; const { unmount } = render(<App fonte={f} />); unmount(); expect(s!.aborted).toBe(true);", "Quando a tela sai, a busca precisa ser cancelada.", "When the screen leaves, the fetch must be cancelled."),
         ("teste", f"const f = ({_F})({_L}); const {{ container }} = render(<App fonte={{f}} />); await screen.findByRole('list', {{ name: '«Encomendas|Jobs»' }}); expect(await _axe(container)).toEqual([]);", "A verificação de acessibilidade achou um problema na tela inteira.", "The accessibility check found a problem on the whole screen.")],
-           [("Comece pela união `Tela`, depois o efeito, depois cada caso.", "Start with the `ScreenState` union, then the effect, then each case."), ("O que é estado: `tela`, `tentativa` e `filtro`. A lista visível é uma conta: `filtrar(tela.encomendas, filtro)`.", "What is state: `screenState`, `attempt` and `filter`. The visible list is a sum: `filterJobs(screenState.jobs, filter)`."), ("Para mudar a lista: `setTela(t => t.tipo === 'pronto' ? { ...t, encomendas: avancar(t.encomendas, id) } : t)`.", "To change the list: `setScreenState(t => t.kind === 'ready' ? { ...t, jobs: advance(t.jobs, id) } : t)`.")],
+           [("Comece pela união `Tela`, depois o efeito, depois cada caso.", "Start with the `ScreenState` union, then the effect, then each case."), ("O que é estado: `tela`, `tentativa` e `filtro`. A lista visível é uma conta: `filtrar(tela.encomendas, filtro)`.", "What is state: `screenState`, `attempt` and `filter`. The visible list is a calculation: `filterJobs(screenState.jobs, filter)`."), ("Para mudar a lista: `setTela(t => t.tipo === 'pronto' ? { ...t, encomendas: avancar(t.encomendas, id) } : t)`.", "To change the list: `setScreenState(t => t.kind === 'ready' ? { ...t, jobs: advance(t.jobs, id) } : t)`.")],
            ("A janela está viva: busca, prova, filtra, muda e recebe. Tente o cliente `ninguém` na prévia, para ver a recusa do servidor.", "The window is alive: it fetches, proves, filters, changes and receives. Try the customer `nobody` in the preview, to see the server refuse."), react=True, editaveis=["/App.tsx"], principal="/App.tsx", criterio="validacao", continua=True, exporta=True, quem="lumen"),
     codigo(("**Etapa 5, os testes.** Escreva ao menos **quatro** testes do `App`, com a sua fonte falsa. Cinco versões quebradas esperam: o filtro que não filtra, o `Avançar` que não avança, o registro ruim que some calado, a falha sem saída e a encomenda nova que se perde.",
             "**Step 5, the tests.** Write at least **four** tests for `App`, with your own fake source. Five broken versions await: the filter that does not filter, the `Advance` that does not advance, the bad record that vanishes silently, the failure with no way out and the new job that gets lost."), {
