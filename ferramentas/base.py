@@ -161,7 +161,7 @@ def codigo(pergunta, base, solucao, provas, pistas, certo, pecas=(), editaveis=N
     """provas: [(tipo, código, retorno pt, retorno en)], da mais básica para a mais fina.
 
     tipo 'tipo': bloco de tipos que precisa compilar; 'roda': expressão que não pode dar false; 'teste': corpo com expect;
-    'texto': expressão regular no que a pessoa escreveu ('!texto' = não pode aparecer).
+    'texto': expressão regular no que a pessoa escreveu ('!texto' = não pode aparecer); um par (pt, en) quando muda com o idioma.
     mutantes: [(arquivo, código quebrado, retorno pt, en)]: os testes da pessoa precisam reprovar cada um."""
     padrao = "/App.tsx" if react else "/main.ts"
     e = {"tipo": "codigo", "pergunta": P(*pergunta), "base": _arqs(base, padrao), "solucao": _arqs(solucao, padrao)}
@@ -172,7 +172,7 @@ def codigo(pergunta, base, solucao, provas, pistas, certo, pecas=(), editaveis=N
         e["editaveis"] = _par(editaveis)
     v = {"pt": [], "en": []}
     for tipo, teste, a, b in provas:
-        c = {"pt": teste, "en": teste} if tipo.endswith("texto") and "«" not in teste and "|" in teste else cod(teste)
+        c = P(*teste) if isinstance(teste, tuple) else {"pt": teste, "en": teste} if tipo.endswith("texto") and "«" not in teste and "|" in teste else cod(teste)
         nega = {"nega": True} if tipo.startswith("!") else {}
         v["pt"].append({"tipo": tipo.lstrip("!"), "codigo": c["pt"], "fb": a, **nega})
         v["en"].append({"tipo": tipo.lstrip("!"), "codigo": c["en"], "fb": b, **nega})

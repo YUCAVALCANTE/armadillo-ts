@@ -179,7 +179,12 @@ export function abrirLicao(def, raiz, opts = {}) {
     const acertou = fb => {
       if (feito) return; feito = true; btnPista.hidden = true;
       registrar(true);
-      if (ex.criterio) { notas[ex.criterio] = passo.repetida || viuSolucao ? .6 : 1; E.guardarProjeto({ notas: { ...notas }, obra }); }
+      if (ex.criterio) { // a nota do critério é a média das etapas dele
+        const partes = notas.partes = { ...notas.partes, [ex.id]: passo.repetida || viuSolucao ? .6 : 1 };
+        const dele = def.exercicios.filter(x => x.criterio === ex.criterio && x.id in partes);
+        notas[ex.criterio] = dele.reduce((s, x) => s + partes[x.id], 0) / dele.length;
+        E.guardarProjeto({ notas: { ...notas }, obra });
+      }
       som('ok'); reage('feliz');
       mostrarRetorno(true, [L('Isso!', 'That\'s it!'), L('Mandou bem!', 'Nice!'), L('Exato!', 'Exactly!')][pos % 3], fb || ex.explicacao);
       respondeu();
