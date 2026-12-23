@@ -6,7 +6,7 @@
  "slogan": "Shape it. Trust it.",
  "num": 35,
  "linha": "Code Fauna Core",
- "versao_css": 2,
+ "versao_css": 3,
  "esquema": "dark",
  "cores": {
   "fundo": "#14172f"
@@ -110,12 +110,16 @@
  },
  "jornada": {
   "titulo": {
-   "pt": "Quatro atos, da primeira peça à janela viva",
-   "en": "Four acts, from the first piece to the living window"
+   "pt": "Uma janela de dez vidros, e a catedral no vidro dourado",
+   "en": "A window of ten panes, with the cathedral in the golden one"
   },
   "texto": {
-   "pt": "Cada mundo começa com peças para escolher e ajustar e termina com código escrito por você, com ajuda gradual. A primeira tentativa não define a nota.",
-   "en": "Each world starts with pieces to pick and adjust and ends with code you write yourself, with gradual help. The first try never sets the grade."
+   "pt": "Comece pelo vidro número 1 e siga os outros. Cada mundo começa com peças para escolher e termina com código escrito por você, com ajuda gradual. O projeto final é o vidro dourado.",
+   "en": "Start at pane number 1 and follow the others. Each world starts with pieces to pick and ends with code you write yourself, with gradual help. The final project is the golden pane."
+  },
+  "toque": {
+   "pt": "Toque num vidro",
+   "en": "Tap a pane"
   }
  },
  "atos": [
@@ -177,7 +181,8 @@
    "sabe": {
     "pt": "Ler um erro de tipo e corrigir a causa, sem esconder o problema com any.",
     "en": "Read a type error and fix the cause, without hiding it behind any."
-   }
+   },
+   "nome_pt": "Casco"
   },
   {
    "n": 2,
@@ -195,7 +200,8 @@
    "sabe": {
     "pt": "Escrever um contrato de dados coerente e manipular coleções com segurança.",
     "en": "Write a consistent data contract and handle collections safely."
-   }
+   },
+   "nome_pt": "Formas"
   },
   {
    "n": 3,
@@ -213,7 +219,8 @@
    "sabe": {
     "pt": "Tipar entradas e saídas de funções e provar o comportamento com casos de teste.",
     "en": "Type function inputs and outputs and prove behaviour with test cases."
-   }
+   },
+   "nome_pt": "Encaixe"
   },
   {
    "n": 4,
@@ -231,7 +238,8 @@
    "sabe": {
     "pt": "Cobrir todos os estados de um dado e tratar valores ausentes sem surpresa.",
     "en": "Cover every state of a value and handle missing values without surprises."
-   }
+   },
+   "nome_pt": "Escolhas"
   },
   {
    "n": 5,
@@ -249,7 +257,8 @@
    "sabe": {
     "pt": "Usar genéricos que preservam o tipo, sem abstração que ninguém precisa.",
     "en": "Use generics that keep type information, without abstraction nobody needs."
-   }
+   },
+   "nome_pt": "Moldes"
   },
   {
    "n": 6,
@@ -267,7 +276,8 @@
    "sabe": {
     "pt": "Criar componentes com props claras e compor a tela esperada.",
     "en": "Create components with clear props and compose the expected screen."
-   }
+   },
+   "nome_pt": "Painéis"
   },
   {
    "n": 7,
@@ -285,7 +295,8 @@
    "sabe": {
     "pt": "Controlar estado e eventos para a tela mudar só do jeito esperado.",
     "en": "Control state and events so the screen only changes the way you expect."
-   }
+   },
+   "nome_pt": "Luz"
   },
   {
    "n": 8,
@@ -303,7 +314,8 @@
    "sabe": {
     "pt": "Fazer formulário com rótulos, teclado, validação e lista consistente.",
     "en": "Build forms with labels, keyboard use, validation and a consistent list."
-   }
+   },
+   "nome_pt": "Molduras"
   },
   {
    "n": 9,
@@ -321,7 +333,8 @@
    "sabe": {
     "pt": "Mostrar estados distintos e validar o que vem de fora antes de confiar.",
     "en": "Show distinct states and validate outside data before trusting it."
-   }
+   },
+   "nome_pt": "Janela"
   },
   {
    "n": 10,
@@ -339,7 +352,8 @@
    "sabe": {
     "pt": "Entregar um app que compila, funciona, é acessível, tem testes e README.",
     "en": "Ship an app that compiles, works, is accessible and has tests and a README."
-   }
+   },
+   "nome_pt": "Catedral"
   }
  ],
  "ciclo": [
@@ -439,8 +453,8 @@
    "arte": "p-aprendiz",
    "cor": "#d07a44",
    "papel": {
-    "pt": "Aprendiz · rolinha-roxa, aprendiz de vitralista",
-    "en": "Apprentice · ruddy ground dove, glazier's apprentice"
+    "pt": "Aprendiz · rolinha-roxa, novata do atelier",
+    "en": "Apprentice · ruddy ground dove, new to the workshop"
    },
    "desc": {
     "pt": "Cola qualquer vidro onde couber e põe any quando o erro incomoda. As peças forçadas dela são o ponto de partida das missões.",
@@ -452,8 +466,8 @@
    "arte": "p-mentor",
    "cor": "#d9a24a",
    "papel": {
-    "pt": "Mentora de campo · suindara, guardiã da torre",
-    "en": "Field mentor · barn owl, keeper of the tower"
+    "pt": "Mentora · suindara, guardiã da torre",
+    "en": "Mentor · barn owl, keeper of the tower"
    },
    "desc": {
     "pt": "Mora na torre e enxerga cada janela no escuro. Questiona cada peça: e se esse dado vier vazio? Quem usa teclado consegue? Tem teste?",
@@ -588,5 +602,203 @@
    "en": "Silk.web is already live and free: HTML, CSS and JavaScript, right in the browser."
   }
  },
- "nivel": "Intermediário"
+ "nivel": "Intermediário",
+ "slogan_par": {
+  "pt": "Dê forma. Confie.",
+  "en": "Shape it. Trust it."
+ },
+ "pergunta": {
+  "tipo": "rodadas",
+  "amigo": "p-aprendiz",
+  "nome_rodada": {
+   "pt": "Peça",
+   "en": "Piece"
+  },
+  "aviso": {
+   "pt": "Código e telas de exemplo",
+   "en": "Sample code and screens"
+  },
+  "convite": {
+   "pt": "A Rosa montou o catálogo de vitrais da catedral. O código compila, mas um cliente viu um preço impossível. Descubra por quê.",
+   "en": "Rosa built the cathedral's stained-glass catalogue. The code compiles, but a customer saw an impossible price. Find out why."
+  },
+  "comeco": {
+   "pt": "Compilar é o primeiro encaixe. Quem conferiu o que veio de fora?",
+   "en": "Compiling is the first fit. Who checked what came from outside?"
+  },
+  "rodadas": [
+   {
+    "arte": "leitura-1",
+    "arte_fim": "leitura-1b",
+    "situacao": {
+     "pt": "O contrato pede nome em texto e preço em número. Três peças chegaram, e o TypeScript não reclamou.",
+     "en": "The contract asks for a text name and a number price. Three panes arrived, and TypeScript did not complain."
+    },
+    "situacao_fim": {
+     "pt": "Só o Sol cumpre o contrato. A Folha veio sem preço, e o Mar trouxe o preço em texto.",
+     "en": "Only Sun keeps the contract. Leaf came without a price, and Sea brought its price as text."
+    },
+    "pergunta": {
+     "pt": "Por que o TypeScript não avisou?",
+     "en": "Why was there no warning?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Porque as três peças estão certas",
+       "en": "Because all three panes are right"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Compare cada peça com o contrato, campo por campo.",
+       "en": "Compare each pane with the contract, field by field."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque ele confere o código, não o que chega depois",
+       "en": "Because it checks the code, not what arrives later"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. Os tipos somem quando o programa roda. Dado de fora precisa de outra conferência.",
+       "en": "That's it. Types vanish when the program runs. Outside data needs another check."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque ele só confere os nomes",
+       "en": "Because it only checks names"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Ele confere tipos também, mas só dentro do seu código. Tente outra vez.",
+       "en": "It checks types too, but only inside your code. Try again."
+      }
+     }
+    ]
+   },
+   {
+    "arte": "leitura-2",
+    "arte_fim": "leitura-2b",
+    "situacao": {
+     "pt": "A Rosa escreveu “as Peca”, que manda o TypeScript acreditar nela sem olhar.",
+     "en": "Rosa wrote “as Pane”, which tells TypeScript to believe her without looking."
+    },
+    "situacao_fim": {
+     "pt": "A função ehPeca olha nome e preço de verdade antes de mostrar.",
+     "en": "The isPane function really looks at name and price before showing."
+    },
+    "pergunta": {
+     "pt": "Como tratar o que chega?",
+     "en": "How should it handle what arrives?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Conferir cada peça e separar as que falham",
+       "en": "Check each pane and set aside the ones that fail"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. A peça boa aparece, e a outra fica guardada com o motivo.",
+       "en": "That's it. The good pane shows up, and the other is kept with the reason."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Trocar “as Peca” por any",
+       "en": "Swap “as Pane” for any"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "O any desliga a conferência de vez. Tente outra saída.",
+       "en": "any turns checking off for good. Try another way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pôr preço zero no que faltar",
+       "en": "Put a zero price where it is missing"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "O vitral sairia de graça, e ninguém saberia do erro. Tente outra saída.",
+       "en": "The pane would be free, and nobody would know about the error. Try another way."
+      }
+     }
+    ]
+   },
+   {
+    "arte": "leitura-3",
+    "arte_fim": "leitura-3b",
+    "situacao": {
+     "pt": "Agora a internet caiu no meio da busca.",
+     "en": "Now the internet dropped in the middle of the search."
+    },
+    "situacao_fim": {
+     "pt": "Quatro situações, quatro telas. Nenhuma fica em branco.",
+     "en": "Four situations, four screens. None is left blank."
+    },
+    "pergunta": {
+     "pt": "O que a tela deve mostrar?",
+     "en": "What should the screen show?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Nada, até a internet voltar",
+       "en": "Nothing, until the internet is back"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "A pessoa não sabe se deve esperar ou ir embora. Tente outra saída.",
+       "en": "People cannot tell whether to wait or leave. Try another way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O erro técnico completo, em inglês",
+       "en": "The full technical error"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Ajuda quem programa, não quem quer comprar um vitral. Tente outra saída.",
+       "en": "It helps the programmer, not someone buying a pane. Try another way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Um aviso claro e um botão para tentar de novo",
+       "en": "A clear message and a button to try again"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. E o aviso também precisa ser lido em voz alta por leitores de tela.",
+       "en": "That's it. And screen readers must be able to read the message aloud."
+      }
+     }
+    ]
+   }
+  ],
+  "certo": {
+   "pt": "Encaixou. Veja a tela mudar.",
+   "en": "It fits. Watch the screen change."
+  },
+  "errado": {
+   "pt": "Essa não encaixa. Leia o motivo e tente outra.",
+   "en": "That one does not fit. Read why and try another."
+  },
+  "fim": {
+   "arte": "janela-inteira",
+   "titulo": {
+    "pt": "A janela está inteira",
+    "en": "The window is whole"
+   },
+   "texto": {
+    "pt": "Você conferiu a entrada, separou o que não encaixa e deu uma tela para cada situação. E se amanhã a fonte trocar “preco” por “valor”? A sua conferência avisa primeiro.",
+    "en": "You checked the input, set aside what does not fit and gave every situation a screen. And if the source renames “price” tomorrow? Your check will be the first to tell you."
+   }
+  }
+ }
 }
