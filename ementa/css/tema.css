@@ -109,3 +109,7 @@ h2 { max-width: 30ch; }
 .pers li:nth-child(2) .p-rosto { background-image: url(../arte/piso.svg), url(../arte/janela-2.svg); } .pers li:nth-child(3) .p-rosto { background-image: url(../arte/piso.svg), url(../arte/janela-3.svg); }
 @media (max-width: 880px) { .cena-arte { border-bottom: 12px solid #2b3260; box-shadow: 0 1.5px 0 var(--pedra-c); } }
 .pers li:nth-child(1) .p-rosto svg { translate: 0 34px; }
+.voltar-cf { border: 0; background: none; padding: 0 .3rem; font-size: 1.06rem; } .voltar-cf:hover { text-decoration: underline; } .topo-in .marca { font-size: 1.7rem; gap: .5rem; } .topo-in .marca img { width: 34px; height: 34px; }
+@media (min-width: 881px) { .pg-escolha { align-self: center; } }
+@media (max-width: 560px) { .hero-txt .kicker { font-size: .78rem; letter-spacing: .04em; white-space: nowrap; } .status { font-size: .76rem; white-space: nowrap; padding: 7px 10px; } .topo-in .marca span { font-size: 1.4rem; } }
+@media (max-width: 400px) { .topo-in .marca span { font-size: 1.25rem; } }

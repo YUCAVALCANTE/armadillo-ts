@@ -437,7 +437,7 @@ pagina = f'''<!doctype html>
         <div class="hero-acoes">
           <a class="btn primario" href="../">{T(L("Jogar agora", "Play now"))}</a>
           <a class="btn contorno" href="../aulas/">{T(L(f"Ler as {n_licoes} aulas", f"Read the {n_licoes} lessons (Portuguese)"))}</a>
-          <span class="status"><i aria-hidden="true"></i>{T(L("No ar · grátis, sem instalar nada", "Live · free, nothing to install"))}</span>
+          <span class="status"><i aria-hidden="true"></i>{T(L("No ar · grátis, sem instalar", "Live · free, no install"))}</span>
         </div>
         <ul class="stats">{stats_html}</ul>
       </div>
