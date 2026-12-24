@@ -73,7 +73,7 @@ code { font-family: var(--mono); font-size: .9em; } :not(pre) > code { backgroun
 .petala { cursor: pointer; } .petala .aro { transition: stroke .3s; } .petala:hover .aro, .petala.agora .aro { stroke: var(--ambar); } .petala .medalha > circle { fill: #8d90ad; } .petala.agora .medalha > circle, .petala.cheia .medalha > circle, .petala:hover .medalha > circle { fill: #fdf3dc; }
 .petala.agora .medalha { animation: pulsa 2.6s ease-in-out infinite; }
 .capa-andaime { position: relative; z-index: 2; width: min(100%, 700px); margin: -1.1% auto 0; } .capa-andaime > img { display: block; width: 100%; height: auto; }
-.capa-guia { position: absolute; left: -3%; bottom: 84%; width: 32%; } .capa-rosa { position: absolute; right: 1%; bottom: 84%; width: 13.5%; }
+.capa-guia { position: absolute; left: -3%; bottom: 84%; width: 32%; } .capa-rosa { position: absolute; right: 1%; bottom: 85.5%; width: 19%; }
 .legenda rect { fill: #fdf3dc; stroke: var(--chumbo); stroke-width: 5; } .legenda text { font: 700 41px var(--texto); fill: var(--tinta); } .legenda:not(.agora, .cheia) rect { fill: #b9bbd2; } .legenda.agora rect { fill: var(--ambar); }
 .capa-armadillo { cursor: pointer; } .vivo { overflow: visible; } .capa-guia .vivo, .capa-rosa .vivo { display: block; width: 100%; height: auto; }
 .faixa-cert { display: block; position: relative; z-index: 3; background: var(--ambar); color: var(--tinta); font-weight: 700; text-align: center; padding: .9rem; border-block: 4px solid var(--chumbo); }
@@ -156,7 +156,7 @@ code { font-family: var(--mono); font-size: .9em; } :not(pre) > code { backgroun
 .respondida .opcao { --o1: #dcdce6; --o2: #b9bacb; cursor: default; filter: none; } .respondida .opcao:not(.certa, .era-certa, .errada) .opcao-n { background: #5b5a70; }
 .respondida .opcao.certa, .respondida .opcao.era-certa { --o1: #dcf7e4; --o2: #74cb97; } .opcao.certa .opcao-n, .opcao.era-certa .opcao-n { background: #1d6a45 !important; }
 .respondida .opcao.errada { --o1: #fbe0d8; --o2: #ee9f8a; } .opcao.errada .opcao-n { background: #8f2517 !important; }
-.opcao.errada::after { content: ''; position: absolute; inset: 0; background: url(../img/ui/trinca.svg) right -14px center / auto 104% no-repeat; pointer-events: none; }
+.opcao.errada::after { content: ''; position: absolute; inset: 0; background: url(../img/ui/trinca.svg) right -8px top / 80px 100% no-repeat; pointer-events: none; }
 .campo { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; font-weight: 600; }
 .pista { border-left: 5px solid var(--ambar); padding: .1rem 0 .1rem .9rem; margin: 1rem 0; } .pista p { margin-bottom: .2rem; }
 .foco-rodape::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 30px; background: linear-gradient(#14172f00, #14172fd9); pointer-events: none; }
@@ -302,7 +302,7 @@ code, pre, .ed-area, .ed-cores, .ed-marcas { font-variant-ligatures: none !impor
 /* selos que não são de um mundo: o leque de vidro com o desenho no miolo claro */
 .selo-vidro.de-feito { position: relative; color: var(--tinta); } .selo-vidro.de-feito > * { grid-area: 1 / 1; } .selo-vidro.de-feito img { scale: 1.06; object-position: 50% 50%; } .selo-vidro.de-feito .ic { position: relative; width: 40%; height: 40%; }
 .selo-vidro:not(.ganho) { filter: saturate(.45) brightness(.72); }
-.conquistas, .caderno-mundo { background: #1b1f41f2; border: 5px solid var(--chumbo); box-shadow: 0 0 0 1.5px var(--pedra-c), 0 14px 34px #05061680; padding: 1.4rem 1.6rem; } .caderno-mundo { margin-bottom: 1.6rem; }
+.conquistas, .caderno-mundo { background: linear-gradient(#1f2550, #171b3b) padding-box; border: 20px solid var(--chumbo); border-image: url(../img/ui/moldura.svg) 24 round; box-shadow: 0 14px 40px #05061699; padding: 1.2rem 1.4rem; } .caderno-mundo { margin-bottom: 1.6rem; }
 .cert-selos { align-items: flex-start; } .cert-data { margin-top: 1.8rem; }
 @media (max-width: 900px) {
   .capa-rosacea { width: 100%; } .foco-lado { grid-template-columns: 112px 1fr; } .foco-mesa { align-content: start; }
@@ -319,7 +319,11 @@ code, pre, .ed-area, .ed-cores, .ed-marcas { font-variant-ligatures: none !impor
 .simb { display: grid; place-items: center; padding: 0 .1rem; text-align: center; }
 .respondida .opcao { box-shadow: none; } .respondida .opcao .opcao-n { scale: 1; box-shadow: none; }
 .opcoes .opcao { padding-right: 3.2rem; }
-@media (max-width: 700px) { .opcoes .opcao { padding-right: 2.6rem; } .opcao.errada::after { background-position: right 0 top; background-size: auto 100%; } }
+@media (max-width: 700px) { .opcoes .opcao { padding-right: 2.6rem; } .opcao.errada::after { background-position: right -4px top; background-size: 56px 100%; } }
 .enc-vao .enc-assento { margin: 7px; } .enc-vao { gap: 8px 10px; } .enc-vao .enc-oco { margin: 0; }
 .opcao code:not(.curto) { display: table; margin: .25rem 0; } .opcao code:not(.curto) wbr { display: none; } .opcao > :last-child { min-width: 0; }
 @media (max-width: 480px) { .conquistas .conq { gap: .7rem; min-width: 0; } .conq > div { min-width: 0; } .conquistas .selo-vidro { width: 74px; height: 74px; } }
+@media (max-width: 700px) { .opcoes .opcao:nth-child(n) { padding-block: 1.25rem 1.2rem; } .conquistas, .caderno-mundo { border-width: 14px; } }
+.selo-vidro.sv-01 img { translate: 0 -15%; } .selo-vidro.sv-04 img { scale: 1; object-position: 50% 100%; }
+.cert-labs { columns: auto; display: grid; grid-template: repeat(5, auto) / auto auto; grid-auto-flow: column; gap: .1rem 4rem; width: fit-content; max-width: 100%; }
+@media (max-width: 700px) { .cert-labs { display: block; } }

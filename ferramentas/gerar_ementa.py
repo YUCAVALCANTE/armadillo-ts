@@ -156,7 +156,7 @@ det_html = "".join(
             <p class="m-ato">{T(L(f"{ROT["pt"]} {m["ato"]} · {ato_de(m)["pt"]}", f"{ROT["en"]} {m["ato"]} · {ato_de(m)["en"]}"))}</p>
             <h3 id="mt-{m["n"]}"><span class="m-num">{T(L(f"Mundo {m['n']:02d}", f"World {m['n']:02d}"))}</span> {nome_mundo(m)}</h3>
             {T(m["comp"], "p", "m-comp")}
-            <div class="m-bloco"><b>{T(L("Lições", "Lessons"))}</b><ul class="m-licoes">{"".join(f'<li><a href="../aulas/{SEO[d["id"]][0]}/">{T(d["titulo"])}</a></li>' for d in LICOES[m["n"]] if d["id"] in SEO)}</ul></div>
+            <div class="m-bloco m-li"><b>{T(L("Lições", "Lessons"))}</b><ul class="m-licoes">{"".join(f'<li><a href="../aulas/{SEO[d["id"]][0]}/">{T(d["titulo"])}</a></li>' for d in LICOES[m["n"]] if d["id"] in SEO)}</ul></div>
             <p class="m-bloco"><b>{T(L("Missão prática", "Hands-on mission"))}</b>{T(m["missao"])}</p>
             <p class="m-bloco"><b>{T(L("Você sai sabendo", "You leave able to"))}</b>{T(m["sabe"])}</p>
           </article>''' for m in S["mundos"])

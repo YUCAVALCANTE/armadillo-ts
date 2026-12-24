@@ -55,7 +55,9 @@ def m02():
     v.grade(-10, -10, W + 10, 420, 66, [*NO, *AZ[:2]])
     chao(v, 414)
     s = v.fecha()
-    v.peca("M96 430L236 40H250L390 430H372L243 66L114 430Z", "#8a5a2b").peca(ret(84, 372, 318, 20), "#a8703a").peca(ret(140, 222, 206, 14), "#9a6632")
+    v.peca("M96 430L236 40H250L390 430H372L243 66L114 430Z", "#8a5a2b")
+    s += v.fecha()
+    v.peca(ret(84, 372, 318, 20), "#a8703a").peca(ret(140, 222, 206, 14), "#9a6632")  # as tábuas passam na frente das pernas
     s += v.fecha()
     v.peca(circ(243, 158, 54), OU[0], 6, estria=(228, 146, 20))
     s += v.fecha()
@@ -132,7 +134,7 @@ def m06():
     """Painéis: uma janela feita do mesmo painel, repetido em outras cores."""
     v = Vitral("c6", 16)
     v.grade(-10, -10, W + 10, H + 10, 64, NO)
-    s = v.fecha()
+    s = v.fecha() + '<g transform="translate(240 520) scale(.84) translate(-240 -524)">'
     pares = [(VM, OU), (OU, RX), (VD, OU), (AZ, VM), (RX, VD), (VM, AZ)]
     for i, (a, b) in enumerate(pares):
         x, y = 76 + (i % 2) * 168, 128 + (i // 2) * 134
@@ -146,8 +148,8 @@ def m06():
         s += v.fecha()
         v.peca(est(cx, cy, 22, 10, 4), CR[0], 3.4)
         s += v.fecha() + f'<path d="{ret(x, y, q, t)}" fill="none" stroke="{CH}" stroke-width="9"/><path d="{ret(x, y, q, t)}" fill="none" stroke="{CHL}" stroke-width="1.6" transform="translate(-1.500 -1.500)"/>'
-    v.peca("M120 116C146 78 206 56 240 38C274 56 334 78 360 116Z", OU[0], 6, estria=(230, 78, 20))
-    return s + v.fecha(), v.defs()
+    v.peca("M98 180C116 122 176 74 240 44C304 74 364 122 382 180Z", OU[0], 6, estria=(230, 110, 26)).traco("M240 44V180M168 88L186 180M312 88L294 180", 5)
+    return s + "</g>" + v.fecha(), v.defs()
 
 
 def m07():
@@ -212,11 +214,12 @@ def m09():
         v.peca(f"M{P(-74, 22)}C{P(-88, -6)} {P(-52, -20)} {P(-40, -10)}C{P(-34, -40)} {P(14, -42)} {P(20, -14)}C{P(46, -30)} {P(80, -8)} {P(70, 22)}Z", "#a9b8dc", 5, estria=(x - 10, y - 6, 18))
         v.linhas and v.traco(f"M{P(-40, -10)}C{P(-36, 0)} {P(-30, 6)} {P(-22, 8)}M{P(20, -14)}C{P(16, -2)} {P(12, 4)} {P(4, 8)}", 3)
         s += v.fecha()
+    s += '<g transform="translate(-10 18)">'
     v.peca("M302 372L384 348L398 396L316 420Z", "#fdf3dc", 5).peca("M302 372L356 390L384 348Z", "#efdcb4", 4)
     s += v.fecha()
     v.peca(circ(355, 386, 8), "#b3382a", 3)
     v.traco("M406 370l20 -6M410 388l24 -7M404 406l16 -5", 3.4, "#fdf3dc", .8)
-    s += v.fecha()
+    s += v.fecha() + "</g>"
     v.grade(-10, 488, W + 10, H + 10, 74, ["#5d6384", "#6c7296", "#565c7c"])
     s += v.fecha()
     d, b = dentro("lumen", "c9l", "translate(142 512) scale(1.3)")

@@ -95,7 +95,7 @@ def trinca():
     """O vidro da resposta errada: uma pancada no canto, com rachaduras que vão até o chumbo e poucas pontas curtas para dentro."""
     d = "M66 34L90 22M66 34L74 12L72 0M66 34L90 50M66 34L72 58L64 80L68 100M66 34L48 24L40 8L42 0M66 34L46 46L34 44M72 58L90 72M46 46L42 58"
     cacos = f'<path d="M66 34L74 12L90 22Z" fill="#fff" fill-opacity=".5"/><path d="M66 34L90 50L72 58Z" fill="#7a1c10" fill-opacity=".28"/>'
-    return svg("0 0 90 100", cacos + f'<path d="{d}" fill="none" stroke="{CH}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="66" cy="34" r="3.200" fill="{CH}"/>', "", ' preserveAspectRatio="xMaxYMid meet"')
+    return svg("0 0 90 100", cacos + f'<path d="{d}" fill="none" stroke="{CH}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="66" cy="34" r="3.200" fill="{CH}"/>', "", ' preserveAspectRatio="none"')
 
 
 def pedra():
@@ -160,21 +160,22 @@ def ementa():
     luz = '<path d="M946 440L820 716H1400L1246 440Z" fill="url(#ecl)"/>'
     alt = '<title id="ac-t">Dentro da catedral: a rosácea de vitral perdeu um vidro, e o tatu-bola Armadillo, em cima do andaime, espera a peça que desce pela corda.</title>'
     sai("cena", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="ac-t">{alt}<defs>{d1}{d2}{d3}{d4}{v.defs()}{peca}</defs>{m1}'
-        f'{luz}<g transform="translate(1096 262) scale(.47)">{m2}</g><g transform="translate(742 706) scale(.9)">{m3}</g>{corda}{pend}{m4}</svg>\n')
+        f'{luz}<g transform="translate(1096 262) scale(.47)">{m2}</g><g transform="translate(742 706) scale(.9)">{m3}</g>{corda}{pend}<circle cx="812" cy="340" r="9" fill="none" stroke="{CH}" stroke-width="10"/><circle cx="812" cy="340" r="9" fill="none" stroke="#8a8aa6" stroke-width="4"/>{m4}</svg>\n')
     # os mapas: a rosácea no computador, uma janela alta no celular
     d2, m2 = miolo(rosacea("em", R=471, medalhas=False))
     sai("mapa", svg("0 0 1112 1010", f'<g transform="translate(556 509)">{m2}</g>', d2))
     v = Vitral("el", 12, veu=False, chumbo=3.6)
-    arco = ogiva(18, 8, 354, 1760)
+    arco = ogiva(18, 24, 354, 1744)
     v.raios(195, 170, [0, 46, 110, 190, 300], 14, [OU, OU, [*OU[:2], *AZ], AZ], 3.6)
-    v.grade(0, 160, 390, 1776, 60, NO, 3.6)
-    fundo, quadros = v.fecha(), ""
+    gloria = f'<g clip-path="url(#elg)">{v.fecha()}</g>'  # os raios param na linha onde começa a faixa azul
+    v.grade(0, 170, 390, 1776, 60, NO, 3.6)
+    fundo, quadros = v.fecha() + gloria + f'<path d="M0 170H390" stroke="{CH}" stroke-width="9"/>', ""
     for k, (x, y, larg) in enumerate(((112.5, 328, 160), (277.5, 328, 160), (195, 512, 325), (112.5, 764, 160), (277.5, 764, 160), (112.5, 1016, 160), (277.5, 1016, 160), (195, 1200, 325), (195, 1452, 325), (195, 1636, 325))):
         x0, y0, alto = x - larg / 2, y - 86, 172
         v.grade(x0, y0, x0 + larg, y0 + alto, 46, PETALAS[k], 3.6)
         quadros += f'{v.fecha()}<rect x="{x0}" y="{y0}" width="{larg}" height="{alto}" fill="none" stroke="{CH}" stroke-width="9"/>'
     borda = "".join(f'<path d="{arco}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round"/>' for c, w in (("#232848", 30), ("#3a4170", 22), (CH, 3)))
-    sai("mapa-celular", svg("0 0 390 1776", f'<g clip-path="url(#ela)">{fundo}{quadros}</g>{borda}', f'<clipPath id="ela"><path d="{arco}"/></clipPath>{v.defs()}'))
+    sai("mapa-celular", svg("0 0 390 1776", f'<g clip-path="url(#ela)">{fundo}{quadros}</g>{borda}', f'<clipPath id="ela"><path d="{arco}"/></clipPath><clipPath id="elg"><path d="M0 0H390V170H0Z"/></clipPath>{v.defs()}'))
     # os bichos, os medalhões e as janelas de cada um
     for n, arq in (("armadillo", "p-armadillo"), ("rosa", "p-aprendiz"), ("lumen", "p-mentor")):
         sai(arq, bicho(n, "e" + n[:2]).replace("<svg ", '<svg aria-hidden="true" ', 1))
@@ -182,7 +183,7 @@ def ementa():
         sai(f"lugar-{i:02d}", f'<svg class="lugar" viewBox="-6 -7 112 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle cx="50" cy="49" r="53" fill="{CR[0]}" stroke="{CH}" stroke-width="5"/><path d="M10 38C15 20 29 9 45 7" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>{t}</svg>\n')
     for i, cores in enumerate(((OU[1], OU[3], CR[2], "#f7dfa6"), ("#bfe0d3", "#d5ecdf", "#a9d6c8", CR[1]), ("#b9cdea", "#cddcf2", "#a7bfe2", "#dfe6f5")), 1):
         v = Vitral(f"ej{i}", 20 + i, veu=False, chumbo=3.6)
-        v.raios(165, 150, [0, 70, 150, 260], 13, list(cores))
+        v.raios(165, 150, [0, 58, 112, 270], 13, list(cores))
         sai(f"janela-{i}", svg("0 0 330 330", v.fecha(), v.defs(), ' preserveAspectRatio="xMidYMid slice"'))
     sai("janela-inteira", janela("m10"))
 
