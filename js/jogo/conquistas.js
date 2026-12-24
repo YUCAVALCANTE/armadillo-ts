@@ -57,10 +57,10 @@ export const novasDesde = (C, st, antes) => calcularConquistas(C, st).filter(c =
 // O selo: um medalhão de vidro com aro de chumbo; por ganhar, o vidro está apagado
 export const seloSVG = (c, ganha = true) => {
   const no = c.id.startsWith('mundo-') ? c.id.slice(6) : null;
-  return h('span', { class: `selo-vidro ${ganha ? 'ganho' : ''} ${no ? `de-mundo sv-${no}` : ''}`, 'aria-hidden': 'true' }, no ? h('img', { src: `img/cenas/m${no}.svg`, alt: '', loading: 'lazy' }) : icone(c.icone));
+  return h('span', { class: `selo-vidro ${ganha ? 'ganho' : ''} ${no ? `de-mundo sv-${no}` : 'de-feito'}`, 'aria-hidden': 'true' }, no ? h('img', { src: `img/cenas/m${no}.svg`, alt: '', loading: 'lazy' }) : [h('img', { src: 'img/ui/selo.svg', alt: '', loading: 'lazy' }), icone(c.icone)]);
 };
 
-const rotuloProgresso = c => c.ganha ? L('Conquistada', 'Earned') : L(`${c.feitos} de ${c.total}`, `${c.feitos} of ${c.total}`);
+const rotuloProgresso = c => c.ganha ? L('Conquistado', 'Earned') : L(`${c.feitos} de ${c.total}`, `${c.feitos} of ${c.total}`);
 
 // Seção do mapa com todas as conquistas e quanto falta para cada uma
 export function secaoConquistas(C, st) {

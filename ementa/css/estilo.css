@@ -96,8 +96,6 @@ h1 span { color: var(--destaque-txt); }
 .faixa { position: relative; padding: 96px 0 104px; --faixa: var(--fundo); background: var(--faixa); }
 .faixa.f1 { --faixa: var(--painel); }
 .faixa.f2 { --faixa: var(--painel-2); }
-.divisor { position: absolute; left: 0; width: 100%; height: 72px; top: -71px; fill: var(--faixa); pointer-events: none; }
-.rodape .divisor { fill: var(--rodape, var(--painel)); }
 h2 { font: 700 clamp(1.8rem, 4vw, 2.7rem)/1.12 var(--titulo); margin: 0 0 16px; max-width: 26ch; }
 h2 small { display: block; font: 600 .86rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--destaque-txt); margin-bottom: 12px; }
 .intro { color: var(--suave); max-width: 64ch; margin: 0 0 14px; }

@@ -1,5 +1,6 @@
 // Armadillo.ts: conversa com a oficina: o compilador (js/ts/trabalhador.js), o executor (código sem tela) e a prévia (React).
 // oficina({ ... }) devolve { ok, etapa, ... }: a etapa diz onde a missão parou (compila, forca, tipo, roda, prova, testes, mutantes).
+import { L } from './i18n.js';
 let W = null, n = 0;
 const espera = new Map();
 function compilador() {
@@ -29,7 +30,8 @@ function previa(p, quadro, titulo) {
   return new Promise(ok => {
     const f = document.createElement('iframe');
     f.setAttribute('sandbox', 'allow-scripts allow-forms'); f.setAttribute('allow', 'focus-without-user-activation *'); f.title = titulo; f.className = 'previa-quadro'; if (quadro.closest('[aria-hidden]')) f.tabIndex = -1;
-    const fim = r => { clearTimeout(t); ok(r); };
+    const capa = document.createElement('p'); capa.className = 'previa-capa'; capa.textContent = L('Montando a prévia…', 'Building the preview…');
+    const fim = r => { clearTimeout(t); if (r.erro) capa.textContent = L('A prévia não abriu: veja o erro na saída.', 'The preview did not open: see the error in the output.'); else if (r.vazia) capa.textContent = L('O componente rodou, mas não desenhou nada na tela.', 'The component ran, but drew nothing on the screen.'); else capa.remove(); ok(r); };
     const t = setTimeout(() => { limpar(); fim({ erro: { nome: 'Tempo', msg: '' }, saida: [], provas: {}, avisos: [] }); }, 25000);
     const ouve = e => {
       if (!f.isConnected) { limpar(); return; }
@@ -41,7 +43,7 @@ function previa(p, quadro, titulo) {
     const limpar = () => removeEventListener('message', ouve);
     addEventListener('message', ouve);
     f.src = 'previa.html';
-    quadro.replaceChildren(f);
+    quadro.replaceChildren(f, capa);
   });
 }
 

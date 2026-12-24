@@ -44,14 +44,14 @@ def tatu(k="tb", v=None):
             v.peca(f"M{x - 24} -58C{x - 32} -42 {x - 27} -29 {x - 15} -25C{x - 7} -21 {x - 6} -15 {x - 9} -11C{x - 14} -8 {x - 24} -9 {x - 28} -4C{x - 29} 0 {x - 24} 1 {x - 16} 1L{x + 5} 1C{x + 12} 0 {x + 12} -7 {x + 10} -13C{x + 9} -24 {x + 24} -34 {x + 26} -58Z", c)
             garras = [(x - 26, -5, -9, 7), (x - 18, -3, -8, 7), (x - 9, -2, -6, 6)]
         else:
-            v.peca(f"M{x - 17} -56C{x - 15} -40 {x - 13} -32 {x - 13} -24C{x - 13} -18 {x - 15} -16 {x - 14} -13C{x - 10} -9 {x + 2} -9 {x + 7} -13C{x + 9} -20 {x + 11} -26 {x + 13} -32C{x + 17} -40 {x + 21} -46 {x + 20} -56Z", c)
-            garras = [(x - 11, -13, -5, 16), (x - 3, -11, -3, 15), (x + 4, -12, 0, 14)]
+            v.peca(f"M{x - 17} -56C{x - 15} -40 {x - 13} -32 {x - 13} -24C{x - 15} -18 {x - 20} -14 {x - 19} -8C{x - 14} -3 {x + 3} -3 {x + 9} -8C{x + 11} -18 {x + 11} -26 {x + 13} -32C{x + 17} -40 {x + 21} -46 {x + 20} -56Z", c)
+            garras = [(x - 14, -8, -6, 11), (x - 5, -6, -4, 10), (x + 4, -7, -1, 10)]
         v.solto(v.fecha())
         for gx, gy, dx, dy in garras:
             v.solto(f'<path d="M{gx - 4} {gy}C{gx + dx - 4} {gy + dy * .4:.1f} {gx + dx - 3} {gy + dy * .8:.1f} {gx + dx} {gy + dy}C{gx + dx + 3} {gy + dy * .7:.1f} {gx + 4} {gy + dy * .4:.1f} {gx + 4} {gy}Z" fill="#fbeed2" stroke="{CH}" stroke-width="2.6" stroke-linejoin="round"/>')
         v.traco(f"M{x - 20} -36q9 8 22 5M{x - 4} -17q6 2 12 0" if tras else f"M{x - 7} -32q8 3 16 0M{x - 9} -24q7 3 14 0", 1.8, "#7a5a52", .7)
 
-    v.solto('<ellipse class="chao" cx="0" cy="6" rx="138" ry="9" fill="#000" fill-opacity=".34"/>')
+    v.solto('<ellipse class="chao" cx="0" cy="3" rx="122" ry="5" fill="#000" fill-opacity=".42"/>')
     perna(-50, "#94736a")
     perna(56, "#94736a", True)
     v.peca("M-104 -46C-70 -18 70 -18 104 -46Z", "#c9a598")
@@ -74,9 +74,9 @@ def tatu(k="tb", v=None):
         v.solto(v.fecha())
         v.traco("M-150 -81q5 8 1 16M-138 -92q8 11 5 25M-125 -92q7 11 5 24", 2.4)
         v.solto(v.fecha())
-        v.peca("M-114 -88C-118 -106 -107 -114 -98 -108C-95 -96 -101 -87 -110 -83Z", "#c47a9a")
+        v.peca("M-122 -90C-128 -108 -117 -117 -108 -111C-103 -100 -108 -90 -117 -85Z", "#c47a9a")
         v.solto(v.fecha())
-        v.traco("M-109 -90q-2 -9 4 -13", 2, "#7a3a58", .7)
+        v.traco("M-117 -92q-3 -9 3 -13", 2, "#7a3a58", .7)
         v.solto(f'<g class="olho">{olho(-140, -59, 5)}</g><path class="palpebra" d="M-147 -59q7 -6 14 0" fill="none" stroke="{CH}" stroke-width="3" stroke-linecap="round"/>')
         v.solto(f'<ellipse cx="-174" cy="-44" rx="4.6" ry="4" fill="{CH}"/>')
         v.traco("M-166 -40C-158 -43 -148 -44 -139 -48", 2.3)
@@ -84,7 +84,7 @@ def tatu(k="tb", v=None):
     return v
 
 
-def bola(k="bo"):
+def bola(k="bo", simples=False):
     """O tatu enrolado: só o tatu-bola fecha assim. As cintas dão a volta por cima, os dois escudos se encontram num fecho,
     e ali o escudo da cabeça e o rabo, dois triângulos, se encaixam lado a lado."""
     v = Vitral(k, 8, veu=False, chumbo=4.2)
@@ -98,7 +98,7 @@ def bola(k="bo"):
         """Um escudo: fileiras de placas entre dois arcos, mais estreitas perto das pontas, como numa esfera."""
         import math
         g = [h1 + (h2 - h1) * j / n for j in range(n + 1)]
-        M = 7
+        M = 5  # poucas placas: a bola precisa ser lida pequena
         xs = [-R * math.cos(math.pi * min(M, max(0, i + (v.r.uniform(-.2, .2) if 0 < i < M else 0))) / M) for i in range(M + 1)]
         g = [q + (v.r.uniform(-3, 3) if 0 < j < n else 0) for j, q in enumerate(g)]
         y = lambda x, h: Y - h * math.sqrt(max(0, 1 - (x / R) ** 2))
@@ -108,6 +108,9 @@ def bola(k="bo"):
                 v.poli([(a, y(a, g[j])), ((a + b) / 2, y((a + b) / 2, g[j])), (b, y(b, g[j])), (b, y(b, g[j + 1])), ((a + b) / 2, y((a + b) / 2, g[j + 1])), (a, y(a, g[j + 1]))], v.r.choice(cores), 3.6)
 
     def dentro():
+        if simples:  # na barra de progresso ele tem 58 px: cada escudo é um vidro só
+            v.peca(faixa(78, 60), QU[0], 6).peca(faixa(60, 46), "#2f7fa8", 6).peca(faixa(46, 32), "#3b9a8a", 6).peca(faixa(32, -10), FR[0], 6).peca(faixa(-10, -78), QU[1], 6)
+            return v.solto(v.fecha())
         placas(78, 69, 1, QU)
         for i, cc in enumerate(["#2f7fa8", "#3b9a8a", "#2a6f9a"]):
             v.peca(faixa(69 - i * 12, 57 - i * 12), cc, 4)
@@ -121,15 +124,17 @@ def bola(k="bo"):
     # o fecho: a cabeça aponta para baixo, o rabo aponta para cima
     v.peca("M-46 -76C-30 -80 -8 -79 5 -74C2 -56 -8 -36 -21 -21C-34 -34 -44 -54 -46 -76Z", "#8e4fb0", 6.4, estria=(-24, -64, 11))
     v.peca("M26 -76C35 -62 40 -44 40 -27C24 -20 0 -18 -17 -22C-4 -36 8 -56 11 -74C15 -78 22 -79 26 -76Z", "#e0a040", 6.4)
-    v.traco("M-41 -62q19 6 42 1M-34 -48q13 5 29 1M-27 -35q7 3 15 1", 2.2)
-    v.traco("M9 -62q11 -4 22 1M2 -46q17 -4 34 1M-6 -33q22 -3 44 0", 2.2)
+    if not simples:
+        v.traco("M-41 -62q19 6 42 1M-34 -48q13 5 29 1M-27 -35q7 3 15 1", 2.2)
+        v.traco("M9 -62q11 -4 22 1M2 -46q17 -4 34 1M-6 -33q22 -3 44 0", 2.2)
     v.solto(v.fecha())
     # a orelha e o olho espiam ao lado do escudo da cabeça
     v.peca("M-62 -84C-70 -98 -58 -108 -48 -100C-42 -94 -44 -84 -48 -79Z", "#c47a9a", 4)
     v.solto(v.fecha())
-    v.peca("M-46 -76C-58 -74 -62 -60 -54 -50C-48 -44 -40 -46 -37 -52C-42 -60 -45 -68 -46 -76Z", "#dcbcae", 4)
+    v.peca("M-46 -77C-64 -76 -72 -60 -64 -46C-54 -32 -42 -22 -29 -11C-22 -6 -14 -13 -18 -21C-32 -34 -43 -54 -46 -77Z", "#dcbcae", 5)
     v.solto(v.fecha())
-    v.traco("M-55 -59q5 5 10 1", 2.6)
+    v.solto(olho(-55, -59, 7 if not simples else 9))
+    v.solto(f'<ellipse cx="-22" cy="-13" rx="7.500" ry="6" fill="{CH}" transform="rotate(38 -22 -13)"/><path d="M-50 -39q7 9 15 12" fill="none" stroke="{CH}" stroke-width="2.600" stroke-linecap="round"/>')
     v.solto(v.fecha() + "</g></g>")
     return v
 
@@ -206,8 +211,8 @@ def suindara(k="sd"):
     return v
 
 
-VB = {"armadillo": "-190 -152 344 170", "bola": "-92 -160 184 176", "rosa": "-112 -154 224 172", "lumen": "-100 -282 200 296"}
-FAZ = {"armadillo": lambda k: tatu(k), "bola": bola, "rosa": rolinha, "lumen": suindara}
+VB = {"armadillo": "-190 -152 344 170", "bola": "-92 -160 184 176", "bolinha": "-86 -162 172 172", "rosa": "-112 -154 224 172", "lumen": "-100 -282 200 296"}
+FAZ = {"armadillo": lambda k: tatu(k), "bola": bola, "bolinha": lambda k: bola(k, True), "rosa": rolinha, "lumen": suindara}
 
 
 def bicho(nome, k=None):

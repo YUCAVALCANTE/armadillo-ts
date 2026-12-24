@@ -62,7 +62,7 @@ h1 { font-weight: 700; letter-spacing: -.01em; }
 .pg-aviso { text-align: left; margin: 0 0 12px; font: 600 1.05rem var(--fonte); color: #f5c46a; } .pg-situacao { font-size: 1.16rem; } .pg-op { border-radius: 6px; }
 .pg-fala { grid-template-columns: 270px 1fr; } .pg-balao { border-radius: 8px; } .pg-guia, .pg-amigo { background: #e9dcc0; border-radius: 120px 120px 6px 6px; padding: 34px 14px 12px; box-sizing: border-box; border: 5px solid #0b0d1c; } .pg-amigo { width: 150px; }
 /* cada bicho na sua janela */
-.palco-arte { display: none; } .p-desc { background: none; }
+.p-desc { background: none; }
 .pers li .p-rosto, .pers li:nth-child(1) .p-rosto { width: 100% !important; max-width: 330px; height: 330px; box-sizing: border-box; margin: 0 auto 16px; padding: 70px 24px 16px; border-radius: 165px 165px 8px 8px; border: 9px solid #3a4068; outline: 0; background: #f3dfae url(../arte/janela-1.svg) center / cover; filter: none; animation: none; display: flex; align-items: flex-end; justify-content: center; } .pers li .p-rosto svg { max-height: 100%; }
 .pers li:nth-child(2) .p-rosto { background-image: url(../arte/janela-2.svg); } .pers li:nth-child(3) .p-rosto { background-image: url(../arte/janela-3.svg); }
 .pers .p-papel { color: #f5c46a; background: none; border: 0; box-shadow: none; padding: 0; }
@@ -71,3 +71,23 @@ h1 { font-weight: 700; letter-spacing: -.01em; }
 
 .m-licoes { margin: 4px 0 0; padding-left: 1.1em; } .m-licoes a { color: var(--segunda-txt); display: inline-block; padding: 3px 0; }
 .marca span { white-space: nowrap; }
+
+/* ---------- a mesma catedral do jogo: parede de pedra, painéis com a cercadura de ladrilhos de vidro e botões de cabochão ---------- */
+:root { --chumbo: #17151f; --chumbo-c: #6b6a82; --pedra-c: #5a628f; --moldura: url(../../img/ui/moldura.svg); }
+ code, pre { font-variant-ligatures: none; }
+body { background: url(../../img/ui/pedra.svg) 50% 0, var(--fundo); }
+.faixa, .faixa.f1, .faixa.f2 { background: #12152cd9; padding: 80px 0 88px; border-top: 12px solid #2b3260; box-shadow: 0 -1.5px 0 var(--pedra-c), inset 0 3px 0 var(--chumbo); } .faixa.f0 { background: #12152c8c; }
+.rodape { border-top: 12px solid #2b3260; box-shadow: 0 -1.5px 0 var(--pedra-c); background: #0f1228; }
+.hero-txt, .placa, .pg-tela, .widget { background: linear-gradient(#1f2550, #171b3b) padding-box; border: 20px solid var(--chumbo); border-image: var(--moldura) 24 round; border-radius: 0; outline: 0; box-shadow: 0 14px 40px #05061699, 0 0 70px #f0b44a1f; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.pg-tela.pg-tela { padding: 14px !important; } .pg-tela::before { content: none; }
+.btn, .btn.primario, .btn.contorno, .placa-nav .btn, .placa-nav .btn.primario { color: #1b1a2b; border: 3px solid var(--chumbo); border-radius: 12px 6px 12px 6px; box-shadow: 0 0 0 1.5px var(--chumbo-c), 0 5px 14px #05061680; background: linear-gradient(115deg, #ffffff80 0 7%, #fff0 7.5% 11%, #ffffff40 11.5% 14%, #fff0 14.5%), radial-gradient(ellipse at 50% 30%, #ffd98a, #f0b44a 60%, #d58f22); }
+.btn.contorno, .placa-nav .btn:not(.primario) { background: linear-gradient(115deg, #ffffff80 0 7%, #fff0 7.5% 11%, #ffffff40 11.5% 14%, #fff0 14.5%), radial-gradient(ellipse at 50% 30%, #dff0fc, #a9cfee 65%, #7fb1da); }
+.btn:hover, .btn.contorno:hover { filter: brightness(1.06); }
+@media (max-width: 700px) { .hero-txt, .placa, .pg-tela, .widget { border-width: 14px; } }
+
+*, ::before, ::after { font-variant-numeric: lining-nums !important; } /* a abreviação font zera isto: por isso o !important */
+.pg-op.pg-op { color: #1b1a2b; border: 3px solid var(--chumbo) !important; border-radius: 0; clip-path: polygon(0 3px, 100% 0, calc(100% - 7px) 100%, 5px calc(100% - 3px)); padding: 14px 24px 14px 18px; background: linear-gradient(118deg, #ffffffb3 0 5%, #fff0 5.4% 88%, #ffffff66 88.4% 91%, #fff0 91.4%), radial-gradient(ellipse at 40% 25%, #edf5fc, #bfd9ee); } li:nth-child(even) > .pg-op { background: linear-gradient(118deg, #ffffffb3 0 5%, #fff0 5.4% 88%, #ffffff66 88.4% 91%, #fff0 91.4%), radial-gradient(ellipse at 40% 25%, #f4eefb, #d3c5ea); }
+.pg-op.certa.certa { color: #10261c; background: radial-gradient(ellipse at 40% 25%, #dcf7e4, #74cb97); } .pg-op[aria-disabled="true"]:not(.certa) { color: #3a3950; background: radial-gradient(ellipse at 40% 25%, #dcdce6, #b9bacb); } .pg-op:hover { filter: brightness(1.05); } .pg-op:focus-visible { outline-offset: -8px; outline-color: #1f4f86; }
+.r-barra { height: 14px; border: 3px solid var(--chumbo); border-radius: 0; background: #39427a; box-shadow: 0 0 0 1.5px var(--chumbo-c); } .r-barra i { border-radius: 0; background: linear-gradient(90deg, #c4462f, #f0b44a); }
+@media (max-width: 700px) { .stats { display: grid; grid-template-columns: 1fr 1fr; } }
+h2 { max-width: 30ch; }

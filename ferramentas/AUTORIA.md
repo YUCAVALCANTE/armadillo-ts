@@ -6,7 +6,7 @@ compila e roda todas as respostas dele, em português e inglês.
 
 ## A história
 
-- **A catedral**: um atelier de vitrais restaura as janelas. Vidro é dado, moldura é tipo, encaixe é função, luz é estado.
+- **A catedral**: um ateliê de vitrais restaura as janelas. Vidro é dado, moldura é tipo, encaixe é função, luz é estado.
 - **Armadillo**: tatu-bola, artesão e guia. Prático, mostra o contrato e deixa a pessoa decidir.
 - **Rosa**: rolinha-roxa, aprendiz. Comete os erros comuns (`any`, `as`, copiar o tipo) e aprende com eles.
 - **Madre Lúmen**: suindara, guardiã da torre. Faz a pergunta difícil: e se vier vazio? quem usa teclado consegue? tem teste?

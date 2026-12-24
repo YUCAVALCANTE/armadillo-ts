@@ -104,7 +104,7 @@ export function telaCertificado(C, raiz) {
     h('h2', { id: 'cert-h' }, L('Certificado de conclusão', 'Certificate of completion')),
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
       L('concluiu as 40 lições e as 10 missões dos 10 mundos de Armadillo.ts · TypeScript e React: tipos e inferência, contratos de objetos e listas, funções tipadas e testes, uniões e estreitamento, genéricos, componentes e composição, estado e eventos, listas, formulários acessíveis e testes de interface, dados assíncronos com validação na entrada, arquitetura, ferramentas e integração contínua, e o projeto final A janela viva.', 'completed all 40 lessons and 10 missions in the 10 worlds of Armadillo.ts · TypeScript and React: types and inference, object and list contracts, typed functions and tests, unions and narrowing, generics, components and composition, state and events, lists, accessible forms and interface tests, async data validated at the boundary, architecture, tooling and continuous integration, and the final project The living window.')),
-    h('ul', { class: 'cert-labs' }, C.mundos.filter(m => m.jogavel).map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.titulo)}`))),
+    h('ul', { class: 'cert-labs' }, C.mundos.filter(m => m.jogavel).map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', tx(m.titulo)))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, seloSVG(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
     h('p', { class: 'cert-data' }, dataLonga(quando)),

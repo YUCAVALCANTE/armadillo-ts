@@ -48,3 +48,5 @@ details { margin-top: 2.2rem; padding: .7rem 1rem; background: #dcebf7; border: 
 @media print { body { background: none; color: #000; } .topo, .rodape, .vizinhas, .btn { display: none; } .folha { border: 0; box-shadow: none; width: 100%; } }
 code, pre { font-variant-ligatures: none; }
 @media (max-width: 480px) { .topo-in { flex-wrap: nowrap; gap: .3rem .5rem; } .voltar-cf { min-width: 40px; justify-content: center; } .marca { font-size: 1.3rem; } .topo .btn { padding: .4rem .7rem; font-size: .93rem; } }
+
+*, ::before, ::after { font-variant-numeric: lining-nums !important; } /* a abreviação font zera isto: por isso o !important */

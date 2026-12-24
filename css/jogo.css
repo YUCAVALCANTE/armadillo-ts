@@ -74,7 +74,7 @@ code { font-family: var(--mono); font-size: .9em; } :not(pre) > code { backgroun
 .petala.agora .medalha { animation: pulsa 2.6s ease-in-out infinite; }
 .capa-andaime { position: relative; z-index: 2; width: min(100%, 700px); margin: -1.1% auto 0; } .capa-andaime > img { display: block; width: 100%; height: auto; }
 .capa-guia { position: absolute; left: -3%; bottom: 84%; width: 32%; } .capa-rosa { position: absolute; right: 1%; bottom: 84%; width: 13.5%; }
-.legenda rect { fill: #fdf3dc; stroke: var(--chumbo); stroke-width: 5; } .legenda text { font: 700 40px var(--titulo); fill: var(--tinta); } .petala:not(.agora, .cheia, :hover) .legenda rect { fill: #b9bbd2; } .petala.agora .legenda rect { fill: var(--ambar); }
+.legenda rect { fill: #fdf3dc; stroke: var(--chumbo); stroke-width: 5; } .legenda text { font: 700 41px var(--texto); fill: var(--tinta); } .petala:not(.agora, .cheia, :hover) .legenda rect { fill: #b9bbd2; } .petala.agora .legenda rect { fill: var(--ambar); }
 .capa-armadillo { cursor: pointer; } .vivo { overflow: visible; } .capa-guia .vivo, .capa-rosa .vivo { display: block; width: 100%; height: auto; }
 .faixa-cert { display: block; position: relative; z-index: 3; background: var(--ambar); color: var(--tinta); font-weight: 700; text-align: center; padding: .9rem; border-block: 4px solid var(--chumbo); }
 
@@ -130,18 +130,18 @@ code { font-family: var(--mono); font-size: .9em; } :not(pre) > code { backgroun
 .foco-topo { position: sticky; top: 0; z-index: 20; background: linear-gradient(#262c57, #1a1f42); border-bottom: 3px solid var(--chumbo); box-shadow: 0 1.5px 0 var(--pedra-c); }
 .foco-topo-linha { display: flex; align-items: center; gap: .6rem; min-height: 44px; width: min(1420px, 100% - 1.2rem); } .foco-titulo { font: 600 1rem/1.2 var(--texto); flex: 1; min-width: 0; } .foco-jogo { color: var(--luz-2); } .foco-cont { font: 600 .9rem var(--texto); white-space: nowrap; }
 /* a barra: um friso de vidros que acendem; o tatu-bola enrolado rola por cima */
-.foco-barra { --p: 0; position: relative; height: 18px; margin-top: 22px; background: var(--chumbo); padding: 3px; }
+.foco-barra { --p: 0; position: relative; height: 18px; margin-top: 44px; background: var(--chumbo); padding: 3px; }
 .foco-vidros { display: flex; gap: 3px; height: 12px; } .foco-vidros i { flex: 1; background: #39427a; transition: background .5s; } .foco-vidros .on:nth-child(4n+1) { background: #e3893a; } .foco-vidros .on:nth-child(4n+2) { background: #4a8fd0; } .foco-vidros .on:nth-child(4n+3) { background: #58b59a; } .foco-vidros .on:nth-child(4n) { background: #a86ac8; } .foco-vidros .ja { background: var(--ambar); }
-.foco-bola { position: absolute; bottom: 13px; left: clamp(62px, calc(var(--p) * 1% - 22px), calc(100% - 56px)); width: 44px; transition: left .8s; } .foco-bola .vivo { display: block; width: 100%; height: auto; } .foco-bola .m-bola { transform-box: fill-box; transform-origin: center; rotate: calc(var(--p) * 14.4deg); transition: rotate .8s; } .foco-bola .chao { display: none; }
-.foco-mesa { flex: 1; display: grid; grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); gap: 2.6rem; width: min(1340px, 100% - 3rem); margin: 0 auto; padding: 1.8rem 0 5rem; align-items: start; }
-.foco-lado { position: sticky; top: 102px; } .foco-cena { width: min(100%, max(200px, (100vh - 470px) * .857)); margin: 0 auto; aspect-ratio: 480 / 560; }
+.foco-bola { position: absolute; bottom: 13px; left: clamp(62px, calc(var(--p) * 1% - 22px), calc(100% - 56px)); width: 58px; transition: left .8s; } .foco-bola .vivo { display: block; width: 100%; height: auto; } .foco-bola .m-bola { transform-box: fill-box; transform-origin: center; rotate: calc(var(--p) * 14.4deg); transition: rotate .8s; } .foco-bola .chao { display: none; }
+.foco-mesa { flex: 1; display: grid; grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); gap: 2.6rem; width: min(1340px, 100% - 3rem); margin: 0 auto; padding: 1.4rem 0 1.6rem; align-items: start; }
+.foco-lado { position: sticky; top: 118px; } .foco-cena { width: min(100%, max(200px, (100vh - 505px) * .857)); margin: 0 auto; aspect-ratio: 480 / 560; }
 .lado-bicho { position: relative; width: min(100%, 430px); margin: 1.1rem auto 0; display: grid; justify-items: center; } .lado-bicho .vivo { position: relative; z-index: 1; width: 66%; height: auto; margin-bottom: -3.4%; } .lado-rosa .vivo { width: 34%; } .lado-lumen .vivo { width: 30%; } .lado-andaime { width: 100%; height: auto; }
 .foco-palco { position: relative; padding: .8rem 1.4rem 1.3rem; min-height: 320px; min-width: 0; }
 .foco-palco.entra > * { animation: entra .4s both; }
 .cartao-ideia h2, .exercicio h2, .fim-licao h2 { font-size: clamp(2rem, 3.2vw, 2.7rem); margin-bottom: .8rem; }
 .fala { margin: .2rem 0 1.1rem; } .fala-poca { display: none; } .fala-tira { font: 400 1.09rem/1.6 var(--texto); } .fala-tira p:last-child { margin-bottom: 0; } .fala-quem { font: 700 1.25rem/1.1 var(--titulo); color: var(--roxo); margin-bottom: .35rem; }
 .fala-tira strong { color: #7c2a16; }
-.vivo.ret-bicho { display: none; flex: none; width: 104px; height: auto; margin: -34px 0 0; } .com-codigo .vivo.ret-bicho, .com-bancada .vivo.ret-bicho { display: block; } .com-codigo .ret-icone, .com-bancada .ret-icone { display: none; } .ret-bicho.vivo-lumen { width: 58px; } .ret-bicho.vivo-rosa { width: 80px; }
+.vivo.ret-bicho { display: none; flex: none; width: 104px; height: auto; margin: 0; } .com-codigo .vivo.ret-bicho, .com-bancada .vivo.ret-bicho { display: block; } .com-codigo .ret-icone, .com-bancada .ret-icone { display: none; } .ret-bicho.vivo-lumen { width: 58px; } .ret-bicho.vivo-rosa { width: 80px; }
 .termo-novo, .fim-diario { background: linear-gradient(118deg, #ffffff8c 0 4%, #fff0 4.3%), #ffe6ad; border: 3px solid var(--chumbo); padding: .6rem .95rem .45rem; margin: 1.1rem 0 0; border-radius: 3px 14px 3px 14px; } .termo-rot, .pista-rot { font: 700 1.1rem/1.2 var(--titulo); color: var(--ambar-e); margin: 0 0 .1rem; }
 
 /* as respostas: quatro vidros de corte torto, chumbados numa vidraça só, com um losango no meio */
@@ -252,7 +252,7 @@ code { font-family: var(--mono); font-size: .9em; } :not(pre) > code { backgroun
 @keyframes pulo { 30% { transform: translateY(-16px); } 60% { transform: translateY(0); } 78% { transform: translateY(-6px); } } @keyframes treme { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } } @keyframes danca { 25% { transform: translateY(-14px) rotate(-3deg); } 50% { transform: translateY(0) rotate(0); } 75% { transform: translateY(-14px) rotate(3deg); } } @keyframes bate { 50% { transform: scaleY(.72); } }
 .vivo .olho { animation: pisca 5.6s infinite; } .vivo .palpebra { opacity: 0; animation: palpebra 5.6s infinite; } .vivo .m-corpo { animation: respira 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; } .vivo .m-cabeca { animation: olha 7s ease-in-out infinite; transform-box: fill-box; transform-origin: 90% 60%; } .vivo-lumen .m-cabeca { transform-origin: 50% 90%; } .vivo .m-cauda { animation: abana 3s ease-in-out infinite; transform-box: fill-box; transform-origin: 0 50%; } .vivo .m-asa, .vivo .m-asa-e { transform-box: fill-box; transform-origin: 50% 10%; }
 .vivo.r-feliz .m-corpo { animation: pulo .8s; } .vivo.r-erro .m-corpo { animation: treme .5s; } .vivo.r-festa .m-corpo { animation: danca 1s; } .vivo.r-pensa .m-cabeca { animation: olha 1.4s; } .vivo.r-feliz .m-asa, .vivo.r-festa .m-asa, .vivo.r-feliz .m-asa-e, .vivo.r-festa .m-asa-e { animation: bate .3s 3; }
-.vivo.p-erro .olho { animation: none; opacity: 0; } .vivo.p-erro .palpebra { animation: none; opacity: 1; }
+.vivo.p-erro .olho { animation: none; opacity: 1; } .vivo.p-erro .palpebra { animation: none; opacity: 0; } .vivo.p-erro .m-cabeca { animation: none; transform: rotate(5deg); }
 .sem-movimento *, .sem-movimento *::before, .sem-movimento *::after { animation: none !important; transition: none !important; }
 .alto-contraste { --suave: #1b1a2b; --luz-2: #fff; --leite: #fff; --leite-2: #fff; } .alto-contraste .vidraca.trancada > * { color: #fff; } .alto-contraste .fala-tira strong { color: #000; }
 
@@ -262,8 +262,8 @@ code { font-family: var(--mono); font-size: .9em; } :not(pre) > code { backgroun
   .capa { display: flex; flex-direction: column; width: calc(100% - 2rem); padding-top: 1.2rem; min-height: 0; } .capa-obra { order: 2; width: 100%; align-self: center; margin-top: .2rem; } .capa-cartela { order: 3; width: 100%; margin: .4rem 0 2.4rem; position: relative; z-index: 3; } .capa-titulo { order: 1; } .capa-sub { font-size: 1.12rem; }
   .foco-mesa, .com-codigo .foco-mesa { grid-template-columns: minmax(0, 1fr); width: calc(100% - 1.2rem); padding: .9rem 0 2rem; gap: .9rem; }
   .foco-lado { position: static; display: grid; grid-template-columns: 112px 1fr; align-items: end; gap: .8rem; } .foco-cena { width: 112px; margin: 0; } .lado-bicho { margin: 0; width: min(100%, 220px); justify-self: center; }
-  .no-exercicio:not(.com-codigo) .foco-lado { grid-template-columns: 48px 1fr; } .no-exercicio .foco-cena { width: 48px; } .no-exercicio .lado-bicho { width: 118px; } .no-exercicio .lado-rosa .vivo, .no-exercicio .lado-lumen .vivo { width: 52%; } .no-exercicio .lado-bicho { justify-self: start; } .no-exercicio .fala { margin-bottom: .7rem; }
-  .com-codigo .foco-lado { display: block; } .ed-resumo { display: inline-flex; } .ed-resumo, .ed-acoes .btn { white-space: nowrap; } .foco-bola { width: 36px; left: clamp(56px, calc(var(--p) * 1% - 18px), calc(100% - 44px)); } .foco-barra { margin-top: 15px; } .com-codigo .foco-lado > .foco-cena { display: none; } .foco-palco { border-width: 13px; padding: .6rem .7rem 1rem; } .painel, .cartao { border-width: 14px; }
+  .no-exercicio .fala { margin-bottom: .7rem; }
+  .com-codigo .foco-lado { display: block; } .ed-resumo { display: inline-flex; } .ed-resumo, .ed-acoes .btn { white-space: nowrap; } .foco-bola { width: 48px; left: clamp(56px, calc(var(--p) * 1% - 24px), calc(100% - 54px)); } .foco-barra { margin-top: 35px; } .com-codigo .foco-lado > .foco-cena { display: none; } .foco-palco { border-width: 13px; padding: .6rem .7rem 1rem; } .painel, .cartao { border-width: 14px; }
   .foco-rodape-linha { flex-wrap: wrap; min-height: 0; } .foco-retorno:empty { display: none; } .foco-acoes { width: 100%; } .foco-aux { flex: 1 1 100%; } .foco-aux:empty { display: none; } .foco-aux .btn { flex: 1; min-height: 40px; } .foco-acoes > .foco-btn { flex: 1 1 100%; } .ret-txt { max-height: 30vh; }
 }
 @media (max-width: 700px) {
@@ -285,3 +285,34 @@ code { font-family: var(--mono); font-size: .9em; } :not(pre) > code { backgroun
 .cert-emitir, .cert-campo, .cert-campo input { min-width: 0; max-width: 100%; }
 code, pre, .ed-area, .ed-cores, .ed-marcas { font-variant-ligatures: none !important; } /* quem aprende precisa ver === com três sinais */
 @media (max-width: 480px) { .cartao-mover { flex-direction: column; } .cartao-inst { gap: .6rem; padding: .55rem .6rem; } }
+
+/* ---------- acabamento ---------- */
+
+.foco-mesa { align-content: safe center; } .com-codigo .foco-mesa, .com-bancada .foco-mesa { align-content: start; }
+.foco-retorno { align-items: center; } .foco-rodape.ok::before, .foco-rodape.nao::before { display: none; }
+.vivo-lumen.p-erro .m-cabeca { transform: rotate(-9deg); }
+.trecho-caixa { position: relative; margin: .9rem 0; } .trecho-caixa .trecho { margin: 0; }
+.trecho-caixa.tem-mais::after { content: '›'; position: absolute; top: 3px; bottom: 3px; right: 3px; width: 44px; display: grid; place-items: center end; padding-right: 8px; font: 700 1.6rem var(--mono); color: var(--ambar); background: linear-gradient(90deg, #1b1d3800, #1b1d38 55%); border-radius: 0 0 11px; pointer-events: none; }
+/* vão vazio: um buraco igual para todas, sem insinuar qual peça serve */
+.enc-vao .enc-oco { width: 150px; height: 56px; filter: none; border: 2.5px dashed #aab0d8; border-radius: 6px; background: #0a0c1a; } .enc-oco::before { content: none; }
+.opcao[aria-checked='true'] { --o1: #ffe88f; --o2: #f0a51e; box-shadow: inset 0 0 0 6px #17406e; } .opcao[aria-checked='true'] .opcao-n { scale: 1.18; }
+.ed-pecas-rot { flex-basis: 100%; }
+.diag .diag-orig { font: 600 .92rem/1.45 var(--mono); color: #3a1610; }
+.cartao-txt.com-cod code { display: table; margin: .3rem 0; padding: .2em .5em; background: #1b1d38; color: #e9e6f5; }
+.previa { position: relative; } .previa-capa { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; text-align: center; padding: .8rem; background: #fffdf6; color: var(--suave); font-weight: 600; }
+/* selos que não são de um mundo: o leque de vidro com o desenho no miolo claro */
+.selo-vidro.de-feito { position: relative; color: var(--tinta); } .selo-vidro.de-feito > * { grid-area: 1 / 1; } .selo-vidro.de-feito img { scale: 1.06; object-position: 50% 50%; } .selo-vidro.de-feito .ic { position: relative; width: 40%; height: 40%; }
+.selo-vidro:not(.ganho) { filter: saturate(.45) brightness(.72); }
+.conquistas, .caderno-mundo { background: #1b1f41f2; border: 5px solid var(--chumbo); box-shadow: 0 0 0 1.5px var(--pedra-c), 0 14px 34px #05061680; padding: 1.4rem 1.6rem; } .caderno-mundo { margin-bottom: 1.6rem; }
+.cert-selos { align-items: flex-start; } .cert-data { margin-top: 1.8rem; }
+@media (max-width: 900px) {
+  .capa-rosacea { width: 100%; } .foco-lado { grid-template-columns: 112px 1fr; } .foco-mesa { align-content: start; }
+  .foco-retorno { position: relative; display: block; width: 100%; } .foco-retorno > .ret-bicho, .foco-retorno > .ret-icone { position: absolute; left: 0; top: 0; } .vivo.ret-bicho { width: 74px; } .ret-bicho.vivo-lumen { width: 32px; } .ret-bicho.vivo-rosa { width: 50px; }
+  .ret-titulo { display: flex; align-items: center; min-height: 44px; padding-left: 86px; } .ret-icone ~ .ret-txt .ret-titulo { padding-left: 52px; } .com-codigo .ret-icone ~ .ret-txt .ret-titulo, .com-bancada .ret-icone ~ .ret-txt .ret-titulo { padding-left: 86px; }
+}
+@media (max-width: 700px) {
+  .enc-vao { gap: 14px 10px; } .enc-vao .enc-oco { width: 100%; } .enc-peca { font-size: .82rem; padding: .7rem 1.15rem; } .conquistas, .caderno-mundo { padding: 1rem .9rem; } .trecho-caixa .trecho { padding: .7rem; }
+}
+
+*, ::before, ::after { font-variant-numeric: lining-nums !important; } /* a abreviação font zera isto: por isso o !important */
+.num { font-variant-numeric: lining-nums tabular-nums !important; }

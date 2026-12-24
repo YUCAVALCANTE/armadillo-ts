@@ -17,10 +17,10 @@ function encaixe(def, ctx) {
   const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
   const vao = h('ul', { class: 'enc-lista enc-vao', 'aria-label': L('Peças na moldura', 'Pieces in the frame') }), fora = h('ul', { class: 'enc-lista enc-fora', 'aria-label': L('Peças na bancada', 'Pieces on the bench') });
   const cabem = def.itens.filter(x => x.cabe).length;
-  const oco = k => h('li', { class: `enc-oco corte-${(k * 2 + 1) % 6}` }, h('span', { class: 'visualmente-oculto' }, L('vão vazio', 'empty gap')));
+  const oco = () => h('li', { class: 'enc-oco' }, h('span', { class: 'visualmente-oculto' }, L('vão vazio', 'empty gap')));
   const pousar = () => {
     const dentro = pecas.filter(p => p.dentro).map(p => p.li);
-    limpar(vao).append(...dentro, ...Array.from({ length: Math.max(0, cabem - dentro.length) }, (_, k) => oco(k + dentro.length))); fora.append(...pecas.filter(p => !p.dentro).map(p => p.li));
+    limpar(vao).append(...dentro, ...Array.from({ length: Math.max(0, cabem - dentro.length) }, oco)); fora.append(...pecas.filter(p => !p.dentro).map(p => p.li));
     fora.hidden = !fora.children.length;
   };
   const pecas = def.itens.map((it, i) => {
@@ -129,7 +129,7 @@ function ordenar(def, ctx) {
       const baixo = h('button', { class: 'mover', type: 'button', 'aria-label': L(`Descer: ${tx(c.texto)}`, `Move down: ${tx(c.texto)}`), disabled: pos === ordem.length - 1 || feita ? true : null, onclick: () => trocar(pos, pos + 1, 'baixo') }, '↓');
       const li = h('li', { class: `cartao-inst${recuo(c)}`, 'data-pos': pos, draggable: feita ? null : 'true' },
         h('span', { class: 'cartao-n', 'aria-hidden': 'true' }, pos + 1),
-        h('span', { class: 'cartao-txt' }, rico(c.texto, 'span')),
+        h('span', { class: `cartao-txt${/`[^`]{12,}`/.test(tx(c.texto)) ? ' com-cod' : ''}` }, rico(c.texto, 'span')),
         h('span', { class: 'cartao-mover' }, cima, baixo));
       arrastavel(li, pos);
       return li;

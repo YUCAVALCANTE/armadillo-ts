@@ -14,8 +14,9 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from bichos import bicho, dentro  # noqa: E402
-from cenas import CENAS, andaime, janela, nave, rosacea  # noqa: E402
-from vitral import AZ, CH, CHL, CR, OU, RX, VD, VM, Vitral, cor, ogiva, svg  # noqa: E402
+from cenas import CENAS, PETALAS, andaime, janela, nave, rosacea
+from cenas import icones as desenhos  # noqa: E402
+from vitral import AZ, CH, CHL, CR, NO, OU, RX, VD, VM, Vitral, cor, ogiva, svg  # noqa: E402
 
 IMG = AQUI.parent.parent / "img"
 CHEIO = 'fill="currentColor" fill-opacity=".3"'
@@ -92,7 +93,7 @@ def friso():
 
 def trinca():
     """O vidro da resposta errada: rachaduras que nascem no chumbo e se abrem para dentro, longe do texto."""
-    d = "M300 100L284 84L286 66L274 54M284 84L266 86L256 96M286 66L300 58M266 86L262 74M0 100L12 88L10 74M12 88L26 90L34 98M300 0L290 12L292 24M290 12L278 8"
+    d = "M282 52L300 40M282 52L300 70M282 52L290 26L287 0M282 52L286 78L280 100M282 52L268 34L270 14L262 0M282 52L266 68L264 84L252 100M290 26L300 18M268 34L258 36M266 68L256 64M286 78L300 88"
     return svg("0 0 300 100", f'<path d="{d}" fill="none" stroke="{CH}" stroke-width="2.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>', "", ' preserveAspectRatio="none"')
 
 
@@ -121,6 +122,14 @@ def marca():
     return svg("0 0 512 512", f'<rect width="512" height="512" rx="96" fill="#14172f"/><circle cx="256" cy="256" r="236" fill="{CH}"/>{v.fecha()}<circle cx="256" cy="256" r="236" fill="none" stroke="#5a628f" stroke-width="12"/>{b}', v.defs() + d)
 
 
+def selo():
+    """O vidro dos selos que não são de um mundo: um leque de âmbar e azul com o miolo claro, onde vai o ícone."""
+    v = Vitral("sl", 8, veu=False, chumbo=4)
+    v.raios(60, 60, [38, 74], 10, [*AZ, *OU[:2], VD[1]], 4)
+    v.peca("M22 60a38 38 0 1 0 76 0a38 38 0 1 0 -76 0Z", CR[0], 5, estria=(44, 42, 12))
+    return svg("0 0 120 120", v.fecha(), v.defs())
+
+
 def quieto(t):
     """Fora da página não há CSS: a pálpebra (piscada) sai fechada e o véu de sombra não aparece."""
     return re.sub(r'class="(palpebra|s k\d)"', r'class="\1" opacity="0"', t)
@@ -132,20 +141,69 @@ def grava(nome, txt):
     p.write_text(txt, encoding="utf-8")
 
 
+def ementa():
+    """A arte da página da ementa: as mesmas peças do jogo, montadas de outro jeito."""
+    pasta = AQUI.parent.parent / "ementa/arte"
+    sai = lambda nome, t: (pasta / f"{nome}.svg").write_text(quieto(t), encoding="utf-8")
+    miolo = lambda t: (re.search(r"<defs>(.*?)</defs>", t, re.S)[1], re.sub(r"^<svg[^>]*>\s*<defs>.*?</defs>|</svg>\s*$", "", t, flags=re.S))
+    # a cena do topo
+    d1, m1 = miolo(nave(1440, 860))
+    d2, m2 = miolo(rosacea("ea", medalhas=False, falta=6))
+    d3, m3 = miolo(andaime())
+    d4, m4 = dentro("armadillo", "eb", "translate(1092 722) scale(1.62)")
+    v = Vitral("ec", 5, veu=False)
+    P = "M-64 -96C-28 -112 28 -112 64 -96L30 92C12 102 -12 102 -30 92Z"
+    v.grade(-70, -112, 70, 104, 44, VD)
+    corda = f'<path d="M800 0V392" stroke="{CH}" stroke-width="7"/><path d="M800 0V392" stroke="#d99a2e" stroke-width="3"/>'
+    peca = f'<clipPath id="ecp"><path d="{P}"/></clipPath>'
+    pend = f'<g transform="translate(800 480) rotate(8) scale(.86)"><g clip-path="url(#ecp)">{v.fecha()}</g><path d="{P}" fill="none" stroke="{CH}" stroke-width="7" stroke-linejoin="round"/></g>'
+    luz = '<path d="M940 420L770 760H1430L1250 420Z" fill="#f0b44a" fill-opacity=".09"/>'
+    alt = '<title id="ac-t">Dentro da catedral: a rosácea de vitral perdeu um vidro, e o tatu-bola Armadillo, em cima do andaime, espera a peça que desce pela corda.</title>'
+    sai("cena", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="ac-t">{alt}<defs>{d1}{d2}{d3}{d4}{v.defs()}{peca}</defs>{m1}'
+        f'<g transform="translate(1096 262) scale(.47)">{m2}</g>{luz}<g transform="translate(742 706) scale(.9)">{m3}</g>{corda}{pend}{m4}</svg>\n')
+    # os mapas: a rosácea no computador, uma janela alta no celular
+    _, parede = miolo(nave(1112, 1180))
+    d2, m2 = miolo(rosacea("em", R=471, medalhas=False))
+    sai("mapa", svg("0 0 1112 1010", f'{parede}<g transform="translate(556 509)">{m2}</g>', d2))
+    v = Vitral("el", 12, veu=False, chumbo=3.6)
+    arco = ogiva(18, 8, 354, 1760)
+    v.raios(195, 170, [0, 46, 110, 190, 300], 14, [OU, OU, [*OU[:2], *AZ], AZ], 3.6)
+    v.grade(0, 160, 390, 1776, 60, NO, 3.6)
+    fundo, quadros = v.fecha(), ""
+    for k, (x, y, larg) in enumerate(((112.5, 328, 160), (277.5, 328, 160), (195, 512, 325), (112.5, 764, 160), (277.5, 764, 160), (112.5, 1016, 160), (277.5, 1016, 160), (195, 1200, 325), (195, 1452, 325), (195, 1636, 325))):
+        x0, y0, alto = x - larg / 2, y - 86, 172
+        v.grade(x0, y0, x0 + larg, y0 + alto, 46, PETALAS[k], 3.6)
+        quadros += f'{v.fecha()}<rect x="{x0}" y="{y0}" width="{larg}" height="{alto}" fill="none" stroke="{CH}" stroke-width="9"/>'
+    borda = "".join(f'<path d="{arco}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round"/>' for c, w in (("#232848", 30), ("#3a4170", 22), (CH, 3)))
+    sai("mapa-celular", svg("0 0 390 1776", f'{miolo(nave(390, 1960, True))[1]}<g clip-path="url(#ela)">{fundo}{quadros}</g>{borda}', f'<clipPath id="ela"><path d="{arco}"/></clipPath>{v.defs()}'))
+    # os bichos, os medalhões e as janelas de cada um
+    for n, arq in (("armadillo", "p-armadillo"), ("rosa", "p-aprendiz"), ("lumen", "p-mentor")):
+        sai(arq, bicho(n, "e" + n[:2]).replace("<svg ", '<svg aria-hidden="true" ', 1))
+    for i, t in enumerate(desenhos(), 1):
+        sai(f"lugar-{i:02d}", f'<svg class="lugar" viewBox="-6 -7 112 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle cx="50" cy="49" r="53" fill="{CR[0]}" stroke="{CH}" stroke-width="5"/><path d="M10 38C15 20 29 9 45 7" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>{t}</svg>\n')
+    for i, cores in enumerate(((OU[1], OU[3], CR[2], "#f7dfa6"), ("#bfe0d3", "#d5ecdf", "#a9d6c8", CR[1]), ("#b9cdea", "#cddcf2", "#a7bfe2", "#dfe6f5")), 1):
+        v = Vitral(f"ej{i}", 20 + i, veu=False, chumbo=3.6)
+        v.raios(165, 150, [0, 70, 150, 260], 13, list(cores))
+        sai(f"janela-{i}", svg("0 0 330 330", v.fecha(), v.defs(), ' preserveAspectRatio="xMidYMid slice"'))
+    sai("janela-inteira", janela("m10"))
+
+
 def main():
     for n in CENAS:
         grava(f"cenas/{n}.svg", quieto(janela(n)))
     grava("cenas/rosacea.svg", quieto(rosacea()))
     grava("cenas/nave.svg", nave())
     grava("cenas/andaime.svg", andaime())
-    for n, arq in (("armadillo", "armadillo"), ("rosa", "rosa"), ("lumen", "lumen"), ("bola", "bola")):
+    for n, arq in (("armadillo", "armadillo"), ("rosa", "rosa"), ("lumen", "lumen"), ("bola", "bola"), ("bolinha", "bolinha")):
         grava(f"bichos/{arq}.svg", quieto(bicho(n)))
     grava("ui/icones.svg", icones())
     grava("ui/moldura.svg", moldura())
     grava("ui/pedra.svg", pedra())
     grava("ui/friso.svg", friso())
     grava("ui/trinca.svg", trinca())
+    grava("ui/selo.svg", selo())
     grava("icone.svg", marca())
+    ementa()
     if "--png" in sys.argv:
         subprocess.run(["node", str(AQUI / "png.mjs")], check=True)
     print("img/ gravada")

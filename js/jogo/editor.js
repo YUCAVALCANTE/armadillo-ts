@@ -17,7 +17,11 @@ export function colorir(cod) {
   fr.append(cod.slice(u)); return fr;
 }
 // Trecho de código só para ler
-export const trecho = cod => h('pre', { class: 'trecho', tabindex: '0', role: 'region', 'aria-label': `${L('Trecho de código', 'Code snippet')}: ${String(cod).trim().split('\n')[0].slice(0, 60)}` }, h('code', {}, colorir(cod)));
+// linha maior que a folha: a borda some aos poucos, com a mesma seta do editor
+const olhaSobra = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(l => l.forEach(({ target: p }) => sobraTrecho(p)));
+const sobraTrecho = p => p.parentElement?.classList.toggle('tem-mais', p.scrollLeft + p.clientWidth < p.scrollWidth - 4);
+export const trecho = cod => { const p = trechoPre(cod); p.addEventListener('scroll', () => sobraTrecho(p), { passive: true }); olhaSobra?.observe(p); return h('div', { class: 'trecho-caixa' }, p); };
+const trechoPre = cod => h('pre', { class: 'trecho', tabindex: '0', role: 'region', 'aria-label': `${L('Trecho de código', 'Code snippet')}: ${String(cod).trim().split('\n')[0].slice(0, 60)}` }, h('code', {}, colorir(cod)));
 
 const SIMBOLOS = [['  ', '⇥'], ['{}', '{ }'], ['()', '( )'], ['[]', '[ ]'], ['<>', '< >'], ["''", "' '"], ['=>', '=>'], ['|', '|'], ['?', '?'], [': ', ':'], [';', ';']];
 

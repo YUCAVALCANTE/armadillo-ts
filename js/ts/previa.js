@@ -39,9 +39,12 @@
         class Rede extends React.Component { state = { e: null }; static getDerivedStateFromError(x) { return { e: x }; } render() { return this.state.e ? React.createElement('p', { className: 'quebrou', role: 'alert' }, String(this.state.e?.message || this.state.e)) : this.props.children; } }
         if (Mostra) {
           createRoot(document.getElementById('palco'), { onCaughtError: x => erros.push(OFICINA.erroDe(x)) }).render(React.createElement(Rede, null, React.createElement(Mostra)));
+          const palco = document.getElementById('palco');
+          for (let i = 0; i < 40 && !palco.firstChild; i++) await new Promise(ok => setTimeout(ok, 50)); // o React desenha quando pode: espera de verdade, sem confiar num tempo fixo
           await new Promise(ok => setTimeout(ok, 60));
           new ResizeObserver(altura).observe(document.getElementById('palco')); altura();
-          if (erros.length && !document.querySelector('#palco > *')) r.erro = erros[0];
+          r.vazia = !palco.firstChild;
+          if (erros.length && r.vazia) r.erro = erros[0];
         }
       } catch (x) { r.erro = OFICINA.erroDe(x); }
     }

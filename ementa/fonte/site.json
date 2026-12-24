@@ -42,7 +42,7 @@
    "en": "TypeScript and React"
   },
   "lead": {
-   "pt": "A catedral de vitrais perdeu peças das janelas. Com o tatu-bola Armadillo, artesão do atelier, você molda cada peça com o tipo certo e só encaixa o que cumpre o contrato.",
+   "pt": "A catedral de vitrais perdeu peças das janelas. Com o tatu-bola Armadillo, artesão do ateliê, você molda cada peça com o tipo certo e só encaixa o que cumpre o contrato.",
    "en": "The stained-glass cathedral has lost pieces from its windows. With Armadillo the three-banded armadillo, the workshop's craftsman, you shape every piece with the right type and only fit what keeps the contract."
   }
  },
@@ -442,7 +442,7 @@
    "arte": "p-armadillo",
    "cor": "#e3a13a",
    "papel": {
-    "pt": "Guia · tatu-bola, artesão do atelier",
+    "pt": "Guia · tatu-bola, artesão do ateliê",
     "en": "Guide · three-banded armadillo, workshop craftsman"
    },
    "desc": {
@@ -455,7 +455,7 @@
    "arte": "p-aprendiz",
    "cor": "#d07a44",
    "papel": {
-    "pt": "Aprendiz · rolinha-roxa, novata do atelier",
+    "pt": "Aprendiz · rolinha-roxa, novata do ateliê",
     "en": "Apprentice · ruddy ground dove, new to the workshop"
    },
    "desc": {

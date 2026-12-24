@@ -61,7 +61,7 @@ export function abrirLicao(def, raiz, opts = {}) {
   if (!revisao) ev('licao_inicio', { licao: def.id });
 
   // topo da tela focada
-  const barra = h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso da lição', 'Lesson progress'), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('div', { class: 'foco-vidros', 'aria-hidden': 'true' }), h('div', { class: 'foco-bola', 'aria-hidden': 'true' }, bicho('bola')));
+  const barra = h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso da lição', 'Lesson progress'), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('div', { class: 'foco-vidros', 'aria-hidden': 'true' }), h('div', { class: 'foco-bola', 'aria-hidden': 'true' }, bicho('bolinha')));
   const contador = h('span', { class: 'foco-cont' });
   const sair = () => { if (!revisao && !fim) E.salvarPasso(def.id, pos); opts.aoSair?.(); };
   const topo = h('header', { class: 'foco-topo' },

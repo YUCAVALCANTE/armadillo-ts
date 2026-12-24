@@ -71,13 +71,13 @@ def m02():
 def m03():
     """Encaixe: duas peças grandes que só fecham de um jeito, macho e fêmea, com a luz saindo da junta."""
     v = Vitral("c3", 13)
-    v.raios(240, 290, [0, 90, 190, 300, 480], 16, [CR, OU, [*OU, *VM[2:3]], VM])
+    v.raios(240, 290, [0, 40, 150, 290, 480], 16, [OU[2:], OU, [*OU, *VM[2:3]], VM])
     s = v.fecha()
-    E = "M62 170H214V232C262 206 290 246 276 290C264 330 236 330 214 316V410H62Z"
-    D = "M418 170H266V206C330 200 336 366 266 348V410H418Z"
-    v.peca(E, "#2f6fb0", 7, estria=(120, 230, 30)).peca("M62 170H214V232L138 290Z", "#4a8fd0", 4.2, estria=(150, 205, 20)).peca("M62 410L138 290L214 316V410Z", "#255a94", 4.2)
+    E = "M62 170H206V270C214 276 222 274 228 268A38 38 0 1 1 228 312C222 306 214 304 206 310V410H62Z"
+    D = "M418 170H286V248A50 50 0 0 1 286 332V410H418Z"
+    v.peca(E, "#2f6fb0", 7, estria=(120, 230, 30)).peca("M62 170H206V270L134 290Z", "#4a8fd0", 4.2, estria=(150, 205, 20)).peca("M62 410L134 290L206 310V410Z", "#255a94", 4.2)
     s += v.fecha()
-    v.peca(D, "#3b9a8a", 7, estria=(360, 230, 30)).peca("M418 170H266V206C300 206 314 244 316 278L418 330Z", "#58b59a", 4.2, estria=(360, 214, 20))
+    v.peca(D, "#3b9a8a", 7, estria=(360, 380, 24)).peca("M418 170H286V248A50 50 0 0 1 306 272L418 290Z", "#58b59a", 4.2, estria=(360, 214, 20))
     s += v.fecha()
     return s, v.defs()
 
@@ -109,12 +109,14 @@ def m04():
 def m05():
     """Moldes: uma forma de ferro com a estrela vazada e as estrelas que saíram dela, cada uma de um vidro."""
     v = Vitral("c5", 15)
-    v.raios(240, 210, [0, 130, 230, 340, 520], 18, [VD, VD, [*VD, *AZ[:2]], AZ])
+    v.raios(240, 210, [0, 90, 215, 340, 520], 18, [VD, VD, [*VD, *AZ[:2]], AZ])
     chao(v, 440)
     s = v.fecha()
     v.peca("M112 92H368V330H112Z", "#59608a", 8).peca("M112 92L148 124H332L368 92Z", "#7a82b0", 4).peca("M112 330L148 298H332L368 330Z", "#474e7a", 4)
     s += v.fecha()
-    v.peca(est(240, 211, 84, 37, 5), "#fff3c8", 7)
+    e = lambda i: (240 + (84 if i % 2 == 0 else 37) * C(RAD(-90 + i * 36)), 211 + (84 if i % 2 == 0 else 37) * S(RAD(-90 + i * 36)))
+    for i in range(0, 10, 2):  # a estrela vazada também é vidro: cinco lâminas de luz
+        v.poli([(240, 211), e(i - 1), e(i), e(i + 1)], ("#ffe9b0", "#fff3c8", "#ffdf94", "#fff3c8", "#ffe4a4")[i // 2], 4.6, passo=6)
     s += v.fecha()
     s += '<g>' + "".join(f'<circle cx="{x}" cy="{y}" r="7" fill="#2b3058" stroke="{CH}" stroke-width="3"/>' for x, y in ((130, 108), (350, 108), (130, 314), (350, 314))) + "</g>"
     for x, y, cs, g in ((104, 432, VM, -100), (240, 446, OU, -90), (376, 432, RX, -80)):
@@ -209,10 +211,10 @@ def m09():
         v.peca(f"M{P(-74, 22)}C{P(-88, -6)} {P(-52, -20)} {P(-40, -10)}C{P(-34, -40)} {P(14, -42)} {P(20, -14)}C{P(46, -30)} {P(80, -8)} {P(70, 22)}Z", "#a9b8dc", 5, estria=(x - 10, y - 6, 18))
         v.linhas and v.traco(f"M{P(-40, -10)}C{P(-36, 0)} {P(-30, 6)} {P(-22, 8)}M{P(20, -14)}C{P(16, -2)} {P(12, 4)} {P(4, 8)}", 3)
         s += v.fecha()
-    v.peca("M250 330L332 306L346 354L264 378Z", "#fdf3dc", 5).peca("M250 330L304 348L332 306Z", "#efdcb4", 4)
+    v.peca("M302 372L384 348L398 396L316 420Z", "#fdf3dc", 5).peca("M302 372L356 390L384 348Z", "#efdcb4", 4)
     s += v.fecha()
-    v.peca(circ(303, 344, 8), "#b3382a", 3)
-    v.traco("M356 330l26 -7M360 348l34 -9M352 366l20 -6", 3.4, "#fdf3dc", .8)
+    v.peca(circ(355, 386, 8), "#b3382a", 3)
+    v.traco("M406 370l20 -6M410 388l24 -7M404 406l16 -5", 3.4, "#fdf3dc", .8)
     s += v.fecha()
     v.grade(-10, 488, W + 10, H + 10, 74, ["#5d6384", "#6c7296", "#565c7c"])
     s += v.fecha()
@@ -288,7 +290,7 @@ def icones():
     ]
 
 
-def rosacea(k="rz", R=478, passo=62):
+def rosacea(k="rz", R=478, passo=62, medalhas=True, falta=None):
     """Nove pétalas e o miolo dourado. Cada uma é um grupo pN com véus de 0 a 9: o jogo acende conforme as lições."""
     v = Vitral(k, 31, chumbo=4)
     pol = lambda q, a: (q * C(RAD(a)), q * S(RAD(a)))
@@ -310,8 +312,11 @@ def rosacea(k="rz", R=478, passo=62):
         v.grade(x - q, y - q, x + q, y + q, passo, PETALAS[i])
         miolo = v.fecha()
         d += f'<clipPath id="{k}{i}"><path d="{c}"/></clipPath>'
+        if i == falta:  # a peça que caiu: só o vão, com a marca de onde ela vai
+            s += f'<path d="{c}" fill="#0b0d1c" stroke="{PEDRA_C}" stroke-width="5" stroke-dasharray="16 13"/>'
+            continue
         s += (f'<g class="petala p{i + 1}" data-m="{i + 1:02d}"><g clip-path="url(#{k}{i})">{miolo}</g><path class="aro" d="{c}" fill="none" stroke="{CH}" stroke-width="7" stroke-linejoin="round"/><path d="{c}" fill="none" stroke="{CHL}" stroke-width="1.4" transform="translate(-1.200 -1.200)"/>'
-              f'<g class="medalha" transform="translate({mx:.1f} {my - 26:.1f})"><circle r="54" fill="{CR[0]}" stroke="{CH}" stroke-width="6"/><path d="M-41 -13C-35 -32 -20 -43 -4 -45" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g transform="translate(-39 -39) scale(.78)">{ic[i]}</g></g></g>')
+              + (f'<g class="medalha" transform="translate({mx:.1f} {my - 26:.1f})"><circle r="54" fill="{CR[0]}" stroke="{CH}" stroke-width="6"/><path d="M-41 -13C-35 -32 -20 -43 -4 -45" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g transform="translate(-39 -39) scale(.78)">{ic[i]}</g></g>' if medalhas else '') + '</g>')
         if i < 9:
             x, y = pol(R * .905, a + 20)
             s += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{R * .043:.0f}" fill="{OU[0]}" stroke="{CH}" stroke-width="5"/><circle cx="{x - 5:.1f}" cy="{y - 6:.1f}" r="5" fill="#fff" fill-opacity=".6"/>'

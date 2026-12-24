@@ -22,7 +22,16 @@ from aulas_seo import SEO  # noqa: E402
 FONTE = RAIZ / "ementa" / "fonte"
 S = json.loads((FONTE / "site.json").read_text(encoding="utf-8"))
 ARTE = RAIZ / "ementa" / "arte"
-arte = lambda nome: (ARTE / f"{nome}.svg").read_text(encoding="utf-8").strip()
+copias = {}
+
+
+def arte(nome):
+    """O SVG para entrar na página. A partir da segunda cópia os ids ganham um sufixo: se a primeira estiver escondida, as outras perderiam as cores."""
+    n = copias[nome] = copias.get(nome, 0) + 1
+    t = (ARTE / f"{nome}.svg").read_text(encoding="utf-8").strip()
+    return t if n == 1 else re.sub(r'(\bid="|url\(#|href="#|labelledby=")([\w-]+)', rf"\1\2-{n}", t)
+
+
 C = json.loads((FONTE / "cenario.json").read_text(encoding="utf-8"))
 ICONES = json.loads((FONTE / "icones.json").read_text(encoding="utf-8"))
 junto = lambda s: re.sub(r"R\$ (?=\d)", "R$\u00a0", str(s))  # o valor não se separa do R$ na quebra de linha
@@ -63,11 +72,6 @@ def icone(nome):
 nome, base, suf = S["nome"], S["base"], S["sufixo"]
 n_mundos, n_atos = len(S["mundos"]), len(S["atos"])
 linha = S["linha"]
-
-
-def divisor(cls=""):
-    """Borda de cima de uma faixa, com a forma do cenário do jogo (ondas, colinas, circuito...)."""
-    return f'<svg class="divisor {cls}" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="{C["divisor"]}"/></svg>'
 
 
 # ---------- cena do topo no celular: recorte {x, y, w, h} (em unidades do desenho, 1440 x 860) em volta do mascote ----------
@@ -442,7 +446,6 @@ pagina = f'''<!doctype html>
   </section>
 
   <section id="sobre" class="faixa f1">
-    {divisor()}
     <div class="wrap sobre">
       <div class="revela">{T(L("Sobre o curso", "About the course"), "p", "rotulo")}{T(S["sobre"]["texto"], "p", "sobre-txt")}</div>
       <dl class="revela">
@@ -454,7 +457,6 @@ pagina = f'''<!doctype html>
   </section>
 
   <section id="jornada" class="faixa f0">
-    {divisor()}
     <div class="wrap">
       <h2><small>{T(L("A jornada · ementa", "The journey · syllabus"))}</small>{T(S["jornada"]["titulo"])}</h2>
       {T(S["jornada"]["texto"], "p", "intro")}
@@ -464,7 +466,6 @@ pagina = f'''<!doctype html>
   </section>
 
   <section id="missao" class="faixa f2">
-    {divisor()}
     <div class="wrap">
       <h2><small>{T(L("Ciclo de jogo", "Game loop"))}</small>{T(L("Como funciona uma missão", "How a mission works"))}</h2>
       <div class="ciclo-wrap">{ciclo_svg}<ol class="ciclo" style="--passos:{nc}">{ciclo_html}</ol></div>
@@ -473,18 +474,15 @@ pagina = f'''<!doctype html>
   </section>
 
   <section id="personagens" class="faixa f0">
-    {divisor()}
     <div class="wrap">
       <h2><small>{T(L("Personagens", "Characters"))}</small>{T(S["personagens_titulo"])}</h2>
       <div class="palco">
-        <div class="palco-arte" aria-hidden="true">{arte("palco")}</div>
         <ul class="pers">{"".join(pers_html)}</ul>
       </div>
     </div>
   </section>
 
   <section id="projeto" class="faixa f1">
-    {divisor()}
     <div class="wrap final">
       <div class="revela">
         <h2><small>{T(L("Projeto final", "Final project"))}</small>{T(S["projeto"]["titulo"])}</h2>
@@ -501,7 +499,6 @@ pagina = f'''<!doctype html>
   </section>
 
   <section id="principios" class="faixa f0">
-    {divisor()}
     <div class="wrap">
       <h2><small>{T(L("Princípios", "Principles"))}</small>{T(S["principios_titulo"])}</h2>
       <ul class="princ">{princ_html}</ul>
@@ -514,7 +511,6 @@ pagina = f'''<!doctype html>
 </main>
 
 <footer class="rodape">
-  {divisor()}
   <div class="wrap rodape-in">
     <div class="rodape-guia" aria-hidden="true">{arte(GUIA)}</div>
     <div>

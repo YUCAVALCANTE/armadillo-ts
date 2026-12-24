@@ -72,7 +72,7 @@ def simbolos():
 
 
 def bichos():
-    return "\n".join(f'<template id="tpl-{q}">{(RAIZ / f"img/bichos/{q}.svg").read_text(encoding="utf-8").strip()}</template>' for q in ("armadillo", "rosa", "lumen", "bola"))
+    return "\n".join(f'<template id="tpl-{q}">{(RAIZ / f"img/bichos/{q}.svg").read_text(encoding="utf-8").strip()}</template>' for q in ("armadillo", "rosa", "lumen", "bola", "bolinha"))
 
 
 def pagina():
