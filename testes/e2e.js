@@ -35,6 +35,14 @@ const ok = (c, m) => { if (c) oks++; else { falhas++; console.log('  FALHOU:', m
   ok(await r.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches && !document.getAnimations().some(a => a.playState === 'running')), 'ementa não pausou as animações com movimento reduzido');
   await r.goto(BASE); await r.waitForSelector('.capa-cartela');
   ok(await r.evaluate(() => document.documentElement.classList.contains('sem-movimento')), 'jogo não respeitou movimento reduzido');
+  // nenhuma página pode rolar para o lado, do celular ao tablet
+  for (const width of [320, 390, 600, 768, 1024]) {
+    await r.setViewportSize({ width, height: 800 });
+    for (const u of ['', 'ementa/', 'aulas/']) {
+      await r.goto(BASE + u); await r.waitForTimeout(300);
+      ok(await r.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `rolagem lateral em ${width}px: ${u || 'jogo'}`);
+    }
+  }
   // aulas
   await p.goto(BASE + 'aulas/o-que-e-typescript/');
   ok(await p.locator('a[href="../../#/licao/m01-1"]').count() >= 1, 'a aula não leva à lição no jogo');

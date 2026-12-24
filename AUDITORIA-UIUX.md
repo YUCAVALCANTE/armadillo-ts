@@ -12,6 +12,8 @@ O jogo passou por revisões independentes antes de ir ao ar. Quem revisou a arte
 | 4 | Reprovado, 13 pontos | Respiro nas respostas do celular; enquadramento dos selos; janelas 02, 06 e 09; Rosa maior no mapa; moldura de vidro na coleção e no caderno |
 | 5 | Reprovado, 6 pontos | Lampião preso pela haste; cena da ementa inteira no celular; piso nos retratos; molduras separadas na prévia |
 | 6 | **Aprovado** | Sem pontos obrigatórios. Os 6 retoques opcionais também foram feitos: brilho nos vidros de exemplo, selos 04 e 05, pergunta centrada, linhas órfãs no celular, seta do editor, barra do topo |
+| 7 e 8 | Reprovado, 3 pontos | Barra do topo idêntica no jogo, na ementa e nas aulas, inclusive na posição da seta e do emblema no celular; brilho cortado nos vidros de exemplo |
+| 9 | **Aprovado**, com o tablet incluído | A lista "Como funciona uma missão" passava da largura entre 561 e 880 px e virou lista vertical; o filete azul entre fileiras do vitral foi coberto com chumbo |
 
 ## Conteúdo
 

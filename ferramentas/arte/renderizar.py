@@ -174,6 +174,7 @@ def ementa():
         x0, y0, alto = x - larg / 2, y - 86, 172
         v.grade(x0, y0, x0 + larg, y0 + alto, 46, PETALAS[k], 3.6)
         quadros += f'{v.fecha()}<rect x="{x0}" y="{y0}" width="{larg}" height="{alto}" fill="none" stroke="{CH}" stroke-width="9"/>'
+    quadros += "".join(f'<path d="M28 {y}H362" stroke="{CH}" stroke-width="12"/>' for y in (420, 1108, 1544))  # chumbo entre fileiras vizinhas
     borda = "".join(f'<path d="{arco}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round"/>' for c, w in (("#232848", 30), ("#3a4170", 22), (CH, 3)))
     sai("mapa-celular", svg("0 0 390 1776", f'<g clip-path="url(#ela)">{fundo}{quadros}</g>{borda}', f'<clipPath id="ela"><path d="{arco}"/></clipPath><clipPath id="elg"><path d="M0 0H390V170H0Z"/></clipPath>{v.defs()}'))
     # os bichos, os medalhões e as janelas de cada um

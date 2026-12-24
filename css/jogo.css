@@ -328,3 +328,11 @@ code, pre, .ed-area, .ed-cores, .ed-marcas { font-variant-ligatures: none !impor
 .cert-labs { columns: auto; display: grid; grid-template: repeat(5, auto) / auto auto; grid-auto-flow: column; gap: .1rem 4rem; width: fit-content; max-width: 100%; }
 @media (max-width: 700px) { .cert-labs { display: block; } }
 .marca img { border-radius: 50%; }
+@media (max-width: 700px) {
+  .topo .topo-linha { width: 100%; max-width: none; padding: 0 10px 0 6px; gap: 0 3px; flex-wrap: nowrap; }
+  .topo .voltar-cf { flex: none; width: 44px; min-width: 44px; padding: 0; justify-content: center; margin-right: -3px; }
+  .topo .vt, .topo .voltar-tx { display: none; }
+  .topo .marca img { display: block; flex: none; }
+}
+@media (max-width: 700px) { .conta-btn { white-space: nowrap; } }
+@media (max-width: 359px) { .topo .botao-icone { min-width: 38px; padding: 0 .2rem; } }
