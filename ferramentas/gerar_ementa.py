@@ -173,7 +173,7 @@ mapa_html = f'''
           </ol>
         </div>
         <div class="placa" id="placa" aria-live="polite">
-          <div class="placa-guia" aria-hidden="true"><div class="guia">{arte(GUIA)}</div><p class="balao"><span data-balao>01</span> / {n_mundos:02d}</p></div>
+          <div class="placa-guia" aria-hidden="true"><img class="guia" data-janela src="../img/cenas/m01.svg" alt="" width="480" height="560"><p class="balao"><span data-balao>01</span> / {n_mundos:02d}</p></div>
           {det_html}
           <div class="placa-nav">
             <button type="button" class="btn" data-passo="-1">{T(L("← Anterior", "← Previous"))}</button>

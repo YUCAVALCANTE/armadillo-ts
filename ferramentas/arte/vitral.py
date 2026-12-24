@@ -82,9 +82,13 @@ class Vitral:
             p = lambda q, a: (cx + q * math.cos(math.radians(a)), cy + q * math.sin(math.radians(a)))
             for i in range(tot):
                 a, b = fora[i], fora[i + 1]
-                m = (a + b) / 2
-                ps = [p(r0, a), p(r1, a), p(r1 * 1.012, m), p(r1, b), p(r0, b)] if r0 > 0 else [(cx, cy), p(r1, a), p(r1 * 1.012, m), p(r1, b)]
-                self.poli(ps, r.choice(cs), w)
+                ps = [p(r0, a), p(r1, a), p(r1, b), p(r0, b)]
+                q = ["%.1f %.1f" % x for x in ps]
+                # arcos de verdade: o fim de um anel e o começo do seguinte são o mesmo chumbo
+                d = f"M{q[0]}L{q[1]}A{r1} {r1} 0 0 1 {q[2]}L{q[3]}" + (f"A{r0} {r0} 0 0 0 {q[0]}Z" if r0 > 0 else "Z")
+                xs, ys = [x for x, _ in ps], [y for _, y in ps]
+                t = min(max(xs) - min(xs), max(ys) - min(ys)) * .26
+                self.peca(d, r.choice(cs), w, (sum(xs) / 4, sum(ys) / 4, t) if t > 5 else None)
         return self
 
     def traco(self, d, w=3, c=CH, op=1):

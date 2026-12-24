@@ -132,14 +132,15 @@ function telaInicio() {
   guia.addEventListener('pointerenter', () => reagir(guia, 'feliz'));
   guia.addEventListener('click', () => { reagir(guia, 'festa'); som('ok'); });
 
-  const rosacea = vitral('rosacea', { classe: 'capa-rosacea', aoAbrir: el => C.mundos.forEach((x, i) => {
+  const rosacea = vitral('rosacea', { classe: 'capa-rosacea', aoAbrir: el => { const placas = s('g', {}); el.querySelector('svg').append(placas); C.mundos.forEach((x, i) => {
     const p = el.querySelector(`.p${i + 1}`), n = Math.round(luzDe(x) * 10);
-    const leg = s('g', { class: 'legenda', transform: 'translate(0 88)' }, s('rect', { x: -110, y: -28, width: 220, height: 54, rx: 8 }), s('text', { 'text-anchor': 'middle', y: 14 }, tx(x.titulo)));
-    p.querySelector('.medalha').append(leg);
+    const leg = s('g', { class: 'legenda', transform: `${p.querySelector('.medalha').getAttribute('transform')} translate(${i === 3 ? '15 80' : '0 88'})` }, s('rect', { x: i === 3 ? -100 : -110, y: -28, width: i === 3 ? 200 : 220, height: 54, rx: 8 }), s('text', { 'text-anchor': 'middle', y: 14 }, tx(x.titulo)));
+    placas.append(leg); leg.addEventListener('click', () => p.dispatchEvent(new Event('click'))); // acima de todos os contornos
+    leg.classList.toggle('cheia', n === 10); leg.classList.toggle('agora', x === m);
     p.classList.toggle('cheia', n === 10); p.classList.toggle('agora', x === m);
     p.querySelectorAll('.s').forEach(v => v.classList.toggle('aceso', Number(v.classList[1].slice(1)) < Math.max(n, x === m ? 2 : 0)));
     p.addEventListener('click', () => document.getElementById(`mundo-${x.numero}`)?.scrollIntoView({ block: 'center', behavior: document.documentElement.classList.contains('sem-movimento') ? 'auto' : 'smooth' }));
-  }) });
+  }); } });
   rosacea.acender = () => {}; // cada pétala tem a sua própria luz
 
   const capa = h('section', { class: 'capa', 'aria-labelledby': 'jr-t' },
@@ -147,7 +148,7 @@ function telaInicio() {
       h('p', { class: 'capa-nome', 'aria-hidden': 'true' }, 'Armadillo', h('b', {}, '.ts')),
       h('p', { class: 'capa-sub' }, comecou ? L('Dê forma. Confie.', 'Shape it. Trust it.') : L('TypeScript e React de verdade, no navegador. A catedral perdeu os vitrais, e cada peça só encaixa quando o tipo está certo. São dez janelas, do primeiro contrato a um aplicativo testado.', 'Real TypeScript and React, in the browser. The cathedral lost its stained glass, and each piece only fits when the type is right. Ten windows, from the first contract to a tested app.'))),
     h('div', { class: 'capa-obra' }, rosacea,
-      h('div', { class: 'capa-andaime', 'aria-hidden': 'true' }, h('img', { src: 'img/cenas/andaime.svg', alt: '', width: 760, height: 142 }), h('div', { class: 'capa-guia' }, guia), h('div', { class: 'capa-rosa' }, bicho('rosa')))),
+      h('div', { class: 'capa-andaime', 'aria-hidden': 'true' }, h('img', { src: 'img/cenas/prateleira.svg', alt: '', width: 760, height: 142 }), h('div', { class: 'capa-guia' }, guia), h('div', { class: 'capa-rosa' }, bicho('rosa')))),
     h('div', { class: 'capa-cartela painel' },
       h('p', { class: 'kicker' }, def ? `${rotuloMundo(m)} · ${def.tipo === 'desafio' ? L('Missão', 'Mission') : `${def.minutos} min`}` : L('As dez janelas acesas', 'All ten windows lit')),
       h('h2', { id: 'jr-t' }, def ? tx(def.titulo) : L('A catedral está inteira!', 'The cathedral is whole!')),
@@ -219,7 +220,7 @@ function rodape() {
 function cabPagina(quem, titulo, lead) {
   return h('header', { class: 'pag-cab' },
     h('div', { class: 'pag-txt' }, h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa')), h('h1', { tabindex: '-1' }, titulo), lead ? h('p', { class: 'lead' }, lead) : null),
-    h('div', { class: `pag-bicho pag-${quem}`, 'aria-hidden': 'true' }, bicho(quem), h('img', { src: 'img/cenas/andaime.svg', alt: '', width: 760, height: 142 })));
+    h('div', { class: `pag-bicho pag-${quem}`, 'aria-hidden': 'true' }, bicho(quem), h('img', { src: 'img/cenas/prateleira.svg', alt: '', width: 760, height: 142 })));
 }
 
 // ---------- caderno de conceitos ----------

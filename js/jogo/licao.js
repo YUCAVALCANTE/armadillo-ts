@@ -85,7 +85,7 @@ export function abrirLicao(def, raiz, opts = {}) {
     if (quemLado === quem && lado.querySelector('.lado-bicho')) return;
     quemLado = quem;
     janelaLado = cena(figura, 'foco-cena', luz());
-    limpar(lado).append(janelaLado, h('div', { class: `lado-bicho lado-${quem}`, 'aria-hidden': 'true' }, bicho(quem), h('img', { src: 'img/cenas/andaime.svg', alt: '', width: 760, height: 142, class: 'lado-andaime' })));
+    limpar(lado).append(janelaLado, h('div', { class: `lado-bicho lado-${quem}`, 'aria-hidden': 'true' }, bicho(quem), h('img', { src: 'img/cenas/prateleira.svg', alt: '', width: 760, height: 142, class: 'lado-andaime' })));
   }
   // a lição tem código mais adiante? O compilador começa a baixar enquanto a pessoa lê
   const comCodigo = (def.exercicios || []).filter(x => x.tipo === 'codigo');

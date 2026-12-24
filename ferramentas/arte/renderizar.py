@@ -14,7 +14,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from bichos import bicho, dentro  # noqa: E402
-from cenas import CENAS, PETALAS, andaime, janela, nave, rosacea
+from cenas import CENAS, PETALAS, andaime, janela, nave, petala, prateleira, rosacea
 from cenas import icones as desenhos  # noqa: E402
 from vitral import AZ, CH, CHL, CR, NO, OU, RX, VD, VM, Vitral, cor, ogiva, svg  # noqa: E402
 
@@ -92,9 +92,10 @@ def friso():
 
 
 def trinca():
-    """O vidro da resposta errada: rachaduras que nascem no chumbo e se abrem para dentro, longe do texto."""
-    d = "M282 52L300 40M282 52L300 70M282 52L290 26L287 0M282 52L286 78L280 100M282 52L268 34L270 14L262 0M282 52L266 68L264 84L252 100M290 26L300 18M268 34L258 36M266 68L256 64M286 78L300 88"
-    return svg("0 0 300 100", f'<path d="{d}" fill="none" stroke="{CH}" stroke-width="2.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>', "", ' preserveAspectRatio="none"')
+    """O vidro da resposta errada: uma pancada no canto, com rachaduras que vão até o chumbo e poucas pontas curtas para dentro."""
+    d = "M66 34L90 22M66 34L74 12L72 0M66 34L90 50M66 34L72 58L64 80L68 100M66 34L48 24L40 8L42 0M66 34L46 46L34 44M72 58L90 72M46 46L42 58"
+    cacos = f'<path d="M66 34L74 12L90 22Z" fill="#fff" fill-opacity=".5"/><path d="M66 34L90 50L72 58Z" fill="#7a1c10" fill-opacity=".28"/>'
+    return svg("0 0 90 100", cacos + f'<path d="{d}" fill="none" stroke="{CH}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="66" cy="34" r="3.200" fill="{CH}"/>', "", ' preserveAspectRatio="xMaxYMid meet"')
 
 
 def pedra():
@@ -152,19 +153,17 @@ def ementa():
     d3, m3 = miolo(andaime())
     d4, m4 = dentro("armadillo", "eb", "translate(1092 722) scale(1.62)")
     v = Vitral("ec", 5, veu=False)
-    P = "M-64 -96C-28 -112 28 -112 64 -96L30 92C12 102 -12 102 -30 92Z"
-    v.grade(-70, -112, 70, 104, 44, VD)
-    corda = f'<path d="M800 0V392" stroke="{CH}" stroke-width="7"/><path d="M800 0V392" stroke="#d99a2e" stroke-width="3"/>'
-    peca = f'<clipPath id="ecp"><path d="{P}"/></clipPath>'
-    pend = f'<g transform="translate(800 480) rotate(8) scale(.86)"><g clip-path="url(#ecp)">{v.fecha()}</g><path d="{P}" fill="none" stroke="{CH}" stroke-width="7" stroke-linejoin="round"/></g>'
-    luz = '<path d="M940 420L770 760H1430L1250 420Z" fill="#f0b44a" fill-opacity=".09"/>'
+    v.grade(-500, -20, -60, 440, 62, VD)  # a peça que falta: o mesmo contorno do vão, na mesma escala, só girada
+    corda = f'<path d="M812 0V344" stroke="{CH}" stroke-width="7"/><path d="M812 0V344" stroke="#d99a2e" stroke-width="3"/>'
+    peca = f'<clipPath id="ecp"><path d="{petala(6)}"/></clipPath><linearGradient id="ecl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b44a" stop-opacity=".22"/><stop offset="1" stop-color="#f0b44a" stop-opacity="0"/></linearGradient>'
+    pend = f'<g transform="translate(812 340) rotate(-236) scale(.47) translate(392 -227)"><g clip-path="url(#ecp)">{v.fecha()}</g><path d="{petala(6)}" fill="none" stroke="{CH}" stroke-width="9" stroke-linejoin="round"/></g>'
+    luz = '<path d="M946 440L820 716H1400L1246 440Z" fill="url(#ecl)"/>'
     alt = '<title id="ac-t">Dentro da catedral: a rosácea de vitral perdeu um vidro, e o tatu-bola Armadillo, em cima do andaime, espera a peça que desce pela corda.</title>'
     sai("cena", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="ac-t">{alt}<defs>{d1}{d2}{d3}{d4}{v.defs()}{peca}</defs>{m1}'
-        f'<g transform="translate(1096 262) scale(.47)">{m2}</g>{luz}<g transform="translate(742 706) scale(.9)">{m3}</g>{corda}{pend}{m4}</svg>\n')
+        f'{luz}<g transform="translate(1096 262) scale(.47)">{m2}</g><g transform="translate(742 706) scale(.9)">{m3}</g>{corda}{pend}{m4}</svg>\n')
     # os mapas: a rosácea no computador, uma janela alta no celular
-    _, parede = miolo(nave(1112, 1180))
     d2, m2 = miolo(rosacea("em", R=471, medalhas=False))
-    sai("mapa", svg("0 0 1112 1010", f'{parede}<g transform="translate(556 509)">{m2}</g>', d2))
+    sai("mapa", svg("0 0 1112 1010", f'<g transform="translate(556 509)">{m2}</g>', d2))
     v = Vitral("el", 12, veu=False, chumbo=3.6)
     arco = ogiva(18, 8, 354, 1760)
     v.raios(195, 170, [0, 46, 110, 190, 300], 14, [OU, OU, [*OU[:2], *AZ], AZ], 3.6)
@@ -175,7 +174,7 @@ def ementa():
         v.grade(x0, y0, x0 + larg, y0 + alto, 46, PETALAS[k], 3.6)
         quadros += f'{v.fecha()}<rect x="{x0}" y="{y0}" width="{larg}" height="{alto}" fill="none" stroke="{CH}" stroke-width="9"/>'
     borda = "".join(f'<path d="{arco}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round"/>' for c, w in (("#232848", 30), ("#3a4170", 22), (CH, 3)))
-    sai("mapa-celular", svg("0 0 390 1776", f'{miolo(nave(390, 1960, True))[1]}<g clip-path="url(#ela)">{fundo}{quadros}</g>{borda}', f'<clipPath id="ela"><path d="{arco}"/></clipPath>{v.defs()}'))
+    sai("mapa-celular", svg("0 0 390 1776", f'<g clip-path="url(#ela)">{fundo}{quadros}</g>{borda}', f'<clipPath id="ela"><path d="{arco}"/></clipPath>{v.defs()}'))
     # os bichos, os medalhões e as janelas de cada um
     for n, arq in (("armadillo", "p-armadillo"), ("rosa", "p-aprendiz"), ("lumen", "p-mentor")):
         sai(arq, bicho(n, "e" + n[:2]).replace("<svg ", '<svg aria-hidden="true" ', 1))
@@ -193,7 +192,7 @@ def main():
         grava(f"cenas/{n}.svg", quieto(janela(n)))
     grava("cenas/rosacea.svg", quieto(rosacea()))
     grava("cenas/nave.svg", nave())
-    grava("cenas/andaime.svg", andaime())
+    grava("cenas/prateleira.svg", prateleira())
     for n, arq in (("armadillo", "armadillo"), ("rosa", "rosa"), ("lumen", "lumen"), ("bola", "bola"), ("bolinha", "bolinha")):
         grava(f"bichos/{arq}.svg", quieto(bicho(n)))
     grava("ui/icones.svg", icones())

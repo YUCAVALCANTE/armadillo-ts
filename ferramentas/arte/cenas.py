@@ -111,14 +111,14 @@ def m05():
     v = Vitral("c5", 15)
     v.raios(240, 210, [0, 90, 215, 340, 520], 18, [VD, VD, [*VD, *AZ[:2]], AZ])
     chao(v, 440)
-    s = v.fecha()
+    s = v.fecha() + '<g transform="translate(240 250) scale(.86) translate(-240 -211)">'
     v.peca("M112 92H368V330H112Z", "#59608a", 8).peca("M112 92L148 124H332L368 92Z", "#7a82b0", 4).peca("M112 330L148 298H332L368 330Z", "#474e7a", 4)
     s += v.fecha()
     e = lambda i: (240 + (84 if i % 2 == 0 else 37) * C(RAD(-90 + i * 36)), 211 + (84 if i % 2 == 0 else 37) * S(RAD(-90 + i * 36)))
     for i in range(0, 10, 2):  # a estrela vazada também é vidro: cinco lâminas de luz
         v.poli([(240, 211), e(i - 1), e(i), e(i + 1)], ("#ffe9b0", "#fff3c8", "#ffdf94", "#fff3c8", "#ffe4a4")[i // 2], 4.6, passo=6)
     s += v.fecha()
-    s += '<g>' + "".join(f'<circle cx="{x}" cy="{y}" r="7" fill="#2b3058" stroke="{CH}" stroke-width="3"/>' for x, y in ((130, 108), (350, 108), (130, 314), (350, 314))) + "</g>"
+    s += '<g>' + "".join(f'<circle cx="{x}" cy="{y}" r="7" fill="#2b3058" stroke="{CH}" stroke-width="3"/>' for x, y in ((130, 108), (350, 108), (130, 314), (350, 314))) + "</g></g>"
     for x, y, cs, g in ((104, 432, VM, -100), (240, 446, OU, -90), (376, 432, RX, -80)):
         a, b = 66, 29
         p = lambda i: (x + (a if i % 2 == 0 else b) * C(RAD(g + i * 36)), y + (a if i % 2 == 0 else b) * S(RAD(g + i * 36)))
@@ -167,13 +167,14 @@ def m07():
     v.peca("M172 350H308L318 378H162Z", "#b98a4a", 5).peca("M186 378H294V396H186Z", "#8a5a2b", 5)
     s += v.fecha()
     # a mariposa
+    s += '<g transform="translate(366 180) scale(.8) translate(-372 -180)">'
     for q in (-1, 1):
         v.peca(f"M372 170C{372 + q * 22} 128 {372 + q * 66} 126 {372 + q * 62} 158C{372 + q * 58} 180 {372 + q * 26} 190 372 182Z", "#c08ad8", 4, estria=(372 + q * 38, 152, 10)).peca(f"M372 182C{372 + q * 26} 188 {372 + q * 48} 200 {372 + q * 38} 220C{372 + q * 26} 232 {372 + q * 8} 214 372 198Z", "#8e4fb0", 4)
     s += v.fecha()
     v.solto("".join(f'<circle cx="{372 + q * 42}" cy="154" r="7" fill="#fdf3dc" stroke="{CH}" stroke-width="3"/>' for q in (-1, 1)))
     v.peca("M372 156C380 164 380 200 372 214C364 200 364 164 372 156Z", "#4a357a", 3.4)
     v.traco("M370 158C362 146 356 142 348 142M374 158C382 146 388 142 396 142", 2.6)
-    return s + v.fecha(), v.defs()
+    return s + v.fecha() + "</g>", v.defs()
 
 
 def m08():
@@ -290,19 +291,25 @@ def icones():
     ]
 
 
+def petala(i, R=478):
+    """O contorno da pétala i, com a ponta estreita no miolo da rosácea."""
+    f = lambda q, a: f"{q * C(RAD(a)):.1f} {q * S(RAD(a)):.1f}"
+    a = -90 + i * 40
+    r0, r1, m = R * .345, R * .735, 18.6
+    return f"M{f(r0, a - m)}L{f(r1, a - m)}C{f(r1 * 1.2, a - m * .9)} {f(r1 * 1.29, a - m * .35)} {f(r1 * 1.29, a)}C{f(r1 * 1.29, a + m * .35)} {f(r1 * 1.2, a + m * .9)} {f(r1, a + m)}L{f(r0, a + m)}A{r0:.1f} {r0:.1f} 0 0 0 {f(r0, a - m)}Z"
+
+
 def rosacea(k="rz", R=478, passo=62, medalhas=True, falta=None):
     """Nove pétalas e o miolo dourado. Cada uma é um grupo pN com véus de 0 a 9: o jogo acende conforme as lições."""
     v = Vitral(k, 31, chumbo=4)
     pol = lambda q, a: (q * C(RAD(a)), q * S(RAD(a)))
-    f = lambda q, a: "%.1f %.1f" % pol(q, a)
     s = f'<circle r="{R}" fill="#0b0d1c" stroke="{PEDRA}" stroke-width="26"/><circle r="{R + 13}" fill="none" stroke="{PEDRA_C}" stroke-width="4"/><circle r="{R - 12}" fill="none" stroke="{PEDRA_E}" stroke-width="5"/>'
     ic = icones()
     d = ""
     for i in range(10):
         if i < 9:
             a = -90 + i * 40
-            r0, r1, m = R * .345, R * .735, 18.6
-            c = f"M{f(r0, a - m)}L{f(r1, a - m)}C{f(r1 * 1.2, a - m * .9)} {f(r1 * 1.29, a - m * .35)} {f(r1 * 1.29, a)}C{f(r1 * 1.29, a + m * .35)} {f(r1 * 1.2, a + m * .9)} {f(r1, a + m)}L{f(r0, a + m)}A{r0:.1f} {r0:.1f} 0 0 0 {f(r0, a - m)}Z"
+            c = petala(i, R)
             x, y = pol(R * .65, a)
             mx, my = pol(R * .7, a)
             q = R * .37
@@ -314,9 +321,9 @@ def rosacea(k="rz", R=478, passo=62, medalhas=True, falta=None):
         d += f'<clipPath id="{k}{i}"><path d="{c}"/></clipPath>'
         if i == falta:  # a peça que caiu: só o vão, com a marca de onde ela vai
             s += f'<path d="{c}" fill="#0b0d1c" stroke="{PEDRA_C}" stroke-width="5" stroke-dasharray="16 13"/>'
-            continue
-        s += (f'<g class="petala p{i + 1}" data-m="{i + 1:02d}"><g clip-path="url(#{k}{i})">{miolo}</g><path class="aro" d="{c}" fill="none" stroke="{CH}" stroke-width="7" stroke-linejoin="round"/><path d="{c}" fill="none" stroke="{CHL}" stroke-width="1.4" transform="translate(-1.200 -1.200)"/>'
-              + (f'<g class="medalha" transform="translate({mx:.1f} {my - 26:.1f})"><circle r="54" fill="{CR[0]}" stroke="{CH}" stroke-width="6"/><path d="M-41 -13C-35 -32 -20 -43 -4 -45" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g transform="translate(-39 -39) scale(.78)">{ic[i]}</g></g>' if medalhas else '') + '</g>')
+        else:
+            s += (f'<g class="petala p{i + 1}" data-m="{i + 1:02d}"><g clip-path="url(#{k}{i})">{miolo}</g><path class="aro" d="{c}" fill="none" stroke="{CH}" stroke-width="7" stroke-linejoin="round"/><path d="{c}" fill="none" stroke="{CHL}" stroke-width="1.4" transform="translate(-1.200 -1.200)"/>'
+                  + (f'<g class="medalha" transform="translate({mx:.1f} {my - 26:.1f})"><circle r="54" fill="{CR[0]}" stroke="{CH}" stroke-width="6"/><path d="M-41 -13C-35 -32 -20 -43 -4 -45" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g transform="translate(-39 -39) scale(.78)">{ic[i]}</g></g>' if medalhas else '') + '</g>')
         if i < 9:
             x, y = pol(R * .905, a + 20)
             s += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{R * .043:.0f}" fill="{OU[0]}" stroke="{CH}" stroke-width="5"/><circle cx="{x - 5:.1f}" cy="{y - 6:.1f}" r="5" fill="#fff" fill-opacity=".6"/>'
@@ -340,6 +347,16 @@ def nave(w=1600, h=940, cel=False):
     s += f'<rect y="{y}" width="{w}" height="170" fill="#232848"/><rect y="{y}" width="{w}" height="7" fill="#5a628f"/>'
     s += "".join(f'<path d="M{x} {y + 7}L{w / 2 + (x - w / 2) * 1.35:.0f} {h}" stroke="#12152c" stroke-width="5"/>' for x in range(-200, w + 260, 130)) + f'<path d="M0 {y + 58}H{w}M0 {y + 118}H{w}" stroke="#12152c" stroke-width="5"/>'
     return svg(f"0 0 {w} {h}", s, "", ' preserveAspectRatio="xMidYMax slice"')
+
+
+def prateleira():
+    """Onde os bichos do jogo ficam: uma prancha sobre duas mísulas de pedra, presa na parede (não há chão ali)."""
+    s = '<path d="M20 38H740L700 62H60Z" fill="#000" fill-opacity=".32"/>'
+    for x in (150, 610):
+        s += (f'<path d="M{x - 52} 38H{x + 52}V56C{x + 52} 72 {x + 34} 74 {x + 30} 90C{x + 26} 112 {x + 14} 126 {x} 130C{x - 14} 126 {x - 26} 112 {x - 30} 90C{x - 34} 74 {x - 52} 72 {x - 52} 56Z" fill="{PEDRA}" stroke="{CH}" stroke-width="5" stroke-linejoin="round"/>'
+              f'<path d="M{x - 46} 58H{x + 46}M{x - 14} 74C{x - 14} 96 {x - 8} 108 {x} 114C{x + 8} 108 {x + 14} 96 {x + 14} 74" fill="none" stroke="{PEDRA_E}" stroke-width="4" stroke-linecap="round"/><path d="M{x - 44} 46H{x + 30}" stroke="{PEDRA_C}" stroke-width="3" stroke-linecap="round"/>')
+    s += f'<rect x="8" y="8" width="744" height="30" rx="4" fill="#8a5a2b" stroke="{CH}" stroke-width="5"/><path d="M40 18H300M360 26H640M120 28H200" stroke="#b98a4a" stroke-width="3" stroke-linecap="round"/>' + "".join(f'<circle cx="{x}" cy="23" r="4" fill="{CH}"/>' for x in (24, 736))
+    return svg("0 0 760 142", s)
 
 
 def andaime():

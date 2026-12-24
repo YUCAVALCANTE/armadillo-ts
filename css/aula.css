@@ -50,3 +50,5 @@ code, pre { font-variant-ligatures: none; }
 @media (max-width: 480px) { .topo-in { flex-wrap: nowrap; gap: .3rem .5rem; } .voltar-cf { min-width: 40px; justify-content: center; } .marca { font-size: 1.3rem; } .topo .btn { padding: .4rem .7rem; font-size: .93rem; } }
 
 *, ::before, ::after { font-variant-numeric: lining-nums !important; } /* a abreviação font zera isto: por isso o !important */
+.btn { font: 700 1.25rem/1.1 var(--titulo); }
+@media (max-width: 480px) { .topo .btn { font-size: 1.1rem; } }

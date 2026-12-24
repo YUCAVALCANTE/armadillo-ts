@@ -55,6 +55,8 @@
       if (ativo && !parado()) { d.classList.remove('entra'); void d.offsetWidth; d.classList.add('entra'); }
     });
     if (balao) balao.textContent = (n < 10 ? '0' : '') + n;
+    var janela = document.querySelector('[data-janela]');
+    if (janela) janela.src = '../img/cenas/m' + (n < 10 ? '0' : '') + n + '.svg';
     if (placa && !parado()) { placa.classList.remove('troca'); void placa.offsetWidth; placa.classList.add('troca'); }
     posicionar();
     if (foco && estreito.matches && placa) placa.scrollIntoView({ block: 'nearest', behavior: parado() ? 'auto' : 'smooth' });

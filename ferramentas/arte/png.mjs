@@ -25,7 +25,7 @@ await grava('og.png', 1200, 630, `<style>
   @font-face{font-family:T;font-weight:700;src:url(${fonte('cormorant-garamond-latin-700-normal')})} @font-face{font-family:X;font-weight:600;src:url(${fonte('inter-latin-600-normal')})}
   body{background:#14172f url(${img('ui/pedra.svg')})} .luz{position:absolute;inset:0;background:radial-gradient(circle at 895px 270px,#f0b44a40,transparent 430px)}
   h1{position:absolute;left:64px;top:164px;font:700 106px/1 T;color:#f3efe6;letter-spacing:-.01em} h1 b{color:#f0b44a} p{position:absolute;left:68px;font:600 33px/1.35 X;color:#f3efe6;width:480px} .cf{top:104px;font-size:24px;color:#f5c46a}
-</style><div class="luz"></div><img src="${img('cenas/rosacea.svg')}" width="560" height="560" style="left:616px;top:-18px"><img src="${img('cenas/andaime.svg')}" id="and" style="left:560px;bottom:0;width:640px"><img src="${img('bichos/armadillo.svg')}" style="left:640px;bottom:62px;width:440px">
+</style><div class="luz"></div><img src="${img('cenas/rosacea.svg')}" width="560" height="560" style="left:616px;top:-18px"><img src="${img('cenas/prateleira.svg')}" id="and" style="left:560px;bottom:0;width:640px"><img src="${img('bichos/armadillo.svg')}" style="left:640px;bottom:76px;width:440px">
 <p class="cf">Code Fauna</p><h1>Armadillo<b>.ts</b></h1><p style="top:300px">Curso grátis de TypeScript e React, com código de verdade no navegador</p>`);
 await b.close();
 console.log('PNG gravados em img/');

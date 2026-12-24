@@ -308,11 +308,9 @@ h2 small { display: block; font: 600 .86rem var(--mono); letter-spacing: .16em; 
 @media (max-width: 880px) {
   .cena { min-height: 0; padding: 0 0 110px; display: block; }
   .cena-arte { position: relative; inset: auto; aspect-ratio: 1440 / 860; width: 100%; }
-  .cena-arte::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(transparent, var(--fundo)); }
   /* com recorte, a cena mostra só o pedaço em volta do mascote, que fica grande e no meio */
   .cena-arte.com-recorte { aspect-ratio: var(--cel-ar); overflow: hidden; }
   .cena-arte.com-recorte > svg { position: absolute; width: var(--cel-l); height: auto; aspect-ratio: 1440 / 860; left: var(--cel-x); top: var(--cel-y); max-width: none; }
-  .cena-arte.com-recorte::after { height: 22%; }
   .cena::before { content: ""; position: absolute; inset: 0; background: var(--fundo); z-index: -2; }
   .cena-in, .lado-direita .cena-in { grid-template-columns: 1fr; }
   .lado-direita .hero-txt, .lado-direita .widget { grid-column: auto; grid-row: auto; }
