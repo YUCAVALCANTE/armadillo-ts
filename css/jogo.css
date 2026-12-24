@@ -327,3 +327,4 @@ code, pre, .ed-area, .ed-cores, .ed-marcas { font-variant-ligatures: none !impor
 .selo-vidro.sv-01 img { translate: 0 -15%; } .selo-vidro.sv-04 img { scale: 1.7; object-position: 50% 0; translate: 0 9%; } .selo-vidro.sv-05 img { scale: 1.85; object-position: 50% 0; translate: 0 -4%; }
 .cert-labs { columns: auto; display: grid; grid-template: repeat(5, auto) / auto auto; grid-auto-flow: column; gap: .1rem 4rem; width: fit-content; max-width: 100%; }
 @media (max-width: 700px) { .cert-labs { display: block; } }
+.marca img { border-radius: 50%; }

@@ -52,3 +52,9 @@ code, pre { font-variant-ligatures: none; }
 *, ::before, ::after { font-variant-numeric: lining-nums !important; } /* a abreviação font zera isto: por isso o !important */
 .btn { font: 700 1.25rem/1.1 var(--titulo); }
 @media (max-width: 480px) { .topo .btn { font-size: 1.1rem; } }
+/* a barra do topo é a mesma no jogo, na ementa e nas aulas */
+header.topo { background: linear-gradient(#262c57, #1a1f42); border-bottom: 3px solid #17151f; box-shadow: 0 1.5px 0 #5a628f, 0 8px 22px #05061680; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.topo .topo-in { width: min(1420px, 100% - 25.5px); max-width: none; min-height: 58px; padding: 0; margin: 0 auto; }
+.topo .voltar-cf { font: 700 17px/1 var(--texto, var(--fonte)); padding: 0 5px; min-width: 44px; min-height: 44px; }
+.topo .marca img { width: 36px; height: 36px; border-radius: 50%; }
+@media (min-width: 701px) { .topo .marca, .topo .marca span { font: 700 27.2px/1 var(--titulo); } }
