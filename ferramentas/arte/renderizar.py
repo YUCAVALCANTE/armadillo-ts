@@ -185,6 +185,9 @@ def ementa():
         v = Vitral(f"ej{i}", 20 + i, veu=False, chumbo=3.6)
         v.raios(165, 150, [0, 58, 112, 270], 13, list(cores))
         sai(f"janela-{i}", svg("0 0 330 330", v.fecha(), v.defs(), ' preserveAspectRatio="xMidYMid slice"'))
+    v = Vitral("ep", 27, veu=False, chumbo=4)
+    v.grade(0, 0, 330, 50, 50, ["#5d6384", "#6c7296", "#565c7c", "#777da2"])
+    sai("piso", svg("0 0 330 50", v.fecha() + f'<path d="M0 3H330" stroke="{CH}" stroke-width="7"/>', v.defs(), ' preserveAspectRatio="none"'))
     sai("janela-inteira", janela("m10"))
 
 
