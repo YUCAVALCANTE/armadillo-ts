@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Callbacks no TypeScript: como tipar função que recebe função · Armadillo.ts</title>
+<meta name="description" content="O tipo de uma função, por que menos parâmetros cabem, o que void quer dizer e quando usar sobrecargas.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/callbacks-typescript-tipo-de-funcao/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/callbacks-typescript-tipo-de-funcao/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Callbacks no TypeScript: como tipar função que recebe função · Armadillo.ts">
+<meta property="og:description" content="O tipo de uma função, por que menos parâmetros cabem, o que void quer dizer e quando usar sobrecargas.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/callbacks-typescript-tipo-de-funcao/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Callbacks no TypeScript: como tipar função que recebe função","description":"O tipo de uma função, por que menos parâmetros cabem, o que void quer dizer e quando usar sobrecargas.","url":"https://yucavalcante.com/armadillo-ts/aulas/callbacks-typescript-tipo-de-funcao/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Callback","Sobrecarga"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Callbacks no TypeScript","item":"https://yucavalcante.com/armadillo-ts/aulas/callbacks-typescript-tipo-de-funcao/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m03-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 03</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 03 · Encaixe</p>
+      <h1>Callbacks no TypeScript: como tipar função que recebe função</h1>
+      <p class="lead">O tipo de uma função, por que menos parâmetros cabem, o que void quer dizer e quando usar sobrecargas.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m03.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>O tipo de uma função</h3>
+      <p><code>(peca: Peca) =&gt; boolean</code> é um tipo como outro qualquer: descreve uma função que recebe uma peça e devolve verdadeiro ou falso. O nome <code>peca</code> ali é só documentação.</p>
+      <p>Na chamada, você não anota nada: em <code>pecas.filter(p =&gt; p.altura &gt; 30)</code>, o compilador já sabe que <code>p</code> é uma <code>Peca</code>, porque o contrato de <code>filter</code> diz. Isso é <strong>tipagem pelo contexto</strong>.</p>
+      <h3>Menos parâmetros cabem</h3>
+      <p><code>[&#x27;a&#x27;, &#x27;b&#x27;].forEach(x =&gt; ...)</code> funciona, embora <code>forEach</code> entregue três argumentos: ignorar argumento é seguro. O contrário não: uma função que <strong>exige</strong> dois não serve onde só chega um.</p>
+      <p>Essa folga tem uma pegadinha clássica: em <code>[&#x27;10&#x27;, &#x27;10&#x27;, &#x27;10&#x27;].map(parseInt)</code>, o <code>map</code> passa o índice como segundo argumento, e <code>parseInt</code> o usa como base numérica. Compila, e o resultado é <code>[10, NaN, 2]</code>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>type Aviso = (nome: string, altura: number) =&gt; void;
+
+const curto: Aviso = nome =&gt; console.log(nome);        // ignora o segundo
+const longo: Aviso = (nome, altura, cor) =&gt; {};        // erro: pede três</code></pre>
+      <h3>Uma função, várias assinaturas</h3>
+      <p>Algumas funções declaram mais de um jeito de chamar: são as <strong>sobrecargas</strong>. O compilador tenta uma por uma, de cima para baixo. Se nenhuma serve, o erro é <code>No overload matches this call</code>, seguido do motivo de cada tentativa: ache a assinatura que você queria usar e leia só o motivo dela.</p>
+      <p>Você vai ler isso mais do que escrever. Quando o retorno não muda, uma união no parâmetro basta.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>function lerMedidas(entrada: string): number;
+function lerMedidas(entrada: string[]): number[];
+function lerMedidas(entrada: string | string[]): number | number[] {
+  return Array.isArray(entrada) ? entrada.map(Number) : Number(entrada);
+}
+
+lerMedidas(&#x27;30&#x27;);         // number
+lerMedidas([&#x27;30&#x27;, &#x27;45&#x27;]); // number[]
+lerMedidas(30);           // erro: nenhuma das duas serve</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Callback</dt><dd>Uma função que você entrega para outra chamar, na hora em que ela quiser.</dd></div><div><dt>Sobrecarga</dt><dd>Mais de uma assinatura para a mesma função, tentadas de cima para baixo.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Escreva <code>aplicar</code>: recebe uma lista de alturas e uma função <code>transformar</code>, e devolve a lista nova. <code>transformar</code> recebe <strong>só o número</strong>, para que funções com parâmetro extra não levem o índice por engano, como o <code>parseInt</code>.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>export function aplicar(alturas: readonly number[], transformar: (altura: number) =&gt; number): number[] {
+  return alturas.map(a =&gt; transformar(a));
+}
+
+const arredondar = (valor: number, casas = 0) =&gt; Number(valor.toFixed(casas));
+console.log(aplicar([10.126, 10.126, 10.126], arredondar));</code></pre>
+      <p class="conclusao">O compilador aceitaria <code>alturas.map(transformar)</code>: parâmetro opcional cabe. Quem pegou o defeito foi rodar.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Ignorar argumento é seguro; exigir a mais, não. <code>() =&gt; void</code> diz que o retorno será ignorado, e aceita até uma promessa.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m03-2">Jogar “Funções que recebem funções”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Functions that take functions</summary>
+      <p><code>(piece: Piece) =&gt; boolean</code> is a type like any other: it describes a function that takes a piece and returns true or false. The name <code>piece</code> there is just documentation.</p>
+      <p>At the call, you annotate nothing: in <code>pieces.filter(p =&gt; p.height &gt; 30)</code>, the compiler already knows <code>p</code> is a <code>Piece</code>, because the contract of <code>filter</code> says so. This is <strong>contextual typing</strong>.</p>
+      <p><code>[&#x27;a&#x27;, &#x27;b&#x27;].forEach(x =&gt; ...)</code> works even though <code>forEach</code> hands over three arguments: ignoring an argument is safe. The reverse is not: a function that <strong>requires</strong> two does not work where only one arrives.</p>
+      <p>This slack hides a classic trap: in <code>[&#x27;10&#x27;, &#x27;10&#x27;, &#x27;10&#x27;].map(parseInt)</code>, <code>map</code> passes the index as the second argument, and <code>parseInt</code> uses it as the numeric base. It compiles, and the result is <code>[10, NaN, 2]</code>.</p>
+      <p>Some functions declare more than one way to be called: these are <strong>overloads</strong>. The compiler tries them one by one, top to bottom. If none fits, the error is <code>No overload matches this call</code>, followed by the reason for each attempt: find the signature you meant to use and read only its reason.</p>
+      <p>You will read these more than write them. When the return does not change, a union in the parameter is enough.</p>
+    <p>Ignoring an argument is safe; requiring extra is not. <code>() =&gt; void</code> says the return will be ignored, and accepts even a promise.</p>
+    <p><a href="../../?lang=en#/licao/m03-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../funcoes-typescript-parametros-e-retorno/">Funções no TypeScript: parâmetros, retorno e tipos com marca</a></li><li>Depois: <a href="../testes-com-vitest-typescript/">Testes com Vitest em TypeScript: testar as bordas</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

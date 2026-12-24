@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>O que é TypeScript: o erro que aparece antes do cliente · Armadillo.ts</title>
+<meta name="description" content="TypeScript confere o seu JavaScript antes de rodar. Veja um preço que virou texto, leia a mensagem do compilador e descubra qual lado está errado.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/o-que-e-typescript/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/o-que-e-typescript/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="O que é TypeScript: o erro que aparece antes do cliente · Armadillo.ts">
+<meta property="og:description" content="TypeScript confere o seu JavaScript antes de rodar. Veja um preço que virou texto, leia a mensagem do compilador e descubra qual lado está errado.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/o-que-e-typescript/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"O que é TypeScript: o erro que aparece antes do cliente","description":"TypeScript confere o seu JavaScript antes de rodar. Veja um preço que virou texto, leia a mensagem do compilador e descubra qual lado está errado.","url":"https://yucavalcante.com/armadillo-ts/aulas/o-que-e-typescript/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Anotação de tipo"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"O que é TypeScript","item":"https://yucavalcante.com/armadillo-ts/aulas/o-que-e-typescript/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m01-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 01</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 01 · Casco</p>
+      <h1>O que é TypeScript: o erro que aparece antes do cliente</h1>
+      <p class="lead">TypeScript confere o seu JavaScript antes de rodar. Veja um preço que virou texto, leia a mensagem do compilador e descubra qual lado está errado.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m01.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Doze mil e dez</h3>
+      <p>Bem-vindo à oficina. Ontem um morador pediu um vidro de 120 e o frete era 10. O sistema antigo, em JavaScript, cobrou <strong>12010</strong>. Ninguém escreveu nada de errado: o preço veio de um formulário, e campo de formulário é texto.</p>
+      <p>JavaScript juntou <code>&#x27;120&#x27; + 10</code> e seguiu em frente. O <strong>TypeScript</strong> é o mesmo JavaScript com uma conferência antes: você diz (ou ele deduz) o que cada valor é, e o encaixe errado aparece no editor, não na fatura.</p>
+      <h3>O JavaScript que você traz</h3>
+      <p>Esta oficina começa onde o básico de JavaScript termina. Se você lê as linhas abaixo sem susto, está pronto. Se alguma for novidade, o <a href="https://yucavalcante.com/silk-web/">Silk.web</a> ensina do zero, e esta catedral espera.</p>
+      <p>Seta, desestruturação, espalhamento, ternário e os métodos de lista aparecem em quase todo código React. Volte a este cartão quando precisar: ele é a sua cola.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>const dobro = (n: number) =&gt; n * 2;              // função em seta
+const vidro = { nome: &#x27;lua&#x27;, altura: 25 };
+const { nome, altura } = vidro;                  // tira os campos para variáveis
+const maior = { ...vidro, altura: 30 };          // cópia com um campo trocado
+const rotulo = altura &gt; 40 ? &#x27;A&#x27; : &#x27;B&#x27;;          // se, senão, numa linha só
+
+const alturas = [30, 25, 45];
+const grandes = alturas.filter(a =&gt; a &gt; 28).map(dobro);    // [60, 90]
+const soma = alturas.reduce((total, a) =&gt; total + a, 0);   // 100, começando de 0</code></pre>
+      <h3>Ler o diagnóstico</h3>
+      <p>Toda mensagem do compilador tem três partes: <strong>onde</strong> (arquivo e linha), <strong>código</strong> (TS2345) e <strong>o que não encaixa em quê</strong>. Leia sempre nessa ordem: o que você entregou, e depois o que foi pedido.</p>
+      <p>Aqui: <code>Argument of type &#x27;string&#x27; is not assignable to parameter of type &#x27;number&#x27;</code>. Entregaram texto, pediram número. A pergunta certa não é “como faço sumir?”, é “qual dos dois está errado?”.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>function somaFrete(preco: number, frete: number) {
+  return preco + frete;
+}
+
+somaFrete(&#x27;120&#x27;, 10);</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Anotação de tipo</dt><dd>O <code>: number</code> depois do nome. É uma promessa sobre o valor, conferida pelo compilador.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A função de desconto está sem anotação, então ninguém confere quem a chama. <strong>Anote</strong> os parâmetros e o retorno e conserte a chamada errada, sem mudar o valor do vidro.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>// preço em reais, desconto em porcentagem (0 a 100)
+function comDesconto(preco: number, desconto: number): number {
+  return preco - preco * (desconto / 100);
+}
+
+const vidro = comDesconto(250, 10);
+console.log(vidro.toFixed(2));</code></pre>
+      <p class="conclusao">Reparou? O <code>&#x27;250&#x27;</code> funcionava em JavaScript, porque <code>*</code> e <code>-</code> convertem texto sozinhos. Foi sorte: com <code>+</code>, <code>&#x27;250&#x27; + 10</code> teria virado <code>25010</code>. O contrato tira a sorte da conta.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Leia o diagnóstico na ordem: onde, o que entreguei, o que foi pedido. Depois decida qual dos dois está errado.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m01-1">Jogar “O erro antes do cliente”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The error before the customer</summary>
+      <p>Welcome to the workshop. Yesterday someone ordered a 120 pane with 10 for shipping. The old JavaScript system charged <strong>12010</strong>. Nobody typed anything wrong: the price came from a form, and form fields are text.</p>
+      <p>JavaScript joined <code>&#x27;120&#x27; + 10</code> and moved on. <strong>TypeScript</strong> is the same JavaScript with a check beforehand: you say (or it works out) what each value is, and a bad fit shows up in the editor, not on the invoice.</p>
+      <p>This workshop starts where basic JavaScript ends. If the lines below hold no surprise, you are ready. If any is new, <a href="https://yucavalcante.com/silk-web/">Silk.web</a> teaches them from scratch, and this cathedral will wait.</p>
+      <p>Arrows, destructuring, spreading, ternaries and list methods show up in nearly all React code. Come back to this card whenever you need it: it is your cheat sheet.</p>
+      <p>Every compiler message has three parts: <strong>where</strong> (file and line), <strong>code</strong> (TS2345) and <strong>what does not fit into what</strong>. Always read it in that order: what you gave, then what was asked for.</p>
+      <p>Here: <code>Argument of type &#x27;string&#x27; is not assignable to parameter of type &#x27;number&#x27;</code>. Text was given, a number was asked for. The right question is not “how do I make it go away?”, it is “which of the two is wrong?”.</p>
+    <p>Read a diagnostic in order: where, what I gave, what was asked for. Then decide which of the two is wrong.</p>
+    <p><a href="../../?lang=en#/licao/m01-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Depois: <a href="../inferencia-de-tipos-typescript/">Inferência de tipos no TypeScript: const, let, as const e satisfies</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

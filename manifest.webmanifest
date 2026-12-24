@@ -1,6 +1,8 @@
 {
-  "name": "Armadillo.ts · Code Fauna",
+  "name": "Armadillo.ts · TypeScript e React",
   "short_name": "Armadillo.ts",
+  "description": "Curso grátis de TypeScript e React, jogando: dez mundos numa catedral de vitrais, com compilador, testes e prévia no navegador.",
+  "lang": "pt-BR",
   "start_url": "/armadillo-ts/",
   "scope": "/armadillo-ts/",
   "display": "standalone",
@@ -8,9 +10,25 @@
   "theme_color": "#14172f",
   "icons": [
     {
-      "src": "img/favicon.svg",
+      "src": "img/icone.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "img/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Generics no TypeScript: o que são e quando fazem sentido · Armadillo.ts</title>
+<meta name="description" content="Um genérico liga a entrada à saída sem perder o tipo. Veja a diferença para any e a regra da letra que aparece uma vez só.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/generics-typescript/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/generics-typescript/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Generics no TypeScript: o que são e quando fazem sentido · Armadillo.ts">
+<meta property="og:description" content="Um genérico liga a entrada à saída sem perder o tipo. Veja a diferença para any e a regra da letra que aparece uma vez só.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/generics-typescript/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Generics no TypeScript: o que são e quando fazem sentido","description":"Um genérico liga a entrada à saída sem perder o tipo. Veja a diferença para any e a regra da letra que aparece uma vez só.","url":"https://yucavalcante.com/armadillo-ts/aulas/generics-typescript/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Genérico"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Generics no TypeScript","item":"https://yucavalcante.com/armadillo-ts/aulas/generics-typescript/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m05-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 05</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 05 · Moldes</p>
+      <h1>Generics no TypeScript: o que são e quando fazem sentido</h1>
+      <p class="lead">Um genérico liga a entrada à saída sem perder o tipo. Veja a diferença para any e a regra da letra que aparece uma vez só.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m05.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Um lugar para o tipo</h3>
+      <p>Uma função <code>primeiro(lista)</code> serve a qualquer lista. Com <code>unknown[]</code> ela aceita tudo, mas devolve <code>unknown</code>: a informação entrou e se perdeu. Com <code>any</code>, some até o aviso.</p>
+      <p>Um <strong>parâmetro de tipo</strong> guarda essa informação. <code>function primeiro&lt;T&gt;(lista: T[]): T | undefined</code> diz: seja qual for o tipo que entrar, é o mesmo que sai. Quem escolhe o <code>T</code> é cada chamada, e quase sempre o compilador deduz sozinho.</p>
+      <h3>Um T que aparece uma vez só</h3>
+      <p>Genérico serve para <strong>ligar</strong> duas coisas: entrada com saída, um parâmetro com outro. Se <code>T</code> aparece num lugar só, ele não liga nada.</p>
+      <p>O pior caso é <code>function buscar&lt;T&gt;(url: string): T</code>. Quem chama escolhe o tipo e ninguém confere. É um <code>as</code> escondido atrás de um <code>&lt;T&gt;</code>, e aparece em muito código de verdade.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>function contar&lt;T&gt;(lista: T[]): number { return lista.length; } // T não liga nada
+function contarSimples(lista: readonly unknown[]): number { return lista.length; } // diz o mesmo</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Genérico</dt><dd>Função ou tipo com parâmetros de tipo: a forma é fixa, o tipo entra em cada uso.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Estas duas funções aceitam qualquer coisa e devolvem <code>unknown</code>. Faça <code>ultimo</code> devolver o tipo do item (ou <code>undefined</code> na lista vazia) e <code>separar</code> devolver um par de listas: as que passam no teste e as que não passam.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>export function ultimo&lt;T&gt;(lista: readonly T[]): T | undefined {
+  return lista[lista.length - 1];
+}
+
+export function separar&lt;T&gt;(lista: readonly T[], passa: (item: T) =&gt; boolean): [T[], T[]] {
+  const sim: T[] = [];
+  const nao: T[] = [];
+  for (const item of lista) (passa(item) ? sim : nao).push(item);
+  return [sim, nao];
+}
+
+console.log(ultimo([&#x27;azul&#x27;, &#x27;rubi&#x27;]));
+console.log(separar([25, 80, 40], () =&gt; true));</code></pre>
+      <p class="conclusao">Uma função, qualquer lista, e o tipo atravessa intacto, até dentro da função que você passa.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Um genérico liga dois lugares. Se a letra aparece uma vez só, provavelmente é <code>unknown</code> que você quer.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m05-1">Jogar “O molde que não esquece”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The mold that does not forget</summary>
+      <p>A function <code>first(list)</code> works for any list. With <code>unknown[]</code> it accepts everything, but returns <code>unknown</code>: the information went in and got lost. With <code>any</code>, even the warning is gone.</p>
+      <p>A <strong>type parameter</strong> keeps that information. <code>function first&lt;T&gt;(list: T[]): T | undefined</code> says: whatever type goes in, the same comes out. Each call picks the <code>T</code>, and the compiler almost always infers it.</p>
+      <p>A generic exists to <strong>link</strong> two things: input to output, one parameter to another. If <code>T</code> appears in a single place, it links nothing.</p>
+      <p>The worst case is <code>function find&lt;T&gt;(url: string): T</code>. The caller picks the type and nobody checks. It is an <code>as</code> hidden behind a <code>&lt;T&gt;</code>, and it shows up in plenty of real code.</p>
+    <p>A generic links two places. If the letter shows up only once, you probably want <code>unknown</code>.</p>
+    <p><a href="../../?lang=en#/licao/m05-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../type-guards-typescript/">Type guards no TypeScript: o predicado x is T</a></li><li>Depois: <a href="../generics-extends-keyof-typescript/">extends e keyof em generics: o mínimo que o molde exige</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

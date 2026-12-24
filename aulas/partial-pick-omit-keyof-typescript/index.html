@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Partial, Pick, Omit, keyof e typeof: derive tipos sem copiar · Armadillo.ts</title>
+<meta name="description" content="Use os utilitários do TypeScript para tirar um tipo do outro e manter uma fonte só da verdade. Inclui a pegadinha de Object.keys.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/partial-pick-omit-keyof-typescript/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/partial-pick-omit-keyof-typescript/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Partial, Pick, Omit, keyof e typeof: derive tipos sem copiar · Armadillo.ts">
+<meta property="og:description" content="Use os utilitários do TypeScript para tirar um tipo do outro e manter uma fonte só da verdade. Inclui a pegadinha de Object.keys.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/partial-pick-omit-keyof-typescript/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Partial, Pick, Omit, keyof e typeof: derive tipos sem copiar","description":"Use os utilitários do TypeScript para tirar um tipo do outro e manter uma fonte só da verdade. Inclui a pegadinha de Object.keys.","url":"https://yucavalcante.com/armadillo-ts/aulas/partial-pick-omit-keyof-typescript/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Tipo utilitário"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Partial, Pick, Omit, keyof e typeof","item":"https://yucavalcante.com/armadillo-ts/aulas/partial-pick-omit-keyof-typescript/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m02-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 02</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 02 · Formas</p>
+      <h1>Partial, Pick, Omit, keyof e typeof: derive tipos sem copiar</h1>
+      <p class="lead">Use os utilitários do TypeScript para tirar um tipo do outro e manter uma fonte só da verdade. Inclui a pegadinha de Object.keys.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m02.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Não copie o contrato</h3>
+      <p>O formulário de edição tem quase os mesmos campos da peça. Copiar o tipo cria dois contratos que vão se separar no primeiro mês. <strong>Derive</strong>: <code>Partial&lt;Peca&gt;</code> deixa tudo opcional, <code>Pick&lt;Peca, &#x27;nome&#x27;&gt;</code> escolhe, <code>Omit&lt;Peca, &#x27;codigo&#x27;&gt;</code> tira.</p>
+      <p>Quando a peça ganhar um campo, os derivados acompanham, e o compilador mostra cada lugar que precisa mudar.</p>
+      <h3>keyof, typeof e o colchete</h3>
+      <p><code>keyof Peca</code> é a união dos nomes dos campos. <code>Peca[&#x27;altura&#x27;]</code> é o tipo de um campo. <code>typeof paleta</code>, num tipo, pega o tipo de um <strong>valor</strong> que já existe: a lista de cores fica num lugar só, e o tipo sai dela.</p>
+      <p>O par <code>as const</code> + <code>(typeof CORES)[number]</code> é um dos mais usados em projeto de verdade: a lista serve para o menu na tela e para o tipo.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>const CORES = [&#x27;azul&#x27;, &#x27;ambar&#x27;, &#x27;verde&#x27;] as const;
+type Cor = (typeof CORES)[number];      // &#x27;azul&#x27; | &#x27;ambar&#x27; | &#x27;verde&#x27;
+
+type Peca = { codigo: string; cor: Cor; altura: number };
+type Campo = keyof Peca;                // &#x27;codigo&#x27; | &#x27;cor&#x27; | &#x27;altura&#x27;
+type Edicao = Partial&lt;Omit&lt;Peca, &#x27;codigo&#x27;&gt;&gt;; // cor? e altura?</code></pre>
+      <h3>Object.keys não promete</h3>
+      <p><code>Object.keys(peca)</code> devolve <code>string[]</code>, e não <code>(keyof Peca)[]</code>. Parece preguiça, mas é a tipagem estrutural sendo honesta: o objeto pode ter <strong>campos a mais</strong> que o tipo não conhece, como você viu na primeira lição.</p>
+      <p>A saída não é um <code>as</code>: é percorrer a lista que você controla. Se <code>CORES</code> existe com <code>as const</code>, o laço sobre ela já entrega <code>Cor</code>, na ordem que você escolheu.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>const CORES = [&#x27;azul&#x27;, &#x27;ambar&#x27;, &#x27;verde&#x27;] as const;
+type Cor = (typeof CORES)[number];
+const estoque: Record&lt;Cor, number&gt; = { azul: 4, ambar: 0, verde: 7 };
+
+for (const cor of Object.keys(estoque)) estoque[cor]; // erro: cor é string
+for (const cor of CORES) estoque[cor];                // number</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Tipo utilitário</dt><dd>Um tipo pronto que transforma outro: <code>Partial</code>, <code>Pick</code>, <code>Omit</code>, <code>Required</code>, <code>Readonly</code>, <code>Record</code>.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Escreva <code>atualizar</code>: recebe uma peça e uma <code>Mudanca</code> e devolve uma peça <strong>nova</strong>, sem tocar na original. O tipo <code>Mudanca</code> deve sair de <code>Peca</code>: tudo opcional, menos <code>codigo</code>, que nem aparece. E um campo que veio <code>undefined</code> <strong>não apaga</strong> o valor antigo.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>type Peca = { codigo: string; nome: string; altura: number; nota?: string };
+type Mudanca = Partial&lt;Omit&lt;Peca, &#x27;codigo&#x27;&gt;&gt;;
+
+export function atualizar(peca: Peca, mudanca: Mudanca): Peca {
+  return {
+    ...peca,
+    nome: mudanca.nome ?? peca.nome,
+    altura: mudanca.altura ?? peca.altura,
+    nota: mudanca.nota ?? peca.nota,
+  };
+}
+
+const folha: Peca = { codigo: &#x27;V-1&#x27;, nome: &#x27;folha&#x27;, altura: 30 };
+console.log(atualizar(folha, { altura: 32 }), folha);</code></pre>
+      <p class="conclusao">Você achou um buraco famoso: <code>Partial</code> aceita <code>undefined</code> escrito de propósito. A opção <code>exactOptionalPropertyTypes</code> fecha isso no compilador; com ela ligada, o próprio <code>nota: ... ?? peca.nota</code> precisa mudar, porque pode dar <code>undefined</code>. E um limite desta função: um campo novo em <code>Peca</code> entra sozinho em <code>Mudanca</code>, mas aqui ninguém o copia, e o compilador não avisa. Quem segura isso é um teste.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Derive, não copie: <code>Partial</code>, <code>Pick</code>, <code>Omit</code>, <code>keyof</code>, <code>typeof</code>. A fonte da verdade fica num lugar só.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m02-4">Jogar “Um tipo sai do outro”</a></p>
+  </section>
+  <details lang="en"><summary>In English: One type comes from another</summary>
+      <p>The edit form has nearly the same fields as the piece. Copying the type creates two contracts that will drift apart within a month. <strong>Derive</strong> it: <code>Partial&lt;Piece&gt;</code> makes everything optional, <code>Pick&lt;Piece, &#x27;name&#x27;&gt;</code> picks, <code>Omit&lt;Piece, &#x27;code&#x27;&gt;</code> removes.</p>
+      <p>When the piece gains a field, the derived types follow, and the compiler shows every place that needs to change.</p>
+      <p><code>keyof Piece</code> is the union of field names. <code>Piece[&#x27;height&#x27;]</code> is the type of a field. <code>typeof palette</code>, inside a type, takes the type of a <strong>value</strong> that already exists: the list of colors lives in one place and the type comes from it.</p>
+      <p>The pair <code>as const</code> + <code>(typeof COLORS)[number]</code> is one of the most used in real projects: the list feeds both the on-screen menu and the type.</p>
+      <p><code>Object.keys(piece)</code> returns <code>string[]</code>, not <code>(keyof Piece)[]</code>. It looks like laziness, but it is structural typing being honest: the object may have <strong>extra fields</strong> the type does not know about, as you saw in the first lesson.</p>
+      <p>The way out is not an <code>as</code>: it is to loop over the list you control. If <code>COLORS</code> exists with <code>as const</code>, looping over it already hands you a <code>Color</code>, in the order you chose.</p>
+    <p>Derive, do not copy: <code>Partial</code>, <code>Pick</code>, <code>Omit</code>, <code>keyof</code>, <code>typeof</code>. The source of truth lives in one place.</p>
+    <p><a href="../../?lang=en#/licao/m02-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../interface-ou-type-e-record/">interface ou type, Record ou Map: como escolher no TypeScript</a></li><li>Depois: <a href="../funcoes-typescript-parametros-e-retorno/">Funções no TypeScript: parâmetros, retorno e tipos com marca</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

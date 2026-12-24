@@ -1,0 +1,1836 @@
+[
+ {
+  "id": "m05-1",
+  "mundo": "05",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "O molde que não esquece",
+   "en": "The mold that does not forget"
+  },
+  "minutos": 10,
+  "quem": "armadillo",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Um lugar para o tipo",
+     "en": "A place for the type"
+    },
+    "texto": [
+     {
+      "pt": "Uma função `primeiro(lista)` serve a qualquer lista. Com `unknown[]` ela aceita tudo, mas devolve `unknown`: a informação entrou e se perdeu. Com `any`, some até o aviso.",
+      "en": "A function `first(list)` works for any list. With `unknown[]` it accepts everything, but returns `unknown`: the information went in and got lost. With `any`, even the warning is gone."
+     },
+     {
+      "pt": "Um **parâmetro de tipo** guarda essa informação. `function primeiro<T>(lista: T[]): T | undefined` diz: seja qual for o tipo que entrar, é o mesmo que sai. Quem escolhe o `T` é cada chamada, e quase sempre o compilador deduz sozinho.",
+      "en": "A **type parameter** keeps that information. `function first<T>(list: T[]): T | undefined` says: whatever type goes in, the same comes out. Each call picks the `T`, and the compiler almost always infers it."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Genérico",
+      "en": "Generic"
+     },
+     "def": {
+      "pt": "Função ou tipo com parâmetros de tipo: a forma é fixa, o tipo entra em cada uso.",
+      "en": "A function or type with type parameters: the shape is fixed, the type comes in at each use."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Um T que aparece uma vez só",
+     "en": "A T that shows up only once"
+    },
+    "texto": [
+     {
+      "pt": "Genérico serve para **ligar** duas coisas: entrada com saída, um parâmetro com outro. Se `T` aparece num lugar só, ele não liga nada.",
+      "en": "A generic exists to **link** two things: input to output, one parameter to another. If `T` appears in a single place, it links nothing."
+     },
+     {
+      "pt": "O pior caso é `function buscar<T>(url: string): T`. Quem chama escolhe o tipo e ninguém confere. É um `as` escondido atrás de um `<T>`, e aparece em muito código de verdade.",
+      "en": "The worst case is `function find<T>(url: string): T`. The caller picks the type and nobody checks. It is an `as` hidden behind a `<T>`, and it shows up in plenty of real code."
+     }
+    ],
+    "quem": "lumen",
+    "trecho": {
+     "pt": "function contar<T>(lista: T[]): number { return lista.length; } // T não liga nada\nfunction contarSimples(lista: readonly unknown[]): number { return lista.length; } // diz o mesmo",
+     "en": "function count<T>(list: T[]): number { return list.length; } // T links nothing\nfunction countSimple(list: readonly unknown[]): number { return list.length; } // says the same"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "O `T` de cada assinatura está ligando alguma coisa?",
+     "en": "Is the `T` in each signature linking anything?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "liga",
+       "texto": {
+        "pt": "Liga dois lugares",
+        "en": "Links two places"
+       }
+      },
+      {
+       "id": "solto",
+       "texto": {
+        "pt": "Está solto",
+        "en": "Is loose"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "`ultimo<T>(lista: T[]): T | undefined`",
+        "en": "`last<T>(list: T[]): T | undefined`"
+       },
+       "certa": "liga",
+       "fb": {
+        "pt": "A lista que entra diz o que sai.",
+        "en": "The list going in says what comes out."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`lerJson<T>(texto: string): T`",
+        "en": "`readJson<T>(text: string): T`"
+       },
+       "certa": "solto",
+       "fb": {
+        "pt": "Só na saída: é uma conversão forçada disfarçada. Devolva `unknown`.",
+        "en": "Only in the output: a forced cast in disguise. Return `unknown`."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`imprimir<T>(valor: T): void`",
+        "en": "`print<T>(value: T): void`"
+       },
+       "certa": "solto",
+       "fb": {
+        "pt": "Só na entrada. `valor: unknown` diz o mesmo.",
+        "en": "Only in the input. `value: unknown` says the same."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`trocar<A, B>(par: [A, B]): [B, A]`",
+        "en": "`swap<A, B>(pair: [A, B]): [B, A]`"
+       },
+       "certa": "liga",
+       "fb": {
+        "pt": "Cada letra aparece na entrada e na saída.",
+        "en": "Each letter appears in the input and in the output."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`contem<T>(lista: T[], item: T): boolean`",
+        "en": "`contains<T>(list: T[], item: T): boolean`"
+       },
+       "certa": "liga",
+       "fb": {
+        "pt": "Liga os dois parâmetros: o item tem de ser do tipo da lista.",
+        "en": "It links the two parameters: the item must match the list's type."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Conte quantas vezes cada letra aparece depois do `<...>`.",
+      "en": "Count how many times each letter appears after the `<...>`."
+     },
+     {
+      "pt": "Uma vez só: o que ela garante a mais que `unknown`?",
+      "en": "Only once: what does it guarantee beyond `unknown`?"
+     },
+     {
+      "pt": "Estão soltos `lerJson` e `imprimir`.",
+      "en": "`readJson` and `print` are loose."
+     }
+    ],
+    "explicacao": {
+     "pt": "A regra prática do manual do TypeScript: se o parâmetro de tipo aparece uma vez só, reconsidere se precisa dele.",
+     "en": "The TypeScript handbook's rule of thumb: if a type parameter appears only once, reconsider whether you need it."
+    },
+    "id": "m05-1.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Estas duas funções aceitam qualquer coisa e devolvem `unknown`. Faça `ultimo` devolver o tipo do item (ou `undefined` na lista vazia) e `separar` devolver um par de listas: as que passam no teste e as que não passam.",
+     "en": "These two functions accept anything and return `unknown`. Make `last` return the item's type (or `undefined` for an empty list) and `partition` return a pair of lists: those that pass the test and those that do not."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "export function ultimo(lista: unknown[]): unknown {\n  return lista[lista.length - 1];\n}\n\nexport function separar(lista: unknown[], passa: (item: unknown) => boolean): unknown {\n  return [lista, []];\n}\n\nconsole.log(ultimo(['azul', 'rubi']));\nconsole.log(separar([25, 80, 40], () => true));"
+     },
+     "en": {
+      "/main.ts": "export function last(list: unknown[]): unknown {\n  return list[list.length - 1];\n}\n\nexport function partition(list: unknown[], passes: (item: unknown) => boolean): unknown {\n  return [list, []];\n}\n\nconsole.log(last(['blue', 'ruby']));\nconsole.log(partition([25, 80, 40], () => true));"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "export function ultimo<T>(lista: readonly T[]): T | undefined {\n  return lista[lista.length - 1];\n}\n\nexport function separar<T>(lista: readonly T[], passa: (item: T) => boolean): [T[], T[]] {\n  const sim: T[] = [];\n  const nao: T[] = [];\n  for (const item of lista) (passa(item) ? sim : nao).push(item);\n  return [sim, nao];\n}\n\nconsole.log(ultimo(['azul', 'rubi']));\nconsole.log(separar([25, 80, 40], () => true));"
+     },
+     "en": {
+      "/main.ts": "export function last<T>(list: readonly T[]): T | undefined {\n  return list[list.length - 1];\n}\n\nexport function partition<T>(list: readonly T[], passes: (item: T) => boolean): [T[], T[]] {\n  const yes: T[] = [];\n  const no: T[] = [];\n  for (const item of list) (passes(item) ? yes : no).push(item);\n  return [yes, no];\n}\n\nconsole.log(last(['blue', 'ruby']));\nconsole.log(partition([25, 80, 40], () => true));"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "tipo",
+       "codigo": "const _u = ultimo([1, 2]);\ntype _a = Vale<Igual<typeof _u, number | undefined>>;",
+       "fb": "`ultimo([1, 2])` precisa ter tipo `number | undefined`. Ligue a entrada à saída com um `T`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "const [_s, _n] = separar([{ nome: 'a', altura: 1 }], (p) => p.altura > 0);\ntype _a = Vale<Igual<typeof _s, { nome: string; altura: number }[]>>;\ntype _b = Vale<Igual<typeof _n, { nome: string; altura: number }[]>>;",
+       "fb": "Dentro do teste, `p` precisa ser do tipo do item, e as duas listas também: `[T[], T[]]`."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "ultimo([]) === undefined && ultimo([4, 0]) === 0",
+       "fb": "Lista vazia devolve `undefined`; `[4, 0]` devolve 0."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(separar([25, 80, 40], n => n > 30)).toEqual([[80, 40], [25]]);",
+       "fb": "`separar([25, 80, 40], n => n > 30)` deve dar `[[80, 40], [25]]`, na ordem original."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "tipo",
+       "codigo": "const _u = last([1, 2]);\ntype _a = Vale<Igual<typeof _u, number | undefined>>;",
+       "fb": "`last([1, 2])` must have type `number | undefined`. Link input to output with a `T`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "const [_s, _n] = partition([{ name: 'a', height: 1 }], (p) => p.height > 0);\ntype _a = Vale<Igual<typeof _s, { name: string; height: number }[]>>;\ntype _b = Vale<Igual<typeof _n, { name: string; height: number }[]>>;",
+       "fb": "Inside the test, `p` must be the item's type, and so must both lists: `[T[], T[]]`."
+      },
+      {
+       "tipo": "roda",
+       "codigo": "last([]) === undefined && last([4, 0]) === 0",
+       "fb": "An empty list returns `undefined`; `[4, 0]` returns 0."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(partition([25, 80, 40], n => n > 30)).toEqual([[80, 40], [25]]);",
+       "fb": "`partition([25, 80, 40], n => n > 30)` should give `[[80, 40], [25]]`, in the original order."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Que tipo sai de `ultimo` quando entra `number[]`? E `string[]`?",
+      "en": "Which type comes out of `last` when `number[]` goes in? And `string[]`?"
+     },
+     {
+      "pt": "Declare o parâmetro antes dos parênteses: `function ultimo<T>(lista: T[])`.",
+      "en": "Declare the parameter before the brackets: `function last<T>(list: T[])`."
+     },
+     {
+      "pt": "`function separar<T>(lista: T[], passa: (item: T) => boolean): [T[], T[]]`, com duas listas e um `for...of`.",
+      "en": "`function partition<T>(list: T[], passes: (item: T) => boolean): [T[], T[]]`, with two lists and a `for...of`."
+     }
+    ],
+    "certo": {
+     "pt": "Uma função, qualquer lista, e o tipo atravessa intacto, até dentro da função que você passa.",
+     "en": "One function, any list, and the type goes through intact, even inside the function you pass."
+    },
+    "pecas": {
+     "pt": [
+      "<T>",
+      "T[]",
+      "T | undefined",
+      "[T[], T[]]"
+     ],
+     "en": [
+      "<T>",
+      "T[]",
+      "T | undefined",
+      "[T[], T[]]"
+     ]
+    },
+    "id": "m05-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O projeto tem `async function api<T>(url: string): Promise<T> { return (await fetch(url)).json(); }`. Todos chamam `api<Peca[]>('/pecas')`. O servidor mudou `altura` para texto. O que acontece?",
+     "en": "The project has `async function api<T>(url: string): Promise<T> { return (await fetch(url)).json(); }`. Everyone calls `api<Piece[]>('/pieces')`. The server changed `height` to text. What happens?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O compilador percebe na próxima vez que o projeto for montado",
+       "en": "The compiler notices the next time the project is built"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O compilador nunca fala com o servidor. Ele só tem a sua palavra.",
+       "en": "The compiler never talks to the server. All it has is your word."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Compila, e o defeito aparece mais adiante, onde alguém usa `altura`",
+       "en": "It compiles, and the defect shows up further on, where someone uses `height`"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O `T` da chamada é um desejo, não uma conferência. O mundo 9 resolve com `unknown` e uma prova na entrada.",
+       "en": "Yes. The call's `T` is a wish, not a check. World 9 solves it with `unknown` and a proof at the entrance."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`json()` lança um erro, porque o texto não combina com `Peca[]`",
+       "en": "`json()` throws, because the text does not match `Piece[]`"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "`json()` nem sabe que `Peca[]` existe: tipos somem antes de rodar.",
+       "en": "`json()` does not even know `Piece[]` exists: types are gone before it runs."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O genérico converte `altura` para número ao montar a resposta",
+       "en": "The generic converts `height` to a number while building the response"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Genéricos não geram código. Nada é convertido.",
+       "en": "Generics produce no code. Nothing is converted."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantas vezes `T` aparece na assinatura de `api`, fora do `<T>`?",
+      "en": "How many times does `T` appear in the signature of `api`, outside `<T>`?"
+     },
+     {
+      "pt": "Uma, na saída. Quem confere?",
+      "en": "Once, in the output. Who checks it?"
+     },
+     {
+      "pt": "Ninguém: `altura.toFixed(1)` quebra, e `altura + 1` dá um texto errado sem avisar.",
+      "en": "Nobody: `height.toFixed(1)` breaks, and `height + 1` silently gives the wrong text."
+     }
+    ],
+    "explicacao": {
+     "pt": "Devolva `Promise<unknown>` e obrigue quem chama a provar. É mais trabalho uma vez, e menos mistério sempre.",
+     "en": "Return `Promise<unknown>` and make the caller prove it. It is more work once, and less mystery forever."
+    },
+    "quem": "rosa",
+    "id": "m05-1.3"
+   }
+  ],
+  "diario": {
+   "pt": "Um genérico liga dois lugares. Se a letra aparece uma vez só, provavelmente é `unknown` que você quer.",
+   "en": "A generic links two places. If the letter shows up only once, you probably want `unknown`."
+  }
+ },
+ {
+  "id": "m05-2",
+  "mundo": "05",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "O que o molde exige",
+   "en": "What the mold demands"
+  },
+  "minutos": 12,
+  "quem": "rosa",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "extends: o mínimo",
+     "en": "extends: the minimum"
+    },
+    "texto": [
+     {
+      "pt": "Dentro da função, `T` pode ser qualquer coisa, então o compilador não deixa ler campo nenhum. Uma **restrição** diz o mínimo: `<T extends { altura: number }>` aceita tudo que tenha altura, e devolve o tipo inteiro, com os outros campos.",
+      "en": "Inside the function `T` could be anything, so the compiler will not let you read any field. A **constraint** states the minimum: `<T extends { height: number }>` accepts anything with a height, and gives back the whole type, other fields included."
+     }
+    ],
+    "trecho": {
+     "pt": "function maior<T extends { altura: number }>(a: T, b: T): T {\n  return a.altura >= b.altura ? a : b;\n}\nconst m = maior({ nome: 'lua', altura: 25 }, { nome: 'sol', altura: 80 });\nm.nome; // o nome não se perdeu",
+     "en": "function tallest<T extends { height: number }>(a: T, b: T): T {\n  return a.height >= b.height ? a : b;\n}\nconst m = tallest({ name: 'moon', height: 25 }, { name: 'sun', height: 80 });\nm.name; // the name was not lost"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "keyof: o nome dos campos",
+     "en": "keyof: the field names"
+    },
+    "texto": [
+     {
+      "pt": "`keyof Peca` é a união dos nomes dos campos: `'nome' | 'altura'`. E `Peca['altura']` é o tipo daquele campo. Juntos, eles ligam um nome ao valor que mora nele.",
+      "en": "`keyof Piece` is the union of its field names: `'name' | 'height'`. And `Piece['height']` is that field's type. Together they link a name to the value living there."
+     },
+     {
+      "pt": "Na função abaixo, `campo(peca, 'altura')` com o nome digitado errado não compila, e a resposta vem com o tipo daquele campo, não uma mistura de todos.",
+      "en": "In the function below, `field(piece, 'height')` with a mistyped name does not compile, and the answer comes with that field's type, not a mix of them all."
+     }
+    ],
+    "quem": "rosa",
+    "termo": {
+     "termo": {
+      "pt": "keyof",
+      "en": "keyof"
+     },
+     "def": {
+      "pt": "A união dos nomes dos campos de um tipo.",
+      "en": "The union of a type's field names."
+     }
+    },
+    "trecho": {
+     "pt": "function campo<T, K extends keyof T>(objeto: T, chave: K): T[K] {\n  return objeto[chave];\n}\nconst alt = campo({ nome: 'lua', altura: 25 }, 'altura'); // number",
+     "en": "function field<T, K extends keyof T>(object: T, key: K): T[K] {\n  return object[key];\n}\nconst tall = field({ name: 'moon', height: 25 }, 'height'); // number"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Uma destas chamadas o compilador recusa. Qual?",
+     "en": "The compiler refuses one of these calls. Which?"
+    },
+    "bancada": {
+     "tipo": "linha",
+     "codigo": {
+      "pt": "type Peca = { nome: string; altura: number };\nfunction campo<T, K extends keyof T>(de: T, chave: K): T[K] { return de[chave]; }\n\nconst lua: Peca = { nome: 'lua', altura: 25 };\nexport const a: number = campo(lua, 'altura') * 2;\nexport const b: string = campo(lua, 'nome').toUpperCase();\nexport const c: number = campo(lua, 'nome');\nexport const d: number = campo([10, 20], 'length');",
+      "en": "type Piece = { name: string; height: number };\nfunction field<T, K extends keyof T>(from: T, key: K): T[K] { return from[key]; }\n\nconst moon: Piece = { name: 'moon', height: 25 };\nexport const a: number = field(moon, 'height') * 2;\nexport const b: string = field(moon, 'name').toUpperCase();\nexport const c: number = field(moon, 'name');\nexport const d: number = field([10, 20], 'length');"
+     },
+     "certa": 7,
+     "erro": {
+      "pt": "Type 'string' is not assignable to type 'number'.",
+      "en": "Type 'string' is not assignable to type 'number'."
+     },
+     "fbs": {
+      "5": {
+       "pt": "`T[K]` aqui é `number`: a conta é válida.",
+       "en": "`T[K]` here is `number`: the calculation is valid."
+      },
+      "8": {
+       "pt": "Toda lista tem `length`, então ele faz parte de `keyof number[]`.",
+       "en": "Every list has `length`, so it belongs to `keyof number[]`."
+      }
+     }
+    },
+    "pistas": [
+     {
+      "pt": "Para cada linha, qual é o `K`? E o `T[K]`?",
+      "en": "For each line, what is `K`? And `T[K]`?"
+     },
+     {
+      "pt": "O nome está guardado como texto. Onde ele vai parar?",
+      "en": "The name is stored as text. Where does it end up?"
+     },
+     {
+      "pt": "Linha 7: `Peca['nome']` é `string`, e a constante pede `number`.",
+      "en": "Line 7: `Piece['name']` is `string`, and the constant asks for `number`."
+     }
+    ],
+    "explicacao": {
+     "pt": "Se `campo` devolvesse `T[keyof T]`, a linha 5 também falharia: viria `string | number`. O `K` separado é que preserva qual campo foi pedido.",
+     "en": "If `field` returned `T[keyof T]`, line 5 would fail too: `string | number` would come out. The separate `K` is what preserves which field was asked for."
+    },
+    "id": "m05-2.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Escreva `ordenarPor(lista, chave)`: devolve uma lista **nova**, em ordem crescente do campo pedido, sem mexer na original. Só aceite nomes de campo que existem. E escreva `agrupar(lista, chaveDe)`, que recebe uma função e devolve um `Map` da chave para os itens.",
+     "en": "Write `sortBy(list, key)`: it returns a **new** list, ascending by the requested field, leaving the original alone. Accept only field names that exist. And write `groupBy(list, keyOf)`, which takes a function and returns a `Map` from the key to the items."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "export function ordenarPor(lista: object[], chave: string): object[] {\n  return lista;\n}\n\nexport function agrupar(lista: object[], chaveDe: (item: object) => string): Map<string, object[]> {\n  return new Map();\n}\n\nconst pecas = [\n  { nome: 'sol', altura: 80, cor: 'ambar' },\n  { nome: 'lua', altura: 25, cor: 'azul' },\n  { nome: 'mar', altura: 40, cor: 'azul' },\n];\nconsole.log(ordenarPor(pecas, 'altura'));"
+     },
+     "en": {
+      "/main.ts": "export function sortBy(list: object[], key: string): object[] {\n  return list;\n}\n\nexport function groupBy(list: object[], keyOf: (item: object) => string): Map<string, object[]> {\n  return new Map();\n}\n\nconst pieces = [\n  { name: 'sun', height: 80, color: 'amber' },\n  { name: 'moon', height: 25, color: 'blue' },\n  { name: 'sea', height: 40, color: 'blue' },\n];\nconsole.log(sortBy(pieces, 'height'));"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "export function ordenarPor<T>(lista: readonly T[], chave: keyof T): T[] {\n  return [...lista].sort((a, b) => (a[chave] < b[chave] ? -1 : a[chave] > b[chave] ? 1 : 0));\n}\n\nexport function agrupar<T, C>(lista: readonly T[], chaveDe: (item: T) => C): Map<C, T[]> {\n  const grupos = new Map<C, T[]>();\n  for (const item of lista) {\n    const chave = chaveDe(item);\n    const grupo = grupos.get(chave);\n    if (grupo) grupo.push(item);\n    else grupos.set(chave, [item]);\n  }\n  return grupos;\n}\n\nconst pecas = [\n  { nome: 'sol', altura: 80, cor: 'ambar' },\n  { nome: 'lua', altura: 25, cor: 'azul' },\n  { nome: 'mar', altura: 40, cor: 'azul' },\n];\nconsole.log(ordenarPor(pecas, 'altura'));"
+     },
+     "en": {
+      "/main.ts": "export function sortBy<T>(list: readonly T[], key: keyof T): T[] {\n  return [...list].sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0));\n}\n\nexport function groupBy<T, C>(list: readonly T[], keyOf: (item: T) => C): Map<C, T[]> {\n  const groups = new Map<C, T[]>();\n  for (const item of list) {\n    const key = keyOf(item);\n    const group = groups.get(key);\n    if (group) group.push(item);\n    else groups.set(key, [item]);\n  }\n  return groups;\n}\n\nconst pieces = [\n  { name: 'sun', height: 80, color: 'amber' },\n  { name: 'moon', height: 25, color: 'blue' },\n  { name: 'sea', height: 40, color: 'blue' },\n];\nconsole.log(sortBy(pieces, 'height'));"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "tipo",
+       "codigo": "const _p = [{ nome: 'a', altura: 1 }];\n// @ts-expect-error\nordenarPor(_p, 'altra');",
+       "fb": "`ordenarPor(pecas, 'altra')` compilou. Restrinja a chave: `chave: keyof T`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "const _o = ordenarPor([{ nome: 'a', altura: 1 }], 'nome');\ntype _a = Vale<Igual<typeof _o, { nome: string; altura: number }[]>>;",
+       "fb": "A lista ordenada precisa manter o tipo dos itens: `T[]`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "const _g = agrupar([{ nome: 'a', altura: 1 }], (p) => p.altura > 30);\ntype _a = Vale<Igual<typeof _g, Map<boolean, { nome: string; altura: number }[]>>>;",
+       "fb": "A chave do grupo pode ser de qualquer tipo, até booleano: precisa de um segundo parâmetro de tipo."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const o = [{ n: 3 }, { n: 10 }, { n: 1 }]; expect(ordenarPor(o, 'n').map(x => x.n)).toEqual([1, 3, 10]); expect(o.map(x => x.n)).toEqual([3, 10, 1]);",
+       "fb": "`[3, 10, 1]` vira `[1, 3, 10]` numa lista nova. `sort` sozinho mexe na original e compara como texto."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(ordenarPor([{ n: 'b' }, { n: 'a' }], 'n').map(x => x.n)).toEqual(['a', 'b']);",
+       "fb": "Precisa funcionar com texto também: compare com `<` e `>`, sem subtrair."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const g = agrupar([1, 2, 3, 4, 5], n => n % 2 === 0); expect([...g.entries()]).toEqual([[false, [1, 3, 5]], [true, [2, 4]]]);",
+       "fb": "Agrupando 1 a 5 por par ou ímpar: `false → [1, 3, 5]` e `true → [2, 4]`."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "tipo",
+       "codigo": "const _p = [{ name: 'a', height: 1 }];\n// @ts-expect-error\nsortBy(_p, 'heigth');",
+       "fb": "`sortBy(pieces, 'heigth')` compiled. Constrain the key: `key: keyof T`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "const _o = sortBy([{ name: 'a', height: 1 }], 'name');\ntype _a = Vale<Igual<typeof _o, { name: string; height: number }[]>>;",
+       "fb": "The sorted list must keep the items' type: `T[]`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "const _g = groupBy([{ name: 'a', height: 1 }], (p) => p.height > 30);\ntype _a = Vale<Igual<typeof _g, Map<boolean, { name: string; height: number }[]>>>;",
+       "fb": "The group key may be of any type, even boolean: it needs a second type parameter."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const o = [{ n: 3 }, { n: 10 }, { n: 1 }]; expect(sortBy(o, 'n').map(x => x.n)).toEqual([1, 3, 10]); expect(o.map(x => x.n)).toEqual([3, 10, 1]);",
+       "fb": "`[3, 10, 1]` becomes `[1, 3, 10]` in a new list. `sort` alone changes the original and compares as text."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(sortBy([{ n: 'b' }, { n: 'a' }], 'n').map(x => x.n)).toEqual(['a', 'b']);",
+       "fb": "It must work with text too: compare with `<` and `>`, without subtracting."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const g = groupBy([1, 2, 3, 4, 5], n => n % 2 === 0); expect([...g.entries()]).toEqual([[false, [1, 3, 5]], [true, [2, 4]]]);",
+       "fb": "Grouping 1 to 5 by even or odd: `false → [1, 3, 5]` and `true → [2, 4]`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que `ordenarPor` devolve depende de qual campo foi pedido? E o que `agrupar` devolve depende da chave?",
+      "en": "Does what `sortBy` returns depend on which field was asked for? And does what `groupBy` returns depend on the key?"
+     },
+     {
+      "pt": "`<T>(lista: readonly T[], chave: keyof T)`. Não precisa de um `K`: o retorno não depende de qual campo foi pedido. Copie com `[...lista]` antes de ordenar.",
+      "en": "`<T>(list: readonly T[], key: keyof T)`. No `K` needed: the return does not depend on which field was asked for. Copy with `[...list]` before sorting."
+     },
+     {
+      "pt": "Em `agrupar<T, C>`, use `grupos.get(chave)`: se houver lista, `push`; se não, `set(chave, [item])`.",
+      "en": "In `groupBy<T, C>`, use `groups.get(key)`: if there is a list, `push`; if not, `set(key, [item])`."
+     }
+    ],
+    "certo": {
+     "pt": "Duas funções que você reencontra em todo projeto. O JavaScript novo já traz `toSorted` e `Map.groupBy`, com assinaturas parecidas com as suas. Um cuidado: `<` serve para número e código; para nome de gente use `localeCompare`, porque com `<` `'Ágata'` vem depois de `'Zeca'`.",
+     "en": "Two functions you will meet in every project. Newer JavaScript ships `toSorted` and `Map.groupBy`, with signatures much like yours. One caution: `<` works for numbers and codes; for people's names use `localeCompare`, because with `<` `'Ágata'` comes after `'Zeca'`."
+    },
+    "pecas": {
+     "pt": [
+      "chave: keyof T",
+      "[...lista].sort(",
+      "new Map<C, T[]>()",
+      "grupos.get(chave)"
+     ],
+     "en": [
+      "key: keyof T",
+      "[...list].sort(",
+      "new Map<C, T[]>()",
+      "groups.get(key)"
+     ]
+    },
+    "id": "m05-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Uma colega escreveu `function maior<T extends { altura: number }>(a: T, b: T): T` e outra propõe `function maior(a: { altura: number }, b: { altura: number }): { altura: number }`. Quando a versão genérica vale o esforço?",
+     "en": "One colleague wrote `function tallest<T extends { height: number }>(a: T, b: T): T` and another suggests `function tallest(a: { height: number }, b: { height: number }): { height: number }`. When is the generic version worth it?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sempre, porque a versão simples recusa objetos com mais campos",
+       "en": "Always, because the plain version refuses objects with more fields"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Uma variável com campos a mais passa nas duas: o que conta é a forma.",
+       "en": "A variable with extra fields passes in both: what counts is the shape."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Quando quem chama usa os outros campos do resultado",
+       "en": "When the caller uses the other fields of the result"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A simples aceita as mesmas peças, mas devolve só a altura. A genérica devolve a peça.",
+       "en": "Yes. The plain one accepts the same pieces, but gives back only the height. The generic one gives back the piece."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Quando a função é chamada muitas vezes, porque o genérico roda mais rápido",
+       "en": "When the function is called a lot, because the generic one runs faster"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os dois viram o mesmo JavaScript. Tipos não mudam velocidade.",
+       "en": "Both become the same JavaScript. Types do not change speed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nunca: `T extends` e o tipo escrito direto querem dizer o mesmo",
+       "en": "Never: `T extends` and the type written directly mean the same"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Na entrada, quase. Na saída, não: `{ altura: number }` esquece o resto.",
+       "en": "On the input, almost. On the output, no: `{ height: number }` forgets the rest."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que cada versão devolve quando entram duas peças com nome?",
+      "en": "What does each version return when two pieces with names go in?"
+     },
+     {
+      "pt": "Tente ler `.nome` do resultado em cada uma.",
+      "en": "Try reading `.name` from the result of each."
+     },
+     {
+      "pt": "Só na genérica o nome continua lá. Se ninguém lê, a simples basta.",
+      "en": "Only in the generic one is the name still there. If nobody reads it, the plain one is enough."
+     }
+    ],
+    "explicacao": {
+     "pt": "Genérico tem custo de leitura. Pague quando a informação precisa atravessar.",
+     "en": "Generics cost reading effort. Pay it when the information needs to get through."
+    },
+    "quem": "lumen",
+    "id": "m05-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "`extends` é o mínimo que o molde exige; `T[K]` é o tipo que mora naquele campo.",
+   "en": "`extends` is the least the mold demands; `T[K]` is the type living in that field."
+  }
+ },
+ {
+  "id": "m05-3",
+  "mundo": "05",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Tipos que nascem de tipos",
+   "en": "Types born from types"
+  },
+  "minutos": 12,
+  "quem": "armadillo",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Tipos genéricos",
+     "en": "Generic types"
+    },
+    "texto": [
+     {
+      "pt": "Tipos também recebem parâmetros. No mundo 4 você escreveu um resultado para o preço; `Resultado<T>` serve para qualquer leitura. `Array<T>`, `Map<K, V>` e `Promise<T>` são o mesmo mecanismo.",
+      "en": "Types take parameters too. In world 4 you wrote a result for the price; `Result<T>` works for any reading. `Array<T>`, `Map<K, V>` and `Promise<T>` are the same mechanism."
+     }
+    ],
+    "trecho": {
+     "pt": "type Resultado<T, E = string> =\n  | { certo: true; valor: T }\n  | { certo: false; erro: E };\n\ntype Leitura = Resultado<number>;\ntype Busca = Resultado<string[], 404 | 500>;",
+     "en": "type Result<T, E = string> =\n  | { ok: true; value: T }\n  | { ok: false; error: E };\n\ntype Reading = Result<number>;\ntype Lookup = Result<string[], 404 | 500>;"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Um campo muda, os outros acompanham",
+     "en": "One field changes, the others follow"
+    },
+    "texto": [
+     {
+      "pt": "Um tipo **mapeado** percorre as chaves: `{ [K in keyof T]?: string }` tem os mesmos campos de `T`, todos opcionais e com texto. É a forma dos erros de um formulário. `Partial`, `Pick` e `Record`, do mundo 2, são tipos mapeados que já vêm prontos.",
+      "en": "A **mapped** type walks the keys: `{ [K in keyof T]?: string }` has the same fields as `T`, all optional and holding text. It is the shape of a form's errors. `Partial`, `Pick` and `Record`, from world 2, are mapped types that come ready-made."
+     },
+     {
+      "pt": "Criou um campo no tipo original? Os derivados ganham junto. Copiou à mão? Um dia fica para trás.",
+      "en": "Added a field to the original type? The derived ones get it too. Copied by hand? One day it falls behind."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Tipo mapeado",
+      "en": "Mapped type"
+     },
+     "def": {
+      "pt": "Um tipo montado percorrendo as chaves de outro.",
+      "en": "A type built by walking the keys of another."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Todas as chaves de uma vez",
+     "en": "All the keys at once"
+    },
+    "texto": [
+     {
+      "pt": "`T['altura']` lê um campo. E `T[keyof T]` lê **todos de uma vez**: o resultado é a união do que mora em cada um. Junte com um tipo mapeado e você tem uma receita muito usada: monte algo **por campo** e depois abra tudo numa união.",
+      "en": "`T['height']` reads one field. And `T[keyof T]` reads **all of them at once**: the result is the union of what lives in each. Combine it with a mapped type and you get a much-used recipe: build something **per field**, then open it all into a union."
+     },
+     {
+      "pt": "Repare no `-?`: ele **tira** o opcional que veio do tipo original. Sem ele, um campo opcional poria `undefined` dentro da união.",
+      "en": "Notice the `-?`: it **removes** the optional inherited from the original type. Without it, an optional field would put `undefined` into the union."
+     }
+    ],
+    "quem": "lumen",
+    "trecho": {
+     "pt": "type Peca = { nome: string; altura: number; nota?: string };\n\ntype Par = { [K in keyof Peca]-?: [K, Peca[K]] }[keyof Peca];\n// ['nome', string] | ['altura', number] | ['nota', string | undefined]\n\nconst certo: Par = ['altura', 25];\nconst errado: Par = ['altura', 'lua']; // erro: altura guarda número",
+     "en": "type Piece = { name: string; height: number; note?: string };\n\ntype Pair = { [K in keyof Piece]-?: [K, Piece[K]] }[keyof Piece];\n// ['name', string] | ['height', number] | ['note', string | undefined]\n\nconst good: Pair = ['height', 25];\nconst bad: Pair = ['height', 'moon']; // error: height holds a number"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Escolher dentro da união",
+     "en": "Choosing inside a union"
+    },
+    "texto": [
+     {
+      "pt": "Você já conhece `Partial`, `Pick`, `Omit` e `Record`. Outros seis completam o dia a dia, e trabalham com uniões e funções: `Extract<U, X>` fica com os casos que combinam, `Exclude<U, X>` tira, `NonNullable<T>` tira `null` e `undefined`. `ReturnType<typeof f>` é o que a função devolve, `Parameters<typeof f>` o que ela recebe, e `Awaited<...>` abre a promessa.",
+      "en": "You already know `Partial`, `Pick`, `Omit` and `Record`. Six more round out daily work, and they deal with unions and functions: `Extract<U, X>` keeps the matching cases, `Exclude<U, X>` removes them, `NonNullable<T>` removes `null` and `undefined`. `ReturnType<typeof f>` is what the function returns, `Parameters<typeof f>` what it takes, and `Awaited<...>` opens the promise."
+     },
+     {
+      "pt": "Uma armadilha: `Omit<Peca, 'codgo'>`, com a chave digitada errada, **compila** e não tira nada. `Pick` confere as chaves; `Omit` não.",
+      "en": "One trap: `Omit<Piece, 'cde'>`, with a mistyped key, **compiles** and removes nothing. `Pick` checks the keys; `Omit` does not."
+     }
+    ],
+    "quem": "rosa",
+    "trecho": {
+     "pt": "type Encomenda =\n  | { situacao: 'emObra'; artesao: string }\n  | { situacao: 'entregue'; prazo: string };\n\ntype EmObra = Extract<Encomenda, { situacao: 'emObra' }>;   // só o caso com artesao\ntype Situacao = Encomenda['situacao'];                       // 'emObra' | 'entregue'\n\ndeclare function carregar(id: string): Promise<Encomenda[]>;\ntype Carregada = Awaited<ReturnType<typeof carregar>>;       // Encomenda[]",
+     "en": "type Job =\n  | { stage: 'inProgress'; artisan: string }\n  | { stage: 'delivered'; deadline: string };\n\ntype InProgress = Extract<Job, { stage: 'inProgress' }>;   // only the case with artisan\ntype Stage = Job['stage'];                       // 'inProgress' | 'delivered'\n\ndeclare function load(id: string): Promise<Job[]>;\ntype Loaded = Awaited<ReturnType<typeof load>>;       // Job[]"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Quais valores cabem em `Erros`?",
+     "en": "Which values fit `Errors`?"
+    },
+    "bancada": {
+     "tipo": "encaixe",
+     "alvo": {
+      "pt": "type Pedido = { cliente: string; quantidade: number };\ntype Erros = { [K in keyof Pedido]?: string };",
+      "en": "type Order = { customer: string; quantity: number };\ntype Errors = { [K in keyof Order]?: string };"
+     },
+     "itens": [
+      {
+       "codigo": {
+        "pt": "{}",
+        "en": "{}"
+       },
+       "cabe": true,
+       "fb": {
+        "pt": "Todos os campos são opcionais: nenhum erro também é um estado.",
+        "en": "Every field is optional: no errors is a state too."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "{ quantidade: 'precisa ser maior que zero' }",
+        "en": "{ quantity: 'must be above zero' }"
+       },
+       "cabe": true,
+       "fb": {
+        "pt": "A chave vem de `Pedido`, mas o valor é sempre texto.",
+        "en": "The key comes from `Order`, but the value is always text."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "{ quantidade: 0 }",
+        "en": "{ quantity: 0 }"
+       },
+       "cabe": false,
+       "fb": {
+        "pt": "O tipo mapeado trocou `number` por `string`: aqui mora a mensagem.",
+        "en": "The mapped type swapped `number` for `string`: the message lives here."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "{ telefone: 'inválido' }",
+        "en": "{ phone: 'invalid' }"
+       },
+       "cabe": false,
+       "fb": {
+        "pt": "`Pedido` não tem telefone. Erro de um campo que não existe é engano de digitação.",
+        "en": "`Order` has no phone. An error for a field that does not exist is a typo."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "{ cliente: 'faltou', quantidade: undefined }",
+        "en": "{ customer: 'missing', quantity: undefined }"
+       },
+       "cabe": true,
+       "fb": {
+        "pt": "Com `?` e `strict`, `undefined` explícito também passa. Quem quiser recusar liga `exactOptionalPropertyTypes`.",
+        "en": "With `?` and `strict`, an explicit `undefined` passes too. To refuse it, turn on `exactOptionalPropertyTypes`."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "{ cliente: null }",
+        "en": "{ customer: null }"
+       },
+       "cabe": false,
+       "fb": {
+        "pt": "`null` não é texto nem ausência de campo.",
+        "en": "`null` is neither text nor an absent field."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Escreva `Erros` por extenso: quais campos, com que tipo?",
+      "en": "Write `Errors` out in full: which fields, of which type?"
+     },
+     {
+      "pt": "`{ cliente?: string; quantidade?: string }`.",
+      "en": "`{ customer?: string; quantity?: string }`."
+     },
+     {
+      "pt": "Cabem o vazio, a mensagem de quantidade e o par com `undefined`.",
+      "en": "The empty one, the quantity message and the pair with `undefined` all fit."
+     }
+    ],
+    "explicacao": {
+     "pt": "Este tipo volta no mundo 8, segurando os erros do formulário.",
+     "en": "This type returns in world 8, holding the form's errors."
+    },
+    "id": "m05-3.1"
+   },
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Quais valores cabem em `Fechada`?",
+     "en": "Which values fit `Closed`?"
+    },
+    "bancada": {
+     "tipo": "encaixe",
+     "alvo": {
+      "pt": "type Situacao = 'aberta' | 'emObra' | 'entregue' | 'cancelada';\ntype Fechada = Exclude<Situacao, 'aberta' | 'emObra'>;",
+      "en": "type Stage = 'open' | 'inProgress' | 'delivered' | 'cancelled';\ntype Closed = Exclude<Stage, 'open' | 'inProgress'>;"
+     },
+     "itens": [
+      {
+       "codigo": {
+        "pt": "'entregue'",
+        "en": "'delivered'"
+       },
+       "cabe": true,
+       "fb": {
+        "pt": "Sobrou na união depois de tirar as duas em andamento.",
+        "en": "It is left in the union after removing the two ongoing ones."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "'emObra'",
+        "en": "'inProgress'"
+       },
+       "cabe": false,
+       "fb": {
+        "pt": "Foi uma das excluídas.",
+        "en": "It was one of those excluded."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "'cancelada'",
+        "en": "'cancelled'"
+       },
+       "cabe": true,
+       "fb": {
+        "pt": "Também encerra a encomenda, e ninguém a excluiu.",
+        "en": "It also closes the job, and nobody excluded it."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "ultima()",
+        "en": "final()"
+       },
+       "cabe": true,
+       "fb": {
+        "pt": "O retorno da função é exatamente `Extract<Situacao, 'entregue'>`: um caso de `Fechada`.",
+        "en": "The function's return is exactly `Extract<Stage, 'delivered'>`: one case of `Closed`."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "qualquer",
+        "en": "anyStage"
+       },
+       "cabe": false,
+       "fb": {
+        "pt": "O tipo é `Situacao` inteira: pode ser `'aberta'`. O todo não cabe na parte.",
+        "en": "Its type is the whole `Stage`: it could be `'open'`. The whole does not fit into the part."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Escreva `Fechada` por extenso, riscando as que saem.",
+      "en": "Write `Closed` out in full, crossing out the ones removed."
+     },
+     {
+      "pt": "Sobram `'entregue'` e `'cancelada'`.",
+      "en": "`'delivered'` and `'cancelled'` are left."
+     },
+     {
+      "pt": "Cabem três: os dois literais e o retorno da função.",
+      "en": "Three fit: the two literals and the function's return."
+     }
+    ],
+    "explicacao": {
+     "pt": "Quando `Situacao` ganhar um caso, `Fechada` ganha junto. Se o caso novo não for de encerramento, é aqui que alguém precisa excluí-lo: `Exclude` é uma decisão por omissão.",
+     "en": "When `Stage` gains a case, `Closed` gains it too. If the new case does not close anything, someone must exclude it here: `Exclude` decides by omission."
+    },
+    "quem": "rosa",
+    "trecho": {
+     "pt": "declare function ultima(): Extract<Situacao, 'entregue'>;\ndeclare const qualquer: Situacao;",
+     "en": "declare function final(): Extract<Stage, 'delivered'>;\ndeclare const anyStage: Stage;"
+    },
+    "id": "m05-3.2"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Escreva o tipo `Resultado<T>` (campos `certo`, `valor` e `erro`) e a função `mapear`: ela transforma o valor quando deu certo e **repassa** a falha intacta quando não deu. Depois `ambos`: junta dois resultados num par, e na falha devolve o erro do **primeiro** que falhou.",
+     "en": "Write the type `Result<T>` (fields `ok`, `value` and `error`) and the function `mapResult`: it transforms the value when it worked and **passes on** the failure untouched when it did not. Then `both`: it joins two results into a pair, and on failure returns the error of the **first** that failed."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "export type Resultado<T> = { certo: boolean; valor?: T; erro?: string };\n\nexport function mapear(r: Resultado<unknown>, fn: (valor: unknown) => unknown): Resultado<unknown> {\n  return r;\n}\n\nexport function ambos(a: Resultado<unknown>, b: Resultado<unknown>): Resultado<unknown> {\n  return a;\n}"
+     },
+     "en": {
+      "/main.ts": "export type Result<T> = { ok: boolean; value?: T; error?: string };\n\nexport function mapResult(r: Result<unknown>, fn: (value: unknown) => unknown): Result<unknown> {\n  return r;\n}\n\nexport function both(a: Result<unknown>, b: Result<unknown>): Result<unknown> {\n  return a;\n}"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "export type Resultado<T> = { certo: true; valor: T } | { certo: false; erro: string };\n\nexport function mapear<A, B>(r: Resultado<A>, fn: (valor: A) => B): Resultado<B> {\n  return r.certo ? { certo: true, valor: fn(r.valor) } : r;\n}\n\nexport function ambos<A, B>(a: Resultado<A>, b: Resultado<B>): Resultado<[A, B]> {\n  if (!a.certo) return a;\n  if (!b.certo) return b;\n  return { certo: true, valor: [a.valor, b.valor] };\n}"
+     },
+     "en": {
+      "/main.ts": "export type Result<T> = { ok: true; value: T } | { ok: false; error: string };\n\nexport function mapResult<A, B>(r: Result<A>, fn: (value: A) => B): Result<B> {\n  return r.ok ? { ok: true, value: fn(r.value) } : r;\n}\n\nexport function both<A, B>(a: Result<A>, b: Result<B>): Result<[A, B]> {\n  if (!a.ok) return a;\n  if (!b.ok) return b;\n  return { ok: true, value: [a.value, b.value] };\n}"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "tipo",
+       "codigo": "declare const _r: Resultado<number>;\nif (_r.certo) { const _v: number = _r.valor; } else { const _e: string = _r.erro; }",
+       "fb": "`Resultado<T>` precisa ser uma união discriminada por `certo`: `valor` só no acerto, `erro` só na falha."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "declare const _r: Resultado<number>;\nconst _m = mapear(_r, (n) => n.toFixed(1));\ntype _a = Vale<Igual<typeof _m, Resultado<string>>>;",
+       "fb": "Entra `Resultado<number>`, a função devolve texto, e deve sair `Resultado<string>`: são dois parâmetros de tipo."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "declare const _a: Resultado<number>; declare const _b: Resultado<string>;\nconst _p = ambos(_a, _b);\ntype _c = Vale<Igual<typeof _p, Resultado<[number, string]>>>;",
+       "fb": "`ambos` devolve o par com os dois tipos: `Resultado<[A, B]>`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(mapear({ certo: true, valor: 0 }, n => n + 1)).toEqual({ certo: true, valor: 1 });",
+       "fb": "`mapear` com valor 0 e soma 1 deve dar 1."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const f = vi.fn((n: number) => n); expect(mapear({ certo: false, erro: 'x' }, f)).toEqual({ certo: false, erro: 'x' }); expect(f).not.toHaveBeenCalled();",
+       "fb": "Na falha, repasse o erro e **não** chame a função."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(ambos({ certo: true, valor: 1 }, { certo: true, valor: 'a' })).toEqual({ certo: true, valor: [1, 'a'] });",
+       "fb": "Dois acertos viram o par `[1, 'a']`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(ambos({ certo: false, erro: 'a' }, { certo: false, erro: 'b' })).toEqual({ certo: false, erro: 'a' }); expect(ambos({ certo: true, valor: 1 }, { certo: false, erro: 'b' })).toEqual({ certo: false, erro: 'b' });",
+       "fb": "Com falha, devolva o erro do primeiro que falhou."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "tipo",
+       "codigo": "declare const _r: Result<number>;\nif (_r.ok) { const _v: number = _r.value; } else { const _e: string = _r.error; }",
+       "fb": "`Result<T>` must be a union discriminated by `ok`: `value` only on success, `error` only on failure."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "declare const _r: Result<number>;\nconst _m = mapResult(_r, (n) => n.toFixed(1));\ntype _a = Vale<Igual<typeof _m, Result<string>>>;",
+       "fb": "A `Result<number>` goes in, the function returns text, and a `Result<string>` should come out: that takes two type parameters."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "declare const _a: Result<number>; declare const _b: Result<string>;\nconst _p = both(_a, _b);\ntype _c = Vale<Igual<typeof _p, Result<[number, string]>>>;",
+       "fb": "`both` returns the pair with both types: `Result<[A, B]>`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(mapResult({ ok: true, value: 0 }, n => n + 1)).toEqual({ ok: true, value: 1 });",
+       "fb": "`mapResult` with value 0 and add 1 should give 1."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const f = vi.fn((n: number) => n); expect(mapResult({ ok: false, error: 'x' }, f)).toEqual({ ok: false, error: 'x' }); expect(f).not.toHaveBeenCalled();",
+       "fb": "On failure, pass on the error and do **not** call the function."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(both({ ok: true, value: 1 }, { ok: true, value: 'a' })).toEqual({ ok: true, value: [1, 'a'] });",
+       "fb": "Two successes become the pair `[1, 'a']`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(both({ ok: false, error: 'a' }, { ok: false, error: 'b' })).toEqual({ ok: false, error: 'a' }); expect(both({ ok: true, value: 1 }, { ok: false, error: 'b' })).toEqual({ ok: false, error: 'b' });",
+       "fb": "On failure, return the error of the first that failed."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Escreva a união primeiro. Que campo só existe em cada lado?",
+      "en": "Write the union first. Which field exists only on each side?"
+     },
+     {
+      "pt": "`mapear<A, B>`: `A` é o que estava dentro, `B` o que a função devolve.",
+      "en": "`mapResult<A, B>`: `A` is what was inside, `B` what the function returns."
+     },
+     {
+      "pt": "`return r.certo ? { certo: true, valor: fn(r.valor) } : r;` A falha não tem `A`, então serve para `B`.",
+      "en": "`return r.ok ? { ok: true, value: fn(r.value) } : r;` The failure holds no `A`, so it works for `B`."
+     }
+    ],
+    "certo": {
+     "pt": "Agora a falha viaja por várias etapas sem um único `try`, e o tipo lembra dela em todas.",
+     "en": "Now the failure travels through several steps without a single `try`, and the type remembers it in all of them."
+    },
+    "pecas": {
+     "pt": [
+      "<A, B>",
+      "r.certo ?",
+      "Resultado<[A, B]>",
+      "if (!a.certo) return a;"
+     ],
+     "en": [
+      "<A, B>",
+      "r.ok ?",
+      "Result<[A, B]>",
+      "if (!a.ok) return a;"
+     ]
+    },
+    "id": "m05-3.3"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O formulário tem `type Erros = { cliente?: string; quantidade?: string }`, escrito à mão. O `Pedido` ganhou o campo `prazo`. O que muda se o tipo for `{ [K in keyof Pedido]?: string }`?",
+     "en": "The form has `type Errors = { customer?: string; quantity?: string }`, written by hand. `Order` gained the field `deadline`. What changes if the type is `{ [K in keyof Order]?: string }`?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A tela mostra o erro do prazo sem nenhuma outra mudança no código",
+       "en": "The screen shows the deadline error with no other change to the code"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Tipos não geram tela. Alguém ainda precisa desenhar o campo.",
+       "en": "Types do not generate a screen. Someone still has to draw the field."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O compilador passa a exigir uma mensagem para cada campo",
+       "en": "The compiler starts demanding a message for each field"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O `?` deixa todos opcionais. Sem o `?`, aí sim ele exigiria.",
+       "en": "The `?` makes them all optional. Without the `?`, then yes, it would."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`Erros` passa a guardar o prazo como número, igual ao `Pedido`",
+       "en": "`Errors` starts holding the deadline as a number, like `Order`"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O tipo mapeado troca o tipo de cada campo por `string`.",
+       "en": "The mapped type swaps each field's type for `string`."
+      }
+     },
+     {
+      "texto": {
+       "pt": "`Erros` aceita `prazo` sozinho, sem ninguém lembrar de editar",
+       "en": "`Errors` accepts `deadline` by itself, with nobody remembering to edit"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Uma fonte só. Repare: ele não obriga a **mostrar** o erro na tela; para isso, percorra as chaves.",
+       "en": "Yes. A single source. Note that it does not force you to **show** the error on screen; for that, walk the keys."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que o tipo mapeado lê para montar os campos?",
+      "en": "What does the mapped type read to build its fields?"
+     },
+     {
+      "pt": "Lê `keyof Pedido` toda vez que compila.",
+      "en": "It reads `keyof Order` every time it compiles."
+     },
+     {
+      "pt": "Campo novo em `Pedido` aparece em `Erros`, opcional e com texto.",
+      "en": "A new field in `Order` appears in `Errors`, optional and holding text."
+     }
+    ],
+    "explicacao": {
+     "pt": "Derivar evita que dois lugares contem histórias diferentes.",
+     "en": "Deriving keeps two places from telling different stories."
+    },
+    "quem": "rosa",
+    "id": "m05-3.4"
+   }
+  ],
+  "diario": {
+   "pt": "Escreva um tipo e derive os outros. O que é copiado à mão fica para trás.",
+   "en": "Write one type and derive the rest. What is copied by hand falls behind."
+  }
+ },
+ {
+  "id": "m05-4",
+  "mundo": "05",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Quando não moldar",
+   "en": "When not to mold"
+  },
+  "minutos": 11,
+  "quem": "lumen",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Tipos que decidem",
+     "en": "Types that decide"
+    },
+    "texto": [
+     {
+      "pt": "`T extends U ? X : Y` é um **tipo condicional**, e `infer` tira um pedaço de dentro. É assim que `ReturnType` e `Awaited` funcionam. Você vai ler isso em bibliotecas bem mais do que escrever.",
+      "en": "`T extends U ? X : Y` is a **conditional type**, and `infer` pulls a piece out from inside. That is how `ReturnType` and `Awaited` work. You will read this in libraries far more often than write it."
+     }
+    ],
+    "trecho": {
+     "pt": "type ItemDe<T> = T extends readonly (infer U)[] ? U : never;\ntype A = ItemDe<string[]>;            // string\ntype B = ItemDe<typeof lista>;        // { nome: string; altura: number }\ndeclare const lista: { nome: string; altura: number }[];\ntype C = (typeof lista)[number];      // o mesmo, sem molde nenhum",
+     "en": "type ItemOf<T> = T extends readonly (infer U)[] ? U : never;\ntype A = ItemOf<string[]>;            // string\ntype B = ItemOf<typeof list>;        // { name: string; height: number }\ndeclare const list: { name: string; height: number }[];\ntype C = (typeof list)[number];      // the same, with no mold at all"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "O preço da esperteza",
+     "en": "The price of cleverness"
+    },
+    "texto": [
+     {
+      "pt": "Um tipo complicado também é código: precisa ser lido, muda, quebra. Um erro de dez linhas por causa de três condicionais aninhados custa caro para quem não escreveu aquilo.",
+      "en": "A complicated type is code too: it must be read, it changes, it breaks. A ten-line error caused by three nested conditionals is expensive for whoever did not write it."
+     },
+     {
+      "pt": "Antes de criar um molde, pergunte: já existem **três** usos de verdade? Uma união ou uma função comum resolveriam? A mensagem de erro ajuda quem chama? Na dúvida, repita uma vez e espere a terceira.",
+      "en": "Before making a mold, ask: are there already **three** real uses? Would a union or an ordinary function do? Does the error message help the caller? When in doubt, repeat once and wait for the third."
+     }
+    ],
+    "quem": "lumen"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Um projeto tem três funções quase iguais, para peças, encomendas e artesãos. Em que ordem você chega ao genérico com segurança?",
+     "en": "A project has three nearly identical functions, for pieces, jobs and artisans. In which order do you reach the generic safely?"
+    },
+    "bancada": {
+     "tipo": "ordenar",
+     "cartoes": [
+      {
+       "texto": {
+        "pt": "Cobrir as três com testes simples",
+        "en": "Cover all three with simple tests"
+       },
+       "fb": {
+        "pt": "Sem isso, você não sabe se o molde mudou o comportamento.",
+        "en": "Without this, you cannot tell whether the mold changed the behaviour."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Com os testes verdes, igualar nomes e formato das três, até sobrar só o que varia",
+        "en": "With the tests green, align names and layout in all three, until only what varies is left"
+       },
+       "fb": {
+        "pt": "Isto já mexe no código, então pede os testes antes. Às vezes o que sobra é uma regra de negócio, e juntar seria um erro.",
+        "en": "This already touches the code, so it needs the tests first. Sometimes what is left is a business rule, and merging would be a mistake."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Escrever uma versão com `T` só onde variou",
+        "en": "Write one version with `T` only where it varied"
+       },
+       "fb": {
+        "pt": "O que não varia continua concreto e fácil de ler.",
+        "en": "What does not vary stays concrete and easy to read."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Apertar com `extends` o que o corpo usa",
+        "en": "Tighten with `extends` what the body uses"
+       },
+       "fb": {
+        "pt": "O compilador pede exatamente os campos que faltam declarar.",
+        "en": "The compiler asks for exactly the fields left to declare."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Trocar as chamadas, uma por vez, e apagar as cópias",
+        "en": "Swap the calls, one at a time, and delete the copies"
+       },
+       "fb": {
+        "pt": "Os testes do começo dizem se alguma troca mudou algo.",
+        "en": "The tests from the start tell you whether any swap changed something."
+       }
+      }
+     ],
+     "embaralho": [
+      2,
+      4,
+      0,
+      3,
+      1
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que protege você enquanto mexe?",
+      "en": "What protects you while you make changes?"
+     },
+     {
+      "pt": "Testar, igualar, abstrair, restringir, trocar.",
+      "en": "Test, align, abstract, constrain, swap."
+     },
+     {
+      "pt": "Os testes vêm antes de tudo, e apagar as cópias, no fim.",
+      "en": "Tests come before everything, and deleting the copies, last."
+     }
+    ],
+    "explicacao": {
+     "pt": "Molde bom nasce de casos reais, não de previsão.",
+     "en": "A good mold is born from real cases, not from prediction."
+    },
+    "id": "m05-4.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Este tipo “inteligente” deixa a equipe perdida, e ainda aceita uma carga errada. Troque tudo por um mapa simples `Eventos` (`nova` leva `{ codigo: string }`, `quebrada` leva `{ codigo: string; trincas: number }`) e uma função `criarCanal` em que `ouvir` e `avisar` ligam o nome do evento à carga dele.",
+     "en": "This “clever” type leaves the team lost, and still accepts a wrong payload. Replace it all with a plain map `Events` (`added` carries `{ code: string }`, `broken` carries `{ code: string; cracks: number }`) and a function `createChannel` where `listen` and `notify` link the event's name to its payload."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "type Carga<T> = T extends `quebr${string}` ? { codigo: string; trincas?: any } : T extends string ? { codigo: string } : never;\n\nexport function criarCanal() {\n  const ouvintes: Record<string, ((carga: Carga<string>) => void)[]> = {};\n  return {\n    ouvir<T extends string>(nome: T, tratar: (carga: Carga<T>) => void) {\n    },\n    avisar<T extends string>(nome: T, carga: Carga<T>) {\n    },\n  };\n}"
+     },
+     "en": {
+      "/main.ts": "type Payload<T> = T extends `brok${string}` ? { code: string; cracks?: any } : T extends string ? { code: string } : never;\n\nexport function createChannel() {\n  const listeners: Record<string, ((payload: Payload<string>) => void)[]> = {};\n  return {\n    listen<T extends string>(name: T, handle: (payload: Payload<T>) => void) {\n    },\n    notify<T extends string>(name: T, payload: Payload<T>) {\n    },\n  };\n}"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "export type Eventos = {\n  nova: { codigo: string };\n  quebrada: { codigo: string; trincas: number };\n};\n\nexport function criarCanal() {\n  const ouvintes: { [K in keyof Eventos]: ((carga: Eventos[K]) => void)[] } = { nova: [], quebrada: [] };\n  return {\n    ouvir<K extends keyof Eventos>(nome: K, tratar: (carga: Eventos[K]) => void) {\n      ouvintes[nome].push(tratar);\n    },\n    avisar<K extends keyof Eventos>(nome: K, carga: Eventos[K]) {\n      for (const tratar of ouvintes[nome]) tratar(carga);\n    },\n  };\n}"
+     },
+     "en": {
+      "/main.ts": "export type Events = {\n  added: { code: string };\n  broken: { code: string; cracks: number };\n};\n\nexport function createChannel() {\n  const listeners: { [K in keyof Events]: ((payload: Events[K]) => void)[] } = { added: [], broken: [] };\n  return {\n    listen<K extends keyof Events>(name: K, handle: (payload: Events[K]) => void) {\n      listeners[name].push(handle);\n    },\n    notify<K extends keyof Events>(name: K, payload: Events[K]) {\n      for (const handle of listeners[name]) handle(payload);\n    },\n  };\n}"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "tipo",
+       "codigo": "type _a = Vale<Igual<keyof Eventos, 'nova' | 'quebrada'>>;",
+       "fb": "Declare `Eventos` com exatamente dois campos: `nova` e `quebrada`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "criarCanal().ouvir('quebrada', (c) => { type _a = Vale<Igual<typeof c, { codigo: string; trincas: number }>>; });",
+       "fb": "Quem ouve `quebrada` precisa receber `trincas: number`: ligue `nome: K` a `Eventos[K]`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\ncriarCanal().avisar('nova', { codigo: 'a', trincas: 1 });\n// @ts-expect-error\ncriarCanal().avisar('quebrada', { codigo: 'a' });",
+       "fb": "`avisar` aceitou a carga de outro evento."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\ncriarCanal().ouvir('perdida', () => {});",
+       "fb": "Um evento que não existe devia ser recusado."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const c = criarCanal(), a = vi.fn(), b = vi.fn(); c.ouvir('quebrada', a); c.ouvir('nova', b); c.avisar('quebrada', { codigo: 'V', trincas: 2 }); expect(a).toHaveBeenCalledTimes(1); expect(a).toHaveBeenCalledWith({ codigo: 'V', trincas: 2 }); expect(b).not.toHaveBeenCalled();",
+       "fb": "Só quem ouve aquele evento deve ser chamado, com a carga."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const c = criarCanal(), d = criarCanal(), a = vi.fn(); c.ouvir('nova', a); c.ouvir('nova', a); c.avisar('nova', { codigo: 'V' }); d.avisar('nova', { codigo: 'V' }); expect(a).toHaveBeenCalledTimes(2);",
+       "fb": "Vários ouvintes do mesmo evento são chamados, e cada canal tem os seus."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "tipo",
+       "codigo": "type _a = Vale<Igual<keyof Events, 'added' | 'broken'>>;",
+       "fb": "Declare `Events` with exactly two fields: `added` and `broken`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "createChannel().listen('broken', (c) => { type _a = Vale<Igual<typeof c, { code: string; cracks: number }>>; });",
+       "fb": "Whoever listens to `broken` must receive `cracks: number`: link `name: K` to `Events[K]`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\ncreateChannel().notify('added', { code: 'a', cracks: 1 });\n// @ts-expect-error\ncreateChannel().notify('broken', { code: 'a' });",
+       "fb": "`notify` accepted another event's payload."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\ncreateChannel().listen('lost', () => {});",
+       "fb": "An event that does not exist should be refused."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const c = createChannel(), a = vi.fn(), b = vi.fn(); c.listen('broken', a); c.listen('added', b); c.notify('broken', { code: 'V', cracks: 2 }); expect(a).toHaveBeenCalledTimes(1); expect(a).toHaveBeenCalledWith({ code: 'V', cracks: 2 }); expect(b).not.toHaveBeenCalled();",
+       "fb": "Only whoever listens to that event should be called, with the payload."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const c = createChannel(), d = createChannel(), a = vi.fn(); c.listen('added', a); c.listen('added', a); c.notify('added', { code: 'V' }); d.notify('added', { code: 'V' }); expect(a).toHaveBeenCalledTimes(2);",
+       "fb": "Several listeners of the same event are all called, and each channel has its own."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Escreva `Eventos` como um objeto comum: nome do evento → carga.",
+      "en": "Write `Events` as an ordinary object: event name → payload."
+     },
+     {
+      "pt": "`ouvir<K extends keyof Eventos>(nome: K, tratar: (carga: Eventos[K]) => void)`.",
+      "en": "`listen<K extends keyof Events>(name: K, handle: (payload: Events[K]) => void)`."
+     },
+     {
+      "pt": "Guarde com um tipo mapeado: `const ouvintes: { [K in keyof Eventos]: ((carga: Eventos[K]) => void)[] } = { nova: [], quebrada: [] };`",
+      "en": "Store with a mapped type: `const listeners: { [K in keyof Events]: ((payload: Events[K]) => void)[] } = { added: [], broken: [] };`"
+     }
+    ],
+    "certo": {
+     "pt": "Um mapa que qualquer pessoa lê, e o compilador liga nome e carga. É assim que `addEventListener` sabe que `'keydown'` traz um `KeyboardEvent`.",
+     "en": "A map anyone can read, and the compiler links name and payload. It is how `addEventListener` knows that `'keydown'` brings a `KeyboardEvent`."
+    },
+    "pecas": {
+     "pt": [
+      "K extends keyof Eventos",
+      "Eventos[K]",
+      "[K in keyof Eventos]",
+      ".push(tratar)"
+     ],
+     "en": [
+      "K extends keyof Events",
+      "Events[K]",
+      "[K in keyof Events]",
+      ".push(handle)"
+     ]
+    },
+    "id": "m05-4.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Uma revisão traz `type Rotulo<T> = T extends 'azul' ? 'Azul' : T extends 'rubi' ? 'Rubi' : T extends 'ambar' ? 'Âmbar' : never` para mostrar o nome das cores na tela. O que você sugere?",
+     "en": "A review brings `type Tag<T> = T extends 'blue' ? 'Blue' : T extends 'ruby' ? 'Ruby' : T extends 'amber' ? 'Amber' : never` to show color names on screen. What do you suggest?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Manter e acrescentar um caso por cor, porque tipo é mais seguro que objeto",
+       "en": "Keep it and add one case per color, because a type is safer than an object"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Um tipo some antes de rodar. Ele não consegue escrever nada na tela.",
+       "en": "A type is gone before running. It cannot write anything on screen."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Trocar por `string`, porque nome de cor não precisa de tipo nenhum",
+       "en": "Replace it with `string`, because color names need no type at all"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aí ninguém avisa quando falta o nome de uma cor.",
+       "en": "Then nobody warns you when a color's name is missing."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Um objeto `Record<Cor, string>`: resolve na tela e cobra cor nova",
+       "en": "A `Record<Color, string>` object: it works on screen and demands new colors"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A tela precisa de um **valor**. O objeto existe quando o programa roda, e o `Record` acusa a cor que faltar.",
+       "en": "Yes. The screen needs a **value**. The object exists when the program runs, and `Record` flags any missing color."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Usar `infer` para o compilador deduzir o nome com a letra maiúscula",
+       "en": "Use `infer` so the compiler works out the capitalised name"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Existe até `Capitalize<T>`. Mas continua sendo só tipo, e “Âmbar” tem acento.",
+       "en": "There even is `Capitalize<T>`. But it is still only a type, and the Portuguese “Âmbar” needs an accent."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "De onde vem o texto que aparece na tela: de um tipo ou de um valor?",
+      "en": "Where does the text on screen come from: a type or a value?"
+     },
+     {
+      "pt": "Tipos somem. Quem continua existindo quando o programa roda?",
+      "en": "Types vanish. What still exists when the program runs?"
+     },
+     {
+      "pt": "Um objeto com uma entrada por cor, tipado como `Record<Cor, string>`.",
+      "en": "An object with one entry per color, typed as `Record<Color, string>`."
+     }
+    ],
+    "explicacao": {
+     "pt": "O tipo mais bonito não substitui o dado mais simples.",
+     "en": "The prettiest type does not replace the simplest data."
+    },
+    "quem": "rosa",
+    "id": "m05-4.3"
+   }
+  ],
+  "diario": {
+   "pt": "Molde é para o que já se repetiu. Se um objeto ou uma união resolve, pare ali.",
+   "en": "A mold is for what has already repeated. If an object or a union does the job, stop there."
+  }
+ },
+ {
+  "id": "m05-missao",
+  "mundo": "05",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "O molde das listas",
+   "en": "The list mold"
+  },
+  "minutos": 18,
+  "quem": "lumen",
+  "cartoes": [],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "O ateliê tem listas de peças, encomendas e artesãos, todas com `id`. Construa `Indice<T>`: recebe a lista, acha por `id` (`achar`), devolve um índice **novo** com um item alterado (`alterar(id, mudancas)`) e lista tudo (`todos()`). `alterar` não pode trocar o `id`, e um `id` desconhecido não muda nada.",
+     "en": "The workshop has lists of pieces, jobs and artisans, all with an `id`. Build `Index<T>`: it takes the list, finds by `id` (`lookup`), returns a **new** index with one item changed (`change(id, changes)`) and lists everything (`all()`). `change` cannot change the `id`, and an unknown `id` changes nothing."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "export function criarIndice(lista: any[]) {\n  return {\n    achar: (id: any) => undefined,\n    alterar: (id: any, mudancas: any) => criarIndice(lista),\n    todos: () => lista,\n  };\n}\n\nconst pecas = criarIndice([{ id: 'v1', cor: 'azul' }, { id: 'v2', cor: 'rubi' }]);\nconsole.log(pecas.achar('v2'));"
+     },
+     "en": {
+      "/main.ts": "export function createIndex(list: any[]) {\n  return {\n    lookup: (id: any) => undefined,\n    change: (id: any, changes: any) => createIndex(list),\n    all: () => list,\n  };\n}\n\nconst pieces = createIndex([{ id: 'v1', color: 'blue' }, { id: 'v2', color: 'ruby' }]);\nconsole.log(pieces.lookup('v2'));"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "export type Indice<T extends { id: string }> = {\n  achar(id: string): T | undefined;\n  alterar(id: string, mudancas: Partial<Omit<T, 'id'>>): Indice<T>;\n  todos(): readonly T[];\n};\n\nexport function criarIndice<T extends { id: string }>(lista: readonly T[]): Indice<T> {\n  const mapa = new Map(lista.map((item) => [item.id, item]));\n  return {\n    achar: (id) => mapa.get(id),\n    alterar: (id, mudancas) => criarIndice(lista.map((item) => (item.id === id ? { ...item, ...mudancas, id: item.id } : item))),\n    todos: () => lista,\n  };\n}\n\nconst pecas = criarIndice([{ id: 'v1', cor: 'azul' }, { id: 'v2', cor: 'rubi' }]);\nconsole.log(pecas.achar('v2'));"
+     },
+     "en": {
+      "/main.ts": "export type Index<T extends { id: string }> = {\n  lookup(id: string): T | undefined;\n  change(id: string, changes: Partial<Omit<T, 'id'>>): Index<T>;\n  all(): readonly T[];\n};\n\nexport function createIndex<T extends { id: string }>(list: readonly T[]): Index<T> {\n  const map = new Map(list.map((item) => [item.id, item]));\n  return {\n    lookup: (id) => map.get(id),\n    change: (id, changes) => createIndex(list.map((item) => (item.id === id ? { ...item, ...changes, id: item.id } : item))),\n    all: () => list,\n  };\n}\n\nconst pieces = createIndex([{ id: 'v1', color: 'blue' }, { id: 'v2', color: 'ruby' }]);\nconsole.log(pieces.lookup('v2'));"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "tipo",
+       "codigo": "const _i = criarIndice([{ id: 'a', altura: 1 }]);\ntype _a = Vale<Igual<ReturnType<typeof _i.achar>, { id: string; altura: number } | undefined>>;",
+       "fb": "`achar` precisa devolver o tipo do item, ou `undefined`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\ncriarIndice([{ nome: 'sem id' }]);",
+       "fb": "Uma lista sem `id` devia ser recusada: `T extends { id: string }`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "const _i = criarIndice([{ id: 'a', altura: 1, cor: 'x' }]);\n_i.alterar('a', { altura: 2 });\n// @ts-expect-error\n_i.alterar('a', { altura: '2' });\n// @ts-expect-error\n_i.alterar('a', { id: 'b' });",
+       "fb": "`mudancas` aceita alguns campos, com o tipo certo, e nunca o `id`: `Partial<Omit<T, 'id'>>`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const i = criarIndice([{ id: 'a', n: 1 }, { id: 'b', n: 0 }]); expect(i.achar('b')).toEqual({ id: 'b', n: 0 }); expect(i.achar('z')).toBeUndefined();",
+       "fb": "`achar('b')` devolve o item; `achar('z')`, `undefined`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const i = criarIndice([{ id: 'a', n: 1 }, { id: 'b', n: 0 }]), j = i.alterar('a', { n: 9 }); expect(j.achar('a')).toEqual({ id: 'a', n: 9 }); expect(j.todos()).toHaveLength(2); expect(i.achar('a')).toEqual({ id: 'a', n: 1 });",
+       "fb": "`alterar` devolve um índice novo com a mudança, e o antigo continua como era."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const i = criarIndice([{ id: 'a', n: 1 }]); const m = { id: 'x', n: 2 }; expect(i.alterar('a', m).todos()).toEqual([{ id: 'a', n: 2 }]);",
+       "fb": "Uma variável com `id` a mais passa pelo tipo, porque campo sobrando só é erro em objeto escrito na hora. Garanta também rodando: ponha `id: item.id` por último."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const i = criarIndice([{ id: 'a', n: 1 }]); expect(i.alterar('z', { n: 9 }).todos()).toEqual([{ id: 'a', n: 1 }]);",
+       "fb": "`id` desconhecido não altera nem cria nada."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "tipo",
+       "codigo": "const _i = createIndex([{ id: 'a', height: 1 }]);\ntype _a = Vale<Igual<ReturnType<typeof _i.lookup>, { id: string; height: number } | undefined>>;",
+       "fb": "`lookup` must return the item's type, or `undefined`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\ncreateIndex([{ name: 'no id' }]);",
+       "fb": "A list without `id` should be refused: `T extends { id: string }`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "const _i = createIndex([{ id: 'a', height: 1, color: 'x' }]);\n_i.change('a', { height: 2 });\n// @ts-expect-error\n_i.change('a', { height: '2' });\n// @ts-expect-error\n_i.change('a', { id: 'b' });",
+       "fb": "`changes` accepts some fields, with the right type, and never the `id`: `Partial<Omit<T, 'id'>>`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const i = createIndex([{ id: 'a', n: 1 }, { id: 'b', n: 0 }]); expect(i.lookup('b')).toEqual({ id: 'b', n: 0 }); expect(i.lookup('z')).toBeUndefined();",
+       "fb": "`lookup('b')` returns the item; `lookup('z')`, `undefined`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const i = createIndex([{ id: 'a', n: 1 }, { id: 'b', n: 0 }]), j = i.change('a', { n: 9 }); expect(j.lookup('a')).toEqual({ id: 'a', n: 9 }); expect(j.all()).toHaveLength(2); expect(i.lookup('a')).toEqual({ id: 'a', n: 1 });",
+       "fb": "`change` returns a new index with the change, and the old one stays as it was."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const i = createIndex([{ id: 'a', n: 1 }]); const m = { id: 'x', n: 2 }; expect(i.change('a', m).all()).toEqual([{ id: 'a', n: 2 }]);",
+       "fb": "A variable carrying an extra `id` gets past the type, because spare fields are only an error in objects written on the spot. Guarantee it at run time too: put `id: item.id` last."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const i = createIndex([{ id: 'a', n: 1 }]); expect(i.change('z', { n: 9 }).all()).toEqual([{ id: 'a', n: 1 }]);",
+       "fb": "An unknown `id` changes and creates nothing."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O que toda lista precisa ter para entrar no índice?",
+      "en": "What must every list have to enter the index?"
+     },
+     {
+      "pt": "`<T extends { id: string }>`; para as mudanças, `Partial<Omit<T, 'id'>>`.",
+      "en": "`<T extends { id: string }>`; for the changes, `Partial<Omit<T, 'id'>>`."
+     },
+     {
+      "pt": "`alterar: (id, mudancas) => criarIndice(lista.map(item => item.id === id ? { ...item, ...mudancas, id: item.id } : item))`",
+      "en": "`change: (id, changes) => createIndex(list.map(item => item.id === id ? { ...item, ...changes, id: item.id } : item))`"
+     }
+    ],
+    "certo": {
+     "pt": "Um molde, três listas, e nenhum `any`. `Partial` ainda aceita `{ n: undefined }`, como você viu no mundo 2; em projeto, ligue `exactOptionalPropertyTypes`. Guarde a ideia de devolver um novo: é a regra de ouro do mundo 7.",
+     "en": "One mold, three lists, and no `any`. `Partial` still accepts `{ n: undefined }`, as you saw in world 2; in a project, turn on `exactOptionalPropertyTypes`. Keep the idea of returning a new one: it is the golden rule of world 7."
+    },
+    "quem": "lumen",
+    "id": "m05-missao.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Falta a tabela. `colunas` descreve cada coluna com um `campo`, um `titulo` e, se quiser, um `formatar` que recebe o valor **daquele campo**. `montarTabela(lista, colunas)` devolve linhas de texto, com os títulos na primeira. Sem `formatar`, use `String(valor)`.",
+     "en": "Now the table. `columns` describes each column with a `field`, a `title` and, optionally, a `format` that takes **that field's** value. `buildTable(list, columns)` returns rows of text, with the titles first. With no `format`, use `String(value)`."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "type Coluna = { campo: string; titulo: string; formatar?: (valor: unknown) => string };\n\nexport function montarTabela(lista: object[], colunas: Coluna[]): string[][] {\n  return [colunas.map((c) => c.titulo)];\n}"
+     },
+     "en": {
+      "/main.ts": "type Column = { field: string; title: string; format?: (value: unknown) => string };\n\nexport function buildTable(list: object[], columns: Column[]): string[][] {\n  return [columns.map((c) => c.title)];\n}"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "type Coluna<T> = { [K in keyof T]-?: { campo: K; titulo: string; formatar?: (valor: T[K]) => string } }[keyof T];\n\nfunction celula<T, K extends keyof T>(item: T, coluna: { campo: K; formatar?: (valor: T[K]) => string }): string {\n  const valor = item[coluna.campo];\n  return coluna.formatar ? coluna.formatar(valor) : String(valor);\n}\n\nexport function montarTabela<T>(lista: readonly T[], colunas: readonly Coluna<T>[]): string[][] {\n  return [colunas.map((c) => c.titulo), ...lista.map((item) => colunas.map((c) => celula(item, c)))];\n}"
+     },
+     "en": {
+      "/main.ts": "type Column<T> = { [K in keyof T]-?: { field: K; title: string; format?: (value: T[K]) => string } }[keyof T];\n\nfunction cell<T, K extends keyof T>(item: T, column: { field: K; format?: (value: T[K]) => string }): string {\n  const value = item[column.field];\n  return column.format ? column.format(value) : String(value);\n}\n\nexport function buildTable<T>(list: readonly T[], columns: readonly Column<T>[]): string[][] {\n  return [columns.map((c) => c.title), ...list.map((item) => columns.map((c) => cell(item, c)))];\n}"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "tipo",
+       "codigo": "const _l = [{ nome: 'a', altura: 1 }];\n// @ts-expect-error\nmontarTabela(_l, [{ campo: 'altra', titulo: 'x' }]);",
+       "fb": "Uma coluna com campo que não existe devia ser recusada."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "const _l = [{ nome: 'a', altura: 1 }];\nmontarTabela(_l, [{ campo: 'altura', titulo: 'x', formatar: (v) => v.toFixed(1) }, { campo: 'nome', titulo: 'y', formatar: (v) => v.toUpperCase() }]);",
+       "fb": "Em `formatar`, `v` precisa ter o tipo do campo daquela coluna: número em `altura`, texto em `nome`. Monte a união com um tipo mapeado: `{ [K in keyof T]-?: {...} }[keyof T]`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\nmontarTabela([] as { a: string; b?: string }[], [undefined]);",
+       "fb": "Com um campo opcional em `T`, a lista de colunas passou a aceitar `undefined`, e `c.titulo` quebraria. O `-?` no tipo mapeado tira o opcional: `[K in keyof T]-?:`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(montarTabela([{ nome: 'lua', altura: 25 }], [{ campo: 'nome', titulo: 'N' }, { campo: 'altura', titulo: 'A', formatar: v => `${v / 10} cm` }])).toEqual([['N', 'A'], ['lua', '2.5 cm']]);",
+       "fb": "Títulos na primeira linha, e cada célula formatada quando houver `formatar`: `[['N', 'A'], ['lua', '2.5 cm']]`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(montarTabela([{ n: 0, s: false }], [{ campo: 's', titulo: 'S' }, { campo: 'n', titulo: 'N' }])).toEqual([['S', 'N'], ['false', '0']]);",
+       "fb": "Valores 0 e `false` também viram texto: `'0'` e `'false'`, na ordem das colunas."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(montarTabela([] as { n: number }[], [{ campo: 'n', titulo: 'N' }])).toEqual([['N']]);",
+       "fb": "Lista vazia: só a linha de títulos."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "tipo",
+       "codigo": "const _l = [{ name: 'a', height: 1 }];\n// @ts-expect-error\nbuildTable(_l, [{ field: 'heigth', title: 'x' }]);",
+       "fb": "A column with a field that does not exist should be refused."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "const _l = [{ name: 'a', height: 1 }];\nbuildTable(_l, [{ field: 'height', title: 'x', format: (v) => v.toFixed(1) }, { field: 'name', title: 'y', format: (v) => v.toUpperCase() }]);",
+       "fb": "In `format`, `v` must have the type of that column's field: a number for `height`, text for `name`. Build the union with a mapped type: `{ [K in keyof T]-?: {...} }[keyof T]`."
+      },
+      {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\nbuildTable([] as { a: string; b?: string }[], [undefined]);",
+       "fb": "With an optional field in `T`, the column list started accepting `undefined`, and `c.title` would break. The `-?` in the mapped type removes the optional: `[K in keyof T]-?:`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(buildTable([{ name: 'moon', height: 25 }], [{ field: 'name', title: 'N' }, { field: 'height', title: 'A', format: v => `${v / 10} cm` }])).toEqual([['N', 'A'], ['moon', '2.5 cm']]);",
+       "fb": "Titles on the first row, and each cell formatted when there is a `format`: `[['N', 'A'], ['moon', '2.5 cm']]`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(buildTable([{ n: 0, s: false }], [{ field: 's', title: 'S' }, { field: 'n', title: 'N' }])).toEqual([['S', 'N'], ['false', '0']]);",
+       "fb": "Values 0 and `false` become text too: `'0'` and `'false'`, in column order."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(buildTable([] as { n: number }[], [{ field: 'n', title: 'N' }])).toEqual([['N']]);",
+       "fb": "An empty list: only the title row."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Primeiro aceite só campos de `T`: `campo: keyof T`. Depois pense em `formatar`.",
+      "en": "First accept only fields of `T`: `field: keyof T`. Then think about `format`."
+     },
+     {
+      "pt": "Uma coluna para cada campo, em união: `{ [K in keyof T]-?: { campo: K; titulo: string; formatar?: (valor: T[K]) => string } }[keyof T]`.",
+      "en": "One column type per field, as a union: `{ [K in keyof T]-?: { field: K; title: string; format?: (value: T[K]) => string } }[keyof T]`."
+     },
+     {
+      "pt": "Para ler a célula, uma função `celula<T, K extends keyof T>(item: T, coluna: { campo: K; formatar?: (valor: T[K]) => string })` liga o campo ao formato.",
+      "en": "To read a cell, a function `cell<T, K extends keyof T>(item: T, column: { field: K; format?: (value: T[K]) => string })` links the field to the format."
+     }
+    ],
+    "certo": {
+     "pt": "Esse truque, um tipo mapeado virado união com `[keyof T]`, está por trás das bibliotecas de tabela e de formulário que você vai usar.",
+     "en": "That trick, a mapped type turned into a union with `[keyof T]`, is behind the table and form libraries you will use."
+    },
+    "quem": "rosa",
+    "id": "m05-missao.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Alguém quer juntar `montarTabela`, `criarIndice` e o canal de eventos num único `ColecaoBase<T, K, E, C>`, “para reaproveitar”. Qual é a melhor resposta?",
+     "en": "Someone wants to merge `buildTable`, `createIndex` and the event channel into a single `BaseCollection<T, K, E, C>`, “for reuse”. What is the best answer?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“Hoje quem usa um não usa os outros. Separados, cada um muda sem mexer nos demais”",
+       "en": "“Today whoever uses one does not use the others. Apart, each changes without touching the rest”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Quatro parâmetros de tipo que nunca variam juntos são três moldes grudados.",
+       "en": "Yes. Four type parameters that never vary together are three molds stuck to each other."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Ótimo: quanto mais parâmetros de tipo, mais lugares o molde consegue atender”",
+       "en": "“Great: the more type parameters, the more places the mold can serve”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Cada parâmetro é mais uma coisa que todo mundo precisa entender para usar qualquer parte.",
+       "en": "Each parameter is one more thing everybody must understand to use any part."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Só se virar classe, porque genérico em função não pode ser reaproveitado”",
+       "en": "“Only as a class, because a generic function cannot be reused”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Você reaproveitou `criarIndice` três vezes, sem classe.",
+       "en": "You reused `createIndex` three times, with no class."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Sim, desde que os quatro tipos tenham `any` como valor padrão”",
+       "en": "“Yes, as long as the four types default to `any`”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aí ninguém percebe quando esquece um, e a informação some.",
+       "en": "Then nobody notices when they forget one, and the information vanishes."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Os quatro parâmetros variam pela mesma razão?",
+      "en": "Do the four parameters vary for the same reason?"
+     },
+     {
+      "pt": "Quem monta uma tabela precisa de eventos?",
+      "en": "Does someone building a table need events?"
+     },
+     {
+      "pt": "Não. Reaproveitar também é conseguir usar só uma parte.",
+      "en": "No. Reuse also means being able to use just one part."
+     }
+    ],
+    "explicacao": {
+     "pt": "Peças pequenas que se combinam valem mais que um molde que faz tudo.",
+     "en": "Small pieces that combine are worth more than one mold that does everything."
+    },
+    "quem": "lumen",
+    "id": "m05-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Um molde bom liga entrada e saída, exige o mínimo e não junta o que muda por motivos diferentes.",
+   "en": "A good mold links input and output, demands the minimum and does not join what changes for different reasons."
+  }
+ }
+]

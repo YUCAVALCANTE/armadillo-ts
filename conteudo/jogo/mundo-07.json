@@ -1,0 +1,1849 @@
+[
+ {
+  "id": "m07-1",
+  "mundo": "07",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "A fotografia do estado",
+   "en": "The snapshot of state"
+  },
+  "minutos": 11,
+  "quem": "armadillo",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Estado é memória entre renders",
+     "en": "State is memory between renders"
+    },
+    "texto": [
+     {
+      "pt": "Uma variável comum nasce de novo a cada render. `useState` guarda um valor entre um render e outro, e devolve um par: o valor e a função que pede a troca.",
+      "en": "An ordinary variable is born again on every render. `useState` keeps a value between one render and the next, and returns a pair: the value and the function that requests a change."
+     },
+     {
+      "pt": "O tipo costuma ser deduzido do valor inicial. Quando o começo conta pouco, diga: `useState<Peca | null>(null)` ou `useState<string[]>([])`. Sem isso, a lista vazia vira `never[]`, e nada entra nela.",
+      "en": "The type is usually inferred from the initial value. When the start says little, spell it out: `useState<Piece | null>(null)` or `useState<string[]>([])`. Without it, the empty list becomes `never[]`, and nothing goes in."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Estado",
+      "en": "State"
+     },
+     "def": {
+      "pt": "O que um componente lembra entre um render e outro.",
+      "en": "What a component remembers between one render and the next."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Cada render vê a sua foto",
+     "en": "Each render sees its own snapshot"
+    },
+    "texto": [
+     {
+      "pt": "`setBrilho(brilho + 1)` não muda a variável `brilho`. Pede um render novo, em que ela valerá outra coisa. Neste render, e em todas as funções criadas nele, ela é uma **foto**.",
+      "en": "`setBrightness(brightness + 1)` does not change the variable `brightness`. It asks for a new render, in which it will hold something else. In this render, and in every function created in it, it is a **snapshot**."
+     },
+     {
+      "pt": "Quando o novo valor depende do anterior, passe uma função: `setBrilho(b => b + 1)`. O React a chama com o valor mais recente da fila.",
+      "en": "When the new value depends on the previous one, pass a function: `setBrightness(b => b + 1)`. React calls it with the latest value in the queue."
+     }
+    ],
+    "quem": "lumen",
+    "trecho": {
+     "pt": "import { useState } from 'react';\n\nexport function App() {\n  const [brilho, setBrilho] = useState(0);\n  const duas = () => {\n    setBrilho(brilho + 1); // 0 + 1\n    setBrilho(brilho + 1); // 0 + 1 de novo: a foto não mudou\n  };\n  return <button type=\"button\" onClick={duas}>Brilho: {brilho}</button>;\n}",
+     "en": "import { useState } from 'react';\n\nexport function App() {\n  const [brightness, setBrightness] = useState(0);\n  const twice = () => {\n    setBrightness(brightness + 1); // 0 + 1\n    setBrightness(brightness + 1); // 0 + 1 again: the snapshot did not change\n  };\n  return <button type=\"button\" onClick={twice}>Brightness: {brightness}</button>;\n}"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "As regras dos hooks",
+     "en": "The rules of hooks"
+    },
+    "texto": [
+     {
+      "pt": "Função que começa com `use` é um **hook**. O React não sabe o nome dos seus estados: ele os reconhece pela **ordem** das chamadas. Por isso a ordem precisa ser a mesma em todo render.",
+      "en": "A function starting with `use` is a **hook**. React does not know your states' names: it recognises them by the **order** of the calls. So the order must be the same on every render."
+     },
+     {
+      "pt": "Daí duas regras. Chame hooks só no **topo** do componente: nunca dentro de `if`, laço, função interna, ou depois de um `return`. E só em **componentes** ou em outros hooks. O ESLint confere com `rules-of-hooks`; o `tsc`, não. A exceção é `use`, do React 19, que pode ficar dentro de um `if`.",
+      "en": "Hence two rules. Call hooks only at the **top** of the component: never inside an `if`, a loop, an inner function, or after a `return`. And only in **components** or other hooks. ESLint checks this with `rules-of-hooks`; `tsc` does not. The exception is React 19's `use`, which may sit inside an `if`."
+     }
+    ],
+    "quem": "rosa",
+    "termo": {
+     "termo": {
+      "pt": "Hook",
+      "en": "Hook"
+     },
+     "def": {
+      "pt": "Uma função `use...` que liga o componente a algo do React, como estado ou efeito.",
+      "en": "A `use...` function that connects the component to something in React, such as state or an effect."
+     }
+    },
+    "trecho": {
+     "pt": "import { useState } from 'react';\n\nexport function Painel({ nome }: { nome: string | null }) {\n  const [aceso, setAceso] = useState(false); // antes de qualquer return\n  if (nome === null) return null;\n  return <button type=\"button\" onClick={() => setAceso(!aceso)}>{nome}: {aceso ? 'on' : 'off'}</button>;\n}",
+     "en": "import { useState } from 'react';\n\nexport function Pane({ name }: { name: string | null }) {\n  const [lit, setLit] = useState(false); // before any return\n  if (name === null) return null;\n  return <button type=\"button\" onClick={() => setLit(!lit)}>{name}: {lit ? 'on' : 'off'}</button>;\n}"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "`brilho` vale 0. Num clique rodam `setBrilho(brilho + 5)` e depois `setBrilho(b => b + 1)`. O que aparece no próximo render?",
+     "en": "`brightness` is 0. One click runs `setBrightness(brightness + 5)` and then `setBrightness(b => b + 1)`. What appears on the next render?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "5",
+       "en": "5"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A segunda chamada não se perde: a função recebe o 5 que já estava na fila.",
+       "en": "The second call is not lost: the function receives the 5 already in the queue."
+      }
+     },
+     {
+      "texto": {
+       "pt": "1",
+       "en": "1"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Seria assim se a função recebesse a foto. Ela recebe o valor da fila.",
+       "en": "It would be so if the function received the snapshot. It receives the queue's value."
+      }
+     },
+     {
+      "texto": {
+       "pt": "6",
+       "en": "6"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A fila é “troque por 5” e depois “some 1 ao que houver”: 0, 5, 6.",
+       "en": "Yes. The queue is “replace with 5” and then “add 1 to whatever is there”: 0, 5, 6."
+      }
+     },
+     {
+      "texto": {
+       "pt": "5 e, logo depois, 6",
+       "en": "5 and, right after, 6"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O React junta as trocas de um mesmo evento num render só.",
+       "en": "React batches the changes from one event into a single render."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Escreva a fila de pedidos, na ordem.",
+      "en": "Write down the queue of requests, in order."
+     },
+     {
+      "pt": "O primeiro pedido é um valor pronto. O segundo é uma função.",
+      "en": "The first request is a ready value. The second is a function."
+     },
+     {
+      "pt": "A função recebe 5 e devolve 6.",
+      "en": "The function receives 5 and returns 6."
+     }
+    ],
+    "explicacao": {
+     "pt": "Valor substitui; função continua de onde a fila parou.",
+     "en": "A value replaces; a function carries on from where the queue stopped."
+    },
+    "quem": "armadillo",
+    "id": "m07-1.1"
+   },
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Todas estas chamadas compilam. Quais o React aguenta?",
+     "en": "All of these calls compile. Which can React handle?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "pode",
+       "texto": {
+        "pt": "Pode",
+        "en": "Fine"
+       }
+      },
+      {
+       "id": "quebra",
+       "texto": {
+        "pt": "Quebra a regra",
+        "en": "Breaks the rule"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "`const [busca, setBusca] = useState('')` na primeira linha do componente",
+        "en": "`const [query, setQuery] = useState('')` on the component's first line"
+       },
+       "certa": "pode",
+       "fb": {
+        "pt": "No topo, sempre na mesma ordem.",
+        "en": "At the top, always in the same order."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`if (admin) { const [x, setX] = useState(0); }`",
+        "en": "`if (admin) { const [x, setX] = useState(0); }`"
+       },
+       "certa": "quebra",
+       "fb": {
+        "pt": "Num render ele existe, no outro não: os estados seguintes trocam de lugar.",
+        "en": "It exists on one render and not on the next: the following states swap places."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`if (!peca) return null;` e, na linha seguinte, `useState(peca.nome)`",
+        "en": "`if (!piece) return null;` and, on the next line, `useState(piece.name)`"
+       },
+       "certa": "quebra",
+       "fb": {
+        "pt": "O `return` pula o hook em alguns renders. É o caso que mais aparece em revisão.",
+        "en": "The `return` skips the hook on some renders. This is the one that shows up most in review."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`useState` dentro de uma função sua chamada `useLampada`",
+        "en": "`useState` inside a function of yours called `useLamp`"
+       },
+       "certa": "pode",
+       "fb": {
+        "pt": "É um hook seu: vale enquanto ele também for chamado no topo.",
+        "en": "It is your own hook: fine as long as it too is called at the top."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`pecas.map(p => { const [aceso] = useState(false); ... })`",
+        "en": "`pieces.map(p => { const [lit] = useState(false); ... })`"
+       },
+       "certa": "quebra",
+       "fb": {
+        "pt": "A quantidade de hooks mudaria com a lista. Faça um componente por item, e cada um tem o seu estado.",
+        "en": "The number of hooks would change with the list. Make one component per item, and each has its own state."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`onClick={() => { const [n] = useState(0); }}`",
+        "en": "`onClick={() => { const [n] = useState(0); }}`"
+       },
+       "certa": "quebra",
+       "fb": {
+        "pt": "O clique acontece fora do render. O React lança “Invalid hook call”.",
+        "en": "The click happens outside rendering. React throws “Invalid hook call”."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Em todo render, quantas chamadas de hook acontecem, e em que ordem?",
+      "en": "On every render, how many hook calls happen, and in what order?"
+     },
+     {
+      "pt": "Se um `if`, um `return` ou uma lista pode mudar essa conta, quebra.",
+      "en": "If an `if`, a `return` or a list can change that count, it breaks."
+     },
+     {
+      "pt": "Podem só a primeira linha do componente e o hook próprio.",
+      "en": "Only the component's first line and the custom hook are fine."
+     }
+    ],
+    "explicacao": {
+     "pt": "O conserto quase nunca é um truque: suba o hook para o topo, ou crie um componente menor que só existe quando precisa.",
+     "en": "The fix is hardly ever a trick: move the hook to the top, or make a smaller component that only exists when needed."
+    },
+    "id": "m07-1.2"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "O botão `+3` soma só 1, e a peça escolhida nem compila. Conserte os dois: `+3` chama `subir` **três vezes** e tem de somar 3, e clicar numa peça mostra `Escolhida: V-2`. O brilho nunca passa de 10.",
+     "en": "The `+3` button adds only 1, and the chosen piece does not even compile. Fix both: `+3` calls `raise` **three times** and must add 3, and clicking a piece shows `Chosen: V-2`. Brightness never goes above 10."
+    },
+    "base": {
+     "pt": {
+      "/App.tsx": "import { useState } from 'react';\n\nexport function Painel() {\n  const [brilho, setBrilho] = useState(0);\n  const [escolhida, setEscolhida] = useState(null);\n\n  function subir() {\n    setBrilho(brilho + 1);\n  }\n\n  return (\n    <section>\n      <p>Brilho: {brilho}</p>\n      <button type=\"button\" onClick={() => { subir(); subir(); subir(); }}>+3</button>\n      {['V-1', 'V-2'].map((codigo) => (\n        <button type=\"button\" key={codigo} onClick={() => setEscolhida(codigo)}>{codigo}</button>\n      ))}\n      {escolhida && <p>Escolhida: {escolhida}</p>}\n    </section>\n  );\n}\n\nexport const Mostra = Painel;"
+     },
+     "en": {
+      "/App.tsx": "import { useState } from 'react';\n\nexport function Pane() {\n  const [brightness, setBrightness] = useState(0);\n  const [chosen, setChosen] = useState(null);\n\n  function raise() {\n    setBrightness(brightness + 1);\n  }\n\n  return (\n    <section>\n      <p>Brightness: {brightness}</p>\n      <button type=\"button\" onClick={() => { raise(); raise(); raise(); }}>+3</button>\n      {['V-1', 'V-2'].map((code) => (\n        <button type=\"button\" key={code} onClick={() => setChosen(code)}>{code}</button>\n      ))}\n      {chosen && <p>Chosen: {chosen}</p>}\n    </section>\n  );\n}\n\nexport const Demo = Pane;"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/App.tsx": "import { useState } from 'react';\n\nexport function Painel() {\n  const [brilho, setBrilho] = useState(0);\n  const [escolhida, setEscolhida] = useState<string | null>(null);\n\n  function subir() {\n    setBrilho((b) => Math.min(10, b + 1));\n  }\n\n  return (\n    <section>\n      <p>Brilho: {brilho}</p>\n      <button type=\"button\" onClick={() => { subir(); subir(); subir(); }}>+3</button>\n      {['V-1', 'V-2'].map((codigo) => (\n        <button type=\"button\" key={codigo} onClick={() => setEscolhida(codigo)}>{codigo}</button>\n      ))}\n      {escolhida && <p>Escolhida: {escolhida}</p>}\n    </section>\n  );\n}\n\nexport const Mostra = Painel;"
+     },
+     "en": {
+      "/App.tsx": "import { useState } from 'react';\n\nexport function Pane() {\n  const [brightness, setBrightness] = useState(0);\n  const [chosen, setChosen] = useState<string | null>(null);\n\n  function raise() {\n    setBrightness((b) => Math.min(10, b + 1));\n  }\n\n  return (\n    <section>\n      <p>Brightness: {brightness}</p>\n      <button type=\"button\" onClick={() => { raise(); raise(); raise(); }}>+3</button>\n      {['V-1', 'V-2'].map((code) => (\n        <button type=\"button\" key={code} onClick={() => setChosen(code)}>{code}</button>\n      ))}\n      {chosen && <p>Chosen: {chosen}</p>}\n    </section>\n  );\n}\n\nexport const Demo = Pane;"
+     }
+    },
+    "principal": {
+     "pt": "/App.tsx",
+     "en": "/App.tsx"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<Painel />); await user.click(screen.getByRole('button', { name: '+3' })); expect(container).toHaveTextContent('Brilho: 3');",
+       "fb": "Um clique em `+3` precisa levar o brilho a 3. Cada chamada ainda vê a foto antiga: passe uma função."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<Painel />); const b = screen.getByRole('button', { name: '+3' }); for (let i = 0; i < 5; i++) await user.click(b); expect(container).toHaveTextContent('Brilho: 10');",
+       "fb": "Depois de cinco cliques, o brilho para em 10."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<Painel />); expect(container).not.toHaveTextContent('Escolhida'); await user.click(screen.getByRole('button', { name: 'V-2' })); expect(container).toHaveTextContent('Escolhida: V-2');",
+       "fb": "Clicar em `V-2` mostra `Escolhida: V-2`; antes disso, nada."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<Pane />); await user.click(screen.getByRole('button', { name: '+3' })); expect(container).toHaveTextContent('Brightness: 3');",
+       "fb": "One click on `+3` must take brightness to 3. Each call still sees the old snapshot: pass a function."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<Pane />); const b = screen.getByRole('button', { name: '+3' }); for (let i = 0; i < 5; i++) await user.click(b); expect(container).toHaveTextContent('Brightness: 10');",
+       "fb": "After five clicks, brightness stops at 10."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<Pane />); expect(container).not.toHaveTextContent('Chosen'); await user.click(screen.getByRole('button', { name: 'V-2' })); expect(container).toHaveTextContent('Chosen: V-2');",
+       "fb": "Clicking `V-2` shows `Chosen: V-2`; before that, nothing."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Que tipo o compilador deduz de `useState(null)`? Cabe um texto ali?",
+      "en": "Which type does the compiler infer from `useState(null)`? Does text fit there?"
+     },
+     {
+      "pt": "`useState<string | null>(null)`, e uma função no `setBrilho`.",
+      "en": "`useState<string | null>(null)`, and a function in `setBrightness`."
+     },
+     {
+      "pt": "`setBrilho((b) => Math.min(10, b + 1));`",
+      "en": "`setBrightness((b) => Math.min(10, b + 1));`"
+     }
+    ],
+    "certo": {
+     "pt": "Três pedidos na fila, três somas. E o tipo agora conhece o “ninguém escolhido ainda”.",
+     "en": "Three requests in the queue, three sums. And the type now knows about “nobody chosen yet”."
+    },
+    "pecas": {
+     "pt": [
+      "useState<string | null>(null)",
+      "(b) => b + 1",
+      "Math.min(10, "
+     ],
+     "en": [
+      "useState<string | null>(null)",
+      "(b) => b + 1",
+      "Math.min(10, "
+     ]
+    },
+    "react": true,
+    "mostra": true,
+    "id": "m07-1.3"
+   },
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "A pessoa clica em “Acender”. Ponha em ordem o que acontece.",
+     "en": "Someone clicks “Turn on”. Put what happens in order."
+    },
+    "bancada": {
+     "tipo": "ordenar",
+     "cartoes": [
+      {
+       "texto": {
+        "pt": "O React chama a função do `onClick`",
+        "en": "React calls the `onClick` function"
+       },
+       "fb": {
+        "pt": "Ela é a que nasceu no último render, com a foto daquele momento.",
+        "en": "It is the one born in the last render, holding that moment's snapshot."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`setAceso(true)` entra na fila",
+        "en": "`setLit(true)` joins the queue"
+       },
+       "fb": {
+        "pt": "Nada muda ainda: `aceso` continua `false` nesta função.",
+        "en": "Nothing changes yet: `lit` is still `false` in this function."
+       }
+      },
+      {
+       "texto": {
+        "pt": "A função do clique termina",
+        "en": "The click function ends"
+       },
+       "fb": {
+        "pt": "Outras trocas do mesmo clique entram na mesma leva.",
+        "en": "Other changes from the same click join the same batch."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O componente é chamado de novo, com `aceso` igual a `true`",
+        "en": "The component is called again, with `lit` equal to `true`"
+       },
+       "fb": {
+        "pt": "Um render novo, com uma foto nova.",
+        "en": "A new render, with a new snapshot."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O React compara as descrições e muda o DOM",
+        "en": "React compares the descriptions and changes the DOM"
+       },
+       "fb": {
+        "pt": "Só o que ficou diferente é tocado.",
+        "en": "Only what is different gets touched."
+       }
+      }
+     ],
+     "embaralho": [
+      3,
+      1,
+      4,
+      0,
+      2
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "A troca acontece no meio da função ou depois dela?",
+      "en": "Does the change happen in the middle of the function or after it?"
+     },
+     {
+      "pt": "Fila, fim do evento, render, DOM.",
+      "en": "Queue, end of event, render, DOM."
+     },
+     {
+      "pt": "O DOM é sempre o último.",
+      "en": "The DOM is always last."
+     }
+    ],
+    "explicacao": {
+     "pt": "Por isso um `console.log(aceso)` logo depois de `setAceso(true)` mostra `false`.",
+     "en": "That is why a `console.log(lit)` right after `setLit(true)` shows `false`."
+    },
+    "quem": "rosa",
+    "id": "m07-1.4"
+   }
+  ],
+  "diario": {
+   "pt": "O estado é uma foto de cada render. Se o novo depende do anterior, passe uma função.",
+   "en": "State is a snapshot of each render. If the new depends on the previous, pass a function."
+  }
+ },
+ {
+  "id": "m07-2",
+  "mundo": "07",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Troque, não mexa",
+   "en": "Replace, do not touch"
+  },
+  "minutos": 11,
+  "quem": "armadillo",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "O React compara a referência",
+     "en": "React compares the reference"
+    },
+    "texto": [
+     {
+      "pt": "`pecas.push(nova); setPecas(pecas)` entrega a **mesma** lista. O React compara com `Object.is`, vê que nada mudou e não desenha. Pior: a foto do render anterior foi alterada pelas costas.",
+      "en": "`pieces.push(added); setPieces(pieces)` hands over the **same** list. React compares with `Object.is`, sees nothing changed and does not draw. Worse: the previous render's snapshot was altered behind its back."
+     },
+     {
+      "pt": "Entregue sempre um valor novo: `[...pecas, nova]`, `pecas.filter(...)`, `pecas.map(...)`, `{ ...peca, aceso: true }`.",
+      "en": "Always hand over a new value: `[...pieces, added]`, `pieces.filter(...)`, `pieces.map(...)`, `{ ...piece, lit: true }`."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Imutabilidade",
+      "en": "Immutability"
+     },
+     "def": {
+      "pt": "Não alterar o que existe: criar uma versão nova com a mudança.",
+      "en": "Not altering what exists: creating a new version with the change."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Cópia rasa",
+     "en": "Shallow copy"
+    },
+    "texto": [
+     {
+      "pt": "`{ ...pedido }` copia só o primeiro andar. `copia.endereco` ainda é o mesmo objeto. Para mudar a cidade, copie cada andar do caminho, e só ele, como no exemplo.",
+      "en": "`{ ...order }` copies only the first level. `copy.address` is still the same object. To change the city, copy each level along the way, and only those, as in the example."
+     },
+     {
+      "pt": "Com `Set` e `Map` é igual: crie outro, `new Set(antigo)`, e mude o novo. Se o caminho tem quatro andares, o problema costuma ser a forma do estado: achate-a.",
+      "en": "With `Set` and `Map` it is the same: create another, `new Set(old)`, and change the new one. If the path has four levels, the problem is usually the shape of the state: flatten it."
+     }
+    ],
+    "quem": "lumen",
+    "trecho": {
+     "pt": "type Pedido = { cliente: string; endereco: { rua: string; cidade: string } };\n\nconst mudarCidade = (pedido: Pedido, cidade: string): Pedido => ({\n  ...pedido,\n  endereco: { ...pedido.endereco, cidade },\n});",
+     "en": "type Order = { customer: string; address: { street: string; city: string } };\n\nconst changeCity = (order: Order, city: string): Order => ({\n  ...order,\n  address: { ...order.address, city },\n});"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "`pecas` é estado, uma lista de objetos. Cada troca está certa?",
+     "en": "`pieces` is state, a list of objects. Is each change right?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "novo",
+       "texto": {
+        "pt": "Entrega algo novo",
+        "en": "Hands over something new"
+       }
+      },
+      {
+       "id": "mexe",
+       "texto": {
+        "pt": "Corrompe o estado",
+        "en": "Corrupts the state"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "`setPecas([...pecas, nova])`",
+        "en": "`setPieces([...pieces, added])`"
+       },
+       "certa": "novo",
+       "fb": {
+        "pt": "Lista nova, com os mesmos itens e mais um.",
+        "en": "A new list, with the same items plus one."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`const c = [...pecas]; c[0].aceso = true; setPecas(c)`",
+        "en": "`const c = [...pieces]; c[0].lit = true; setPieces(c)`"
+       },
+       "certa": "mexe",
+       "fb": {
+        "pt": "A lista é nova, mas `c[0]` é o mesmo objeto do estado antigo.",
+        "en": "The list is new, but `c[0]` is the same object as in the old state."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`setPecas(pecas.filter(p => p.id !== id))`",
+        "en": "`setPieces(pieces.filter(p => p.id !== id))`"
+       },
+       "certa": "novo",
+       "fb": {
+        "pt": "`filter` devolve uma lista nova.",
+        "en": "`filter` returns a new list."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`setPecas(pecas.reverse())`",
+        "en": "`setPieces(pieces.reverse())`"
+       },
+       "certa": "mexe",
+       "fb": {
+        "pt": "`reverse` vira a própria lista e devolve ela mesma: o React nem desenha.",
+        "en": "`reverse` flips the list itself and returns it: React does not even draw."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`setPecas(pecas.with(0, { ...pecas[0], aceso: true }))`",
+        "en": "`setPieces(pieces.with(0, { ...pieces[0], lit: true }))`"
+       },
+       "certa": "novo",
+       "fb": {
+        "pt": "`with` devolve uma cópia com aquela posição trocada, e o item também é novo.",
+        "en": "`with` returns a copy with that position replaced, and the item is new too."
+       }
+      },
+      {
+       "texto": {
+        "pt": "`pecas.length = 0; setPecas([])`",
+        "en": "`pieces.length = 0; setPieces([])`"
+       },
+       "certa": "mexe",
+       "fb": {
+        "pt": "A troca seria boa, mas a linha de antes já esvaziou a foto antiga.",
+        "en": "The change would be fine, but the line before it already emptied the old snapshot."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Siga cada objeto: ele nasceu agora ou já estava no estado?",
+      "en": "Follow each object: was it born now, or was it already in state?"
+     },
+     {
+      "pt": "Alguns métodos devolvem uma lista nova; outros mexem na própria.",
+      "en": "Some methods return a new list; others change the list itself."
+     },
+     {
+      "pt": "Corrompem: `c[0].aceso = true`, `reverse()` e `length = 0`.",
+      "en": "These corrupt it: `c[0].lit = true`, `reverse()` and `length = 0`."
+     }
+    ],
+    "explicacao": {
+     "pt": "Se declarar o estado como `useState<readonly Peca[]>`, o compilador pega dois dos três. O de dentro do item só com campos `readonly`.",
+     "en": "If you declare the state as `useState<readonly Piece[]>`, the compiler catches two of the three. The one inside the item needs `readonly` fields."
+    },
+    "id": "m07-2.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Escreva as três trocas do estado da janela, sem mexer no que recebem: `alternar(paineis, id)` acende ou apaga aquele painel; `pintar(paineis, id, cor)` muda `vidro.cor`; `marcar(ids, id)` recebe um `ReadonlySet`, e devolve outro com o `id` incluído ou, se já estava, retirado. Painel que não mudou continua **o mesmo objeto**.",
+     "en": "Write the three changes to the window's state, without touching what they receive: `toggle(panes, id)` turns that pane on or off; `paint(panes, id, color)` changes `glass.color`; `mark(ids, id)` takes a `ReadonlySet` and returns another with the `id` added or, if it was there, removed. A pane that did not change stays **the same object**."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "export type Painel = { id: string; aceso: boolean; vidro: { cor: string; altura: number } };\n\nexport function alternar(paineis: Painel[], id: string): Painel[] {\n  const painel = paineis.find((p) => p.id === id);\n  if (painel) painel.aceso = !painel.aceso;\n  return paineis;\n}\n\nexport function pintar(paineis: Painel[], id: string, cor: string): Painel[] {\n  return paineis;\n}\n\nexport function marcar(ids: Set<string>, id: string): Set<string> {\n  ids.add(id);\n  return ids;\n}"
+     },
+     "en": {
+      "/main.ts": "export type Pane = { id: string; lit: boolean; glass: { color: string; height: number } };\n\nexport function toggle(panes: Pane[], id: string): Pane[] {\n  const pane = panes.find((p) => p.id === id);\n  if (pane) pane.lit = !pane.lit;\n  return panes;\n}\n\nexport function paint(panes: Pane[], id: string, color: string): Pane[] {\n  return panes;\n}\n\nexport function mark(ids: Set<string>, id: string): Set<string> {\n  ids.add(id);\n  return ids;\n}"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "export type Painel = { id: string; aceso: boolean; vidro: { cor: string; altura: number } };\n\nexport function alternar(paineis: readonly Painel[], id: string): Painel[] {\n  return paineis.map((p) => (p.id === id ? { ...p, aceso: !p.aceso } : p));\n}\n\nexport function pintar(paineis: readonly Painel[], id: string, cor: string): Painel[] {\n  return paineis.map((p) => (p.id === id ? { ...p, vidro: { ...p.vidro, cor } } : p));\n}\n\nexport function marcar(ids: ReadonlySet<string>, id: string): Set<string> {\n  const novas = new Set(ids);\n  if (!novas.delete(id)) novas.add(id);\n  return novas;\n}"
+     },
+     "en": {
+      "/main.ts": "export type Pane = { id: string; lit: boolean; glass: { color: string; height: number } };\n\nexport function toggle(panes: readonly Pane[], id: string): Pane[] {\n  return panes.map((p) => (p.id === id ? { ...p, lit: !p.lit } : p));\n}\n\nexport function paint(panes: readonly Pane[], id: string, color: string): Pane[] {\n  return panes.map((p) => (p.id === id ? { ...p, glass: { ...p.glass, color } } : p));\n}\n\nexport function mark(ids: ReadonlySet<string>, id: string): Set<string> {\n  const updated = new Set(ids);\n  if (!updated.delete(id)) updated.add(id);\n  return updated;\n}"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "tipo",
+       "codigo": "declare const _p: readonly Painel[]; declare const _s: ReadonlySet<string>;\nalternar(_p, 'a'); pintar(_p, 'a', 'x'); marcar(_s, 'a');",
+       "fb": "Receba `readonly Painel[]` e `ReadonlySet<string>`: o tipo promete que você não mexe."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const l = [{ id: 'a', aceso: false, vidro: { cor: 'x', altura: 1 } }, { id: 'b', aceso: true, vidro: { cor: 'y', altura: 2 } }]; const r = alternar(l, 'a'); expect(r.map(p => p.aceso)).toEqual([true, true]); expect(l[0].aceso).toBe(false); expect(r).not.toBe(l);",
+       "fb": "`alternar` acende o painel na lista nova, e a antiga continua apagada."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const l = [{ id: 'a', aceso: false, vidro: { cor: 'x', altura: 1 } }, { id: 'b', aceso: true, vidro: { cor: 'y', altura: 2 } }]; expect(alternar(l, 'a')[1]).toBe(l[1]); expect(pintar(l, 'a', 'z')[1]).toBe(l[1]);",
+       "fb": "O painel que não mudou precisa ser o **mesmo** objeto: copie só o que mudou."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const l = [{ id: 'a', aceso: false, vidro: { cor: 'x', altura: 1 } }]; const r = pintar(l, 'a', 'z'); expect(r[0]).toEqual({ id: 'a', aceso: false, vidro: { cor: 'z', altura: 1 } }); expect(l[0].vidro.cor).toBe('x');",
+       "fb": "`pintar` muda a cor na cópia e guarda a altura. A cor antiga não pode mudar: copie também o `vidro`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const s = new Set(['a']); const r = marcar(s, 'b'); expect([...r]).toEqual(['a', 'b']); expect([...s]).toEqual(['a']); expect([...marcar(r, 'a')]).toEqual(['b']);",
+       "fb": "`marcar` devolve um conjunto novo: inclui o que não estava e tira o que estava."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "tipo",
+       "codigo": "declare const _p: readonly Pane[]; declare const _s: ReadonlySet<string>;\ntoggle(_p, 'a'); paint(_p, 'a', 'x'); mark(_s, 'a');",
+       "fb": "Take `readonly Pane[]` and `ReadonlySet<string>`: the type promises you will not touch them."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const l = [{ id: 'a', lit: false, glass: { color: 'x', height: 1 } }, { id: 'b', lit: true, glass: { color: 'y', height: 2 } }]; const r = toggle(l, 'a'); expect(r.map(p => p.lit)).toEqual([true, true]); expect(l[0].lit).toBe(false); expect(r).not.toBe(l);",
+       "fb": "`toggle` lights the pane in the new list, and the old one stays off."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const l = [{ id: 'a', lit: false, glass: { color: 'x', height: 1 } }, { id: 'b', lit: true, glass: { color: 'y', height: 2 } }]; expect(toggle(l, 'a')[1]).toBe(l[1]); expect(paint(l, 'a', 'z')[1]).toBe(l[1]);",
+       "fb": "The pane that did not change must be the **same** object: copy only what changed."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const l = [{ id: 'a', lit: false, glass: { color: 'x', height: 1 } }]; const r = paint(l, 'a', 'z'); expect(r[0]).toEqual({ id: 'a', lit: false, glass: { color: 'z', height: 1 } }); expect(l[0].glass.color).toBe('x');",
+       "fb": "`paint` changes the colour in the copy and keeps the height. The old colour must not change: copy the `glass` too."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const s = new Set(['a']); const r = mark(s, 'b'); expect([...r]).toEqual(['a', 'b']); expect([...s]).toEqual(['a']); expect([...mark(r, 'a')]).toEqual(['b']);",
+       "fb": "`mark` returns a new set: it adds what was not there and removes what was."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Quantos andares há entre a lista e `cor`?",
+      "en": "How many levels are there between the list and `color`?"
+     },
+     {
+      "pt": "`map`, com `p.id === id ? cópia : p`. A cópia de `pintar` tem um espalhamento por andar.",
+      "en": "`map`, with `p.id === id ? copy : p`. The copy in `paint` has one spread per level."
+     },
+     {
+      "pt": "`{ ...p, vidro: { ...p.vidro, cor } }`; e em `marcar`: `const n = new Set(ids); if (!n.delete(id)) n.add(id); return n;`",
+      "en": "`{ ...p, glass: { ...p.glass, color } }`; and in `mark`: `const n = new Set(ids); if (!n.delete(id)) n.add(id); return n;`"
+     }
+    ],
+    "certo": {
+     "pt": "Guardar o mesmo objeto quando nada mudou é o que permite ao React pular o que está igual.",
+     "en": "Keeping the same object when nothing changed is what lets React skip what is unchanged."
+    },
+    "pecas": {
+     "pt": [
+      "paineis.map(",
+      "{ ...p, aceso: !p.aceso }",
+      "{ ...p.vidro, cor }",
+      "new Set(ids)"
+     ],
+     "en": [
+      "panes.map(",
+      "{ ...p, lit: !p.lit }",
+      "{ ...p.glass, color }",
+      "new Set(ids)"
+     ]
+    },
+    "id": "m07-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O botão “desfazer” volta para uma lista que já tem a mudança nova. O histórico guarda `[...historico, paineis]` a cada troca. Onde está o defeito?",
+     "en": "The “undo” button goes back to a list that already has the new change. The history stores `[...history, panes]` on each change. Where is the defect?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Falta usar `structuredClone` em cada lista antes de guardar no histórico",
+       "en": "Each list needs `structuredClone` before going into the history"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esconde o defeito a um custo alto: tudo vira objeto novo, e o React desenha tudo de novo.",
+       "en": "It hides the defect at a high price: everything becomes a new object, and React redraws it all."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O histórico devia ser um `useRef`, porque o estado guarda só um valor",
+       "en": "The history should be a `useRef`, because state keeps only one value"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Estado guarda uma lista sem problema.",
+       "en": "State holds a list with no problem."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O React atualiza as fotos antigas quando o estado muda outra vez",
+       "en": "React updates old snapshots when state changes again"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O React nunca toca nelas. Quem tocou foi o nosso código.",
+       "en": "React never touches them. Our code did."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Alguma troca altera o painel no lugar, e o histórico guarda o mesmo objeto",
+       "en": "Some change alters the pane in place, and the history holds the same object"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O histórico guarda referências. Mexeu no objeto, mexeu no passado.",
+       "en": "Yes. The history holds references. Touch the object and you touch the past."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que o histórico guarda: cópias ou setas para os mesmos objetos?",
+      "en": "What does the history hold: copies or arrows to the same objects?"
+     },
+     {
+      "pt": "Quem poderia ter mudado um objeto que já estava lá?",
+      "en": "Who could have changed an object that was already there?"
+     },
+     {
+      "pt": "Uma troca como `painel.aceso = true` em algum lugar.",
+      "en": "A change like `pane.lit = true` somewhere."
+     }
+    ],
+    "explicacao": {
+     "pt": "Com trocas imutáveis, desfazer é só guardar as versões. Você vai fazer isso na missão.",
+     "en": "With immutable changes, undo is just keeping the versions. You will do it in the mission."
+    },
+    "quem": "rosa",
+    "id": "m07-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "Estado novo é objeto novo, em cada andar do caminho que mudou.",
+   "en": "New state means a new object, at every level of the path that changed."
+  }
+ },
+ {
+  "id": "m07-3",
+  "mundo": "07",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Guarde só o essencial",
+   "en": "Keep only the essentials"
+  },
+  "minutos": 11,
+  "quem": "rosa",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Estado derivado",
+     "en": "Derived state"
+    },
+    "texto": [
+     {
+      "pt": "Se dá para **calcular** a partir das props ou de outro estado, não guarde. `filtradas`, `total` e `temErro` são contas. Guardar uma cópia é prometer atualizá-la em todo lugar, para sempre.",
+      "en": "If you can **compute** it from props or other state, do not store it. `filtered`, `total` and `hasError` are calculations. Storing a copy means promising to update it everywhere, forever."
+     },
+     {
+      "pt": "Sinal de alerta: um `useEffect` que só chama `setAlgo` quando outra coisa muda. Isso desenha a tela duas vezes, e na primeira ela mente. Calcule no render.",
+      "en": "A warning sign: a `useEffect` that only calls `setSomething` when something else changes. That draws the screen twice, and the first time it lies. Compute it while rendering."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Estado derivado",
+      "en": "Derived state"
+     },
+     "def": {
+      "pt": "Um valor que se calcula do que já existe. Não precisa ser guardado.",
+      "en": "A value computed from what already exists. It need not be stored."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Quem é o dono?",
+     "en": "Who owns it?"
+    },
+    "texto": [
+     {
+      "pt": "Dois componentes precisam do mesmo dado? O estado **sobe** para o pai mais próximo dos dois. Desce como prop, e a mudança sobe por uma função: `aoMudar: (id: string) => void`.",
+      "en": "Do two components need the same data? The state is **lifted** to their closest shared parent. It comes down as a prop, and the change goes up through a function: `onChange: (id: string) => void`."
+     },
+     {
+      "pt": "E guarde o `id` da peça escolhida, não a peça. Se a lista atualizar, um objeto copiado fica velho; o `id` continua achando o certo.",
+      "en": "And store the chosen piece's `id`, not the piece. If the list updates, a copied object goes stale; the `id` still finds the right one."
+     }
+    ],
+    "quem": "rosa"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Uma tela de catálogo com busca. O que precisa ser estado?",
+     "en": "A catalogue screen with search. What needs to be state?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "estado",
+       "texto": {
+        "pt": "Precisa guardar",
+        "en": "Must be stored"
+       }
+      },
+      {
+       "id": "conta",
+       "texto": {
+        "pt": "Dá para calcular",
+        "en": "Can be computed"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "O texto digitado na busca",
+        "en": "The text typed in the search"
+       },
+       "certa": "estado",
+       "fb": {
+        "pt": "Só a pessoa sabe. Não vem de nenhum outro dado.",
+        "en": "Only the person knows it. It comes from no other data."
+       }
+      },
+      {
+       "texto": {
+        "pt": "As peças que combinam com a busca",
+        "en": "The pieces that match the search"
+       },
+       "certa": "conta",
+       "fb": {
+        "pt": "Peças mais texto: um `filter` no render.",
+        "en": "Pieces plus text: a `filter` while rendering."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O `id` da peça escolhida",
+        "en": "The chosen piece's `id`"
+       },
+       "certa": "estado",
+       "fb": {
+        "pt": "É uma decisão da pessoa.",
+        "en": "It is the person's decision."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O nome da peça escolhida",
+        "en": "The chosen piece's name"
+       },
+       "certa": "conta",
+       "fb": {
+        "pt": "Ache pelo `id` na lista.",
+        "en": "Find it in the list by `id`."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Se o botão “Limpar” fica desabilitado",
+        "en": "Whether the “Clear” button is disabled"
+       },
+       "certa": "conta",
+       "fb": {
+        "pt": "`busca === ''` já responde.",
+        "en": "`query === ''` already answers."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Se o painel de filtros está aberto",
+        "en": "Whether the filter panel is open"
+       },
+       "certa": "estado",
+       "fb": {
+        "pt": "Um clique abriu, e nada mais na tela diz isso.",
+        "en": "A click opened it, and nothing else on screen says so."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Se apagasse este dado, daria para refazê-lo com os outros?",
+      "en": "If you deleted this data, could you rebuild it from the rest?"
+     },
+     {
+      "pt": "Decisões e digitação são estado.",
+      "en": "Decisions and typing are state."
+     },
+     {
+      "pt": "Calculáveis: a lista filtrada, o nome e o botão desabilitado.",
+      "en": "Computable: the filtered list, the name and the disabled button."
+     }
+    ],
+    "explicacao": {
+     "pt": "Três estados pequenos, e a tela inteira sai deles.",
+     "en": "Three small states, and the whole screen comes from them."
+    },
+    "id": "m07-3.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Este catálogo guarda quatro estados e se contradiz: adicionar uma peça não atualiza a lista filtrada. Deixe só `pecas`, `busca` e `escolhidaId`. A busca ignora maiúsculas. Mostre `2 de 3 peças` e a peça escolhida, que some se for filtrada para fora.",
+     "en": "This catalogue stores four states and contradicts itself: adding a piece does not update the filtered list. Keep only `pieces`, `query` and `chosenId`. The search ignores case. Show `2 of 3 pieces` and the chosen piece, which disappears if it is filtered out."
+    },
+    "base": {
+     "pt": {
+      "/App.tsx": "import { useState } from 'react';\n\ntype Peca = { id: string; nome: string };\n\nexport function Catalogo({ iniciais }: { iniciais: Peca[] }) {\n  const [pecas, setPecas] = useState(iniciais);\n  const [busca, setBusca] = useState('');\n  const [filtradas, setFiltradas] = useState(iniciais);\n  const [escolhida, setEscolhida] = useState<Peca | null>(null);\n\n  return (\n    <section>\n      <label>Buscar <input value={busca} onChange={(e) => {\n        setBusca(e.target.value);\n        setFiltradas(pecas.filter((p) => p.nome.includes(e.target.value)));\n      }} /></label>\n      <p role=\"status\">{filtradas.length} de {pecas.length} peças</p>\n      <ul>\n        {filtradas.map((p) => <li key={p.id}><button type=\"button\" onClick={() => setEscolhida(p)}>{p.nome}</button></li>)}\n      </ul>\n      <button type=\"button\" onClick={() => setPecas([...pecas, { id: `n${pecas.length}`, nome: 'Nova lua' }])}>Adicionar</button>\n      {escolhida && <p>Escolhida: {escolhida.nome}</p>}\n    </section>\n  );\n}\n\nexport const Mostra = () => <Catalogo iniciais={[{ id: 'a', nome: 'Lua' }, { id: 'b', nome: 'Sol' }]} />;"
+     },
+     "en": {
+      "/App.tsx": "import { useState } from 'react';\n\ntype Piece = { id: string; name: string };\n\nexport function Catalogue({ initial }: { initial: Piece[] }) {\n  const [pieces, setPieces] = useState(initial);\n  const [query, setQuery] = useState('');\n  const [filtered, setFiltered] = useState(initial);\n  const [chosen, setChosen] = useState<Piece | null>(null);\n\n  return (\n    <section>\n      <label>Search <input value={query} onChange={(e) => {\n        setQuery(e.target.value);\n        setFiltered(pieces.filter((p) => p.name.includes(e.target.value)));\n      }} /></label>\n      <p role=\"status\">{filtered.length} of {pieces.length} pieces</p>\n      <ul>\n        {filtered.map((p) => <li key={p.id}><button type=\"button\" onClick={() => setChosen(p)}>{p.name}</button></li>)}\n      </ul>\n      <button type=\"button\" onClick={() => setPieces([...pieces, { id: `n${pieces.length}`, name: 'New moon' }])}>Add</button>\n      {chosen && <p>Chosen: {chosen.name}</p>}\n    </section>\n  );\n}\n\nexport const Demo = () => <Catalogue initial={[{ id: 'a', name: 'Moon' }, { id: 'b', name: 'Sun' }]} />;"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/App.tsx": "import { useState } from 'react';\n\ntype Peca = { id: string; nome: string };\n\nexport function Catalogo({ iniciais }: { iniciais: Peca[] }) {\n  const [pecas, setPecas] = useState(iniciais);\n  const [busca, setBusca] = useState('');\n  const [escolhidaId, setEscolhidaId] = useState<string | null>(null);\n\n  const filtradas = pecas.filter((p) => p.nome.toLowerCase().includes(busca.toLowerCase()));\n  const escolhida = filtradas.find((p) => p.id === escolhidaId);\n\n  return (\n    <section>\n      <label>Buscar <input value={busca} onChange={(e) => setBusca(e.target.value)} /></label>\n      <p role=\"status\">{filtradas.length} de {pecas.length} peças</p>\n      <ul>\n        {filtradas.map((p) => <li key={p.id}><button type=\"button\" onClick={() => setEscolhidaId(p.id)}>{p.nome}</button></li>)}\n      </ul>\n      <button type=\"button\" onClick={() => setPecas([...pecas, { id: `n${pecas.length}`, nome: 'Nova lua' }])}>Adicionar</button>\n      {escolhida && <p>Escolhida: {escolhida.nome}</p>}\n    </section>\n  );\n}\n\nexport const Mostra = () => <Catalogo iniciais={[{ id: 'a', nome: 'Lua' }, { id: 'b', nome: 'Sol' }]} />;"
+     },
+     "en": {
+      "/App.tsx": "import { useState } from 'react';\n\ntype Piece = { id: string; name: string };\n\nexport function Catalogue({ initial }: { initial: Piece[] }) {\n  const [pieces, setPieces] = useState(initial);\n  const [query, setQuery] = useState('');\n  const [chosenId, setChosenId] = useState<string | null>(null);\n\n  const filtered = pieces.filter((p) => p.name.toLowerCase().includes(query.toLowerCase()));\n  const chosen = filtered.find((p) => p.id === chosenId);\n\n  return (\n    <section>\n      <label>Search <input value={query} onChange={(e) => setQuery(e.target.value)} /></label>\n      <p role=\"status\">{filtered.length} of {pieces.length} pieces</p>\n      <ul>\n        {filtered.map((p) => <li key={p.id}><button type=\"button\" onClick={() => setChosenId(p.id)}>{p.name}</button></li>)}\n      </ul>\n      <button type=\"button\" onClick={() => setPieces([...pieces, { id: `n${pieces.length}`, name: 'New moon' }])}>Add</button>\n      {chosen && <p>Chosen: {chosen.name}</p>}\n    </section>\n  );\n}\n\nexport const Demo = () => <Catalogue initial={[{ id: 'a', name: 'Moon' }, { id: 'b', name: 'Sun' }]} />;"
+     }
+    },
+    "principal": {
+     "pt": "/App.tsx",
+     "en": "/App.tsx"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "teste",
+       "codigo": "render(<Mostra />); await user.click(screen.getByRole('button', { name: 'Adicionar' })); expect(screen.getAllByRole('listitem')).toHaveLength(3); expect(screen.getByRole('status')).toHaveTextContent('3 de 3');",
+       "fb": "Ao adicionar, a peça nova precisa aparecer na lista. Calcule `filtradas` no render, em vez de guardar."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Mostra />); await user.type(screen.getByRole('textbox'), 'LU'); expect(screen.getAllByRole('listitem')).toHaveLength(1); expect(screen.getByRole('status')).toHaveTextContent('1 de 2');",
+       "fb": "Buscar em maiúsculas precisa achar a Lua: compare tudo em minúsculas."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Mostra />); await user.type(screen.getByRole('textbox'), 'lu'); await user.click(screen.getByRole('button', { name: 'Adicionar' })); expect(screen.getByRole('status')).toHaveTextContent('2 de 3');",
+       "fb": "Com a busca ativa, a peça nova que combina também entra: `2 de 3`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<Mostra />); await user.click(screen.getByRole('button', { name: 'Sol' })); expect(container).toHaveTextContent('Escolhida: Sol'); await user.type(screen.getByRole('textbox'), 'lu'); expect(container).not.toHaveTextContent('Escolhida:');",
+       "fb": "A escolhida que saiu do filtro precisa sumir da tela. Guarde o `id` e procure em `filtradas`."
+      },
+      {
+       "tipo": "texto",
+       "codigo": "useEffect",
+       "fb": "Não precisa de `useEffect`: é uma conta, faça no render.",
+       "nega": true
+      }
+     ],
+     "en": [
+      {
+       "tipo": "teste",
+       "codigo": "render(<Demo />); await user.click(screen.getByRole('button', { name: 'Add' })); expect(screen.getAllByRole('listitem')).toHaveLength(3); expect(screen.getByRole('status')).toHaveTextContent('3 of 3');",
+       "fb": "On adding, the new piece must appear in the list. Compute `filtered` while rendering instead of storing it."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Demo />); await user.type(screen.getByRole('textbox'), 'MOO'); expect(screen.getAllByRole('listitem')).toHaveLength(1); expect(screen.getByRole('status')).toHaveTextContent('1 of 2');",
+       "fb": "Searching in upper case must find the Moon: compare everything in lower case."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Demo />); await user.type(screen.getByRole('textbox'), 'moo'); await user.click(screen.getByRole('button', { name: 'Add' })); expect(screen.getByRole('status')).toHaveTextContent('2 of 3');",
+       "fb": "With an active search, a new matching piece gets in too: `2 of 3`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<Demo />); await user.click(screen.getByRole('button', { name: 'Sun' })); expect(container).toHaveTextContent('Chosen: Sun'); await user.type(screen.getByRole('textbox'), 'moo'); expect(container).not.toHaveTextContent('Chosen:');",
+       "fb": "A chosen piece filtered out must leave the screen. Store the `id` and look it up in `filtered`."
+      },
+      {
+       "tipo": "texto",
+       "codigo": "useEffect",
+       "fb": "No `useEffect` needed: it is a calculation, do it while rendering.",
+       "nega": true
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Quais dos quatro estados saem dos outros por conta?",
+      "en": "Which of the four states can be computed from the others?"
+     },
+     {
+      "pt": "`filtradas` vira uma `const` no meio do componente. A escolhida vira um `find`.",
+      "en": "`filtered` becomes a `const` in the middle of the component. The chosen one becomes a `find`."
+     },
+     {
+      "pt": "`const filtradas = pecas.filter(p => p.nome.toLowerCase().includes(busca.toLowerCase())); const escolhida = filtradas.find(p => p.id === escolhidaId);`",
+      "en": "`const filtered = pieces.filter(p => p.name.toLowerCase().includes(query.toLowerCase())); const chosen = filtered.find(p => p.id === chosenId);`"
+     }
+    ],
+    "certo": {
+     "pt": "Menos um estado, menos um lugar para esquecer. E agora ela não tem como se contradizer.",
+     "en": "One state fewer, one place fewer to forget. And now it has no way to contradict itself."
+    },
+    "pecas": {
+     "pt": [
+      "const filtradas = pecas.filter(",
+      ".toLowerCase()",
+      "filtradas.find("
+     ],
+     "en": [
+      "const filtered = pieces.filter(",
+      ".toLowerCase()",
+      "filtered.find("
+     ]
+    },
+    "react": true,
+    "mostra": true,
+    "id": "m07-3.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "`<Editor peca={peca} />` faz `useState(peca.nome)`. Ao escolher outra peça, o campo continua com o nome da anterior. Qual é o conserto mais simples?",
+     "en": "`<Editor piece={piece} />` does `useState(piece.name)`. On choosing another piece, the field keeps the previous one's name. What is the simplest fix?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Dar uma chave: `<Editor key={peca.id} peca={peca} />`",
+       "en": "Give it a key: `<Editor key={piece.id} piece={piece} />`"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Outra chave é outro componente: o estado nasce de novo com a peça nova.",
+       "en": "Yes. Another key means another component: the state is born again with the new piece."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Um `useEffect` que chama `setNome` sempre que a prop `peca` muda",
+       "en": "A `useEffect` calling `setName` whenever the `piece` prop changes"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Funciona com um render errado no meio, e apaga o que a pessoa digitou se a mesma peça vier atualizada.",
+       "en": "It works with one wrong render in between, and wipes what the person typed if the same piece arrives updated."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Trocar `useState(peca.nome)` por `useState(() => peca.nome)`",
+       "en": "Swap `useState(piece.name)` for `useState(() => piece.name)`"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A função também só é usada no primeiro render.",
+       "en": "The function is also used only on the first render."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ler `peca.nome` direto e não ter estado nenhum no editor",
+       "en": "Read `piece.name` directly and keep no state in the editor"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aí não dá para guardar o rascunho enquanto a pessoa digita.",
+       "en": "Then there is nowhere to keep the draft while the person types."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Quantas vezes o valor inicial de `useState` é usado?",
+      "en": "How many times is `useState`'s initial value used?"
+     },
+     {
+      "pt": "Uma: quando o componente nasce. Como fazê-lo nascer de novo?",
+      "en": "Once: when the component is born. How do you make it be born again?"
+     },
+     {
+      "pt": "Mudando a `key`.",
+      "en": "By changing the `key`."
+     }
+    ],
+    "explicacao": {
+     "pt": "A `key` não serve só para listas: ela diz quem é quem.",
+     "en": "A `key` is not just for lists: it says who is who."
+    },
+    "quem": "lumen",
+    "id": "m07-3.3"
+   }
+  ],
+  "diario": {
+   "pt": "Se dá para calcular, não guarde. E guarde o `id`, não a cópia.",
+   "en": "If you can compute it, do not store it. And store the `id`, not the copy."
+  }
+ },
+ {
+  "id": "m07-4",
+  "mundo": "07",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Um lugar para as regras",
+   "en": "One place for the rules"
+  },
+  "minutos": 12,
+  "quem": "lumen",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Reducer",
+     "en": "Reducer"
+    },
+    "texto": [
+     {
+      "pt": "Quando várias trocas mexem no mesmo estado, junte as regras numa função pura: `(estado, acao) => estado novo`. A tela só diz **o que aconteceu**; o reducer decide o que muda.",
+      "en": "When several changes touch the same state, gather the rules in a pure function: `(state, action) => new state`. The screen only says **what happened**; the reducer decides what changes."
+     },
+     {
+      "pt": "As ações são uma união discriminada. O compilador cobra o campo certo em cada `dispatch`, e o retorno anotado cobra cada caso: se um ficar de fora, a função pode terminar sem devolver nada, e isso não compila.",
+      "en": "Actions are a discriminated union. The compiler demands the right field in each `dispatch`, and the annotated return demands every case: leave one out and the function may end without returning anything, which does not compile."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Reducer",
+      "en": "Reducer"
+     },
+     "def": {
+      "pt": "Uma função pura que recebe o estado e uma ação e devolve o próximo estado.",
+      "en": "A pure function that takes the state and an action and returns the next state."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "useReducer na tela",
+     "en": "useReducer on screen"
+    },
+    "texto": [
+     {
+      "pt": "No componente, `useReducer(reduzir, inicial)` toma o lugar do `useState`. Ele devolve o par **estado e `dispatch`**. `dispatch(acao)` põe a ação na fila; o React chama o seu reducer e, se voltar um estado diferente, desenha de novo.",
+      "en": "In the component, `useReducer(reducer, initial)` takes the place of `useState`. It returns the pair **state and `dispatch`**. `dispatch(action)` queues the action; React calls your reducer and, if a different state comes back, draws again."
+     },
+     {
+      "pt": "Os tipos saem todos do reducer: não precisa anotar nada na chamada.",
+      "en": "All the types come from the reducer: there is nothing to annotate in the call."
+     }
+    ],
+    "quem": "rosa",
+    "trecho": {
+     "pt": "import { useReducer } from 'react';\n\ntype Acao = { tipo: 'subir' } | { tipo: 'zerar' };\n\nfunction reduzir(brilho: number, acao: Acao): number {\n  switch (acao.tipo) {\n    case 'subir': return Math.min(10, brilho + 1);\n    case 'zerar': return 0;\n  }\n}\n\nexport function Lampada() {\n  const [brilho, dispatch] = useReducer(reduzir, 0);\n  return (\n    <p>\n      {brilho} <button type=\"button\" onClick={() => dispatch({ tipo: 'subir' })}>+</button>\n      <button type=\"button\" onClick={() => dispatch({ tipo: 'zerar' })}>Zerar</button>\n    </p>\n  );\n}",
+     "en": "import { useReducer } from 'react';\n\ntype Action = { kind: 'raise' } | { kind: 'reset' };\n\nfunction reducer(brightness: number, action: Action): number {\n  switch (action.kind) {\n    case 'raise': return Math.min(10, brightness + 1);\n    case 'reset': return 0;\n  }\n}\n\nexport function Lamp() {\n  const [brightness, dispatch] = useReducer(reducer, 0);\n  return (\n    <p>\n      {brightness} <button type=\"button\" onClick={() => dispatch({ kind: 'raise' })}>+</button>\n      <button type=\"button\" onClick={() => dispatch({ kind: 'reset' })}>Reset</button>\n    </p>\n  );\n}"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Testar sem tela",
+     "en": "Test without a screen"
+    },
+    "texto": [
+     {
+      "pt": "O reducer não sabe que o React existe. Você testa com um valor de entrada e um de saída, sem clicar em nada, em milésimos de segundo.",
+      "en": "The reducer does not know React exists. You test it with a value in and a value out, clicking nothing, in milliseconds."
+     },
+     {
+      "pt": "Vale a pena quando há regras. Para um interruptor sozinho, `useState` diz a mesma coisa com menos linhas.",
+      "en": "It pays off when there are rules. For a lone switch, `useState` says the same with fewer lines."
+     }
+    ],
+    "quem": "lumen",
+    "trecho": {
+     "pt": "type Acao = { tipo: 'subir' } | { tipo: 'ajustar'; brilho: number };\n\nfunction reduzir(brilho: number, acao: Acao): number {\n  switch (acao.tipo) {\n    case 'subir': return Math.min(10, brilho + 1);\n    case 'ajustar': return acao.brilho;\n  }\n}\n\nconst depois = [{ tipo: 'subir' } as const, { tipo: 'subir' } as const].reduce(reduzir, 0); // 2",
+     "en": "type Action = { kind: 'raise' } | { kind: 'set'; brightness: number };\n\nfunction reducer(brightness: number, action: Action): number {\n  switch (action.kind) {\n    case 'raise': return Math.min(10, brightness + 1);\n    case 'set': return action.brightness;\n  }\n}\n\nconst after = [{ kind: 'raise' } as const, { kind: 'raise' } as const].reduce(reducer, 0); // 2"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Um destes `dispatch` o compilador recusa. Qual?",
+     "en": "The compiler refuses one of these `dispatch` calls. Which?"
+    },
+    "bancada": {
+     "tipo": "linha",
+     "codigo": {
+      "pt": "type Acao =\n  | { tipo: 'alternar'; id: string }\n  | { tipo: 'pintar'; id: string; cor: 'azul' | 'rubi' }\n  | { tipo: 'limpar' };\ndeclare function dispatch(acao: Acao): void;\ndeclare const cor: string;\n\ndispatch({ tipo: 'alternar', id: 'V-1' });\ndispatch({ tipo: 'pintar', id: 'V-1', cor: 'rubi' });\ndispatch({ tipo: 'limpar' });\ndispatch({ tipo: 'pintar', id: 'V-1', cor });",
+      "en": "type Action =\n  | { kind: 'toggle'; id: string }\n  | { kind: 'paint'; id: string; color: 'blue' | 'ruby' }\n  | { kind: 'clear' };\ndeclare function dispatch(action: Action): void;\ndeclare const color: string;\n\ndispatch({ kind: 'toggle', id: 'V-1' });\ndispatch({ kind: 'paint', id: 'V-1', color: 'ruby' });\ndispatch({ kind: 'clear' });\ndispatch({ kind: 'paint', id: 'V-1', color });"
+     },
+     "certa": 11,
+     "erro": {
+      "pt": "Type 'string' is not assignable to type '\"azul\" | \"rubi\"'.",
+      "en": "Type 'string' is not assignable to type '\"blue\" | \"ruby\"'."
+     },
+     "fbs": {
+      "9": {
+       "pt": "`'rubi'` escrito ali é um literal da união.",
+       "en": "`'ruby'` written there is a literal from the union."
+      },
+      "10": {
+       "pt": "`limpar` não leva mais nada.",
+       "en": "`clear` carries nothing else."
+      }
+     }
+    },
+    "pistas": [
+     {
+      "pt": "Para cada linha, ache o caso da união e confira os campos.",
+      "en": "For each line, find the union's case and check the fields."
+     },
+     {
+      "pt": "Que tipo tem a variável `cor` da linha 6?",
+      "en": "Which type does the `color` variable from line 6 have?"
+     },
+     {
+      "pt": "`string` pode ser qualquer texto; a ação aceita dois.",
+      "en": "`string` can be any text; the action accepts two."
+     }
+    ],
+    "explicacao": {
+     "pt": "O valor pode até ser `'rubi'` na hora. O compilador só tem o tipo, e o tipo permite `'roxo'`. Prove antes, como no mundo 4.",
+     "en": "The value may even be `'ruby'` at the time. The compiler only has the type, and the type allows `'purple'`. Prove it first, as in world 4."
+    },
+    "id": "m07-4.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Escreva o reducer do carrinho do ateliê. `adicionar` soma 1 (ou cria com quantidade 1); `mudar` põe a quantidade pedida, e quantidade 0 ou menor **remove**; `limpar` esvazia. Uma ação que não muda nada devolve **o mesmo estado**. Escreva o tipo `Acao` também.",
+     "en": "Write the workshop's basket reducer. `add` adds 1 (or creates it with quantity 1); `change` sets the requested quantity, and a quantity of 0 or below **removes** it; `clear` empties it. An action that changes nothing returns **the same state**. Write the `Action` type as well."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "export type Item = { codigo: string; quantidade: number };\nexport type Acao = { tipo: string; codigo?: string; quantidade?: number };\n\nexport function reduzir(itens: readonly Item[], acao: Acao): readonly Item[] {\n  return itens;\n}"
+     },
+     "en": {
+      "/main.ts": "export type Item = { code: string; quantity: number };\nexport type Action = { kind: string; code?: string; quantity?: number };\n\nexport function reducer(items: readonly Item[], action: Action): readonly Item[] {\n  return items;\n}"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "export type Item = { codigo: string; quantidade: number };\nexport type Acao =\n  | { tipo: 'adicionar'; codigo: string }\n  | { tipo: 'mudar'; codigo: string; quantidade: number }\n  | { tipo: 'limpar' };\n\nexport function reduzir(itens: readonly Item[], acao: Acao): readonly Item[] {\n  switch (acao.tipo) {\n    case 'adicionar': {\n      const atual = itens.find((i) => i.codigo === acao.codigo);\n      if (!atual) return [...itens, { codigo: acao.codigo, quantidade: 1 }];\n      return itens.map((i) => (i === atual ? { ...i, quantidade: i.quantidade + 1 } : i));\n    }\n    case 'mudar': {\n      const atual = itens.find((i) => i.codigo === acao.codigo);\n      if (!atual || atual.quantidade === acao.quantidade) return itens;\n      if (acao.quantidade <= 0) return itens.filter((i) => i !== atual);\n      return itens.map((i) => (i === atual ? { ...i, quantidade: acao.quantidade } : i));\n    }\n    case 'limpar':\n      return itens.length === 0 ? itens : [];\n  }\n}"
+     },
+     "en": {
+      "/main.ts": "export type Item = { code: string; quantity: number };\nexport type Action =\n  | { kind: 'add'; code: string }\n  | { kind: 'change'; code: string; quantity: number }\n  | { kind: 'clear' };\n\nexport function reducer(items: readonly Item[], action: Action): readonly Item[] {\n  switch (action.kind) {\n    case 'add': {\n      const current = items.find((i) => i.code === action.code);\n      if (!current) return [...items, { code: action.code, quantity: 1 }];\n      return items.map((i) => (i === current ? { ...i, quantity: i.quantity + 1 } : i));\n    }\n    case 'change': {\n      const current = items.find((i) => i.code === action.code);\n      if (!current || current.quantity === action.quantity) return items;\n      if (action.quantity <= 0) return items.filter((i) => i !== current);\n      return items.map((i) => (i === current ? { ...i, quantity: action.quantity } : i));\n    }\n    case 'clear':\n      return items.length === 0 ? items : [];\n  }\n}"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\nconst _a: Acao = { tipo: 'mudar', codigo: 'a' };\n// @ts-expect-error\nconst _b: Acao = { tipo: 'voar' };\nconst _c: Acao[] = [{ tipo: 'limpar' }, { tipo: 'adicionar', codigo: 'a' }, { tipo: 'mudar', codigo: 'a', quantidade: 1 }];",
+       "fb": "`Acao` precisa ser uma união de três casos, cada um com os próprios campos obrigatórios."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const e: Item[] = [{ codigo: 'a', quantidade: 1 }]; expect(reduzir(e, { tipo: 'adicionar', codigo: 'a' })).toEqual([{ codigo: 'a', quantidade: 2 }]); expect(reduzir(e, { tipo: 'adicionar', codigo: 'b' })).toEqual([{ codigo: 'a', quantidade: 1 }, { codigo: 'b', quantidade: 1 }]); expect(e).toEqual([{ codigo: 'a', quantidade: 1 }]);",
+       "fb": "`adicionar` soma 1 ao que existe ou cria com 1, sem mexer no estado antigo."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const e: Item[] = [{ codigo: 'a', quantidade: 1 }, { codigo: 'b', quantidade: 2 }]; expect(reduzir(e, { tipo: 'mudar', codigo: 'a', quantidade: 5 })[0]).toEqual({ codigo: 'a', quantidade: 5 }); expect(reduzir(e, { tipo: 'mudar', codigo: 'a', quantidade: 0 })).toEqual([{ codigo: 'b', quantidade: 2 }]); expect(reduzir(e, { tipo: 'mudar', codigo: 'a', quantidade: -3 })).toHaveLength(1);",
+       "fb": "`mudar` para 5 dá 5; para 0 ou negativo, o item sai."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const e: Item[] = [{ codigo: 'a', quantidade: 1 }]; expect(reduzir(e, { tipo: 'mudar', codigo: 'z', quantidade: 3 })).toBe(e); expect(reduzir(e, { tipo: 'mudar', codigo: 'a', quantidade: 1 })).toBe(e);",
+       "fb": "Código desconhecido, ou a mesma quantidade: devolva o **mesmo** estado, para o React nem desenhar."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(reduzir([{ codigo: 'a', quantidade: 1 }], { tipo: 'limpar' })).toEqual([]); const v: Item[] = []; expect(reduzir(v, { tipo: 'limpar' })).toBe(v);",
+       "fb": "`limpar` esvazia, e um carrinho já vazio continua o mesmo."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "tipo",
+       "codigo": "// @ts-expect-error\nconst _a: Action = { kind: 'change', code: 'a' };\n// @ts-expect-error\nconst _b: Action = { kind: 'fly' };\nconst _c: Action[] = [{ kind: 'clear' }, { kind: 'add', code: 'a' }, { kind: 'change', code: 'a', quantity: 1 }];",
+       "fb": "`Action` must be a union of three cases, each with its own required fields."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const e: Item[] = [{ code: 'a', quantity: 1 }]; expect(reducer(e, { kind: 'add', code: 'a' })).toEqual([{ code: 'a', quantity: 2 }]); expect(reducer(e, { kind: 'add', code: 'b' })).toEqual([{ code: 'a', quantity: 1 }, { code: 'b', quantity: 1 }]); expect(e).toEqual([{ code: 'a', quantity: 1 }]);",
+       "fb": "`add` adds 1 to what exists or creates it with 1, without touching the old state."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const e: Item[] = [{ code: 'a', quantity: 1 }, { code: 'b', quantity: 2 }]; expect(reducer(e, { kind: 'change', code: 'a', quantity: 5 })[0]).toEqual({ code: 'a', quantity: 5 }); expect(reducer(e, { kind: 'change', code: 'a', quantity: 0 })).toEqual([{ code: 'b', quantity: 2 }]); expect(reducer(e, { kind: 'change', code: 'a', quantity: -3 })).toHaveLength(1);",
+       "fb": "`change` to 5 gives 5; to 0 or negative, the item goes."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const e: Item[] = [{ code: 'a', quantity: 1 }]; expect(reducer(e, { kind: 'change', code: 'z', quantity: 3 })).toBe(e); expect(reducer(e, { kind: 'change', code: 'a', quantity: 1 })).toBe(e);",
+       "fb": "Unknown code, or the same quantity: return the **same** state, so React does not even draw."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(reducer([{ code: 'a', quantity: 1 }], { kind: 'clear' })).toEqual([]); const v: Item[] = []; expect(reducer(v, { kind: 'clear' })).toBe(v);",
+       "fb": "`clear` empties it, and an already empty basket stays the same."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Escreva a união primeiro: o `switch` se completa sozinho.",
+      "en": "Write the union first: the `switch` fills itself in."
+     },
+     {
+      "pt": "Em cada caso, ache o item com `find` e pense: existe? muda alguma coisa?",
+      "en": "In each case, find the item with `find` and think: does it exist? does anything change?"
+     },
+     {
+      "pt": "Em `mudar`: se não achou ou é igual, `return itens`; se `quantidade <= 0`, `filter`; senão, `map` com cópia.",
+      "en": "In `change`: if not found or equal, `return items`; if `quantity <= 0`, `filter`; otherwise, `map` with a copy."
+     }
+    ],
+    "certo": {
+     "pt": "As regras do carrinho num lugar só, sem React, e testáveis em milissegundos.",
+     "en": "The basket's rules in one place, with no React, and testable in milliseconds."
+    },
+    "pecas": {
+     "pt": [
+      "switch (acao.tipo)",
+      "itens.find(",
+      "itens.filter(",
+      "{ ...i, quantidade:"
+     ],
+     "en": [
+      "switch (action.kind)",
+      "items.find(",
+      "items.filter(",
+      "{ ...i, quantity:"
+     ]
+    },
+    "id": "m07-4.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Um componente tem `aberto` e `busca`, dois `useState` que nunca mudam juntos. A colega sugere um `useReducer` “para ficar profissional”. O que você acha?",
+     "en": "A component has `open` and `query`, two `useState`s that never change together. A colleague suggests a `useReducer` “to look professional”. What do you think?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Trocar, porque o reducer evita renders que o `useState` faria",
+       "en": "Switch, because a reducer avoids renders `useState` would cause"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os dois desenham igual: quando o estado muda.",
+       "en": "Both draw alike: when the state changes."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Trocar, porque com dois estados os tipos deixam de ser conferidos",
+       "en": "Switch, because with two states the types stop being checked"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Cada `useState` tem o próprio tipo, conferido do mesmo jeito.",
+       "en": "Each `useState` has its own type, checked just the same."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Juntar os dois num objeto só, que é o meio do caminho entre eles",
+       "en": "Merge the two into one object, which is halfway between them"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aí mudar um exige copiar o outro, sem ganhar nada.",
+       "en": "Then changing one means copying the other, for no gain."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Deixar como está: não há regra comum para juntar",
+       "en": "Leave it as it is: there is no shared rule to gather"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Reducer paga o próprio custo quando várias ações mexem no mesmo estado.",
+       "en": "Yes. A reducer pays for itself when several actions touch the same state."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "Que regra envolve os dois ao mesmo tempo?",
+      "en": "Which rule involves both at once?"
+     },
+     {
+      "pt": "Nenhuma. O que o reducer juntaria?",
+      "en": "None. What would the reducer gather?"
+     },
+     {
+      "pt": "Nada: dois `useState` contam a história em duas linhas.",
+      "en": "Nothing: two `useState`s tell the story in two lines."
+     }
+    ],
+    "explicacao": {
+     "pt": "Ferramenta maior não é sinal de código melhor.",
+     "en": "A bigger tool is not a sign of better code."
+    },
+    "quem": "rosa",
+    "id": "m07-4.3"
+   }
+  ],
+  "diario": {
+   "pt": "A tela conta o que aconteceu; o reducer decide o que muda. E ele se testa sem tela.",
+   "en": "The screen says what happened; the reducer decides what changes. And it can be tested with no screen."
+  }
+ },
+ {
+  "id": "m07-missao",
+  "mundo": "07",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "Acender a rosácea",
+   "en": "Light the rose window"
+  },
+  "minutos": 22,
+  "quem": "lumen",
+  "cartoes": [],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Comece pelas regras, sem tela. `alternar` acende ou apaga um painel; `marcar` põe ou tira da seleção; `acender` e `apagar` valem para **todas as selecionadas** e depois limpam a seleção. Nada do estado recebido pode mudar.",
+     "en": "Start with the rules, with no screen. `toggle` turns one pane on or off; `mark` adds to or removes from the selection; `turnOn` and `turnOff` apply to **every selected pane** and then clear the selection. Nothing in the state received may change."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "export type Painel = { id: string; nome: string; aceso: boolean };\nexport type Vitral = { paineis: readonly Painel[]; selecionadas: ReadonlySet<string> };\n\nexport type Acao =\n  | { tipo: 'alternar'; id: string }\n  | { tipo: 'marcar'; id: string }\n  | { tipo: 'acender' }\n  | { tipo: 'apagar' };\n\nexport function reduzir(vitral: Vitral, acao: Acao): Vitral {\n  return vitral;\n}"
+     },
+     "en": {
+      "/main.ts": "export type Pane = { id: string; name: string; lit: boolean };\nexport type Glass = { panes: readonly Pane[]; selected: ReadonlySet<string> };\n\nexport type Action =\n  | { kind: 'toggle'; id: string }\n  | { kind: 'mark'; id: string }\n  | { kind: 'turnOn' }\n  | { kind: 'turnOff' };\n\nexport function reducer(glass: Glass, action: Action): Glass {\n  return glass;\n}"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "export type Painel = { id: string; nome: string; aceso: boolean };\nexport type Vitral = { paineis: readonly Painel[]; selecionadas: ReadonlySet<string> };\n\nexport type Acao =\n  | { tipo: 'alternar'; id: string }\n  | { tipo: 'marcar'; id: string }\n  | { tipo: 'acender' }\n  | { tipo: 'apagar' };\n\nexport function reduzir(vitral: Vitral, acao: Acao): Vitral {\n  const luz = (aceso: boolean): Vitral => ({\n    paineis: vitral.paineis.map((p) => (vitral.selecionadas.has(p.id) && p.aceso !== aceso ? { ...p, aceso } : p)),\n    selecionadas: new Set(),\n  });\n  switch (acao.tipo) {\n    case 'alternar':\n      return { ...vitral, paineis: vitral.paineis.map((p) => (p.id === acao.id ? { ...p, aceso: !p.aceso } : p)) };\n    case 'marcar': {\n      const selecionadas = new Set(vitral.selecionadas);\n      if (!selecionadas.delete(acao.id)) selecionadas.add(acao.id);\n      return { ...vitral, selecionadas };\n    }\n    case 'acender':\n      return luz(true);\n    case 'apagar':\n      return luz(false);\n  }\n}"
+     },
+     "en": {
+      "/main.ts": "export type Pane = { id: string; name: string; lit: boolean };\nexport type Glass = { panes: readonly Pane[]; selected: ReadonlySet<string> };\n\nexport type Action =\n  | { kind: 'toggle'; id: string }\n  | { kind: 'mark'; id: string }\n  | { kind: 'turnOn' }\n  | { kind: 'turnOff' };\n\nexport function reducer(glass: Glass, action: Action): Glass {\n  const light = (lit: boolean): Glass => ({\n    panes: glass.panes.map((p) => (glass.selected.has(p.id) && p.lit !== lit ? { ...p, lit } : p)),\n    selected: new Set(),\n  });\n  switch (action.kind) {\n    case 'toggle':\n      return { ...glass, panes: glass.panes.map((p) => (p.id === action.id ? { ...p, lit: !p.lit } : p)) };\n    case 'mark': {\n      const selected = new Set(glass.selected);\n      if (!selected.delete(action.id)) selected.add(action.id);\n      return { ...glass, selected };\n    }\n    case 'turnOn':\n      return light(true);\n    case 'turnOff':\n      return light(false);\n  }\n}"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "teste",
+       "codigo": "const v: Vitral = { paineis: [{ id: 'a', nome: 'A', aceso: false }, { id: 'b', nome: 'B', aceso: true }], selecionadas: new Set(['a']) }; const r = reduzir(v, { tipo: 'alternar', id: 'b' }); expect(r.paineis.map(p => p.aceso)).toEqual([false, false]); expect([...r.selecionadas]).toEqual(['a']); expect(v.paineis[1].aceso).toBe(true);",
+       "fb": "`alternar` troca só aquele painel, guarda a seleção e não mexe no estado antigo."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const v: Vitral = { paineis: [], selecionadas: new Set(['a']) }; const r = reduzir(v, { tipo: 'marcar', id: 'b' }); expect([...r.selecionadas]).toEqual(['a', 'b']); expect([...reduzir(r, { tipo: 'marcar', id: 'a' }).selecionadas]).toEqual(['b']); expect([...v.selecionadas]).toEqual(['a']);",
+       "fb": "`marcar` inclui, e na segunda vez retira. Crie um `Set` novo."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const v: Vitral = { paineis: [{ id: 'a', nome: 'A', aceso: false }, { id: 'b', nome: 'B', aceso: true }, { id: 'c', nome: 'C', aceso: false }], selecionadas: new Set(['a', 'b']) }; const r = reduzir(v, { tipo: 'acender' }); expect(r.paineis.map(p => p.aceso)).toEqual([true, true, false]); expect(r.selecionadas.size).toBe(0); expect(v.selecionadas.size).toBe(2);",
+       "fb": "`acender` deixa acesas as selecionadas (a que já estava acesa continua), e limpa a seleção."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const v: Vitral = { paineis: [{ id: 'a', nome: 'A', aceso: true }, { id: 'c', nome: 'C', aceso: true }], selecionadas: new Set(['a']) }; const r = reduzir(v, { tipo: 'apagar' }); expect(r.paineis.map(p => p.aceso)).toEqual([false, true]); expect(r.paineis[1]).toBe(v.paineis[1]);",
+       "fb": "`apagar` apaga só as selecionadas, e o painel que não mudou continua o mesmo objeto."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "teste",
+       "codigo": "const v: Glass = { panes: [{ id: 'a', name: 'A', lit: false }, { id: 'b', name: 'B', lit: true }], selected: new Set(['a']) }; const r = reducer(v, { kind: 'toggle', id: 'b' }); expect(r.panes.map(p => p.lit)).toEqual([false, false]); expect([...r.selected]).toEqual(['a']); expect(v.panes[1].lit).toBe(true);",
+       "fb": "`toggle` flips only that pane, keeps the selection and leaves the old state alone."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const v: Glass = { panes: [], selected: new Set(['a']) }; const r = reducer(v, { kind: 'mark', id: 'b' }); expect([...r.selected]).toEqual(['a', 'b']); expect([...reducer(r, { kind: 'mark', id: 'a' }).selected]).toEqual(['b']); expect([...v.selected]).toEqual(['a']);",
+       "fb": "`mark` adds, and the second time removes. Create a new `Set`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const v: Glass = { panes: [{ id: 'a', name: 'A', lit: false }, { id: 'b', name: 'B', lit: true }, { id: 'c', name: 'C', lit: false }], selected: new Set(['a', 'b']) }; const r = reducer(v, { kind: 'turnOn' }); expect(r.panes.map(p => p.lit)).toEqual([true, true, false]); expect(r.selected.size).toBe(0); expect(v.selected.size).toBe(2);",
+       "fb": "`turnOn` leaves the selected ones lit (one already lit stays so), and clears the selection."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const v: Glass = { panes: [{ id: 'a', name: 'A', lit: true }, { id: 'c', name: 'C', lit: true }], selected: new Set(['a']) }; const r = reducer(v, { kind: 'turnOff' }); expect(r.panes.map(p => p.lit)).toEqual([false, true]); expect(r.panes[1]).toBe(v.panes[1]);",
+       "fb": "`turnOff` turns off only the selected ones, and an unchanged pane stays the same object."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "`acender` e `apagar` são a mesma regra com um valor diferente.",
+      "en": "`turnOn` and `turnOff` are the same rule with a different value."
+     },
+     {
+      "pt": "Comece por `alternar`, com `map`. Em `marcar`, copie o conjunto.",
+      "en": "Start with `toggle`, using `map`. In `mark`, copy the set."
+     },
+     {
+      "pt": "`const luz = (aceso: boolean): Vitral => ({ paineis: vitral.paineis.map(p => vitral.selecionadas.has(p.id) ? { ...p, aceso } : p), selecionadas: new Set() });`",
+      "en": "`const light = (lit: boolean): Glass => ({ panes: glass.panes.map(p => glass.selected.has(p.id) ? { ...p, lit } : p), selected: new Set() });`"
+     }
+    ],
+    "certo": {
+     "pt": "As regras da luz prontas e conferidas, antes de existir qualquer botão.",
+     "en": "The light's rules are ready and checked, before a single button exists."
+    },
+    "quem": "lumen",
+    "id": "m07-missao.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Agora a tela, sobre o reducer. Cada painel tem um botão que o acende (`aria-pressed`) e uma caixa `Selecionar Lua`. Em cima, `Acender selecionadas` e `Apagar selecionadas`, desabilitados sem seleção, e um `role=\"status\"` com `1 de 3 acesos`.",
+     "en": "Now the screen, on top of the reducer. Each pane has a button that lights it (`aria-pressed`) and a `Select Moon` checkbox. Above, `Turn on selected` and `Turn off selected`, disabled with no selection, and a `role=\"status\"` with `1 of 3 lit`."
+    },
+    "base": {
+     "pt": {
+      "/App.tsx": "import { useReducer } from 'react';\nimport { reduzir, type Painel } from './vitral';\n\nexport function Rosacea({ iniciais }: { iniciais: readonly Painel[] }) {\n  const [vitral, dispatch] = useReducer(reduzir, { paineis: iniciais, selecionadas: new Set<string>() });\n  return <ul>{vitral.paineis.map((p) => <li key={p.id}>{p.nome}</li>)}</ul>;\n}\n\nexport const Mostra = () => (\n  <Rosacea iniciais={[{ id: 'a', nome: 'Lua', aceso: false }, { id: 'b', nome: 'Sol', aceso: true }, { id: 'c', nome: 'Mar', aceso: false }]} />\n);",
+      "/vitral.ts": "export type Painel = { id: string; nome: string; aceso: boolean };\nexport type Vitral = { paineis: readonly Painel[]; selecionadas: ReadonlySet<string> };\n\nexport type Acao =\n  | { tipo: 'alternar'; id: string }\n  | { tipo: 'marcar'; id: string }\n  | { tipo: 'acender' }\n  | { tipo: 'apagar' };\n\nexport function reduzir(vitral: Vitral, acao: Acao): Vitral {\n  const luz = (aceso: boolean): Vitral => ({\n    paineis: vitral.paineis.map((p) => (vitral.selecionadas.has(p.id) && p.aceso !== aceso ? { ...p, aceso } : p)),\n    selecionadas: new Set(),\n  });\n  switch (acao.tipo) {\n    case 'alternar':\n      return { ...vitral, paineis: vitral.paineis.map((p) => (p.id === acao.id ? { ...p, aceso: !p.aceso } : p)) };\n    case 'marcar': {\n      const selecionadas = new Set(vitral.selecionadas);\n      if (!selecionadas.delete(acao.id)) selecionadas.add(acao.id);\n      return { ...vitral, selecionadas };\n    }\n    case 'acender':\n      return luz(true);\n    case 'apagar':\n      return luz(false);\n  }\n}"
+     },
+     "en": {
+      "/App.tsx": "import { useReducer } from 'react';\nimport { reducer, type Pane } from './glass';\n\nexport function RoseWindow({ initial }: { initial: readonly Pane[] }) {\n  const [glass, dispatch] = useReducer(reducer, { panes: initial, selected: new Set<string>() });\n  return <ul>{glass.panes.map((p) => <li key={p.id}>{p.name}</li>)}</ul>;\n}\n\nexport const Demo = () => (\n  <RoseWindow initial={[{ id: 'a', name: 'Moon', lit: false }, { id: 'b', name: 'Sun', lit: true }, { id: 'c', name: 'Sea', lit: false }]} />\n);",
+      "/glass.ts": "export type Pane = { id: string; name: string; lit: boolean };\nexport type Glass = { panes: readonly Pane[]; selected: ReadonlySet<string> };\n\nexport type Action =\n  | { kind: 'toggle'; id: string }\n  | { kind: 'mark'; id: string }\n  | { kind: 'turnOn' }\n  | { kind: 'turnOff' };\n\nexport function reducer(glass: Glass, action: Action): Glass {\n  const light = (lit: boolean): Glass => ({\n    panes: glass.panes.map((p) => (glass.selected.has(p.id) && p.lit !== lit ? { ...p, lit } : p)),\n    selected: new Set(),\n  });\n  switch (action.kind) {\n    case 'toggle':\n      return { ...glass, panes: glass.panes.map((p) => (p.id === action.id ? { ...p, lit: !p.lit } : p)) };\n    case 'mark': {\n      const selected = new Set(glass.selected);\n      if (!selected.delete(action.id)) selected.add(action.id);\n      return { ...glass, selected };\n    }\n    case 'turnOn':\n      return light(true);\n    case 'turnOff':\n      return light(false);\n  }\n}"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/App.tsx": "import { useReducer } from 'react';\nimport { reduzir, type Painel } from './vitral';\n\nexport function Rosacea({ iniciais }: { iniciais: readonly Painel[] }) {\n  const [vitral, dispatch] = useReducer(reduzir, { paineis: iniciais, selecionadas: new Set<string>() });\n  const acesos = vitral.paineis.filter((p) => p.aceso).length;\n  const semSelecao = vitral.selecionadas.size === 0;\n  return (\n    <section>\n      <p role=\"status\">{acesos} de {vitral.paineis.length} acesos</p>\n      <button type=\"button\" disabled={semSelecao} onClick={() => dispatch({ tipo: 'acender' })}>Acender selecionadas</button>\n      <button type=\"button\" disabled={semSelecao} onClick={() => dispatch({ tipo: 'apagar' })}>Apagar selecionadas</button>\n      <ul>\n        {vitral.paineis.map((p) => (\n          <li key={p.id}>\n            <button type=\"button\" aria-pressed={p.aceso} onClick={() => dispatch({ tipo: 'alternar', id: p.id })}>{p.nome}</button>\n            <label>\n              <input type=\"checkbox\" checked={vitral.selecionadas.has(p.id)} onChange={() => dispatch({ tipo: 'marcar', id: p.id })} /> Selecionar {p.nome}\n            </label>\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n\nexport const Mostra = () => (\n  <Rosacea iniciais={[{ id: 'a', nome: 'Lua', aceso: false }, { id: 'b', nome: 'Sol', aceso: true }, { id: 'c', nome: 'Mar', aceso: false }]} />\n);",
+      "/vitral.ts": "export type Painel = { id: string; nome: string; aceso: boolean };\nexport type Vitral = { paineis: readonly Painel[]; selecionadas: ReadonlySet<string> };\n\nexport type Acao =\n  | { tipo: 'alternar'; id: string }\n  | { tipo: 'marcar'; id: string }\n  | { tipo: 'acender' }\n  | { tipo: 'apagar' };\n\nexport function reduzir(vitral: Vitral, acao: Acao): Vitral {\n  const luz = (aceso: boolean): Vitral => ({\n    paineis: vitral.paineis.map((p) => (vitral.selecionadas.has(p.id) && p.aceso !== aceso ? { ...p, aceso } : p)),\n    selecionadas: new Set(),\n  });\n  switch (acao.tipo) {\n    case 'alternar':\n      return { ...vitral, paineis: vitral.paineis.map((p) => (p.id === acao.id ? { ...p, aceso: !p.aceso } : p)) };\n    case 'marcar': {\n      const selecionadas = new Set(vitral.selecionadas);\n      if (!selecionadas.delete(acao.id)) selecionadas.add(acao.id);\n      return { ...vitral, selecionadas };\n    }\n    case 'acender':\n      return luz(true);\n    case 'apagar':\n      return luz(false);\n  }\n}"
+     },
+     "en": {
+      "/App.tsx": "import { useReducer } from 'react';\nimport { reducer, type Pane } from './glass';\n\nexport function RoseWindow({ initial }: { initial: readonly Pane[] }) {\n  const [glass, dispatch] = useReducer(reducer, { panes: initial, selected: new Set<string>() });\n  const litCount = glass.panes.filter((p) => p.lit).length;\n  const nothingSelected = glass.selected.size === 0;\n  return (\n    <section>\n      <p role=\"status\">{litCount} of {glass.panes.length} lit</p>\n      <button type=\"button\" disabled={nothingSelected} onClick={() => dispatch({ kind: 'turnOn' })}>Turn on selected</button>\n      <button type=\"button\" disabled={nothingSelected} onClick={() => dispatch({ kind: 'turnOff' })}>Turn off selected</button>\n      <ul>\n        {glass.panes.map((p) => (\n          <li key={p.id}>\n            <button type=\"button\" aria-pressed={p.lit} onClick={() => dispatch({ kind: 'toggle', id: p.id })}>{p.name}</button>\n            <label>\n              <input type=\"checkbox\" checked={glass.selected.has(p.id)} onChange={() => dispatch({ kind: 'mark', id: p.id })} /> Select {p.name}\n            </label>\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n\nexport const Demo = () => (\n  <RoseWindow initial={[{ id: 'a', name: 'Moon', lit: false }, { id: 'b', name: 'Sun', lit: true }, { id: 'c', name: 'Sea', lit: false }]} />\n);",
+      "/glass.ts": "export type Pane = { id: string; name: string; lit: boolean };\nexport type Glass = { panes: readonly Pane[]; selected: ReadonlySet<string> };\n\nexport type Action =\n  | { kind: 'toggle'; id: string }\n  | { kind: 'mark'; id: string }\n  | { kind: 'turnOn' }\n  | { kind: 'turnOff' };\n\nexport function reducer(glass: Glass, action: Action): Glass {\n  const light = (lit: boolean): Glass => ({\n    panes: glass.panes.map((p) => (glass.selected.has(p.id) && p.lit !== lit ? { ...p, lit } : p)),\n    selected: new Set(),\n  });\n  switch (action.kind) {\n    case 'toggle':\n      return { ...glass, panes: glass.panes.map((p) => (p.id === action.id ? { ...p, lit: !p.lit } : p)) };\n    case 'mark': {\n      const selected = new Set(glass.selected);\n      if (!selected.delete(action.id)) selected.add(action.id);\n      return { ...glass, selected };\n    }\n    case 'turnOn':\n      return light(true);\n    case 'turnOff':\n      return light(false);\n  }\n}"
+     }
+    },
+    "principal": {
+     "pt": "/App.tsx",
+     "en": "/App.tsx"
+    },
+    "editaveis": {
+     "pt": [
+      "/App.tsx"
+     ],
+     "en": [
+      "/App.tsx"
+     ]
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "teste",
+       "codigo": "render(<Mostra />); const b = screen.getByRole('button', { name: 'Lua' }); expect(b).toHaveAttribute('aria-pressed', 'false'); await user.click(b); expect(b).toHaveAttribute('aria-pressed', 'true'); expect(screen.getByRole('status')).toHaveTextContent('2 de 3 acesos');",
+       "fb": "Clicar em `Lua` acende: `aria-pressed=\"true\"`, e o aviso passa a `2 de 3 acesos`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Mostra />); const a = screen.getByRole('button', { name: 'Acender selecionadas' }); expect(a).toBeDisabled(); await user.click(screen.getByRole('checkbox', { name: 'Selecionar Lua' })); expect(a).toBeEnabled(); expect(screen.getByRole('button', { name: 'Lua' })).toHaveAttribute('aria-pressed', 'false');",
+       "fb": "Marcar `Selecionar Lua` libera os botões de cima, e não acende nada ainda."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Mostra />); await user.click(screen.getByRole('checkbox', { name: 'Selecionar Lua' })); await user.click(screen.getByRole('checkbox', { name: 'Selecionar Mar' })); await user.click(screen.getByRole('button', { name: 'Acender selecionadas' })); expect(screen.getByRole('status')).toHaveTextContent('3 de 3'); expect(screen.getByRole('checkbox', { name: 'Selecionar Lua' })).not.toBeChecked();",
+       "fb": "Com Lua e Mar marcadas, `Acender selecionadas` dá `3 de 3 acesos` e desmarca as caixas."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<Mostra />); expect(await _axe(container)).toEqual([]);",
+       "fb": "A verificação de acessibilidade achou um problema: cada caixa precisa de rótulo, e cada botão, de nome."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "teste",
+       "codigo": "render(<Demo />); const b = screen.getByRole('button', { name: 'Moon' }); expect(b).toHaveAttribute('aria-pressed', 'false'); await user.click(b); expect(b).toHaveAttribute('aria-pressed', 'true'); expect(screen.getByRole('status')).toHaveTextContent('2 of 3 lit');",
+       "fb": "Clicking `Moon` lights it: `aria-pressed=\"true\"`, and the status becomes `2 of 3 lit`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Demo />); const a = screen.getByRole('button', { name: 'Turn on selected' }); expect(a).toBeDisabled(); await user.click(screen.getByRole('checkbox', { name: 'Select Moon' })); expect(a).toBeEnabled(); expect(screen.getByRole('button', { name: 'Moon' })).toHaveAttribute('aria-pressed', 'false');",
+       "fb": "Ticking `Select Moon` enables the buttons above, and lights nothing yet."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Demo />); await user.click(screen.getByRole('checkbox', { name: 'Select Moon' })); await user.click(screen.getByRole('checkbox', { name: 'Select Sea' })); await user.click(screen.getByRole('button', { name: 'Turn on selected' })); expect(screen.getByRole('status')).toHaveTextContent('3 of 3'); expect(screen.getByRole('checkbox', { name: 'Select Moon' })).not.toBeChecked();",
+       "fb": "With Moon and Sea ticked, `Turn on selected` gives `3 of 3 lit` and unticks the boxes."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<Demo />); expect(await _axe(container)).toEqual([]);",
+       "fb": "The accessibility check found a problem: each box needs a label, and each button a name."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Quais números da tela são contas? Não crie estado para eles.",
+      "en": "Which numbers on screen are calculated? Do not create state for them."
+     },
+     {
+      "pt": "Uma caixa controlada: `checked={vitral.selecionadas.has(p.id)}` e `onChange` com `dispatch`.",
+      "en": "A controlled checkbox: `checked={glass.selected.has(p.id)}` and `onChange` with `dispatch`."
+     },
+     {
+      "pt": "`<button type=\"button\" aria-pressed={p.aceso} onClick={() => dispatch({ tipo: 'alternar', id: p.id })}>{p.nome}</button>`",
+      "en": "`<button type=\"button\" aria-pressed={p.lit} onClick={() => dispatch({ kind: 'toggle', id: p.id })}>{p.name}</button>`"
+     }
+    ],
+    "certo": {
+     "pt": "A tela só conta o que aconteceu. Repare que você não precisou depurar nenhuma regra aqui.",
+     "en": "The screen only says what happened. Notice you did not have to debug a single rule here."
+    },
+    "react": true,
+    "mostra": true,
+    "quem": "rosa",
+    "id": "m07-missao.2"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Falta o “desfazer”. Escreva `comHistorico(reduzir)`: recebe qualquer reducer e devolve outro, cujo estado é `{ passado, presente, futuro }` e que entende também `desfazer` e `refazer`. Uma ação nova apaga o futuro. Se o presente não mudou, nada entra no passado.",
+     "en": "“Undo” is missing. Write `withHistory(reducer)`: it takes any reducer and returns another, whose state is `{ past, present, future }` and which also understands `undo` and `redo`. A new action clears the future. If the present did not change, nothing enters the past."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "export type Historico<E> = { passado: readonly E[]; presente: E; futuro: readonly E[] };\nexport type AcaoHistorico<A> = A | { tipo: 'desfazer' } | { tipo: 'refazer' };\n\nexport function comHistorico(reduzir: any) {\n  return (h: any, acao: any) => h;\n}\n\ntype Passo = { tipo: 'somar'; quanto: number };\nconst conta = comHistorico((n: number, a: Passo) => n + a.quanto);"
+     },
+     "en": {
+      "/main.ts": "export type History<E> = { past: readonly E[]; present: E; future: readonly E[] };\nexport type HistoryAction<A> = A | { kind: 'undo' } | { kind: 'redo' };\n\nexport function withHistory(reducer: any) {\n  return (h: any, action: any) => h;\n}\n\ntype Step = { kind: 'addUp'; by: number };\nconst sums = withHistory((n: number, a: Step) => n + a.by);"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "export type Historico<E> = { passado: readonly E[]; presente: E; futuro: readonly E[] };\nexport type AcaoHistorico<A> = A | { tipo: 'desfazer' } | { tipo: 'refazer' };\n\nexport function comHistorico<E, A extends { tipo: string }>(reduzir: (estado: E, acao: A) => E) {\n  const ehVolta = (acao: AcaoHistorico<A>): acao is { tipo: 'desfazer' } | { tipo: 'refazer' } => acao.tipo === 'desfazer' || acao.tipo === 'refazer';\n  return (h: Historico<E>, acao: AcaoHistorico<A>): Historico<E> => {\n    if (ehVolta(acao)) {\n      const { passado, presente, futuro } = h;\n      if (acao.tipo === 'desfazer') {\n        if (passado.length === 0) return h;\n        return { passado: passado.slice(0, -1), presente: passado[passado.length - 1], futuro: [presente, ...futuro] };\n      }\n      if (futuro.length === 0) return h;\n      return { passado: [...passado, presente], presente: futuro[0], futuro: futuro.slice(1) };\n    }\n    const presente = reduzir(h.presente, acao);\n    return presente === h.presente ? h : { passado: [...h.passado, h.presente], presente, futuro: [] };\n  };\n}\n\ntype Passo = { tipo: 'somar'; quanto: number };\nconst conta = comHistorico((n: number, a: Passo) => n + a.quanto);"
+     },
+     "en": {
+      "/main.ts": "export type History<E> = { past: readonly E[]; present: E; future: readonly E[] };\nexport type HistoryAction<A> = A | { kind: 'undo' } | { kind: 'redo' };\n\nexport function withHistory<E, A extends { kind: string }>(reducer: (status: E, action: A) => E) {\n  const isTravel = (action: HistoryAction<A>): action is { kind: 'undo' } | { kind: 'redo' } => action.kind === 'undo' || action.kind === 'redo';\n  return (h: History<E>, action: HistoryAction<A>): History<E> => {\n    if (isTravel(action)) {\n      const { past, present, future } = h;\n      if (action.kind === 'undo') {\n        if (past.length === 0) return h;\n        return { past: past.slice(0, -1), present: past[past.length - 1], future: [present, ...future] };\n      }\n      if (future.length === 0) return h;\n      return { past: [...past, present], present: future[0], future: future.slice(1) };\n    }\n    const present = reducer(h.present, action);\n    return present === h.present ? h : { past: [...h.past, h.present], present, future: [] };\n  };\n}\n\ntype Step = { kind: 'addUp'; by: number };\nconst sums = withHistory((n: number, a: Step) => n + a.by);"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "tipo",
+       "codigo": "const _r = comHistorico((n: number, a: { tipo: 'somar'; q: number }) => n + a.q);\ntype _a = Vale<Igual<ReturnType<typeof _r>, Historico<number>>>;\n// @ts-expect-error\n_r({ passado: [], presente: 0, futuro: [] }, { tipo: 'voar' });\n_r({ passado: [], presente: 0, futuro: [] }, { tipo: 'desfazer' });",
+       "fb": "Troque os `any`: `E` é o estado, `A` a ação. O resultado é `Historico<E>`, e ação desconhecida não compila."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const i = { passado: [], presente: 1, futuro: [] }; const a = conta(i, { tipo: 'somar', quanto: 2 }); expect(a).toEqual({ passado: [1], presente: 3, futuro: [] }); expect(i.passado).toHaveLength(0);",
+       "fb": "Uma ação guarda o presente no passado: de 1 somando 2, `{ passado: [1], presente: 3, futuro: [] }`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = conta({ passado: [1, 3], presente: 6, futuro: [] }, { tipo: 'desfazer' }); expect(b).toEqual({ passado: [1], presente: 3, futuro: [6] }); expect(conta(b, { tipo: 'refazer' })).toEqual({ passado: [1, 3], presente: 6, futuro: [] });",
+       "fb": "`desfazer` traz o último do passado e guarda o presente no futuro; `refazer` faz o caminho de volta."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const c = conta({ passado: [1], presente: 3, futuro: [6, 9] }, { tipo: 'somar', quanto: 1 }); expect(c).toEqual({ passado: [1, 3], presente: 4, futuro: [] });",
+       "fb": "Uma ação nova depois de desfazer apaga o futuro."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const v = { passado: [], presente: 3, futuro: [] }; expect(conta(v, { tipo: 'desfazer' })).toBe(v); expect(conta(v, { tipo: 'refazer' })).toBe(v); expect(conta(v, { tipo: 'somar', quanto: 0 })).toBe(v);",
+       "fb": "Sem passado, sem futuro ou sem mudança: devolva o mesmo histórico."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "tipo",
+       "codigo": "const _r = withHistory((n: number, a: { kind: 'addUp'; q: number }) => n + a.q);\ntype _a = Vale<Igual<ReturnType<typeof _r>, History<number>>>;\n// @ts-expect-error\n_r({ past: [], present: 0, future: [] }, { kind: 'fly' });\n_r({ past: [], present: 0, future: [] }, { kind: 'undo' });",
+       "fb": "Replace the `any`s: `E` is the state, `A` the action. The result is `History<E>`, and an unknown action does not compile."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const i = { past: [], present: 1, future: [] }; const a = sums(i, { kind: 'addUp', by: 2 }); expect(a).toEqual({ past: [1], present: 3, future: [] }); expect(i.past).toHaveLength(0);",
+       "fb": "An action stores the present in the past: from 1 adding 2, `{ past: [1], present: 3, future: [] }`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = sums({ past: [1, 3], present: 6, future: [] }, { kind: 'undo' }); expect(b).toEqual({ past: [1], present: 3, future: [6] }); expect(sums(b, { kind: 'redo' })).toEqual({ past: [1, 3], present: 6, future: [] });",
+       "fb": "`undo` brings back the last of the past and stores the present in the future; `redo` goes the other way."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const c = sums({ past: [1], present: 3, future: [6, 9] }, { kind: 'addUp', by: 1 }); expect(c).toEqual({ past: [1, 3], present: 4, future: [] });",
+       "fb": "A new action after an undo clears the future."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const v = { past: [], present: 3, future: [] }; expect(sums(v, { kind: 'undo' })).toBe(v); expect(sums(v, { kind: 'redo' })).toBe(v); expect(sums(v, { kind: 'addUp', by: 0 })).toBe(v);",
+       "fb": "With no past, no future or no change: return the same history."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Desenhe três caixas: passado, presente, futuro. Para onde vai cada valor em cada ação?",
+      "en": "Draw three boxes: past, present, future. Where does each value go in each action?"
+     },
+     {
+      "pt": "Trate `desfazer` e `refazer` antes; o resto é do reducer recebido. O compilador não separa sozinho uma ação genérica: um predicado (`acao is ...`) ajuda.",
+      "en": "Handle `undo` and `redo` first; the rest belongs to the given reducer. The compiler cannot split a generic action by itself: a predicate (`action is ...`) helps."
+     },
+     {
+      "pt": "Desfazer: `{ passado: passado.slice(0, -1), presente: passado[passado.length - 1], futuro: [presente, ...futuro] }`.",
+      "en": "Undo: `{ past: past.slice(0, -1), present: past[past.length - 1], future: [present, ...future] }`."
+     }
+    ],
+    "certo": {
+     "pt": "Desfazer para qualquer reducer, em vinte linhas. Só funciona porque nenhuma versão antiga foi alterada.",
+     "en": "Undo for any reducer, in twenty lines. It only works because no old version was ever altered."
+    },
+    "quem": "lumen",
+    "id": "m07-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Regras puras embaixo, tela fina em cima, e o passado intacto: por isso dá para voltar.",
+   "en": "Pure rules below, a thin screen above, and the past intact: that is why you can go back."
+  }
+ }
+]

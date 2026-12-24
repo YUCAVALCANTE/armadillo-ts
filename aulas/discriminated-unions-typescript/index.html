@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Uniões discriminadas e never: um caso para cada estado · Armadillo.ts</title>
+<meta name="description" content="Descreva só os estados que existem e faça o compilador avisar quando surgir um caso novo, com a checagem exaustiva por never.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/discriminated-unions-typescript/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/discriminated-unions-typescript/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Uniões discriminadas e never: um caso para cada estado · Armadillo.ts">
+<meta property="og:description" content="Descreva só os estados que existem e faça o compilador avisar quando surgir um caso novo, com a checagem exaustiva por never.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/discriminated-unions-typescript/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Uniões discriminadas e never: um caso para cada estado","description":"Descreva só os estados que existem e faça o compilador avisar quando surgir um caso novo, com a checagem exaustiva por never.","url":"https://yucavalcante.com/armadillo-ts/aulas/discriminated-unions-typescript/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["União discriminada"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Uniões discriminadas e never","item":"https://yucavalcante.com/armadillo-ts/aulas/discriminated-unions-typescript/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m04-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 04</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 04 · Escolhas</p>
+      <h1>Uniões discriminadas e never: um caso para cada estado</h1>
+      <p class="lead">Descreva só os estados que existem e faça o compilador avisar quando surgir um caso novo, com a checagem exaustiva por never.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m04.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Estados impossíveis</h3>
+      <p><code>{ carregando: boolean; erro?: string; dados?: Peca[] }</code> aceita oito combinações, e só três fazem sentido. As outras cinco, como “carregando com erro e com dados”, viram <code>if</code> e defeito.</p>
+      <p>Uma <strong>união discriminada</strong> descreve só os casos que existem. Todos têm um campo em comum com um literal diferente (o <strong>discriminante</strong>), e cada caso traz só os campos dele.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>type Encomenda =
+  | { situacao: &#x27;aberta&#x27;; previsao: number }
+  | { situacao: &#x27;emObra&#x27;; artesao: string }
+  | { situacao: &#x27;entregue&#x27;; entregueEm: string };</code></pre>
+      <h3>O caso esquecido</h3>
+      <p>Num <code>switch</code> pelo discriminante, cada <code>case</code> já sabe os campos do seu caso. Depois de cobrir todos, não sobra nada: o tipo vira <code>never</code>, que não aceita valor nenhum.</p>
+      <p>Use isso como alarme. <code>const faltou: never = encomenda</code> no fim só compila se <strong>tudo</strong> foi coberto. No dia em que alguém criar um caso novo, o compilador lista cada <code>switch</code> que precisa mudar. Depois do alarme, <strong>lance um erro</strong>: se um valor inesperado chegar rodando, a falha aparece ali.</p>
+      <p>Você vai encontrar outras duas grafias do mesmo alarme: dentro de um <code>default</code>, e com <code>satisfies never</code>. As três valem. O <code>default</code> perigoso é o que dá uma <strong>resposta</strong> em vez do alarme.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>type Encomenda =
+  | { situacao: &#x27;aberta&#x27;; previsao: number }
+  | { situacao: &#x27;emObra&#x27;; artesao: string }
+  | { situacao: &#x27;entregue&#x27;; entregueEm: string };
+
+function descricao(e: Encomenda): string {
+  switch (e.situacao) {
+    case &#x27;aberta&#x27;: return `${e.previsao} dias`;
+    case &#x27;emObra&#x27;: return e.artesao;
+  }
+  const faltou: never = e; // erro: falta &#x27;entregue&#x27;
+  throw new Error(`caso não tratado: ${JSON.stringify(faltou)}`);
+}</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>União discriminada</dt><dd>Uma união em que um campo literal diz qual é o caso e quais campos ele tem.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Troque os campos soltos por uma união discriminada <code>Entrega</code>, com três casos em <code>tipo</code>: <code>&#x27;retirada&#x27;</code> (sem mais nada), <code>&#x27;correio&#x27;</code> com <code>codigo: string</code> e <code>&#x27;obra&#x27;</code> com <code>andar: number</code>. Depois escreva <code>instrucao</code> com um <code>switch</code> que cubra todos e com o alarme de <code>never</code>.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>type Entrega =
+  | { tipo: &#x27;retirada&#x27; }
+  | { tipo: &#x27;correio&#x27;; codigo: string }
+  | { tipo: &#x27;obra&#x27;; andar: number };
+
+export function instrucao(entrega: Entrega): string {
+  switch (entrega.tipo) {
+    case &#x27;retirada&#x27;: return &#x27;Retire no balcão&#x27;;
+    case &#x27;correio&#x27;: return `Rastreio ${entrega.codigo}`;
+    case &#x27;obra&#x27;: return `Entregar no andar ${entrega.andar}`;
+  }
+  const faltou: never = entrega;
+  throw new Error(`caso não tratado: ${JSON.stringify(faltou)}`);
+}
+
+console.log(instrucao({ tipo: &#x27;correio&#x27;, codigo: &#x27;BR-7&#x27; }));</code></pre>
+      <p class="conclusao">Nenhum <code>?</code>, nenhum <code>!</code>, e os campos certos em cada caso. No mundo 9 a tela inteira vai ser uma união dessas.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Descreva só os estados que existem, e deixe <code>never</code> avisar quando surgir um novo.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m04-3">Jogar “Um caso, uma peça”</a></p>
+  </section>
+  <details lang="en"><summary>In English: One case, one piece</summary>
+      <p><code>{ loading: boolean; error?: string; data?: Piece[] }</code> accepts eight combinations, and only three make sense. The other five, such as “loading with an error and with data”, turn into <code>if</code>s and defects.</p>
+      <p>A <strong>discriminated union</strong> describes only the cases that exist. They all share one field with a different literal (the <strong>discriminant</strong>), and each case carries only its own fields.</p>
+      <p>In a <code>switch</code> on the discriminant, each <code>case</code> already knows its own fields. After covering them all, nothing is left: the type becomes <code>never</code>, which accepts no value at all.</p>
+      <p>Use it as an alarm. <code>const missing: never = job</code> at the end only compiles if <strong>everything</strong> was covered. The day someone adds a case, the compiler lists every <code>switch</code> that needs to change. After the alarm, <strong>throw an error</strong>: if an unexpected value arrives at run time, the failure shows up right there.</p>
+      <p>You will meet two other spellings of the same alarm: inside a <code>default</code>, and with <code>satisfies never</code>. All three work. The dangerous <code>default</code> is the one that gives an <strong>answer</strong> instead of the alarm.</p>
+    <p>Describe only the states that exist, and let <code>never</code> warn you when a new one appears.</p>
+    <p><a href="../../?lang=en#/licao/m04-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../null-undefined-strictnullchecks/">null, undefined, ?. e ?? no TypeScript</a></li><li>Depois: <a href="../type-guards-typescript/">Type guards no TypeScript: o predicado x is T</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

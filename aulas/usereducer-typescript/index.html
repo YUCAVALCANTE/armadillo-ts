@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>useReducer com TypeScript: regras num lugar só · Armadillo.ts</title>
+<meta name="description" content="Ações como união discriminada, um reducer puro que se testa sem tela e useReducer dentro do componente.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/usereducer-typescript/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/usereducer-typescript/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="useReducer com TypeScript: regras num lugar só · Armadillo.ts">
+<meta property="og:description" content="Ações como união discriminada, um reducer puro que se testa sem tela e useReducer dentro do componente.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/usereducer-typescript/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"useReducer com TypeScript: regras num lugar só","description":"Ações como união discriminada, um reducer puro que se testa sem tela e useReducer dentro do componente.","url":"https://yucavalcante.com/armadillo-ts/aulas/usereducer-typescript/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Reducer"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"useReducer com TypeScript","item":"https://yucavalcante.com/armadillo-ts/aulas/usereducer-typescript/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m07-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 07</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 07 · Luz</p>
+      <h1>useReducer com TypeScript: regras num lugar só</h1>
+      <p class="lead">Ações como união discriminada, um reducer puro que se testa sem tela e useReducer dentro do componente.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m07.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Reducer</h3>
+      <p>Quando várias trocas mexem no mesmo estado, junte as regras numa função pura: <code>(estado, acao) =&gt; estado novo</code>. A tela só diz <strong>o que aconteceu</strong>; o reducer decide o que muda.</p>
+      <p>As ações são uma união discriminada. O compilador cobra o campo certo em cada <code>dispatch</code>, e o retorno anotado cobra cada caso: se um ficar de fora, a função pode terminar sem devolver nada, e isso não compila.</p>
+      <h3>useReducer na tela</h3>
+      <p>No componente, <code>useReducer(reduzir, inicial)</code> toma o lugar do <code>useState</code>. Ele devolve o par <strong>estado e `dispatch`</strong>. <code>dispatch(acao)</code> põe a ação na fila; o React chama o seu reducer e, se voltar um estado diferente, desenha de novo.</p>
+      <p>Os tipos saem todos do reducer: não precisa anotar nada na chamada.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>import { useReducer } from &#x27;react&#x27;;
+
+type Acao = { tipo: &#x27;subir&#x27; } | { tipo: &#x27;zerar&#x27; };
+
+function reduzir(brilho: number, acao: Acao): number {
+  switch (acao.tipo) {
+    case &#x27;subir&#x27;: return Math.min(10, brilho + 1);
+    case &#x27;zerar&#x27;: return 0;
+  }
+}
+
+export function Lampada() {
+  const [brilho, dispatch] = useReducer(reduzir, 0);
+  return (
+    &lt;p&gt;
+      {brilho} &lt;button type=&quot;button&quot; onClick={() =&gt; dispatch({ tipo: &#x27;subir&#x27; })}&gt;+&lt;/button&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; dispatch({ tipo: &#x27;zerar&#x27; })}&gt;Zerar&lt;/button&gt;
+    &lt;/p&gt;
+  );
+}</code></pre>
+      <h3>Testar sem tela</h3>
+      <p>O reducer não sabe que o React existe. Você testa com um valor de entrada e um de saída, sem clicar em nada, em milésimos de segundo.</p>
+      <p>Vale a pena quando há regras. Para um interruptor sozinho, <code>useState</code> diz a mesma coisa com menos linhas.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>type Acao = { tipo: &#x27;subir&#x27; } | { tipo: &#x27;ajustar&#x27;; brilho: number };
+
+function reduzir(brilho: number, acao: Acao): number {
+  switch (acao.tipo) {
+    case &#x27;subir&#x27;: return Math.min(10, brilho + 1);
+    case &#x27;ajustar&#x27;: return acao.brilho;
+  }
+}
+
+const depois = [{ tipo: &#x27;subir&#x27; } as const, { tipo: &#x27;subir&#x27; } as const].reduce(reduzir, 0); // 2</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Reducer</dt><dd>Uma função pura que recebe o estado e uma ação e devolve o próximo estado.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Escreva o reducer do carrinho do ateliê. <code>adicionar</code> soma 1 (ou cria com quantidade 1); <code>mudar</code> põe a quantidade pedida, e quantidade 0 ou menor <strong>remove</strong>; <code>limpar</code> esvazia. Uma ação que não muda nada devolve <strong>o mesmo estado</strong>. Escreva o tipo <code>Acao</code> também.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>export type Item = { codigo: string; quantidade: number };
+export type Acao =
+  | { tipo: &#x27;adicionar&#x27;; codigo: string }
+  | { tipo: &#x27;mudar&#x27;; codigo: string; quantidade: number }
+  | { tipo: &#x27;limpar&#x27; };
+
+export function reduzir(itens: readonly Item[], acao: Acao): readonly Item[] {
+  switch (acao.tipo) {
+    case &#x27;adicionar&#x27;: {
+      const atual = itens.find((i) =&gt; i.codigo === acao.codigo);
+      if (!atual) return [...itens, { codigo: acao.codigo, quantidade: 1 }];
+      return itens.map((i) =&gt; (i === atual ? { ...i, quantidade: i.quantidade + 1 } : i));
+    }
+    case &#x27;mudar&#x27;: {
+      const atual = itens.find((i) =&gt; i.codigo === acao.codigo);
+      if (!atual || atual.quantidade === acao.quantidade) return itens;
+      if (acao.quantidade &lt;= 0) return itens.filter((i) =&gt; i !== atual);
+      return itens.map((i) =&gt; (i === atual ? { ...i, quantidade: acao.quantidade } : i));
+    }
+    case &#x27;limpar&#x27;:
+      return itens.length === 0 ? itens : [];
+  }
+}</code></pre>
+      <p class="conclusao">As regras do carrinho num lugar só, sem React, e testáveis em milissegundos.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>A tela conta o que aconteceu; o reducer decide o que muda. E ele se testa sem tela.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m07-4">Jogar “Um lugar para as regras”</a></p>
+  </section>
+  <details lang="en"><summary>In English: One place for the rules</summary>
+      <p>When several changes touch the same state, gather the rules in a pure function: <code>(state, action) =&gt; new state</code>. The screen only says <strong>what happened</strong>; the reducer decides what changes.</p>
+      <p>Actions are a discriminated union. The compiler demands the right field in each <code>dispatch</code>, and the annotated return demands every case: leave one out and the function may end without returning anything, which does not compile.</p>
+      <p>In the component, <code>useReducer(reducer, initial)</code> takes the place of <code>useState</code>. It returns the pair <strong>state and `dispatch`</strong>. <code>dispatch(action)</code> queues the action; React calls your reducer and, if a different state comes back, draws again.</p>
+      <p>All the types come from the reducer: there is nothing to annotate in the call.</p>
+      <p>The reducer does not know React exists. You test it with a value in and a value out, clicking nothing, in milliseconds.</p>
+      <p>It pays off when there are rules. For a lone switch, <code>useState</code> says the same with fewer lines.</p>
+    <p>The screen says what happened; the reducer decides what changes. And it can be tested with no screen.</p>
+    <p><a href="../../?lang=en#/licao/m07-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../estado-derivado-e-elevar-estado-react/">Estado derivado e onde guardar o estado em React</a></li><li>Depois: <a href="../key-em-listas-react/">key em listas no React: por que não usar o índice</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

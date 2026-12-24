@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>useActionState, useOptimistic e Testing Library · Armadillo.ts</title>
+<meta name="description" content="Envie formulários com as ações do React 19, mostre o palpite otimista e teste pelo que a pessoa percebe: papel, nome e texto.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/useactionstate-testing-library-react/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/useactionstate-testing-library-react/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="useActionState, useOptimistic e Testing Library · Armadillo.ts">
+<meta property="og:description" content="Envie formulários com as ações do React 19, mostre o palpite otimista e teste pelo que a pessoa percebe: papel, nome e texto.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/useactionstate-testing-library-react/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"useActionState, useOptimistic e Testing Library","description":"Envie formulários com as ações do React 19, mostre o palpite otimista e teste pelo que a pessoa percebe: papel, nome e texto.","url":"https://yucavalcante.com/armadillo-ts/aulas/useactionstate-testing-library-react/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Papel (role)"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"useActionState, useOptimistic e Testing Library","item":"https://yucavalcante.com/armadillo-ts/aulas/useactionstate-testing-library-react/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m08-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 08</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 08 · Molduras</p>
+      <h1>useActionState, useOptimistic e Testing Library</h1>
+      <p class="lead">Envie formulários com as ações do React 19, mostre o palpite otimista e teste pelo que a pessoa percebe: papel, nome e texto.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m08.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Ações de formulário</h3>
+      <p>No React 19, <code>&lt;form action={funcao}&gt;</code> chama a função com um <code>FormData</code>. O <code>useActionState</code> guarda a última resposta e diz se o envio ainda está em curso (<code>enviando</code>), sem três <code>useState</code> à mão.</p>
+      <p>Atenção ao tipo: <code>dados.get(&#x27;cliente&#x27;)</code> devolve <code>FormDataEntryValue | null</code>, isto é, texto, <strong>arquivo</strong> ou nada. É dado de fora: prove antes de usar.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>import { useActionState } from &#x27;react&#x27;;
+
+type Resposta = { mensagem: string } | null;
+
+export function App() {
+  const [resposta, enviar, enviando] = useActionState(async (_anterior: Resposta, dados: FormData): Promise&lt;Resposta&gt; =&gt; {
+    const nome = dados.get(&#x27;nome&#x27;);
+    if (typeof nome !== &#x27;string&#x27; || nome.trim() === &#x27;&#x27;) return { mensagem: &#x27;Falta o nome.&#x27; };
+    return { mensagem: `Anotado, ${nome}.` };
+  }, null);
+  return (
+    &lt;form action={enviar}&gt;
+      &lt;label&gt;Nome &lt;input name=&quot;nome&quot; /&gt;&lt;/label&gt;
+      &lt;button disabled={enviando}&gt;Enviar&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{resposta?.mensagem}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+      <h3>Testar como quem usa</h3>
+      <p>Um bom teste acha o botão pelo <strong>papel e nome</strong>: <code>getByRole(&#x27;button&#x27;, { name: &#x27;Enviar&#x27; })</code>. É como a pessoa e o leitor de tela o encontram. Se o teste não acha, talvez ninguém ache.</p>
+      <p>Uma região <code>role=&quot;status&quot;</code> só é anunciada com segurança se <strong>já existe</strong> quando o texto muda: deixe-a sempre na tela, vazia, e mude o que está dentro. Evite conferir classe, estado interno ou nome de componente: isso quebra numa refatoração que não mudou nada para quem usa. <code>getBy</code> falha se não acha; <code>queryBy</code> devolve <code>null</code>, para provar que algo <strong>não</strong> está lá; <code>findBy</code> espera aparecer. Para agir, comece com <code>const user = userEvent.setup()</code>: ele repete os eventos que um clique ou uma tecla de verdade causam.</p>
+      <h3>O palpite otimista</h3>
+      <p>Um clique em “Reservar” leva meio segundo para voltar do servidor. <code>useOptimistic</code> mostra o resultado <strong>esperado</strong> já no clique, só enquanto a ação corre. Terminou? O palpite some e vale o estado de verdade: se você guardou a resposta, nada muda na tela; se falhou, ela volta sozinha ao que era.</p>
+      <p>O palpite só vale dentro de uma ação: um <code>startTransition(async () =&gt; ...)</code> ou a função de um <code>&lt;form action&gt;</code>. Depois de um <code>await</code>, embrulhe o <code>set</code> do estado de verdade em outro <code>startTransition</code>: o React ainda pede isso. E otimismo pede honestidade: se voltou atrás, <strong>diga por quê</strong>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>import { startTransition, useOptimistic, useState } from &#x27;react&#x27;;
+
+export function Nome({ guardar }: { guardar: (nome: string) =&gt; Promise&lt;string&gt; }) {
+  const [nome, setNome] = useState(&#x27;Lua&#x27;);
+  const [visto, mostrar] = useOptimistic(nome);
+  const trocar = () =&gt; startTransition(async () =&gt; {
+    mostrar(&#x27;Luar&#x27;);
+    const novo = await guardar(&#x27;Luar&#x27;);
+    startTransition(() =&gt; setNome(novo));
+  });
+  return &lt;button type=&quot;button&quot; onClick={trocar}&gt;{visto}&lt;/button&gt;;
+}</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Papel (role)</dt><dd>O que um elemento é para as tecnologias de apoio: botão, título, lista.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O servidor às vezes recusa. Complete com <code>useActionState</code>: enquanto envia, o botão diz <code>Enviando...</code> e fica desabilitado; no fim, um <code>role=&quot;status&quot;</code> mostra <code>Pedido 7 anotado.</code> ou, na falha, um <code>role=&quot;alert&quot;</code> mostra o motivo, e o que a pessoa digitou <strong>continua no campo</strong>. Se a rede cair e <code>guardar</code> rejeitar, vale o mesmo: um motivo e o texto no campo. Nome vazio, ou só espaços, também vira um <code>role=&quot;alert&quot;</code>, sem chamar o servidor.</p>
+      <p class="arquivo"><code>App.tsx</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo App.tsx"><code>import { useActionState } from &#x27;react&#x27;;
+
+type Resposta = { certo: true; id: number } | { certo: false; motivo: string };
+type Props = { guardar: (cliente: string) =&gt; Promise&lt;Resposta&gt; };
+type Situacao = { cliente: string; resposta: Resposta | null };
+
+export function Encomenda({ guardar }: Props) {
+  const [estado, enviar, enviando] = useActionState(async (_: Situacao, dados: FormData): Promise&lt;Situacao&gt; =&gt; {
+    const bruto = dados.get(&#x27;cliente&#x27;);
+    const cliente = typeof bruto === &#x27;string&#x27; ? bruto.trim() : &#x27;&#x27;;
+    if (cliente === &#x27;&#x27;) return { cliente, resposta: { certo: false, motivo: &#x27;Escreva o nome.&#x27; } };
+    const resposta = await guardar(cliente).catch((): Resposta =&gt; ({ certo: false, motivo: &#x27;Não deu para enviar. Tente de novo.&#x27; }));
+    return { cliente: resposta.certo ? &#x27;&#x27; : cliente, resposta };
+  }, { cliente: &#x27;&#x27;, resposta: null });
+
+  return (
+    &lt;form action={enviar}&gt;
+      &lt;label&gt;Cliente &lt;input name=&quot;cliente&quot; defaultValue={estado.cliente} /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot; disabled={enviando}&gt;{enviando ? &#x27;Enviando...&#x27; : &#x27;Enviar&#x27;}&lt;/button&gt;
+      &lt;p role=&quot;status&quot;&gt;{estado.resposta?.certo === true &amp;&amp; `Pedido ${estado.resposta.id} anotado.`}&lt;/p&gt;
+      {estado.resposta?.certo === false &amp;&amp; &lt;p role=&quot;alert&quot;&gt;{estado.resposta.motivo}&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}
+
+const servidor = (cliente: string) =&gt; new Promise&lt;Resposta&gt;((ok) =&gt; setTimeout(() =&gt; ok(cliente === &#x27;Rosa&#x27; ? { certo: true, id: 7 } : { certo: false, motivo: &#x27;Só a Rosa tem conta.&#x27; }), 600));
+export const Mostra = () =&gt; &lt;Encomenda guardar={servidor} /&gt;;</code></pre>
+      <p class="conclusao">Envio, espera, recusa e acerto num só estado, e ninguém perde o que digitou. Um detalhe de produto: ao desabilitar o botão que tem o foco, o navegador larga o foco no começo da página. Depois de uma recusa, leve-o ao campo.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Teste o que a pessoa percebe: papel, nome, texto. O resto é livre para mudar.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m08-4">Jogar “Enviar e provar”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Send and prove</summary>
+      <p>In React 19, <code>&lt;form action={fn}&gt;</code> calls the function with a <code>FormData</code>. <code>useActionState</code> keeps the last reply and tells whether submission is still running (<code>pending</code>), without three handmade <code>useState</code>s.</p>
+      <p>Mind the type: <code>data.get(&#x27;customer&#x27;)</code> returns <code>FormDataEntryValue | null</code>, that is, text, a <strong>file</strong> or nothing. It is outside data: prove it before using it.</p>
+      <p>A good test finds the button by <strong>role and name</strong>: <code>getByRole(&#x27;button&#x27;, { name: &#x27;Send&#x27; })</code>. That is how people and screen readers find it. If the test cannot, perhaps nobody can.</p>
+      <p>A <code>role=&quot;status&quot;</code> region is only reliably announced if it <strong>already exists</strong> when its text changes: keep it on screen, empty, and change what is inside. Avoid checking classes, internal state or component names: that breaks on a refactor that changed nothing for users. <code>getBy</code> fails if not found; <code>queryBy</code> returns <code>null</code>, to prove something is <strong>not</strong> there; <code>findBy</code> waits for it to appear. To act, start with <code>const user = userEvent.setup()</code>: it reproduces the events a real click or key press causes.</p>
+      <p>A click on “Reserve” takes half a second to come back from the server. <code>useOptimistic</code> shows the <strong>expected</strong> result right at the click, only while the action runs. Finished? The guess goes away and the real state counts: if you stored the reply, nothing changes on screen; if it failed, it goes back by itself.</p>
+      <p>The guess only counts inside an action: a <code>startTransition(async () =&gt; ...)</code> or the function of a <code>&lt;form action&gt;</code>. After an <code>await</code>, wrap the real state&#x27;s <code>set</code> in another <code>startTransition</code>: React still asks for that. And optimism calls for honesty: if it went back, <strong>say why</strong>.</p>
+    <p>Test what the person perceives: role, name, text. The rest is free to change.</p>
+    <p><a href="../../?lang=en#/licao/m08-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../formulario-acessivel-react/">Formulário acessível em React: rótulo, erro e foco</a></li><li>Depois: <a href="../estados-de-carregamento-react/">Carregando, vazio, erro e pronto: estados de tela em React</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

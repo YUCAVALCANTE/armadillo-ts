@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Componentes React com TypeScript: props, JSX e createRoot · Armadillo.ts</title>
+<meta name="description" content="Um componente é uma função das props para a tela. Tipe as props, entenda chaves e aspas no JSX e veja onde o app começa.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/componentes-react-typescript/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/componentes-react-typescript/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Componentes React com TypeScript: props, JSX e createRoot · Armadillo.ts">
+<meta property="og:description" content="Um componente é uma função das props para a tela. Tipe as props, entenda chaves e aspas no JSX e veja onde o app começa.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/componentes-react-typescript/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Componentes React com TypeScript: props, JSX e createRoot","description":"Um componente é uma função das props para a tela. Tipe as props, entenda chaves e aspas no JSX e veja onde o app começa.","url":"https://yucavalcante.com/armadillo-ts/aulas/componentes-react-typescript/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Props"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Componentes React com TypeScript","item":"https://yucavalcante.com/armadillo-ts/aulas/componentes-react-typescript/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m06-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 06</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 06 · Painéis</p>
+      <h1>Componentes React com TypeScript: props, JSX e createRoot</h1>
+      <p class="lead">Um componente é uma função das props para a tela. Tipe as props, entenda chaves e aspas no JSX e veja onde o app começa.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m06.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Componente</h3>
+      <p>Um componente React é uma <strong>função</strong> que recebe um objeto, as <strong>props</strong>, e devolve o que deve aparecer na tela. Você já sabe tipar funções e objetos, então já sabe tipar componentes.</p>
+      <p>A sintaxe parecida com HTML é o <strong>JSX</strong>. Entre chaves vai qualquer expressão de JavaScript. O nome começa com maiúscula: é assim que <code>&lt;Peca /&gt;</code> se distingue de uma etiqueta comum.</p>
+      <h3>A descrição, não a tela</h3>
+      <p><code>&lt;Peca nome=&quot;lua&quot; /&gt;</code> não desenha nada na hora. Cria um objeto que <strong>descreve</strong> o que você quer. O React chama a função quando precisa, compara a descrição nova com a anterior e muda no DOM só o que mudou.</p>
+      <p>Por isso você nunca escreve “mude o texto”. Escreve “com estas props, fica assim”.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>type PecaProps = { nome: string; altura: number };
+
+function Peca({ nome, altura }: PecaProps) {
+  return (
+    &lt;article&gt;
+      &lt;h3&gt;{nome}&lt;/h3&gt;
+      &lt;p&gt;{altura / 10} cm&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}
+
+export const App = () =&gt; &lt;Peca nome=&quot;lua&quot; altura={250} /&gt;;</code></pre>
+      <h3>Onde tudo começa</h3>
+      <p>Num projeto de verdade há um <code>index.html</code> com um <code>&lt;div id=&quot;root&quot;&gt;</code> vazio e um <code>main.tsx</code> que entrega essa caixa ao React. Dali para baixo, tudo é componente. Você escreve isto uma vez por projeto, e o molde do Vite já traz pronto.</p>
+      <p>Repare no <code>if</code>: <code>getElementById</code> pode devolver <code>null</code>, e muita gente cala isso com um <code>!</code>. Duas linhas dizem o que houve no dia em que alguém mudar o <code>id</code>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>import { StrictMode } from &#x27;react&#x27;;
+import { createRoot } from &#x27;react-dom/client&#x27;;
+import { App } from &#x27;./App&#x27;;
+
+const raiz = document.getElementById(&#x27;root&#x27;);
+if (!raiz) throw new Error(&#x27;Falta o #root no index.html&#x27;);
+
+createRoot(raiz).render(&lt;StrictMode&gt;&lt;App /&gt;&lt;/StrictMode&gt;);</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Props</dt><dd>Os dados que um componente recebe de quem o usa. Só leitura.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Crie <code>CartaoPeca</code>. Ele recebe <code>nome</code>, <code>altura</code> (em mm) e <code>prateleira?</code> (número). Mostra o nome num <code>&lt;h3&gt;</code>, a altura como <code>25 cm</code> e, se houver prateleira, <code>Prateleira 3</code>. Sem prateleira, mostra <code>Sem lugar</code>. A prateleira 0 existe.</p>
+      <p class="arquivo"><code>App.tsx</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo App.tsx"><code>type Props = { nome: string; altura: number; prateleira?: number };
+
+export function CartaoPeca({ nome, altura, prateleira }: Props) {
+  return (
+    &lt;article&gt;
+      &lt;h3&gt;{nome}&lt;/h3&gt;
+      &lt;p&gt;{altura / 10} cm&lt;/p&gt;
+      &lt;p&gt;{prateleira === undefined ? &#x27;Sem lugar&#x27; : `Prateleira ${prateleira}`}&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}
+
+export const Mostra = () =&gt; (
+  &lt;&gt;
+    &lt;CartaoPeca nome=&quot;Lua&quot; altura={250} prateleira={0} /&gt;
+  &lt;/&gt;
+);</code></pre>
+      <p class="conclusao">O seu primeiro painel. O mesmo zero do mundo 4 aparece aqui, agora na tela.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Componente é uma função das props para a tela. Aspas dão texto; chaves dão qualquer valor.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m06-1">Jogar “Uma função que desenha”</a></p>
+  </section>
+  <details lang="en"><summary>In English: A function that draws</summary>
+      <p>A React component is a <strong>function</strong> that takes an object, its <strong>props</strong>, and returns what should appear on screen. You already know how to type functions and objects, so you already know how to type components.</p>
+      <p>The HTML-like syntax is <strong>JSX</strong>. Between braces goes any JavaScript expression. The name starts with a capital: that is how <code>&lt;Piece /&gt;</code> differs from an ordinary tag.</p>
+      <p><code>&lt;Piece name=&quot;moon&quot; /&gt;</code> draws nothing on the spot. It creates an object that <strong>describes</strong> what you want. React calls the function when it needs to, compares the new description with the last and changes in the DOM only what changed.</p>
+      <p>So you never write “change the text”. You write “with these props, it looks like this”.</p>
+      <p>In a real project there is an <code>index.html</code> with an empty <code>&lt;div id=&quot;root&quot;&gt;</code> and a <code>main.tsx</code> that hands that box to React. From there down, everything is a component. You write this once per project, and the Vite template ships it ready.</p>
+      <p>Notice the <code>if</code>: <code>getElementById</code> may return <code>null</code>, and many people silence that with a <code>!</code>. Two lines tell you what happened the day someone changes the <code>id</code>.</p>
+    <p>A component is a function from props to screen. Quotes give text; braces give any value.</p>
+    <p><a href="../../?lang=en#/licao/m06-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../conditional-types-infer-typescript/">Conditional types e infer: quando usar e quando parar</a></li><li>Depois: <a href="../children-reactnode-composicao-react/">children, ReactNode e composição em React</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

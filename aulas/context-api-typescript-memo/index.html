@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Context API com TypeScript, memo e filtro no endereço · Armadillo.ts</title>
+<meta name="description" content="Crie um contexto com null e um hook que explica o erro, meça quem desenha de novo e guarde o filtro na URL.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/context-api-typescript-memo/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/context-api-typescript-memo/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Context API com TypeScript, memo e filtro no endereço · Armadillo.ts">
+<meta property="og:description" content="Crie um contexto com null e um hook que explica o erro, meça quem desenha de novo e guarde o filtro na URL.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/context-api-typescript-memo/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Context API com TypeScript, memo e filtro no endereço","description":"Crie um contexto com null e um hook que explica o erro, meça quem desenha de novo e guarde o filtro na URL.","url":"https://yucavalcante.com/armadillo-ts/aulas/context-api-typescript-memo/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Contexto","Memorizar"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Context API com TypeScript, memo e filtro no endereço","item":"https://yucavalcante.com/armadillo-ts/aulas/context-api-typescript-memo/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m10-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 10</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 10 · Catedral</p>
+      <h1>Context API com TypeScript, memo e filtro no endereço</h1>
+      <p class="lead">Crie um contexto com null e um hook que explica o erro, meça quem desenha de novo e guarde o filtro na URL.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m10.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Contexto</h3>
+      <p>Tema, idioma, pessoa conectada: muita gente lê, em muitos níveis. O <strong>contexto</strong> entrega um valor a toda a árvore de baixo, sem passar de mão em mão.</p>
+      <p>O valor padrão é a armadilha de tipo. <code>createContext({} as Tema)</code> compila, e quem esquecer o provedor recebe <code>undefined</code> disfarçado. Use <code>createContext&lt;Tema | null&gt;(null)</code> e um hook que falha com uma frase clara.</p>
+      <h3>O preço do contexto</h3>
+      <p>Quando o valor muda, <strong>todos</strong> os que o leem são desenhados de novo. Para o tema, que muda uma vez por dia, ótimo. Para o texto de uma busca, que muda a cada letra, não.</p>
+      <p>Antes dele, tente: deixar o estado perto de quem usa, passar por <code>children</code> (mundo 6) ou pôr no endereço da página. Um filtro no endereço sobrevive ao F5 e pode ser enviado a outra pessoa.</p>
+      <h3>Quem desenhou de novo, e por quê</h3>
+      <p>Quando um componente desenha, <strong>todos os filhos</strong> desenham junto, mesmo com as mesmas props. Quase sempre isso custa pouco: calcular é barato, e o React só mexe no que mudou na página. Antes de otimizar, <strong>meça</strong>: a aba Profiler do React DevTools mostra quem desenhou, quanto demorou e por quê.</p>
+      <p>Se doeu, primeiro mude o lugar: desça o estado para quem o usa, ou passe o pedaço caro como <code>children</code>. Só depois, <code>memo(Componente)</code>, que pula o desenho se as props forem iguais pelo <code>Object.is</code>. Ele não serve de nada se você cria uma função, um objeto ou uma lista nova a cada render: é para isso que existem <code>useCallback</code> e <code>useMemo</code>.</p>
+      <p>O <strong>React Compiler</strong>, estável desde o fim de 2025, põe essas três coisas sozinho na hora de montar. Com ele, você quase não as escreve. Mas ele não conserta estado no lugar errado, e em código sem ele você precisa ler o que elas fazem.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>import { memo, useCallback, useState } from &#x27;react&#x27;;
+
+const Item = memo(function Item({ nome, aoTocar }: { nome: string; aoTocar: (nome: string) =&gt; void }) {
+  return &lt;li&gt;&lt;button type=&quot;button&quot; onClick={() =&gt; aoTocar(nome)}&gt;{nome}&lt;/button&gt;&lt;/li&gt;;
+});
+
+export function Lista() {
+  const [ultimo, setUltimo] = useState(&#x27;&#x27;);
+  const tocar = useCallback((nome: string) =&gt; setUltimo(nome), []); // a mesma função em todo render
+  return &lt;&gt;&lt;p&gt;{ultimo}&lt;/p&gt;&lt;ul&gt;&lt;Item nome=&quot;Lua&quot; aoTocar={tocar} /&gt;&lt;Item nome=&quot;Sol&quot; aoTocar={tocar} /&gt;&lt;/ul&gt;&lt;/&gt;;
+}</code></pre>
+      <h3>O filtro no endereço</h3>
+      <p><code>new URLSearchParams(location.search)</code> lê o que vem depois do <code>?</code>, e <code>history.replaceState</code> escreve sem recarregar e sem criar histórico: bom para um filtro. Para o botão voltar funcionar, use <code>pushState</code> e escute <code>popstate</code>; o roteador faz isso por você. São textos que qualquer pessoa pode editar: prove na entrada, como sempre.</p>
+      <p>Com mais de uma tela, use um <strong>roteador</strong>: React Router ou TanStack Router ligam cada endereço a um componente e já trazem um hook para os parâmetros. O princípio é este.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Contexto</dt><dd>Um valor que um componente oferece a todos os que estão abaixo dele.</dd></div><div><dt>Memorizar</dt><dd>Guardar o resultado e devolvê-lo enquanto as entradas forem as mesmas.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Escreva o contexto de tema sem mentira: <code>ProvedorTema</code> guarda <code>&#x27;claro&#x27;</code> ou <code>&#x27;escuro&#x27;</code>, <code>useTema()</code> devolve <code>{ tema, alternar }</code> e, <strong>fora</strong> do provedor, lança um erro que cite <code>ProvedorTema</code>. Tire o <code>as</code>.</p>
+      <p class="arquivo"><code>App.tsx</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo App.tsx"><code>import { createContext, useContext, useState, type ReactNode } from &#x27;react&#x27;;
+
+type Tema = &#x27;claro&#x27; | &#x27;escuro&#x27;;
+type Valor = { tema: Tema; alternar: () =&gt; void };
+
+const TemaContexto = createContext&lt;Valor | null&gt;(null);
+
+export function ProvedorTema({ children }: { children: ReactNode }) {
+  const [tema, setTema] = useState&lt;Tema&gt;(&#x27;claro&#x27;);
+  const alternar = () =&gt; setTema((t) =&gt; (t === &#x27;claro&#x27; ? &#x27;escuro&#x27; : &#x27;claro&#x27;));
+  return &lt;TemaContexto value={{ tema, alternar }}&gt;{children}&lt;/TemaContexto&gt;;
+}
+
+export function useTema(): Valor {
+  const valor = useContext(TemaContexto);
+  if (valor === null) throw new Error(&#x27;useTema precisa estar dentro de ProvedorTema&#x27;);
+  return valor;
+}
+
+export function Botao() {
+  const { tema, alternar } = useTema();
+  return &lt;button type=&quot;button&quot; onClick={alternar}&gt;Tema: {tema}&lt;/button&gt;;
+}
+
+export const Mostra = () =&gt; &lt;ProvedorTema&gt;&lt;Botao /&gt;&lt;/ProvedorTema&gt;;</code></pre>
+      <p class="conclusao">Quem esquecer o provedor lê uma frase com a solução, no lugar de “undefined is not a function”. Um detalhe: <code>value={{ tema, alternar }}</code> é um objeto novo sempre que o <strong>provedor</strong> desenha, e avisa todo mundo. Aqui ele só desenha quando o tema muda; se tivesse outro estado, valeria um <code>useMemo</code>.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Contexto é para o que muda pouco e muitos leem. Comece com <code>null</code> e um hook que explica o erro.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m10-2">Jogar “O que a catedral toda precisa saber”</a></p>
+  </section>
+  <details lang="en"><summary>In English: What the whole cathedral must know</summary>
+      <p>Theme, language, signed-in person: many read it, at many levels. <strong>Context</strong> delivers a value to the whole tree below, with no hand-to-hand passing.</p>
+      <p>The default value is the type trap. <code>createContext({} as Theme)</code> compiles, and whoever forgets the provider gets <code>undefined</code> in disguise. Use <code>createContext&lt;Theme | null&gt;(null)</code> and a hook that fails with a clear sentence.</p>
+      <p>When the value changes, <strong>everyone</strong> reading it is drawn again. For the theme, which changes once a day, great. For the text of a search, which changes at each letter, no.</p>
+      <p>Before it, try: keeping state near whoever uses it, passing through <code>children</code> (world 6) or putting it in the page address. A filter in the address survives a reload and can be sent to someone else.</p>
+      <p>When a component draws, <strong>all its children</strong> draw too, even with the same props. This is nearly always cheap: computing is cheap, and React only touches what changed on the page. Before optimising, <strong>measure</strong>: the Profiler tab of React DevTools shows who drew, how long it took and why.</p>
+      <p>If it hurts, first change the place: move the state down to whoever uses it, or pass the costly part as <code>children</code>. Only then, <code>memo(Component)</code>, which skips drawing if the props are equal by <code>Object.is</code>. It is useless if you create a new function, object or list on every render: that is what <code>useCallback</code> and <code>useMemo</code> are for.</p>
+      <p>The <strong>React Compiler</strong>, stable since late 2025, adds these three by itself at build time. With it, you hardly write them. But it does not fix state in the wrong place, and in code without it you need to read what they do.</p>
+      <p><code>new URLSearchParams(location.search)</code> reads what comes after the <code>?</code>, and <code>history.replaceState</code> writes without reloading and without adding history: good for a filter. For the back button to work, use <code>pushState</code> and listen for <code>popstate</code>; a router does this for you. They are texts anyone can edit: prove them on entry, as always.</p>
+      <p>With more than one screen, use a <strong>router</strong>: React Router or TanStack Router link each address to a component and ship a hook for the parameters. The principle is this one.</p>
+    <p>Context is for what changes rarely and many read. Start with <code>null</code> and a hook that explains the error.</p>
+    <p><a href="../../?lang=en#/licao/m10-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../arquitetura-react-typescript-tsconfig/">Arquitetura de um app React com TypeScript e tsconfig estrito</a></li><li>Depois: <a href="../testes-de-frontend-qual-tipo-usar/">Testes de front-end: unidade, componente ou ponta a ponta?</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

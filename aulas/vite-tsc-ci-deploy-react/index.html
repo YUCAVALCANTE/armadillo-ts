@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Vite, tsc e CI: publicar um app React com TypeScript · Armadillo.ts</title>
+<meta name="description" content="Quem empacota não confere tipos. Monte a conferência automática, divida o código com lazy e saiba o que nunca vai para o navegador.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/vite-tsc-ci-deploy-react/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/vite-tsc-ci-deploy-react/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Vite, tsc e CI: publicar um app React com TypeScript · Armadillo.ts">
+<meta property="og:description" content="Quem empacota não confere tipos. Monte a conferência automática, divida o código com lazy e saiba o que nunca vai para o navegador.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/vite-tsc-ci-deploy-react/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Vite, tsc e CI: publicar um app React com TypeScript","description":"Quem empacota não confere tipos. Monte a conferência automática, divida o código com lazy e saiba o que nunca vai para o navegador.","url":"https://yucavalcante.com/armadillo-ts/aulas/vite-tsc-ci-deploy-react/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Esteira (CI)","Divisão de código"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Vite, tsc e CI","item":"https://yucavalcante.com/armadillo-ts/aulas/vite-tsc-ci-deploy-react/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m10-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 10</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 10 · Catedral</p>
+      <h1>Vite, tsc e CI: publicar um app React com TypeScript</h1>
+      <p class="lead">Quem empacota não confere tipos. Monte a conferência automática, divida o código com lazy e saiba o que nunca vai para o navegador.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m10.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Quem confere o quê</h3>
+      <p>O <strong>Vite</strong> monta o site e é muito rápido porque <strong>não confere tipos</strong>: só os apaga. Um projeto com erro de tipo sobe assim mesmo. Quem confere é o <code>tsc</code>, e ele precisa estar na esteira. Cuidado: no molde do Vite o <code>tsconfig.json</code> da raiz só aponta para outros dois, e lá <code>tsc --noEmit</code> passa <strong>sem olhar nada</strong>. O comando certo é <code>tsc -b</code>.</p>
+      <p>Desde julho de 2026 há o TypeScript 7, com o compilador reescrito em Go, várias vezes mais rápido. As regras de tipo são as mesmas. O que mudou foi configuração antiga: <code>target: es5</code>, <code>baseUrl</code> e <code>moduleResolution: node</code> saíram. Um porém: ferramentas que usam o compilador por dentro, como o <code>typescript-eslint</code>, ainda pedem o TypeScript 6. Enquanto isso, o projeto fica no 6, ou instala os dois.</p>
+      <h3>Só o que a tela usa</h3>
+      <p>Um pacote de 2 MB faz quem tem celular simples esperar por telas que talvez nem abra. <code>lazy(() =&gt; import(&#x27;./Mapa&#x27;))</code> separa aquele componente num arquivo que só é baixado quando ele for desenhado. Enquanto não chega, o <code>&lt;Suspense fallback={...}&gt;</code> mais próximo mostra a espera. E se não chegar, isso é um erro de render: quem segura é a barreira.</p>
+      <p>O <code>Suspense</code> também espera dados: <code>use(promessa)</code> suspende o componente até ela terminar. A promessa precisa vir de fora, guardada por um cache ou pelo framework: criada dentro do render, ela seria nova a cada vez. Para trocar de tela sem piscar a espera, embrulhe a troca em <code>startTransition</code>.</p>
+      <p>Este curso é todo <strong>no navegador</strong>. Em frameworks como o Next.js há também os Server Components, que rodam só no servidor e nem entram no pacote. Os tipos, as props e a união de estados que você aprendeu valem lá do mesmo jeito.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>import { lazy, Suspense } from &#x27;react&#x27;;
+
+// fora do componente: uma vez só
+const Relatorio = lazy(async () =&gt; ({ default: () =&gt; &lt;p&gt;Relatório&lt;/p&gt; }));
+
+export const Pagina = () =&gt; (
+  &lt;Suspense fallback={&lt;p role=&quot;status&quot;&gt;Abrindo...&lt;/p&gt;}&gt;
+    &lt;Relatorio /&gt;
+  &lt;/Suspense&gt;
+);</code></pre>
+      <h3>Nada é segredo no navegador</h3>
+      <p>Tudo o que vai no pacote pode ser lido por qualquer pessoa. No Vite, <code>VITE_ALGO</code> é <strong>copiado</strong> para dentro do JavaScript. Endereço de API, tudo bem; chave secreta, nunca: ela mora num servidor.</p>
+      <p>E uma variável de ambiente é texto que veio de fora. Prove na entrada, uma vez, e falhe cedo com uma frase boa.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Esteira (CI)</dt><dd>As conferências que rodam sozinhas a cada envio de código.</dd></div><div><dt>Divisão de código</dt><dd>Partir o pacote em arquivos baixados só quando são necessários.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Escreva <code>lerAmbiente(env)</code>. <code>VITE_FONTE</code> é obrigatória e precisa ser um endereço <code>https://</code>. <code>VITE_LIMITE</code> é opcional: inteiro de 1 a 100, padrão 20. Se algo estiver errado, lance <strong>um</strong> erro que cite <strong>todas</strong> as variáveis com problema. Devolva <code>{ fonte, limite }</code> com os tipos certos.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>type Ambiente = { fonte: string; limite: number };
+
+export function lerAmbiente(env: Record&lt;string, string | undefined&gt;): Ambiente {
+  const problemas: string[] = [];
+  const fonte = env.VITE_FONTE ?? &#x27;&#x27;;
+  if (!URL.canParse(fonte) || new URL(fonte).protocol !== &#x27;https:&#x27;) problemas.push(&#x27;VITE_FONTE precisa ser um endereço https&#x27;);
+  const limite = env.VITE_LIMITE === undefined ? 20 : Number(env.VITE_LIMITE);
+  if (!Number.isInteger(limite) || limite &lt; 1 || limite &gt; 100) problemas.push(&#x27;VITE_LIMITE precisa ser um inteiro de 1 a 100&#x27;);
+  if (problemas.length &gt; 0) throw new Error(problemas.join(&#x27;; &#x27;));
+  return { fonte, limite };
+}</code></pre>
+      <p class="conclusao">A configuração errada para no começo, com a lista completa do que falta.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>O Vite monta, o <code>tsc</code> confere. E o que vai para o navegador, qualquer um lê.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m10-4">Jogar “Da bancada para a rua”</a></p>
+  </section>
+  <details lang="en"><summary>In English: From the bench to the street</summary>
+      <p><strong>Vite</strong> builds the site and is very fast because it <strong>does not check types</strong>: it only strips them. A project with a type error ships all the same. The checker is <code>tsc</code>, and it needs to be in the pipeline. Beware: in the Vite template the root <code>tsconfig.json</code> only points to two others, and there <code>tsc --noEmit</code> passes <strong>without looking at anything</strong>. The right command is <code>tsc -b</code>.</p>
+      <p>Since July 2026 there is TypeScript 7, with the compiler rewritten in Go, several times faster. The type rules are the same. What changed is old configuration: <code>target: es5</code>, <code>baseUrl</code> and <code>moduleResolution: node</code> are gone. One catch: tools that use the compiler from the inside, such as <code>typescript-eslint</code>, still need TypeScript 6. For now, a project stays on 6, or installs both.</p>
+      <p>A 2 MB bundle makes people on basic phones wait for screens they may never open. <code>lazy(() =&gt; import(&#x27;./Map&#x27;))</code> splits that component into a file downloaded only when it is drawn. Until it arrives, the nearest <code>&lt;Suspense fallback={...}&gt;</code> shows the wait. And if it does not arrive, that is a render error: the boundary catches it.</p>
+      <p><code>Suspense</code> waits for data too: <code>use(promise)</code> suspends the component until it settles. The promise must come from outside, kept by a cache or the framework: created while rendering, it would be new each time. To switch screens without flashing the wait, wrap the switch in <code>startTransition</code>.</p>
+      <p>This course is all <strong>in the browser</strong>. Frameworks such as Next.js also have Server Components, which run only on the server and never enter the bundle. The types, props and state unions you learned work there just the same.</p>
+      <p>Everything in the bundle can be read by anyone. In Vite, <code>VITE_SOMETHING</code> is <strong>copied</strong> into the JavaScript. An API address, fine; a secret key, never: it lives on a server.</p>
+      <p>And an environment variable is text from outside. Prove it on entry, once, and fail early with a good sentence.</p>
+    <p>Vite builds, <code>tsc</code> checks. And whatever goes to the browser, anyone can read.</p>
+    <p><a href="../../?lang=en#/licao/m10-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../testes-de-frontend-qual-tipo-usar/">Testes de front-end: unidade, componente ou ponta a ponta?</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

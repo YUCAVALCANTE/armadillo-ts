@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Promise e async/await no TypeScript: a falha que o tipo não conta · Armadillo.ts</title>
+<meta name="description" content="O que Promise&lt;T&gt; garante, o perigo da promessa solta e como tratar o erro de catch, que chega como unknown.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/promise-async-await-typescript/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/promise-async-await-typescript/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Promise e async/await no TypeScript: a falha que o tipo não conta · Armadillo.ts">
+<meta property="og:description" content="O que Promise&lt;T&gt; garante, o perigo da promessa solta e como tratar o erro de catch, que chega como unknown.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/promise-async-await-typescript/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Promise e async/await no TypeScript: a falha que o tipo não conta","description":"O que Promise<T> garante, o perigo da promessa solta e como tratar o erro de catch, que chega como unknown.","url":"https://yucavalcante.com/armadillo-ts/aulas/promise-async-await-typescript/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Promessa"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Promise e async/await no TypeScript","item":"https://yucavalcante.com/armadillo-ts/aulas/promise-async-await-typescript/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m03-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 03</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 03 · Encaixe</p>
+      <h1>Promise e async/await no TypeScript: a falha que o tipo não conta</h1>
+      <p class="lead">O que Promise&lt;T&gt; garante, o perigo da promessa solta e como tratar o erro de catch, que chega como unknown.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m03.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Promise&lt;T&gt;</h3>
+      <p>Função <code>async</code> sempre devolve uma promessa: <code>async function carregar(): Promise&lt;Peca&gt;</code>. O <code>await</code> abre a promessa e entrega a <code>Peca</code>. Esquecer o <code>await</code> deixa você com a caixa fechada na mão, e o tipo mostra: <code>Promise&lt;Peca&gt;</code> não tem <code>.nome</code>.</p>
+      <p>A promessa também pode <strong>falhar</strong>, e disso o tipo não fala: não existe <code>Promise&lt;Peca, Erro&gt;</code>. Em <code>catch (e)</code>, o <code>e</code> é <code>unknown</code>, porque em JavaScript qualquer coisa pode ser lançada.</p>
+      <h3>Promessa solta</h3>
+      <p>Chamar uma função <code>async</code> sem <code>await</code> nem <code>.catch</code> cria uma <strong>promessa solta</strong>: se ela falhar, ninguém fica sabendo. O <code>tsc</code> não reclama; quem pega é o ESLint, com <code>no-floating-promises</code>, que usa os tipos.</p>
+      <p>O caso mais comum é <code>forEach</code> com <code>async</code>, e esse quem acusa é outra regra, <code>no-misused-promises</code>: ligue as duas. O <code>forEach</code> não espera nada: o programa segue antes de salvar. Para um por um, <code>for...of</code> com <code>await</code>; para todos juntos, <code>await Promise.all(lista.map(...))</code>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>declare function salvar(nome: string): Promise&lt;void&gt;;
+const nomes = [&#x27;folha&#x27;, &#x27;lua&#x27;];
+
+nomes.forEach(async n =&gt; { await salvar(n); }); // compila e não espera
+
+for (const n of nomes) await salvar(n);         // uma de cada vez
+await Promise.all(nomes.map(n =&gt; salvar(n)));   // todas juntas</code></pre>
+      <h3>Quando falha</h3>
+      <p>O <code>try/catch</code> pega a falha de tudo o que você <strong>esperou</strong> com <code>await</code> lá dentro. O <code>e</code> chega como <code>unknown</code>: prove com <code>e instanceof Error</code> antes de ler <code>e.message</code>, porque alguém pode ter lançado um texto. Isso vale para o bloco <code>catch</code>. No método <code>.catch(e =&gt; ...)</code> o <code>e</code> é <code>any</code>: escreva <code>.catch((e: unknown) =&gt; ...)</code>.</p>
+      <p>Só pegue a falha se tiver o que fazer com ela: tentar de novo, avisar, ou dar contexto. Para dar contexto sem perder a origem, passe a falha antiga em <code>cause</code>: o registro mostra as duas, a de fora e a de dentro.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>declare function baixar(codigo: string): Promise&lt;string&gt;;
+
+async function carregar(codigo: string): Promise&lt;string&gt; {
+  try {
+    return await baixar(codigo); // sem o await, o catch não vê a falha
+  } catch (e) {
+    throw new Error(`não carregou ${codigo}`, { cause: e });
+  }
+}</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Promessa</dt><dd>Um valor que ainda vai chegar, ou falhar. <code>await</code> espera e entrega o de dentro.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Salve em <strong>lotes</strong>: <code>salvarTudo</code> salva <code>tamanhoLote</code> peças ao mesmo tempo, espera o lote acabar e só então começa o próximo. Devolva quantas foram salvas. Se uma falhar, a falha precisa <strong>chegar a quem chamou</strong>. O lote é um inteiro a partir de 1; qualquer outro valor, inclusive <code>NaN</code>, lança um <code>RangeError</code>.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>type Salvar = (nome: string) =&gt; Promise&lt;void&gt;;
+
+export async function salvarTudo(nomes: readonly string[], salvar: Salvar, tamanhoLote: number): Promise&lt;number&gt; {
+  if (!Number.isInteger(tamanhoLote) || tamanhoLote &lt; 1) throw new RangeError(&#x27;tamanhoLote precisa ser um inteiro, 1 ou mais&#x27;);
+  for (let i = 0; i &lt; nomes.length; i += tamanhoLote) {
+    const lote = nomes.slice(i, i + tamanhoLote);
+    await Promise.all(lote.map(n =&gt; salvar(n)));
+  }
+  return nomes.length;
+}
+
+const registro: string[] = [];
+salvarTudo([&#x27;folha&#x27;, &#x27;lua&#x27;, &#x27;sol&#x27;], async n =&gt; { registro.push(n); }, 2)
+  .then(total =&gt; console.log(total, registro));</code></pre>
+      <p class="conclusao">Rápido sem derrubar o servidor, e nenhuma falha some. Os tipos eram iguais do começo ao fim: aqui, só rodar mostrava a diferença.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Toda promessa precisa de alguém que espere. O tipo conta o valor que chega, nunca a falha.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m03-4">Jogar “A resposta que chega depois”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The answer that arrives later</summary>
+      <p>An <code>async</code> function always returns a promise: <code>async function load(): Promise&lt;Piece&gt;</code>. <code>await</code> opens the promise and hands you the <code>Piece</code>. Forget the <code>await</code> and you are left holding the closed box, and the type shows it: <code>Promise&lt;Piece&gt;</code> has no <code>.name</code>.</p>
+      <p>The promise may also <strong>fail</strong>, and the type says nothing about it: there is no <code>Promise&lt;Piece, Error&gt;</code>. In <code>catch (e)</code>, <code>e</code> is <code>unknown</code>, because in JavaScript anything can be thrown.</p>
+      <p>Calling an <code>async</code> function with neither <code>await</code> nor <code>.catch</code> creates a <strong>floating promise</strong>: if it fails, nobody finds out. <code>tsc</code> does not complain; ESLint does, with <code>no-floating-promises</code>, which uses the types.</p>
+      <p>The most common case is <code>forEach</code> with <code>async</code>, and that one is caught by another rule, <code>no-misused-promises</code>: turn both on. <code>forEach</code> waits for nothing: the program moves on before saving. One at a time, <code>for...of</code> with <code>await</code>; all together, <code>await Promise.all(list.map(...))</code>.</p>
+      <p>A <code>try/catch</code> catches the failure of whatever you <strong>awaited</strong> inside it. The <code>e</code> arrives as <code>unknown</code>: prove it with <code>e instanceof Error</code> before reading <code>e.message</code>, because someone may have thrown a string. That holds for the <code>catch</code> block. In the <code>.catch(e =&gt; ...)</code> method, <code>e</code> is <code>any</code>: write <code>.catch((e: unknown) =&gt; ...)</code>.</p>
+      <p>Only catch a failure if you have something to do with it: retry, tell someone, or add context. To add context without losing the origin, pass the old failure as <code>cause</code>: the log shows both, the outer one and the inner one.</p>
+    <p>Every promise needs someone to await it. The type tells the value that arrives, never the failure.</p>
+    <p><a href="../../?lang=en#/licao/m03-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../testes-com-vitest-typescript/">Testes com Vitest em TypeScript: testar as bordas</a></li><li>Depois: <a href="../union-types-e-narrowing-typescript/">Union types e narrowing no TypeScript</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

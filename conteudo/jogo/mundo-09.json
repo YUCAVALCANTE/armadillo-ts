@@ -1,0 +1,2145 @@
+[
+ {
+  "id": "m09-1",
+  "mundo": "09",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Enquanto não chega",
+   "en": "Until it arrives"
+  },
+  "minutos": 11,
+  "quem": "rosa",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "A espera também é um estado",
+     "en": "Waiting is a state too"
+    },
+    "texto": [
+     {
+      "pt": "Uma busca passa por **carregando** e termina em **pronto** ou **falhou**. Com três `useState` soltos (`carregando`, `erro`, `dados`), dá para mostrar o giro e o erro ao mesmo tempo. Com a união do mundo 4, não dá.",
+      "en": "A fetch goes through **loading** and ends in **ready** or **failed**. With three loose `useState`s (`loading`, `error`, `data`), you can show the spinner and the error at once. With world 4's union, you cannot."
+     },
+     {
+      "pt": "E há um quarto caso que quase todo mundo esquece: **pronto e vazio**. “Nenhuma peça” é uma resposta. Uma tela em branco parece defeito.",
+      "en": "And there is a fourth case almost everyone forgets: **ready and empty**. “No pieces” is an answer. A blank screen looks like a defect."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Estado assíncrono",
+      "en": "Async state"
+     },
+     "def": {
+      "pt": "Os momentos de uma busca: esperando, falhou, chegou.",
+      "en": "The moments of a fetch: waiting, failed, arrived."
+     }
+    },
+    "trecho": {
+     "pt": "type Peca = { id: string; nome: string };\ntype Tela =\n  | { tipo: 'carregando' }\n  | { tipo: 'falhou'; mensagem: string }\n  | { tipo: 'pronto'; pecas: readonly Peca[] };",
+     "en": "type Piece = { id: string; name: string };\ntype ScreenState =\n  | { kind: 'loading' }\n  | { kind: 'failed'; message: string }\n  | { kind: 'ready'; pieces: readonly Piece[] };"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Quem não vê também espera",
+     "en": "Those who cannot see wait too"
+    },
+    "texto": [
+     {
+      "pt": "O giro é só visual. Um `role=\"status\"` anuncia a mudança com calma; `role=\"alert\"` interrompe, e fica para a falha. E a falha precisa dizer o que **fazer**: tentar de novo é um botão, não um conselho.",
+      "en": "A spinner is purely visual. A `role=\"status\"` announces the change politely; `role=\"alert\"` interrupts, and is for failure. And a failure must say what to **do**: trying again is a button, not advice."
+     },
+     {
+      "pt": "“Error 500” é para o registro da equipe. Para a pessoa: “Não conseguimos abrir o catálogo. Tente de novo.”",
+      "en": "“Error 500” is for the team's log. For the person: “We could not open the catalogue. Try again.”"
+     }
+    ],
+    "quem": "rosa"
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "Quais telas podem existir?",
+     "en": "Which screens can exist?"
+    },
+    "bancada": {
+     "tipo": "encaixe",
+     "alvo": {
+      "pt": "type Peca = { id: string; nome: string };\ntype Tela =\n  | { tipo: 'carregando' }\n  | { tipo: 'falhou'; mensagem: string }\n  | { tipo: 'pronto'; pecas: readonly Peca[] };",
+      "en": "type Piece = { id: string; name: string };\ntype ScreenState =\n  | { kind: 'loading' }\n  | { kind: 'failed'; message: string }\n  | { kind: 'ready'; pieces: readonly Piece[] };"
+     },
+     "itens": [
+      {
+       "codigo": {
+        "pt": "{ tipo: 'carregando' }",
+        "en": "{ kind: 'loading' }"
+       },
+       "cabe": true,
+       "fb": {
+        "pt": "Esperando: não há mais nada a dizer.",
+        "en": "Waiting: there is nothing else to say."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "{ tipo: 'pronto', pecas: [] }",
+        "en": "{ kind: 'ready', pieces: [] }"
+       },
+       "cabe": true,
+       "fb": {
+        "pt": "Chegou, e não havia nada. É diferente de ainda não ter chegado.",
+        "en": "It arrived, and there was nothing. That differs from not having arrived yet."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "{ tipo: 'falhou', mensagem: 'Sem conexão', pecas: [] }",
+        "en": "{ kind: 'failed', message: 'No connection', pieces: [] }"
+       },
+       "cabe": false,
+       "fb": {
+        "pt": "Falhou e trouxe peças? Contradição: `pecas` não existe nesse caso.",
+        "en": "It failed and brought pieces? A contradiction: `pieces` does not exist in that case."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "{ tipo: 'pronto' }",
+        "en": "{ kind: 'ready' }"
+       },
+       "cabe": false,
+       "fb": {
+        "pt": "Pronto com quê? As peças são obrigatórias aqui.",
+        "en": "Ready with what? The pieces are required here."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "{ tipo: 'falhou', mensagem: 'Sem conexão' }",
+        "en": "{ kind: 'failed', message: 'No connection' }"
+       },
+       "cabe": true,
+       "fb": {
+        "pt": "A falha com o que dizer sobre ela.",
+        "en": "The failure, with something to say about it."
+       }
+      },
+      {
+       "codigo": {
+        "pt": "{ tipo: 'carregando', pecas: [{ id: 'a', nome: 'Lua' }] }",
+        "en": "{ kind: 'loading', pieces: [{ id: 'a', name: 'Moon' }] }"
+       },
+       "cabe": false,
+       "fb": {
+        "pt": "Este tipo não prevê “atualizando, com as peças antigas à vista”. Se a tela precisar, crie o caso.",
+        "en": "This type does not foresee “refreshing, with the old pieces on view”. If the screen needs it, create the case."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Leia o `tipo` e confira só os campos daquele caso.",
+      "en": "Read the `kind` and check only that case's fields."
+     },
+     {
+      "pt": "Vazio é uma lista `[]`, não a falta dela.",
+      "en": "Empty is a `[]` list, not its absence."
+     },
+     {
+      "pt": "Cabem três: carregando, pronto com `[]` e falhou com mensagem.",
+      "en": "Three fit: loading, ready with `[]` and failed with a message."
+     }
+    ],
+    "explicacao": {
+     "pt": "O último é um caso real: `{ tipo: 'pronto'; pecas; atualizando: boolean }` seria uma boa saída.",
+     "en": "The last is a real case: `{ kind: 'ready'; pieces; refreshing: boolean }` would be a good way out."
+    },
+    "id": "m09-1.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Escreva `Catalogo`, que recebe a `tela` e desenha cada caso: carregando, um `role=\"status\"` com `Abrindo o catálogo...`; falhou, um `role=\"alert\"` com a mensagem e um botão `Tentar de novo`; vazio, `Nenhuma peça por aqui.`; com peças, a lista.",
+     "en": "Write `Catalogue`, which takes the `screenState` and draws each case: loading, a `role=\"status\"` with `Opening the catalogue...`; failed, a `role=\"alert\"` with the message and a `Try again` button; empty, `No pieces here.`; with pieces, the list."
+    },
+    "base": {
+     "pt": {
+      "/App.tsx": "export type Peca = { id: string; nome: string };\nexport type Tela =\n  | { tipo: 'carregando' }\n  | { tipo: 'falhou'; mensagem: string }\n  | { tipo: 'pronto'; pecas: readonly Peca[] };\n\nexport function Catalogo({ tela, tentar }: { tela: Tela; tentar: () => void }) {\n  if (tela.tipo === 'pronto') return <ul>{tela.pecas.map((p) => <li key={p.id}>{p.nome}</li>)}</ul>;\n  return null;\n}\n\nexport const Mostra = () => (\n  <>\n    <Catalogo tela={{ tipo: 'carregando' }} tentar={() => {}} />\n    <Catalogo tela={{ tipo: 'falhou', mensagem: 'Não conseguimos abrir o catálogo.' }} tentar={() => {}} />\n    <Catalogo tela={{ tipo: 'pronto', pecas: [{ id: 'a', nome: 'Lua' }] }} tentar={() => {}} />\n  </>\n);"
+     },
+     "en": {
+      "/App.tsx": "export type Piece = { id: string; name: string };\nexport type ScreenState =\n  | { kind: 'loading' }\n  | { kind: 'failed'; message: string }\n  | { kind: 'ready'; pieces: readonly Piece[] };\n\nexport function Catalogue({ screenState, retry }: { screenState: ScreenState; retry: () => void }) {\n  if (screenState.kind === 'ready') return <ul>{screenState.pieces.map((p) => <li key={p.id}>{p.name}</li>)}</ul>;\n  return null;\n}\n\nexport const Demo = () => (\n  <>\n    <Catalogue screenState={{ kind: 'loading' }} retry={() => {}} />\n    <Catalogue screenState={{ kind: 'failed', message: 'We could not open the catalogue.' }} retry={() => {}} />\n    <Catalogue screenState={{ kind: 'ready', pieces: [{ id: 'a', name: 'Moon' }] }} retry={() => {}} />\n  </>\n);"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/App.tsx": "export type Peca = { id: string; nome: string };\nexport type Tela =\n  | { tipo: 'carregando' }\n  | { tipo: 'falhou'; mensagem: string }\n  | { tipo: 'pronto'; pecas: readonly Peca[] };\n\nexport function Catalogo({ tela, tentar }: { tela: Tela; tentar: () => void }) {\n  return (\n    <section>\n      <p role=\"status\">{tela.tipo === 'carregando' && 'Abrindo o catálogo...'}</p>\n      {tela.tipo === 'falhou' && (\n        <div role=\"alert\">\n          <p>{tela.mensagem}</p>\n          <button type=\"button\" onClick={tentar}>Tentar de novo</button>\n        </div>\n      )}\n      {tela.tipo === 'pronto' && tela.pecas.length === 0 && <p>Nenhuma peça por aqui.</p>}\n      {tela.tipo === 'pronto' && tela.pecas.length > 0 && <ul>{tela.pecas.map((p) => <li key={p.id}>{p.nome}</li>)}</ul>}\n    </section>\n  );\n}\n\nexport const Mostra = () => (\n  <>\n    <Catalogo tela={{ tipo: 'carregando' }} tentar={() => {}} />\n    <Catalogo tela={{ tipo: 'falhou', mensagem: 'Não conseguimos abrir o catálogo.' }} tentar={() => {}} />\n    <Catalogo tela={{ tipo: 'pronto', pecas: [{ id: 'a', nome: 'Lua' }] }} tentar={() => {}} />\n  </>\n);"
+     },
+     "en": {
+      "/App.tsx": "export type Piece = { id: string; name: string };\nexport type ScreenState =\n  | { kind: 'loading' }\n  | { kind: 'failed'; message: string }\n  | { kind: 'ready'; pieces: readonly Piece[] };\n\nexport function Catalogue({ screenState, retry }: { screenState: ScreenState; retry: () => void }) {\n  return (\n    <section>\n      <p role=\"status\">{screenState.kind === 'loading' && 'Opening the catalogue...'}</p>\n      {screenState.kind === 'failed' && (\n        <div role=\"alert\">\n          <p>{screenState.message}</p>\n          <button type=\"button\" onClick={retry}>Try again</button>\n        </div>\n      )}\n      {screenState.kind === 'ready' && screenState.pieces.length === 0 && <p>No pieces here.</p>}\n      {screenState.kind === 'ready' && screenState.pieces.length > 0 && <ul>{screenState.pieces.map((p) => <li key={p.id}>{p.name}</li>)}</ul>}\n    </section>\n  );\n}\n\nexport const Demo = () => (\n  <>\n    <Catalogue screenState={{ kind: 'loading' }} retry={() => {}} />\n    <Catalogue screenState={{ kind: 'failed', message: 'We could not open the catalogue.' }} retry={() => {}} />\n    <Catalogue screenState={{ kind: 'ready', pieces: [{ id: 'a', name: 'Moon' }] }} retry={() => {}} />\n  </>\n);"
+     }
+    },
+    "principal": {
+     "pt": "/App.tsx",
+     "en": "/App.tsx"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "teste",
+       "codigo": "render(<Catalogo tela={{ tipo: 'carregando' }} tentar={() => {}} />); expect(screen.getByRole('status')).toHaveTextContent('Abrindo o catálogo'); expect(screen.queryByRole('list')).toBeNull();",
+       "fb": "Carregando: um `role=\"status\"` com `Abrindo o catálogo...`, e nenhuma lista."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const f = vi.fn(); render(<Catalogo tela={{ tipo: 'falhou', mensagem: 'xyz' }} tentar={f} />); expect(screen.getByRole('alert')).toHaveTextContent('xyz'); await user.click(screen.getByRole('button', { name: 'Tentar de novo' })); expect(f).toHaveBeenCalledTimes(1);",
+       "fb": "Falhou: um `role=\"alert\"` com a mensagem recebida, e o botão `Tentar de novo` chama `tentar`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<Catalogo tela={{ tipo: 'pronto', pecas: [] }} tentar={() => {}} />); expect(container).toHaveTextContent('Nenhuma peça por aqui.'); expect(screen.queryByRole('list')).toBeNull();",
+       "fb": "Vazio: diga `Nenhuma peça por aqui.`, sem lista vazia."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Catalogo tela={{ tipo: 'pronto', pecas: [{ id: 'a', nome: 'x' }, { id: 'b', nome: 'y' }] }} tentar={() => {}} />); expect(screen.getAllByRole('listitem')).toHaveLength(2); expect(screen.queryByRole('status')?.textContent ?? '').toBe(''); expect(screen.queryByRole('alert')).toBeNull();",
+       "fb": "Com duas peças: dois itens, sem aviso de espera nem de erro."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "teste",
+       "codigo": "render(<Catalogue screenState={{ kind: 'loading' }} retry={() => {}} />); expect(screen.getByRole('status')).toHaveTextContent('Opening the catalogue'); expect(screen.queryByRole('list')).toBeNull();",
+       "fb": "Loading: a `role=\"status\"` with `Opening the catalogue...`, and no list."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const f = vi.fn(); render(<Catalogue screenState={{ kind: 'failed', message: 'xyz' }} retry={f} />); expect(screen.getByRole('alert')).toHaveTextContent('xyz'); await user.click(screen.getByRole('button', { name: 'Try again' })); expect(f).toHaveBeenCalledTimes(1);",
+       "fb": "Failed: a `role=\"alert\"` with the given message, and the `Try again` button calls `retry`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { container } = render(<Catalogue screenState={{ kind: 'ready', pieces: [] }} retry={() => {}} />); expect(container).toHaveTextContent('No pieces here.'); expect(screen.queryByRole('list')).toBeNull();",
+       "fb": "Empty: say `No pieces here.`, with no empty list."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Catalogue screenState={{ kind: 'ready', pieces: [{ id: 'a', name: 'x' }, { id: 'b', name: 'y' }] }} retry={() => {}} />); expect(screen.getAllByRole('listitem')).toHaveLength(2); expect(screen.queryByRole('status')?.textContent ?? '').toBe(''); expect(screen.queryByRole('alert')).toBeNull();",
+       "fb": "With two pieces: two items, with no waiting or error notice."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Quantas telas diferentes há? Conte o vazio.",
+      "en": "How many different screens are there? Count the empty one."
+     },
+     {
+      "pt": "Deixe o `role=\"status\"` sempre na tela e mude só o texto dele: uma região que nasce já com texto nem sempre é lida. Depois, um pedaço para cada `tela.tipo`.",
+      "en": "Keep the `role=\"status\"` always on screen and change only its text: a region born with text is not always read out. Then, one part for each `screenState.kind`."
+     },
+     {
+      "pt": "`<div role=\"alert\"><p>{tela.mensagem}</p><button type=\"button\" onClick={tentar}>Tentar de novo</button></div>`",
+      "en": "`<div role=\"alert\"><p>{screenState.message}</p><button type=\"button\" onClick={retry}>Try again</button></div>`"
+     }
+    ],
+    "certo": {
+     "pt": "Quatro telas honestas, e nenhuma em branco. O componente nem sabe de onde os dados vêm, e por isso é tão fácil de testar.",
+     "en": "Four honest screens, none of them blank. The component does not even know where the data comes from, which is why it is so easy to test."
+    },
+    "pecas": {
+     "pt": [
+      "tela.tipo === 'pronto' &&",
+      "role=\"status\"",
+      "role=\"alert\"",
+      "onClick={tentar}"
+     ],
+     "en": [
+      "screenState.kind === 'ready' &&",
+      "role=\"status\"",
+      "role=\"alert\"",
+      "onClick={retry}"
+     ]
+    },
+    "react": true,
+    "mostra": true,
+    "id": "m09-1.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O código faz `const r = await fetch('/pecas'); const dados = await r.json();` dentro de um `try`. O servidor responde **404** com uma página de erro em JSON. O que acontece?",
+     "en": "The code does `const r = await fetch('/pieces'); const data = await r.json();` inside a `try`. The server answers **404** with an error page in JSON. What happens?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O `fetch` rejeita, e o `catch` recebe um erro com o número 404",
+       "en": "`fetch` rejects, and the `catch` gets an error with the number 404"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É o que quase todo mundo espera. O 404 é uma resposta, e a promessa se cumpre.",
+       "en": "It is what nearly everyone expects. A 404 is a response, and the promise is fulfilled."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada falha: `dados` recebe o JSON do erro, como se fosse o catálogo",
+       "en": "Nothing fails: `data` gets the error's JSON, as if it were the catalogue"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. `fetch` só rejeita quando a **rede** falha. Confira `r.ok` antes de ler.",
+       "en": "Yes. `fetch` only rejects when the **network** fails. Check `r.ok` before reading."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O `json()` rejeita, porque só lê corpo de resposta com status 200",
+       "en": "`json()` rejects, because it only reads bodies from a 200 response"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele lê qualquer corpo que seja JSON válido.",
+       "en": "It reads any body that is valid JSON."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O TypeScript impede: falta tratar `r.ok` antes de chamar `json()`",
+       "en": "TypeScript prevents it: `r.ok` must be handled before calling `json()`"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O tipo `Response` não obriga. Seria bom, mas ele cala.",
+       "en": "The `Response` type does not force it. It would be nice, but it stays silent."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O servidor respondeu alguma coisa?",
+      "en": "Did the server answer anything?"
+     },
+     {
+      "pt": "Se respondeu, a rede funcionou. O que `fetch` considera falha?",
+      "en": "If it did, the network worked. What does `fetch` count as failure?"
+     },
+     {
+      "pt": "Só a falta de resposta. `if (!r.ok) throw new Error(...)` é por sua conta.",
+      "en": "Only the lack of an answer. `if (!r.ok) throw new Error(...)` is up to you."
+     }
+    ],
+    "explicacao": {
+     "pt": "Três falhas diferentes: a rede caiu, o servidor recusou, o corpo veio errado. As três precisam virar `falhou`.",
+     "en": "Three different failures: the network dropped, the server refused, the body came wrong. All three must become `failed`."
+    },
+    "quem": "lumen",
+    "id": "m09-1.3"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Escreva `baixar(url, sinal)`, a porta da rede. Ela chama `fetch` repassando o `sinal`. Resposta fora da faixa 200 a 299 **lança** um erro que diga o número, como `O servidor respondeu 404`. Do contrário, devolve o JSON, com o tipo honesto: `Promise<unknown>`.",
+     "en": "Write `download(url, signal)`, the network's door. It calls `fetch` passing the `signal` on. A response outside the 200 to 299 range **throws** an error saying the number, such as `The server answered 404`. Otherwise it returns the JSON, with the honest type: `Promise<unknown>`."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "export async function baixar(url: string, sinal: AbortSignal) {\n  const resposta = await fetch(url);\n  return resposta.json();\n}"
+     },
+     "en": {
+      "/main.ts": "export async function download(url: string, signal: AbortSignal) {\n  const reply = await fetch(url);\n  return reply.json();\n}"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "export async function baixar(url: string, sinal: AbortSignal): Promise<unknown> {\n  const resposta = await fetch(url, { signal: sinal });\n  if (!resposta.ok) throw new Error(`O servidor respondeu ${resposta.status}`);\n  return resposta.json();\n}"
+     },
+     "en": {
+      "/main.ts": "export async function download(url: string, signal: AbortSignal): Promise<unknown> {\n  const reply = await fetch(url, { signal: signal });\n  if (!reply.ok) throw new Error(`The server answered ${reply.status}`);\n  return reply.json();\n}"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "tipo",
+       "codigo": "type _a = Vale<Igual<ReturnType<typeof baixar>, Promise<unknown>>>;",
+       "fb": "`json()` devolve `any`, e ele escapou. Anote o retorno: `Promise<unknown>`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const f = vi.fn(async () => new Response('[1, 2]')); globalThis.fetch = f as never; const c = new AbortController(); expect(await baixar('/x', c.signal)).toEqual([1, 2]); expect((f.mock.calls as unknown[][])[0][0]).toBe('/x'); expect(((f.mock.calls as unknown[][])[0][1] as RequestInit | undefined)?.signal).toBe(c.signal);",
+       "fb": "Peça a `url` recebida e repasse o `sinal`: `fetch(url, { signal: sinal })`. Sem isso, cancelar não cancela nada."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "for (const s of [404, 500, 403]) { globalThis.fetch = (async () => new Response('{\"erro\": true}', { status: s })) as never; let m = ''; try { await baixar('/x', new AbortController().signal); } catch (x) { m = String(x); } expect(m).toContain(String(s)); }",
+       "fb": "Um 404 com corpo JSON passou como se fosse o catálogo. Confira `resposta.ok` e lance com o número."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "globalThis.fetch = (async () => { throw new TypeError('sem rede'); }) as never; let m = ''; try { await baixar('/x', new AbortController().signal); } catch (x) { m = String(x); } expect(m).toContain('sem rede');",
+       "fb": "Quando a rede cai, deixe o erro do `fetch` passar: quem chamou decide o que mostrar."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "tipo",
+       "codigo": "type _a = Vale<Igual<ReturnType<typeof download>, Promise<unknown>>>;",
+       "fb": "`json()` returns `any`, and it leaked out. Annotate the return: `Promise<unknown>`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const f = vi.fn(async () => new Response('[1, 2]')); globalThis.fetch = f as never; const c = new AbortController(); expect(await download('/x', c.signal)).toEqual([1, 2]); expect((f.mock.calls as unknown[][])[0][0]).toBe('/x'); expect(((f.mock.calls as unknown[][])[0][1] as RequestInit | undefined)?.signal).toBe(c.signal);",
+       "fb": "Request the `url` you were given and pass the `signal` on: `fetch(url, { signal: signal })`. Without it, cancelling cancels nothing."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "for (const s of [404, 500, 403]) { globalThis.fetch = (async () => new Response('{\"error\": true}', { status: s })) as never; let m = ''; try { await download('/x', new AbortController().signal); } catch (x) { m = String(x); } expect(m).toContain(String(s)); }",
+       "fb": "A 404 with a JSON body got through as if it were the catalogue. Check `reply.ok` and throw with the number."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "globalThis.fetch = (async () => { throw new TypeError('offline'); }) as never; let m = ''; try { await download('/x', new AbortController().signal); } catch (x) { m = String(x); } expect(m).toContain('offline');",
+       "fb": "When the network drops, let `fetch`'s error through: the caller decides what to show."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Três coisas: o sinal, o status e o tipo.",
+      "en": "Three things: the signal, the status and the type."
+     },
+     {
+      "pt": "`resposta.ok` é verdadeiro de 200 a 299.",
+      "en": "`reply.ok` is true from 200 to 299."
+     },
+     {
+      "pt": "`` if (!resposta.ok) throw new Error(`O servidor respondeu ${resposta.status}`); ``",
+      "en": "`` if (!reply.ok) throw new Error(`The server answered ${reply.status}`); ``"
+     }
+    ],
+    "certo": {
+     "pt": "Toda busca do aplicativo passa por aqui, e quem recebe é obrigado a provar o `unknown`. Num projeto grande, é também onde entram o tempo limite (`AbortSignal.timeout`) e o cabeçalho de quem está conectado.",
+     "en": "Every request in the application goes through here, and whoever receives it is forced to prove the `unknown`. In a big project, this is also where the time limit (`AbortSignal.timeout`) and the signed-in person's header go."
+    },
+    "pecas": {
+     "pt": [
+      "{ signal: sinal }",
+      "!resposta.ok",
+      "${resposta.status}",
+      "Promise<unknown>"
+     ],
+     "en": [
+      "{ signal: signal }",
+      "!reply.ok",
+      "${reply.status}",
+      "Promise<unknown>"
+     ]
+    },
+    "quem": "lumen",
+    "id": "m09-1.4"
+   }
+  ],
+  "diario": {
+   "pt": "Carregando, vazio, falhou e pronto: quatro telas, uma por vez.",
+   "en": "Loading, empty, failed and ready: four screens, one at a time."
+  }
+ },
+ {
+  "id": "m09-2",
+  "mundo": "09",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "O que vem de fora",
+   "en": "What comes from outside"
+  },
+  "minutos": 13,
+  "quem": "lumen",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Uma porta só",
+     "en": "A single door"
+    },
+    "texto": [
+     {
+      "pt": "`r.json()` devolve `Promise<any>`: o compilador aceita qualquer coisa que você diga sobre ele. Escreva `const dados: unknown = await r.json()` e passe por uma função que **prova**. Desse ponto para dentro, os tipos valem.",
+      "en": "`r.json()` returns `Promise<any>`: the compiler accepts whatever you say about it. Write `const data: unknown = await r.json()` and pass it through a function that **proves**. From that point inwards, the types hold."
+     },
+     {
+      "pt": "Vale para tudo que entra: rede, `localStorage`, endereço da página, mensagem de outra janela, arquivo.",
+      "en": "It goes for everything that comes in: network, `localStorage`, the page address, a message from another window, a file."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Validação na fronteira",
+      "en": "Validation at the boundary"
+     },
+     "def": {
+      "pt": "Provar a forma do dado no ponto em que ele entra no programa.",
+      "en": "Proving the data's shape at the point where it enters the program."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Um registro ruim não condena o resto",
+     "en": "One bad record does not doom the rest"
+    },
+    "texto": [
+     {
+      "pt": "Num catálogo de 200 peças, uma sem preço não deve derrubar as outras 199. Nem deve sumir calada, nem virar preço 0. Separe: as boas para a lista, as ruins para um **aviso** com a posição e o motivo.",
+      "en": "In a catalogue of 200 pieces, one with no price should not bring down the other 199. Nor should it vanish silently, nor become price 0. Split them: the good ones to the list, the bad ones to a **notice** with position and reason."
+     },
+     {
+      "pt": "Em projetos maiores, uma biblioteca de esquema (Zod, Valibot, ArkType) escreve essa prova e tira o tipo do esquema: `type Peca = z.infer<typeof Peca>`. O princípio é o mesmo, e agora você sabe o que ela faz por você.",
+      "en": "In bigger projects, a schema library (Zod, Valibot, ArkType) writes this proof and derives the type from the schema: `type Piece = z.infer<typeof Piece>`. The principle is the same, and now you know what it does for you."
+     }
+    ],
+    "quem": "lumen",
+    "trecho": {
+     "pt": "type Peca = { nome: string; preco: number };\n\nfunction lerPeca(bruto: unknown): Peca | null {\n  if (typeof bruto !== 'object' || bruto === null) return null;\n  if (!('nome' in bruto) || typeof bruto.nome !== 'string') return null;\n  if (!('preco' in bruto) || typeof bruto.preco !== 'number') return null;\n  return { nome: bruto.nome, preco: bruto.preco }; // só o que foi provado\n}",
+     "en": "type Piece = { name: string; price: number };\n\nfunction readPiece(raw: unknown): Piece | null {\n  if (typeof raw !== 'object' || raw === null) return null;\n  if (!('name' in raw) || typeof raw.name !== 'string') return null;\n  if (!('price' in raw) || typeof raw.price !== 'number') return null;\n  return { name: raw.name, price: raw.price }; // only what was proved\n}"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "De onde vem cada dado? Precisa ser provado?",
+     "en": "Where does each piece of data come from? Does it need proving?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "prova",
+       "texto": {
+        "pt": "Prove na entrada",
+        "en": "Prove on entry"
+       }
+      },
+      {
+       "id": "confia",
+       "texto": {
+        "pt": "O compilador já garante",
+        "en": "The compiler already guarantees it"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "O corpo de uma resposta do **nosso** servidor",
+        "en": "The body of a response from **our** server"
+       },
+       "certa": "prova",
+       "fb": {
+        "pt": "Ele muda em outra data, e o navegador pode estar com o código antigo.",
+        "en": "It changes on another date, and the browser may be running old code."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Um objeto escrito neste arquivo com `satisfies Config`",
+        "en": "An object written in this file with `satisfies Config`"
+       },
+       "certa": "confia",
+       "fb": {
+        "pt": "Nasceu e foi conferido aqui dentro.",
+        "en": "It was born and checked in here."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O que você mesmo gravou no `localStorage` na semana passada",
+        "en": "What you yourself stored in `localStorage` last week"
+       },
+       "certa": "prova",
+       "fb": {
+        "pt": "A versão de semana passada gravou em outro formato. E a pessoa pode editar.",
+        "en": "Last week's version stored another format. And the person can edit it."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O `?pagina=3` do endereço da página",
+        "en": "The `?page=3` in the page address"
+       },
+       "certa": "prova",
+       "fb": {
+        "pt": "Qualquer um digita `?pagina=abacate`.",
+        "en": "Anyone can type `?page=avocado`."
+       }
+      },
+      {
+       "texto": {
+        "pt": "A `peca` que `Janela` passa para `PainelPeca`",
+        "en": "The `piece` that `Window` passes to `PiecePane`"
+       },
+       "certa": "confia",
+       "fb": {
+        "pt": "Já passou pela porta. Provar outra vez em cada componente é ruído.",
+        "en": "It already went through the door. Proving it again in each component is noise."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Um arquivo `.json` que a pessoa escolheu enviar",
+        "en": "A `.json` file the person chose to upload"
+       },
+       "certa": "prova",
+       "fb": {
+        "pt": "Pode ser qualquer coisa com esse nome.",
+        "en": "It could be anything with that name."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O compilador viu este valor nascer?",
+      "en": "Did the compiler see this value being born?"
+     },
+     {
+      "pt": "Se ele veio por rede, disco, endereço ou pessoa, não viu.",
+      "en": "If it came by network, disk, address or person, it did not."
+     },
+     {
+      "pt": "Só o objeto deste arquivo e a prop entre componentes dispensam prova.",
+      "en": "Only the object in this file and the prop between components need no proof."
+     }
+    ],
+    "explicacao": {
+     "pt": "Prove uma vez, na porta. Depois confie.",
+     "en": "Prove once, at the door. Then trust."
+    },
+    "id": "m09-2.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Escreva `lerCatalogo(bruto: unknown)`. Se não for uma lista, devolva `{ certo: false, motivo }`. Se for, `{ certo: true, pecas, invalidos }`: as peças boas (`id` e `nome` não vazios, `preco` finito e maior ou igual a 0) e, para cada ruim, a `posicao` (a partir de 1) e um `motivo` que cite o **campo** errado. Não corrija nada: `'90'` não é número.",
+     "en": "Write `readCatalogue(raw: unknown)`. If it is not a list, return `{ ok: false, reason }`. If it is, `{ ok: true, pieces, invalid }`: the good pieces (non-empty `id` and `name`, `price` finite and 0 or more) and, for each bad one, the `position` (from 1) and a `reason` naming the wrong **field**. Do not fix anything: `'90'` is not a number."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "export type Peca = { id: string; nome: string; preco: number };\nexport type Invalido = { posicao: number; motivo: string };\nexport type Leitura =\n  | { certo: true; pecas: Peca[]; invalidos: Invalido[] }\n  | { certo: false; motivo: string };\n\nexport function lerCatalogo(bruto: unknown): Leitura {\n  return { certo: true, pecas: bruto as Peca[], invalidos: [] };\n}\n\nconsole.log(lerCatalogo([{ id: 'a', nome: 'Lua', preco: 0 }, { id: 'b', nome: 'Sol' }, { id: 'c', nome: 'Mar', preco: '90' }]));"
+     },
+     "en": {
+      "/main.ts": "export type Piece = { id: string; name: string; price: number };\nexport type Invalid = { position: number; reason: string };\nexport type Reading =\n  | { ok: true; pieces: Piece[]; invalid: Invalid[] }\n  | { ok: false; reason: string };\n\nexport function readCatalogue(raw: unknown): Reading {\n  return { ok: true, pieces: raw as Piece[], invalid: [] };\n}\n\nconsole.log(readCatalogue([{ id: 'a', name: 'Moon', price: 0 }, { id: 'b', name: 'Sun' }, { id: 'c', name: 'Sea', price: '90' }]));"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "export type Peca = { id: string; nome: string; preco: number };\nexport type Invalido = { posicao: number; motivo: string };\nexport type Leitura =\n  | { certo: true; pecas: Peca[]; invalidos: Invalido[] }\n  | { certo: false; motivo: string };\n\nconst ehTexto = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';\n\nfunction lerPeca(bruto: unknown): Peca | string {\n  if (typeof bruto !== 'object' || bruto === null) return 'não é um registro';\n  if (!('id' in bruto) || !ehTexto(bruto.id)) return 'id ausente ou vazio';\n  if (!('nome' in bruto) || !ehTexto(bruto.nome)) return 'nome ausente ou vazio';\n  if (!('preco' in bruto) || typeof bruto.preco !== 'number' || !Number.isFinite(bruto.preco) || bruto.preco < 0) return 'preco ausente ou inválido';\n  return { id: bruto.id, nome: bruto.nome, preco: bruto.preco };\n}\n\nexport function lerCatalogo(bruto: unknown): Leitura {\n  if (!Array.isArray(bruto)) return { certo: false, motivo: 'O catálogo não veio como lista.' };\n  const pecas: Peca[] = [];\n  const invalidos: Invalido[] = [];\n  bruto.forEach((item: unknown, i) => {\n    const lida = lerPeca(item);\n    if (typeof lida === 'string') invalidos.push({ posicao: i + 1, motivo: lida });\n    else pecas.push(lida);\n  });\n  return { certo: true, pecas, invalidos };\n}\n\nconsole.log(lerCatalogo([{ id: 'a', nome: 'Lua', preco: 0 }, { id: 'b', nome: 'Sol' }, { id: 'c', nome: 'Mar', preco: '90' }]));"
+     },
+     "en": {
+      "/main.ts": "export type Piece = { id: string; name: string; price: number };\nexport type Invalid = { position: number; reason: string };\nexport type Reading =\n  | { ok: true; pieces: Piece[]; invalid: Invalid[] }\n  | { ok: false; reason: string };\n\nconst isText = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';\n\nfunction readPiece(raw: unknown): Piece | string {\n  if (typeof raw !== 'object' || raw === null) return 'not a record';\n  if (!('id' in raw) || !isText(raw.id)) return 'id missing or empty';\n  if (!('name' in raw) || !isText(raw.name)) return 'name missing or empty';\n  if (!('price' in raw) || typeof raw.price !== 'number' || !Number.isFinite(raw.price) || raw.price < 0) return 'price missing or invalid';\n  return { id: raw.id, name: raw.name, price: raw.price };\n}\n\nexport function readCatalogue(raw: unknown): Reading {\n  if (!Array.isArray(raw)) return { ok: false, reason: 'The catalogue did not come as a list.' };\n  const pieces: Piece[] = [];\n  const invalid: Invalid[] = [];\n  raw.forEach((item: unknown, i) => {\n    const parsed = readPiece(item);\n    if (typeof parsed === 'string') invalid.push({ position: i + 1, reason: parsed });\n    else pieces.push(parsed);\n  });\n  return { ok: true, pieces, invalid };\n}\n\nconsole.log(readCatalogue([{ id: 'a', name: 'Moon', price: 0 }, { id: 'b', name: 'Sun' }, { id: 'c', name: 'Sea', price: '90' }]));"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "teste",
+       "codigo": "for (const x of [null, undefined, {}, 'x', 7, { pecas: [] }]) expect(lerCatalogo(x).certo).toBe(false);",
+       "fb": "O que não é lista devolve `certo: false`: objeto, texto, número e `null`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(lerCatalogo([{ id: 'a', nome: 'x', preco: 0 }])).toEqual({ certo: true, pecas: [{ id: 'a', nome: 'x', preco: 0 }], invalidos: [] });",
+       "fb": "Uma peça boa, com preço 0, precisa passar."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const r = lerCatalogo([{ id: 'a', nome: 'x', preco: 1 }, { id: 'b', nome: 'y' }, { id: 'c', nome: 'z', preco: 2 }]); expect(r.certo).toBe(true); if (r.certo) { expect(r.pecas.map(p => p.id)).toEqual(['a', 'c']); expect(r.invalidos).toHaveLength(1); expect(r.invalidos[0].posicao).toBe(2); expect(r.invalidos[0].motivo).toMatch(/preco/); }",
+       "fb": "Uma sem preço no meio: as outras duas ficam, e o inválido é o de posição 2, com `preco` no motivo."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "for (const p of ['90', NaN, -1, null, Infinity]) { const r = lerCatalogo([{ id: 'a', nome: 'x', preco: p }]); expect(r.certo && r.pecas.length === 0 && r.invalidos.length === 1).toBe(true); }",
+       "fb": "`'90'`, `NaN`, negativo, `null` e infinito não são preços. Não converta: avise."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const r = lerCatalogo([null, 'x', { id: '', nome: 'n', preco: 1 }, { id: 'a', nome: 5, preco: 1 }]); expect(r.certo).toBe(true); if (r.certo) { expect(r.invalidos.map(i => i.posicao)).toEqual([1, 2, 3, 4]); expect(r.invalidos[2].motivo).toMatch(/\\bid\\b/); expect(r.invalidos[3].motivo).toMatch(/nome/); }",
+       "fb": "`null` e texto dentro da lista também são inválidos, `id` vazio e `nome` numérico idem. O motivo cita o campo."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const r = lerCatalogo([{ id: 'a', nome: 'x', preco: 1, segredo: 's' }]); if (r.certo) expect(r.pecas).toEqual([{ id: 'a', nome: 'x', preco: 1 }]);",
+       "fb": "Monte a peça só com o que foi provado: campos a mais ficam de fora."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "teste",
+       "codigo": "for (const x of [null, undefined, {}, 'x', 7, { pieces: [] }]) expect(readCatalogue(x).ok).toBe(false);",
+       "fb": "What is not a list returns `ok: false`: object, text, number and `null`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "expect(readCatalogue([{ id: 'a', name: 'x', price: 0 }])).toEqual({ ok: true, pieces: [{ id: 'a', name: 'x', price: 0 }], invalid: [] });",
+       "fb": "A good piece, with price 0, must pass."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const r = readCatalogue([{ id: 'a', name: 'x', price: 1 }, { id: 'b', name: 'y' }, { id: 'c', name: 'z', price: 2 }]); expect(r.ok).toBe(true); if (r.ok) { expect(r.pieces.map(p => p.id)).toEqual(['a', 'c']); expect(r.invalid).toHaveLength(1); expect(r.invalid[0].position).toBe(2); expect(r.invalid[0].reason).toMatch(/price/); }",
+       "fb": "One with no price in the middle: the other two stay, and the invalid one is position 2, with `price` in the reason."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "for (const p of ['90', NaN, -1, null, Infinity]) { const r = readCatalogue([{ id: 'a', name: 'x', price: p }]); expect(r.ok && r.pieces.length === 0 && r.invalid.length === 1).toBe(true); }",
+       "fb": "`'90'`, `NaN`, negative, `null` and infinity are not prices. Do not convert: report."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const r = readCatalogue([null, 'x', { id: '', name: 'n', price: 1 }, { id: 'a', name: 5, price: 1 }]); expect(r.ok).toBe(true); if (r.ok) { expect(r.invalid.map(i => i.position)).toEqual([1, 2, 3, 4]); expect(r.invalid[2].reason).toMatch(/\\bid\\b/); expect(r.invalid[3].reason).toMatch(/name/); }",
+       "fb": "`null` and text inside the list are invalid too, as are an empty `id` and a numeric `name`. The reason names the field."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const r = readCatalogue([{ id: 'a', name: 'x', price: 1, secret: 's' }]); if (r.ok) expect(r.pieces).toEqual([{ id: 'a', name: 'x', price: 1 }]);",
+       "fb": "Build the piece only from what was proved: extra fields stay out."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Duas funções: uma prova **um** registro, a outra percorre a lista.",
+      "en": "Two functions: one proves **one** record, the other walks the list."
+     },
+     {
+      "pt": "`Array.isArray(bruto)` primeiro. Depois, para cada item, uma função que devolve a peça ou o motivo.",
+      "en": "`Array.isArray(raw)` first. Then, for each item, a function returning the piece or the reason."
+     },
+     {
+      "pt": "`function lerPeca(x: unknown): Peca | string`, e na lista: `if (typeof r === 'string') invalidos.push({ posicao: i + 1, motivo: r }); else pecas.push(r);`",
+      "en": "`function readPiece(x: unknown): Piece | string`, and in the list: `if (typeof r === 'string') invalid.push({ position: i + 1, reason: r }); else pieces.push(r);`"
+     }
+    ],
+    "certo": {
+     "pt": "Nenhum `as`, nenhum preço inventado, e quem cuida do catálogo sabe exatamente qual registro consertar.",
+     "en": "No `as`, no invented price, and whoever looks after the catalogue knows exactly which record to fix."
+    },
+    "pecas": {
+     "pt": [
+      "Array.isArray(bruto)",
+      "'preco' in bruto",
+      "Number.isFinite(",
+      "posicao: i + 1"
+     ],
+     "en": [
+      "Array.isArray(raw)",
+      "'price' in raw",
+      "Number.isFinite(",
+      "position: i + 1"
+     ]
+    },
+    "id": "m09-2.2"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Alguém “consertou” o registro sem preço com `preco: Number(bruto.preco) || 0`. Os testes passam e a tela não quebra mais. Qual é o problema?",
+     "en": "Someone “fixed” the record with no price using `price: Number(raw.price) || 0`. The tests pass and the screen no longer breaks. What is the problem?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Falta `parseFloat`, que lê também preços com vírgula e com moeda",
+       "en": "It lacks `parseFloat`, which also reads prices with commas and currency"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele leria `'12,50'` como 12. Outro número inventado.",
+       "en": "It would read `'12,50'` as 12. Another invented number."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O `|| 0` deixa o valor sem tipo, e o compilador para de conferir",
+       "en": "The `|| 0` leaves the value untyped, and the compiler stops checking"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O tipo é `number`, certinho. Por isso ninguém percebe.",
+       "en": "The type is `number`, perfectly fine. That is why nobody notices."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Devia ser `?? 0`, para manter o preço quando ele vem como zero",
+       "en": "It should be `?? 0`, to keep the price when it comes as zero"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com `?? 0`, um `NaN` passaria inteiro. E continuaria inventando preço.",
+       "en": "With `?? 0`, a `NaN` would get through whole. And it would still invent prices."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Inventou um dado: a peça agora aparece de graça, e ninguém fica sabendo",
+       "en": "It invented data: the piece now shows as free, and nobody finds out"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Uma falha visível virou uma informação falsa, que parece certa.",
+       "en": "Yes. A visible failure became false information that looks right."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que a cliente vê no lugar do erro?",
+      "en": "What does the customer see instead of the error?"
+     },
+     {
+      "pt": "“R$ 0,00”. Isso é verdade?",
+      "en": "“$0.00”. Is that true?"
+     },
+     {
+      "pt": "Não. Trocamos “não sei” por uma mentira.",
+      "en": "No. We traded “I do not know” for a lie."
+     }
+    ],
+    "explicacao": {
+     "pt": "É o que a missão deste mundo pede: comunicar o problema sem quebrar nem inventar dados.",
+     "en": "This is exactly what the mission asks: report the problem without breaking and without inventing data."
+    },
+    "quem": "rosa",
+    "id": "m09-2.3"
+   }
+  ],
+  "diario": {
+   "pt": "Prove na porta, guarde o que presta e avise do que não presta. Nunca invente.",
+   "en": "Prove at the door, keep what is good and report what is not. Never invent."
+  }
+ },
+ {
+  "id": "m09-3",
+  "mundo": "09",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "A resposta atrasada",
+   "en": "The late reply"
+  },
+  "minutos": 13,
+  "quem": "rosa",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Efeito",
+     "en": "Effect"
+    },
+    "texto": [
+     {
+      "pt": "`useEffect` liga o componente a algo **de fora** do React: rede, relógio, janela. Ele roda depois do primeiro render e, dali em diante, quando um valor da lista de dependências muda. Com `[]`, só na montagem; sem lista, depois de todo render. A função que ele devolve é a **limpeza**: roda antes do próximo efeito e quando o componente sai.",
+      "en": "`useEffect` connects the component to something **outside** React: network, clock, window. It runs after the first render and, from then on, when a value in the dependency list changes. With `[]`, only on mount; with no list, after every render. The function it returns is the **cleanup**: it runs before the next effect and when the component leaves."
+     },
+     {
+      "pt": "Efeito não é “quando mudar, faça”. Para uma conta, calcule no render. Para um clique, use a função do clique.",
+      "en": "An effect is not “when this changes, do that”. For a calculation, compute while rendering. For a click, use the click's function."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Limpeza (cleanup)",
+      "en": "Cleanup"
+     },
+     "def": {
+      "pt": "A função que desfaz o que o efeito ligou.",
+      "en": "The function that undoes what the effect connected."
+     }
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Corrida",
+     "en": "Race"
+    },
+    "texto": [
+     {
+      "pt": "A pessoa digita “lu” e depois “lua”. Saem duas buscas. Se a de “lu” demorar mais, ela chega **por último** e cobre o resultado certo. Na sua máquina, com rede rápida, nunca acontece.",
+      "en": "The person types “mo” and then “moon”. Two requests go out. If the one for “mo” takes longer, it arrives **last** and covers the right result. On your machine, with a fast network, it never happens."
+     },
+     {
+      "pt": "O `AbortController` cancela o pedido velho na limpeza. E um pedido cancelado rejeita com `AbortError`: não é falha, não mostre erro.",
+      "en": "`AbortController` cancels the old request in the cleanup. And a cancelled request rejects with `AbortError`: it is not a failure, so do not show an error."
+     }
+    ],
+    "quem": "lumen",
+    "trecho": {
+     "pt": "import { useEffect, useState } from 'react';\n\nfunction useTexto(url: string) {\n  const [texto, setTexto] = useState('');\n  useEffect(() => {\n    const controle = new AbortController();\n    fetch(url, { signal: controle.signal })\n      .then((r) => {\n        if (!r.ok) throw new Error(`HTTP ${r.status}`);\n        return r.text();\n      })\n      .then(setTexto)\n      .catch((e: unknown) => { if (!controle.signal.aborted) console.error(e); });\n    return () => controle.abort();\n  }, [url]);\n  return texto;\n}",
+     "en": "import { useEffect, useState } from 'react';\n\nfunction useText(url: string) {\n  const [text, setText] = useState('');\n  useEffect(() => {\n    const controller = new AbortController();\n    fetch(url, { signal: controller.signal })\n      .then((r) => {\n        if (!r.ok) throw new Error(`HTTP ${r.status}`);\n        return r.text();\n      })\n      .then(setText)\n      .catch((e: unknown) => { if (!controller.signal.aborted) console.error(e); });\n    return () => controller.abort();\n  }, [url]);\n  return text;\n}"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "A pessoa digita “lu” e, logo depois, “lua”. Com a limpeza no lugar, em que ordem as coisas acontecem?",
+     "en": "The person types “mo” and, right after, “moon”. With the cleanup in place, in which order do things happen?"
+    },
+    "bancada": {
+     "tipo": "ordenar",
+     "cartoes": [
+      {
+       "texto": {
+        "pt": "O efeito de “lu” começa a busca",
+        "en": "The effect for “mo” starts its request"
+       },
+       "fb": {
+        "pt": "É o primeiro termo.",
+        "en": "It is the first term."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O componente é desenhado com “lua”",
+        "en": "The component is drawn with “moon”"
+       },
+       "fb": {
+        "pt": "O termo mudou, então o efeito vai rodar de novo.",
+        "en": "The term changed, so the effect will run again."
+       }
+      },
+      {
+       "texto": {
+        "pt": "A limpeza do efeito de “lu” cancela a busca dele",
+        "en": "The cleanup of the “mo” effect cancels its request"
+       },
+       "fb": {
+        "pt": "A limpeza velha roda antes do efeito novo.",
+        "en": "The old cleanup runs before the new effect."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O efeito de “lua” começa a busca",
+        "en": "The effect for “moon” starts its request"
+       },
+       "fb": {
+        "pt": "Só agora sai o segundo pedido.",
+        "en": "Only now does the second request go out."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Chega a resposta de “lua”, e a tela mostra",
+        "en": "The reply for “moon” arrives, and the screen shows it"
+       },
+       "fb": {
+        "pt": "É a única que ainda pode chegar.",
+        "en": "It is the only one that can still arrive."
+       }
+      }
+     ],
+     "embaralho": [
+      2,
+      4,
+      0,
+      3,
+      1
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O efeito roda antes ou depois do render?",
+      "en": "Does the effect run before or after the render?"
+     },
+     {
+      "pt": "Entre um efeito e o próximo, quem passa?",
+      "en": "Between one effect and the next, who comes by?"
+     },
+     {
+      "pt": "A limpeza do anterior.",
+      "en": "The previous one's cleanup."
+     }
+    ],
+    "explicacao": {
+     "pt": "Efeito, render, limpeza, efeito. O modo estrito ensaia essa sequência logo na montagem.",
+     "en": "Effect, render, cleanup, effect. Strict mode rehearses this sequence right at mount."
+    },
+    "id": "m09-3.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Esta busca mostra o resultado errado quando a primeira resposta demora mais. Conserte: cancele o pedido anterior com `AbortController` (a função `buscar` aceita um `signal`), não mostre erro para o cancelado, e mostre falha de verdade num `role=\"alert\"`. Enquanto espera, um `role=\"status\"` diz `Buscando...`. Erro antigo some na busca seguinte, e campo vazio não mostra resultado nenhum.",
+     "en": "This search shows the wrong result when the first reply takes longer. Fix it: cancel the previous request with `AbortController` (the `load` function accepts a `signal`), show no error for the cancelled one, and show a real failure in a `role=\"alert\"`. While waiting, a `role=\"status\"` says `Searching...`. An old error goes away on the next search, and an empty field shows no results at all."
+    },
+    "base": {
+     "pt": {
+      "/App.tsx": "import { useEffect, useState } from 'react';\n\ntype Buscar = (termo: string, sinal: AbortSignal) => Promise<string[]>;\n\nexport function Busca({ buscar }: { buscar: Buscar }) {\n  const [termo, setTermo] = useState('');\n  const [nomes, setNomes] = useState<string[]>([]);\n\n  useEffect(() => {\n    if (termo === '') return;\n    buscar(termo, new AbortController().signal).then(setNomes);\n  }, [termo, buscar]);\n\n  return (\n    <section>\n      <label>Peça <input value={termo} onChange={(e) => setTermo(e.target.value)} /></label>\n      <ul>{nomes.map((n) => <li key={n}>{n}</li>)}</ul>\n    </section>\n  );\n}\n\nconst TODAS = ['Lua', 'Luar', 'Sol', 'Mar'];\nconst demo: Buscar = (termo, sinal) => new Promise((ok, falha) => {\n  const espera = setTimeout(() => ok(TODAS.filter((n) => n.toLowerCase().includes(termo.toLowerCase()))), termo.length < 3 ? 900 : 200);\n  sinal.addEventListener('abort', () => { clearTimeout(espera); falha(new DOMException('abort', 'AbortError')); });\n});\nexport const Mostra = () => <Busca buscar={demo} />;"
+     },
+     "en": {
+      "/App.tsx": "import { useEffect, useState } from 'react';\n\ntype Load = (term: string, signal: AbortSignal) => Promise<string[]>;\n\nexport function Search({ load }: { load: Load }) {\n  const [term, setTerm] = useState('');\n  const [names, setNames] = useState<string[]>([]);\n\n  useEffect(() => {\n    if (term === '') return;\n    load(term, new AbortController().signal).then(setNames);\n  }, [term, load]);\n\n  return (\n    <section>\n      <label>Piece <input value={term} onChange={(e) => setTerm(e.target.value)} /></label>\n      <ul>{names.map((n) => <li key={n}>{n}</li>)}</ul>\n    </section>\n  );\n}\n\nconst TODAS = ['Moon', 'Moonlight', 'Sun', 'Sea'];\nconst demo: Load = (term, signal) => new Promise((ok, reject) => {\n  const timer = setTimeout(() => ok(TODAS.filter((n) => n.toLowerCase().includes(term.toLowerCase()))), term.length < 3 ? 900 : 200);\n  signal.addEventListener('abort', () => { clearTimeout(timer); reject(new DOMException('abort', 'AbortError')); });\n});\nexport const Demo = () => <Search load={demo} />;"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/App.tsx": "import { useEffect, useState } from 'react';\n\ntype Resposta = { termo: string; nomes: string[] | null }; // null: falhou\ntype Buscar = (termo: string, sinal: AbortSignal) => Promise<string[]>;\n\nexport function Busca({ buscar }: { buscar: Buscar }) {\n  const [termo, setTermo] = useState('');\n  const [resposta, setResposta] = useState<Resposta | null>(null);\n\n  useEffect(() => {\n    if (termo === '') return;\n    const controle = new AbortController();\n    buscar(termo, controle.signal)\n      .then((nomes) => { if (!controle.signal.aborted) setResposta({ termo, nomes }); })\n      .catch(() => { if (!controle.signal.aborted) setResposta({ termo, nomes: null }); });\n    return () => controle.abort();\n  }, [termo, buscar]);\n\n  // a resposta só vale para o termo que a pediu\n  const chegou = termo !== '' && resposta?.termo === termo ? resposta : null;\n  return (\n    <section>\n      <label>Peça <input value={termo} onChange={(e) => setTermo(e.target.value)} /></label>\n      <p role=\"status\">{termo !== '' && !chegou && 'Buscando...'}</p>\n      {chegou?.nomes === null && <p role=\"alert\">Não deu para buscar. Mude o texto para buscar outra vez.</p>}\n      <ul>{chegou?.nomes?.map((n) => <li key={n}>{n}</li>)}</ul>\n    </section>\n  );\n}\n\nconst TODAS = ['Lua', 'Luar', 'Sol', 'Mar'];\nconst demo: Buscar = (termo, sinal) => new Promise((ok, falha) => {\n  const espera = setTimeout(() => ok(TODAS.filter((n) => n.toLowerCase().includes(termo.toLowerCase()))), termo.length < 3 ? 900 : 200);\n  sinal.addEventListener('abort', () => { clearTimeout(espera); falha(new DOMException('abort', 'AbortError')); });\n});\nexport const Mostra = () => <Busca buscar={demo} />;"
+     },
+     "en": {
+      "/App.tsx": "import { useEffect, useState } from 'react';\n\ntype Reply = { term: string; names: string[] | null }; // null: it failed\ntype Load = (term: string, signal: AbortSignal) => Promise<string[]>;\n\nexport function Search({ load }: { load: Load }) {\n  const [term, setTerm] = useState('');\n  const [reply, setReply] = useState<Reply | null>(null);\n\n  useEffect(() => {\n    if (term === '') return;\n    const controller = new AbortController();\n    load(term, controller.signal)\n      .then((names) => { if (!controller.signal.aborted) setReply({ term, names }); })\n      .catch(() => { if (!controller.signal.aborted) setReply({ term, names: null }); });\n    return () => controller.abort();\n  }, [term, load]);\n\n  // a reply only counts for the term that asked for it\n  const arrived = term !== '' && reply?.term === term ? reply : null;\n  return (\n    <section>\n      <label>Piece <input value={term} onChange={(e) => setTerm(e.target.value)} /></label>\n      <p role=\"status\">{term !== '' && !arrived && 'Searching...'}</p>\n      {arrived?.names === null && <p role=\"alert\">Could not search. Change the text to search again.</p>}\n      <ul>{arrived?.names?.map((n) => <li key={n}>{n}</li>)}</ul>\n    </section>\n  );\n}\n\nconst TODAS = ['Moon', 'Moonlight', 'Sun', 'Sea'];\nconst demo: Load = (term, signal) => new Promise((ok, reject) => {\n  const timer = setTimeout(() => ok(TODAS.filter((n) => n.toLowerCase().includes(term.toLowerCase()))), term.length < 3 ? 900 : 200);\n  signal.addEventListener('abort', () => { clearTimeout(timer); reject(new DOMException('abort', 'AbortError')); });\n});\nexport const Demo = () => <Search load={demo} />;"
+     }
+    },
+    "principal": {
+     "pt": "/App.tsx",
+     "en": "/App.tsx"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "teste",
+       "codigo": "const p: Record<string, (r: string[]) => void> = {}; const f = vi.fn((t: string) => new Promise<string[]>(ok => { p[t] = ok; })); render(<Busca buscar={f} />); const c = screen.getByRole('textbox'); await user.type(c, 'a'); await user.type(c, 'b'); await act(async () => p.ab(['novo'])); await act(async () => p.a(['velho'])); expect(screen.getAllByRole('listitem').map(x => x.textContent)).toEqual(['novo']);",
+       "fb": "A resposta velha chegou depois e cobriu a nova. Ignore o que chegar de um pedido cancelado."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const s: AbortSignal[] = []; render(<Busca buscar={(_t: string, x: AbortSignal) => { s.push(x); return new Promise(() => {}); }} />); await user.type(screen.getByRole('textbox'), 'ab'); expect(s).toHaveLength(2); expect(s[0].aborted).toBe(true); expect(s[1].aborted).toBe(false);",
+       "fb": "Ao mudar o termo, o pedido anterior precisa ser cancelado: `return () => controle.abort()`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Busca buscar={(_t: string, x: AbortSignal) => new Promise((_, no) => x.addEventListener('abort', () => no(new DOMException('a', 'AbortError'))))} />); await user.type(screen.getByRole('textbox'), 'ab'); await act(async () => { await _espera(10); }); expect(screen.queryByRole('alert')).toBeNull();",
+       "fb": "O pedido cancelado não é falha: nada de alerta."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let ruim = true; render(<Busca buscar={async () => { if (ruim) throw new Error('x'); return ['ok']; }} />); await user.type(screen.getByRole('textbox'), 'a'); expect(await screen.findByRole('alert')).toBeInTheDocument(); ruim = false; await user.type(screen.getByRole('textbox'), 'b'); expect(await screen.findByText('ok')).toBeInTheDocument(); expect(screen.queryByRole('alert')).toBeNull();",
+       "fb": "Uma falha de verdade aparece num `role=\"alert\"`, e some quando a busca seguinte funciona."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Busca buscar={async () => ['ok']} />); const c = screen.getByRole('textbox'); await user.type(c, 'a'); expect(await screen.findByText('ok')).toBeInTheDocument(); await user.clear(c); expect(screen.queryByText('ok')).toBeNull();",
+       "fb": "Apaguei o termo e o resultado antigo ficou. Campo vazio não mostra resultado."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let ok = (_r: string[]) => {}; render(<Busca buscar={() => new Promise<string[]>(r => { ok = r; })} />); await user.type(screen.getByRole('textbox'), 'a'); expect(screen.getByRole('status')).toHaveTextContent('Buscando'); await act(async () => ok(['x'])); expect(screen.queryByRole('status')?.textContent ?? '').not.toMatch(/Buscando/);",
+       "fb": "Enquanto a resposta não chega, um `role=\"status\"` com `Buscando...`. Quando chega, o texto sai."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "teste",
+       "codigo": "const p: Record<string, (r: string[]) => void> = {}; const f = vi.fn((t: string) => new Promise<string[]>(ok => { p[t] = ok; })); render(<Search load={f} />); const c = screen.getByRole('textbox'); await user.type(c, 'a'); await user.type(c, 'b'); await act(async () => p.ab(['fresh'])); await act(async () => p.a(['stale'])); expect(screen.getAllByRole('listitem').map(x => x.textContent)).toEqual(['fresh']);",
+       "fb": "The old reply arrived later and covered the new one. Ignore whatever comes from a cancelled request."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const s: AbortSignal[] = []; render(<Search load={(_t: string, x: AbortSignal) => { s.push(x); return new Promise(() => {}); }} />); await user.type(screen.getByRole('textbox'), 'ab'); expect(s).toHaveLength(2); expect(s[0].aborted).toBe(true); expect(s[1].aborted).toBe(false);",
+       "fb": "On changing the term, the previous request must be cancelled: `return () => controller.abort()`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Search load={(_t: string, x: AbortSignal) => new Promise((_, no) => x.addEventListener('abort', () => no(new DOMException('a', 'AbortError'))))} />); await user.type(screen.getByRole('textbox'), 'ab'); await act(async () => { await _espera(10); }); expect(screen.queryByRole('alert')).toBeNull();",
+       "fb": "A cancelled request is not a failure: no alert."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let bad = true; render(<Search load={async () => { if (bad) throw new Error('x'); return ['ok']; }} />); await user.type(screen.getByRole('textbox'), 'a'); expect(await screen.findByRole('alert')).toBeInTheDocument(); bad = false; await user.type(screen.getByRole('textbox'), 'b'); expect(await screen.findByText('ok')).toBeInTheDocument(); expect(screen.queryByRole('alert')).toBeNull();",
+       "fb": "A real failure appears in a `role=\"alert\"`, and goes away when the next search works."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "render(<Search load={async () => ['ok']} />); const c = screen.getByRole('textbox'); await user.type(c, 'a'); expect(await screen.findByText('ok')).toBeInTheDocument(); await user.clear(c); expect(screen.queryByText('ok')).toBeNull();",
+       "fb": "I cleared the term and the old result stayed. An empty field shows no results."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let ok = (_r: string[]) => {}; render(<Search load={() => new Promise<string[]>(r => { ok = r; })} />); await user.type(screen.getByRole('textbox'), 'a'); expect(screen.getByRole('status')).toHaveTextContent('Searching'); await act(async () => ok(['x'])); expect(screen.queryByRole('status')?.textContent ?? '').not.toMatch(/Searching/);",
+       "fb": "Until the reply arrives, a `role=\"status\"` with `Searching...`. When it arrives, the text goes away."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Quem sabe que o pedido velho não interessa mais? A limpeza do efeito.",
+      "en": "Who knows the old request no longer matters? The effect's cleanup."
+     },
+     {
+      "pt": "Crie o `AbortController` dentro do efeito e devolva `() => controle.abort()`.",
+      "en": "Create the `AbortController` inside the effect and return `() => controller.abort()`."
+     },
+     {
+      "pt": "Antes de cada `set`, dentro do `then` e do `catch`: `if (controle.signal.aborted) return;`. E guarde a resposta **com o termo** dela: `{ termo, nomes }`. Se o termo da tela é outro, ainda está buscando.",
+      "en": "Before each `set`, inside the `then` and the `catch`: `if (controller.signal.aborted) return;`. And keep the reply **with its term**: `{ term, names }`. If the term on screen is another, it is still searching."
+     }
+    ],
+    "certo": {
+     "pt": "O defeito que só aparece com rede ruim, consertado e com um teste que o provoca de propósito.",
+     "en": "The defect that only shows on a bad network, fixed and with a test that provokes it on purpose."
+    },
+    "pecas": {
+     "pt": [
+      "new AbortController()",
+      "return () => controle.abort();",
+      "controle.signal.aborted",
+      "role=\"alert\""
+     ],
+     "en": [
+      "new AbortController()",
+      "return () => controller.abort();",
+      "controller.signal.aborted",
+      "role=\"alert\""
+     ]
+    },
+    "react": true,
+    "mostra": true,
+    "id": "m09-3.2"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Quem digita “rosácea” dispara sete buscas. Escreva o hook `useAtrasado(valor, ms)`: ele devolve o valor, mas só depois que ele fica parado por `ms` milissegundos. Na tela, `const calmo = useAtrasado(termo, 300)` e o efeito passa a depender de `calmo`.",
+     "en": "Typing “rosette” fires seven requests. Write the hook `useDelayed(value, ms)`: it returns the value, but only after it stays still for `ms` milliseconds. On screen, `const calm = useDelayed(term, 300)` and the effect now depends on `calm`."
+    },
+    "base": {
+     "pt": {
+      "/App.tsx": "import { useEffect, useState } from 'react';\n\nexport function useAtrasado(valor: string, ms: number) {\n  return valor;\n}\n\nexport function Mostra() {\n  const [termo, setTermo] = useState('');\n  const calmo = useAtrasado(termo, 600);\n  return <p><input aria-label=\"Peça\" value={termo} onChange={(e) => setTermo(e.target.value)} /> Busca: {calmo}</p>;\n}"
+     },
+     "en": {
+      "/App.tsx": "import { useEffect, useState } from 'react';\n\nexport function useDelayed(value: string, ms: number) {\n  return value;\n}\n\nexport function Demo() {\n  const [term, setTerm] = useState('');\n  const calm = useDelayed(term, 600);\n  return <p><input aria-label=\"Piece\" value={term} onChange={(e) => setTerm(e.target.value)} /> Search: {calm}</p>;\n}"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/App.tsx": "import { useEffect, useState } from 'react';\n\nexport function useAtrasado<T>(valor: T, ms: number): T {\n  const [atrasado, setAtrasado] = useState(valor);\n  useEffect(() => {\n    const espera = setTimeout(() => setAtrasado(valor), ms);\n    return () => clearTimeout(espera);\n  }, [valor, ms]);\n  return atrasado;\n}\n\nexport function Mostra() {\n  const [termo, setTermo] = useState('');\n  const calmo = useAtrasado(termo, 600);\n  return <p><input aria-label=\"Peça\" value={termo} onChange={(e) => setTermo(e.target.value)} /> Busca: {calmo}</p>;\n}"
+     },
+     "en": {
+      "/App.tsx": "import { useEffect, useState } from 'react';\n\nexport function useDelayed<T>(value: T, ms: number): T {\n  const [delayed, setDelayed] = useState(value);\n  useEffect(() => {\n    const wait = setTimeout(() => setDelayed(value), ms);\n    return () => clearTimeout(wait);\n  }, [value, ms]);\n  return delayed;\n}\n\nexport function Demo() {\n  const [term, setTerm] = useState('');\n  const calm = useDelayed(term, 600);\n  return <p><input aria-label=\"Piece\" value={term} onChange={(e) => setTerm(e.target.value)} /> Search: {calm}</p>;\n}"
+     }
+    },
+    "principal": {
+     "pt": "/App.tsx",
+     "en": "/App.tsx"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "tipo",
+       "codigo": "function _Usa() { const n = useAtrasado(3 as number, 10); type _a = Vale<Igual<typeof n, number>>; return n; }",
+       "fb": "Serve para qualquer valor, não só texto: use um genérico, `<T>(valor: T, ms: number): T`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { result, rerender } = renderHook(({ v }) => useAtrasado(v, 60), { initialProps: { v: 'a' } }); expect(result.current).toBe('a'); rerender({ v: 'ab' }); expect(result.current).toBe('a'); await act(async () => { await _espera(110); }); expect(result.current).toBe('ab');",
+       "fb": "Começa com o valor recebido. Quando ele muda, espere `ms` antes de entregar o novo."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const vistos: string[] = []; const { result, rerender } = renderHook(({ v }) => { const x = useAtrasado(v, 80); vistos.push(x); return x; }, { initialProps: { v: '' } }); for (const v of ['l', 'lu', 'lua']) { rerender({ v }); await act(async () => { await _espera(15); }); } await act(async () => { await _espera(150); }); expect(result.current).toBe('lua'); expect(vistos).not.toContain('l'); expect(vistos).not.toContain('lu');",
+       "fb": "Digitei três letras seguidas, e uma do meio passou. Desligue o relógio anterior na limpeza: `clearTimeout`."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "tipo",
+       "codigo": "function _Usa() { const n = useDelayed(3 as number, 10); type _a = Vale<Igual<typeof n, number>>; return n; }",
+       "fb": "It works for any value, not only text: use a generic, `<T>(value: T, ms: number): T`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const { result, rerender } = renderHook(({ v }) => useDelayed(v, 60), { initialProps: { v: 'a' } }); expect(result.current).toBe('a'); rerender({ v: 'ab' }); expect(result.current).toBe('a'); await act(async () => { await _espera(110); }); expect(result.current).toBe('ab');",
+       "fb": "It starts with the given value. When it changes, wait `ms` before handing over the new one."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const seen: string[] = []; const { result, rerender } = renderHook(({ v }) => { const x = useDelayed(v, 80); seen.push(x); return x; }, { initialProps: { v: '' } }); for (const v of ['l', 'lu', 'moon']) { rerender({ v }); await act(async () => { await _espera(15); }); } await act(async () => { await _espera(150); }); expect(result.current).toBe('moon'); expect(seen).not.toContain('l'); expect(seen).not.toContain('lu');",
+       "fb": "I typed three letters in a row, and a middle one got through. Turn off the previous timer in the cleanup: `clearTimeout`."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O relógio é algo de fora do React. Quem liga algo de fora, e quem desliga?",
+      "en": "A timer is something outside React. Who connects outside things, and who disconnects them?"
+     },
+     {
+      "pt": "Um estado guarda o valor atrasado; um efeito liga o `setTimeout`, e a limpeza o cancela.",
+      "en": "A state keeps the delayed value; an effect starts the `setTimeout`, and the cleanup cancels it."
+     },
+     {
+      "pt": "`const t = setTimeout(() => setAtrasado(valor), ms); return () => clearTimeout(t);`, com `[valor, ms]`.",
+      "en": "`const t = setTimeout(() => setDelayed(value), ms); return () => clearTimeout(t);`, with `[value, ms]`."
+     }
+    ],
+    "certo": {
+     "pt": "Esta técnica se chama **debounce**. Ela poupa pedidos, mas **não** conserta a corrida: com rede lenta, dois pedidos ainda se cruzam. Você precisa dos dois.",
+     "en": "This technique is called **debounce**. It saves requests, but it does **not** fix the race: on a slow network, two requests still cross. You need both."
+    },
+    "pecas": {
+     "pt": [
+      "<T>(valor: T, ms: number): T",
+      "setTimeout(",
+      "return () => clearTimeout(",
+      "[valor, ms]"
+     ],
+     "en": [
+      "<T>(value: T, ms: number): T",
+      "setTimeout(",
+      "return () => clearTimeout(",
+      "[value, ms]"
+     ]
+    },
+    "react": true,
+    "mostra": true,
+    "quem": "rosa",
+    "id": "m09-3.3"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "`useEffect(() => { ... }, [{ termo, pagina }])` dispara uma busca a cada render, sem parar. Por quê?",
+     "en": "`useEffect(() => { ... }, [{ term, page }])` fires a request on every render, endlessly. Why?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O objeto é novo a cada render, e a comparação é por referência",
+       "en": "The object is new on every render, and comparison is by reference"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Ponha os valores soltos: `[termo, pagina]`.",
+       "en": "Yes. Put the plain values: `[term, page]`."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A lista de dependências só aceita texto e número como valores",
+       "en": "The dependency list accepts only text and numbers as values"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aceita qualquer coisa. O problema é o objeto nunca ser igual ao anterior.",
+       "en": "It accepts anything. The trouble is that the object never equals the previous one."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Falta a função de limpeza, que é o que faz o efeito parar",
+       "en": "The cleanup function is missing, which is what makes the effect stop"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A limpeza desfaz; quem decide se roda de novo são as dependências.",
+       "en": "Cleanup undoes; the dependencies decide whether it runs again."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Com mais de um valor, o efeito precisa de um `useMemo` em volta",
+       "en": "With more than one value, the effect needs a `useMemo` around it"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Até daria, com o objeto memorizado. Mas os valores soltos resolvem sem peça extra.",
+       "en": "It could work, with the object memoised. But plain values solve it with no extra part."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "`{ a: 1 } === { a: 1 }` dá o quê?",
+      "en": "What does `{ a: 1 } === { a: 1 }` give?"
+     },
+     {
+      "pt": "Falso. E o React compara cada dependência com `Object.is`.",
+      "en": "False. And React compares each dependency with `Object.is`."
+     },
+     {
+      "pt": "Cada render cria outro objeto, logo “mudou”.",
+      "en": "Each render creates another object, so it “changed”."
+     }
+    ],
+    "explicacao": {
+     "pt": "Funções criadas no componente têm o mesmo problema. O React Compiler ajuda bastante, mas entender a causa ainda é com você.",
+     "en": "Functions created in the component have the same problem. The React Compiler helps a lot, but understanding the cause is still up to you."
+    },
+    "quem": "rosa",
+    "id": "m09-3.4"
+   }
+  ],
+  "diario": {
+   "pt": "O pedido velho não pode falar por último. Cancele na limpeza e ignore o que sobrar.",
+   "en": "The old request must not have the last word. Cancel it in the cleanup and ignore what is left."
+  }
+ },
+ {
+  "id": "m09-4",
+  "mundo": "09",
+  "tipo": "licao",
+  "titulo": {
+   "pt": "Um gancho para tudo isso",
+   "en": "One hook for all of it"
+  },
+  "minutos": 13,
+  "quem": "lumen",
+  "cartoes": [
+   {
+    "titulo": {
+     "pt": "Hook próprio",
+     "en": "A hook of your own"
+    },
+    "texto": [
+     {
+      "pt": "Buscar, cancelar, validar e guardar os quatro estados é muito código para repetir em cada tela. Ponha numa função que começa com `use`. Ela pode usar outros hooks, e cada componente que a chama tem o **seu** estado.",
+      "en": "Fetching, cancelling, validating and keeping the four states is a lot of code to repeat on every screen. Put it in a function starting with `use`. It may use other hooks, and each component calling it has **its own** state."
+     },
+     {
+      "pt": "O genérico do mundo 5 volta: a função que lê o `unknown` decide o `T`. Quem chama não escolhe o tipo no grito, como naquele `api<T>()`.",
+      "en": "World 5's generic returns: the function that reads the `unknown` decides the `T`. The caller does not shout the type into being, as in that `api<T>()`."
+     }
+    ],
+    "termo": {
+     "termo": {
+      "pt": "Hook",
+      "en": "Hook"
+     },
+     "def": {
+      "pt": "Uma função `use...` que usa estado e efeitos do React, para reaproveitar comportamento.",
+      "en": "A `use...` function that uses React state and effects, to reuse behaviour."
+     }
+    },
+    "trecho": {
+     "pt": "type Tela<T> = { tipo: 'carregando' } | { tipo: 'falhou'; mensagem: string } | { tipo: 'pronto'; valor: T };\n\ndeclare function useDados<T>(url: string, ler: (bruto: unknown) => T): Tela<T>;",
+     "en": "type ScreenState<T> = { kind: 'loading' } | { kind: 'failed'; message: string } | { kind: 'ready'; value: T };\n\ndeclare function useData<T>(url: string, read: (raw: unknown) => T): ScreenState<T>;"
+    }
+   },
+   {
+    "titulo": {
+     "pt": "Quando o render quebra",
+     "en": "When rendering breaks"
+    },
+    "texto": [
+     {
+      "pt": "Se um componente lança um erro ao desenhar, o React **tira a árvore inteira** da tela. Uma **barreira de erro** (error boundary) segura a queda: mostra um aviso só naquele pedaço e deixa o resto vivo.",
+      "en": "If a component throws while drawing, React **removes the whole tree** from the screen. An **error boundary** stops the fall: it shows a notice only in that part and keeps the rest alive."
+     },
+     {
+      "pt": "Ela pega erro de render, não de clique nem de `fetch`: esses são seus. Em 2026 ainda se escreve como classe, então a maioria usa a biblioteca `react-error-boundary`. `getDerivedStateFromError` recebe o erro e devolve o novo estado.",
+      "en": "It catches render errors, not click or `fetch` ones: those are yours. In 2026 it is still written as a class, so most people use the `react-error-boundary` library. `getDerivedStateFromError` receives the error and returns the new state."
+     }
+    ],
+    "quem": "lumen",
+    "trecho": {
+     "pt": "import { Component, type ReactNode } from 'react';\n\nclass Rede extends Component<{ children: ReactNode }, { erro: Error | null }> {\n  state = { erro: null };\n  static getDerivedStateFromError(erro: Error) {\n    return { erro };\n  }\n  render() {\n    return this.state.erro ? <p>Este pedaço falhou.</p> : this.props.children;\n  }\n}",
+     "en": "import { Component, type ReactNode } from 'react';\n\nclass SafetyNet extends Component<{ children: ReactNode }, { error: Error | null }> {\n  state = { error: null };\n  static getDerivedStateFromError(error: Error) {\n    return { error };\n  }\n  render() {\n    return this.state.error ? <p>This part failed.</p> : this.props.children;\n  }\n}"
+    }
+   }
+  ],
+  "exercicios": [
+   {
+    "tipo": "bancada",
+    "pergunta": {
+     "pt": "A tela tem uma barreira de erro. O que ela segura?",
+     "en": "The screen has an error boundary. What does it catch?"
+    },
+    "bancada": {
+     "tipo": "classificar",
+     "categorias": [
+      {
+       "id": "segura",
+       "texto": {
+        "pt": "A barreira segura",
+        "en": "The boundary catches it"
+       }
+      },
+      {
+       "id": "seu",
+       "texto": {
+        "pt": "Você precisa tratar",
+        "en": "You must handle it"
+       }
+      }
+     ],
+     "itens": [
+      {
+       "texto": {
+        "pt": "`peca.nome.toUpperCase()` no JSX, com `nome` ausente",
+        "en": "`piece.name.toUpperCase()` in the JSX, with `name` missing"
+       },
+       "certa": "segura",
+       "fb": {
+        "pt": "Erro durante o render de um filho.",
+        "en": "An error while rendering a child."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Um `throw` dentro de um `onClick`",
+        "en": "A `throw` inside an `onClick`"
+       },
+       "certa": "seu",
+       "fb": {
+        "pt": "O clique acontece fora do render. A tela nem percebe.",
+        "en": "The click happens outside rendering. The screen does not even notice."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Um `fetch` rejeitado num `useEffect`",
+        "en": "A rejected `fetch` in a `useEffect`"
+       },
+       "certa": "seu",
+       "fb": {
+        "pt": "É assíncrono. Vire o estado `falhou`.",
+        "en": "It is asynchronous. Turn it into the `failed` state."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Um componente filho que lança `new Error('...')` ao desenhar",
+        "en": "A child component throwing `new Error('...')` while drawing"
+       },
+       "certa": "segura",
+       "fb": {
+        "pt": "É para isso que ela existe.",
+        "en": "That is what it is for."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Um erro lançado no JSX da própria barreira",
+        "en": "An error thrown in the boundary's own JSX"
+       },
+       "certa": "seu",
+       "fb": {
+        "pt": "Ela só cuida de quem está **dentro**. Ponha outra por fora, ou simplifique o aviso.",
+        "en": "It only looks after what is **inside**. Put another outside, or simplify the notice."
+       }
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O erro acontece enquanto o React desenha um filho dela?",
+      "en": "Does the error happen while React draws one of its children?"
+     },
+     {
+      "pt": "Clique, promessa e temporizador rodam fora do render.",
+      "en": "Clicks, promises and timers run outside rendering."
+     },
+     {
+      "pt": "Só o `toUpperCase` no JSX e o filho que lança são segurados.",
+      "en": "Only the `toUpperCase` in the JSX and the throwing child are caught."
+     }
+    ],
+    "explicacao": {
+     "pt": "Uma exceção útil: erro dentro de uma **ação** do `useActionState`, ou do `startTransition` que vem do `useTransition`, chega à barreira. O `startTransition` importado direto de `react` não avisa a barreira: trate o erro ali mesmo, com `try/catch`.",
+     "en": "One useful exception: an error inside an **action** from `useActionState`, or from the `startTransition` that `useTransition` returns, does reach the boundary. The `startTransition` imported straight from `react` does not tell the boundary: handle the error right there with `try/catch`."
+    },
+    "id": "m09-4.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Escreva `Barreira`. Quando um filho quebra ao desenhar, ela mostra um `role=\"alert\"` com `Este pedaço não abriu.` e um botão `Tentar de novo`, que desenha os filhos outra vez. O que está fora dela continua na tela.",
+     "en": "Write `Boundary`. When a child breaks while drawing, it shows a `role=\"alert\"` with `This part did not open.` and a `Try again` button, which draws the children once more. Whatever is outside it stays on screen."
+    },
+    "base": {
+     "pt": {
+      "/App.tsx": "import { Component, type ReactNode } from 'react';\n\ntype Props = { children: ReactNode };\n\nexport class Barreira extends Component<Props> {\n  render() {\n    return this.props.children;\n  }\n}\n\nlet tentativas = 0;\nfunction Fragil() {\n  if (++tentativas < 4) throw new Error('vidro trincado');\n  return <p>Consertado!</p>;\n}\nexport const Mostra = () => <><h1>Catedral</h1><Barreira><Fragil /></Barreira></>;"
+     },
+     "en": {
+      "/App.tsx": "import { Component, type ReactNode } from 'react';\n\ntype Props = { children: ReactNode };\n\nexport class Boundary extends Component<Props> {\n  render() {\n    return this.props.children;\n  }\n}\n\nlet attempts = 0;\nfunction Fragile() {\n  if (++attempts < 4) throw new Error('cracked glass');\n  return <p>Fixed!</p>;\n}\nexport const Demo = () => <><h1>Cathedral</h1><Boundary><Fragile /></Boundary></>;"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/App.tsx": "import { Component, type ReactNode } from 'react';\n\ntype Props = { children: ReactNode };\n\nexport class Barreira extends Component<Props, { quebrou: boolean }> {\n  state = { quebrou: false };\n\n  static getDerivedStateFromError() {\n    return { quebrou: true };\n  }\n\n  render() {\n    if (!this.state.quebrou) return this.props.children;\n    return (\n      <div role=\"alert\">\n        <p>Este pedaço não abriu.</p>\n        <button type=\"button\" onClick={() => this.setState({ quebrou: false })}>Tentar de novo</button>\n      </div>\n    );\n  }\n}\n\nlet tentativas = 0;\nfunction Fragil() {\n  if (++tentativas < 4) throw new Error('vidro trincado');\n  return <p>Consertado!</p>;\n}\nexport const Mostra = () => <><h1>Catedral</h1><Barreira><Fragil /></Barreira></>;"
+     },
+     "en": {
+      "/App.tsx": "import { Component, type ReactNode } from 'react';\n\ntype Props = { children: ReactNode };\n\nexport class Boundary extends Component<Props, { broke: boolean }> {\n  state = { broke: false };\n\n  static getDerivedStateFromError() {\n    return { broke: true };\n  }\n\n  render() {\n    if (!this.state.broke) return this.props.children;\n    return (\n      <div role=\"alert\">\n        <p>This part did not open.</p>\n        <button type=\"button\" onClick={() => this.setState({ broke: false })}>Try again</button>\n      </div>\n    );\n  }\n}\n\nlet attempts = 0;\nfunction Fragile() {\n  if (++attempts < 4) throw new Error('cracked glass');\n  return <p>Fixed!</p>;\n}\nexport const Demo = () => <><h1>Cathedral</h1><Boundary><Fragile /></Boundary></>;"
+     }
+    },
+    "principal": {
+     "pt": "/App.tsx",
+     "en": "/App.tsx"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "teste",
+       "codigo": "render(<Barreira><p>dentro</p></Barreira>); expect(screen.getByText('dentro')).toBeInTheDocument(); expect(screen.queryByRole('alert')).toBeNull();",
+       "fb": "Sem erro nenhum, os filhos aparecem e não há alerta."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "function X(): never { throw new Error('x'); } render(<><p>fora</p><Barreira><X /></Barreira></>, { onCaughtError() {} }); expect(screen.getByRole('alert')).toHaveTextContent('Este pedaço não abriu.'); expect(screen.getByText('fora')).toBeInTheDocument();",
+       "fb": "Um filho quebrou e o aviso não apareceu. `static getDerivedStateFromError()` devolve o estado novo, e o `render` escolhe o que mostrar."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let ruim = true; function X() { if (ruim) throw new Error('x'); return <p>voltou</p>; } render(<Barreira><X /></Barreira>, { onCaughtError() {} }); ruim = false; await user.click(screen.getByRole('button', { name: 'Tentar de novo' })); expect(screen.getByText('voltou')).toBeInTheDocument(); expect(screen.queryByRole('alert')).toBeNull();",
+       "fb": "`Tentar de novo` precisa zerar o estado, para os filhos serem desenhados outra vez."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "function X(): never { throw new Error('x'); } render(<Barreira><X /></Barreira>, { onCaughtError() {} }); await user.click(screen.getByRole('button', { name: 'Tentar de novo' })); expect(screen.getByRole('alert')).toBeInTheDocument();",
+       "fb": "Se o filho quebrar de novo na segunda tentativa, o aviso volta."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "teste",
+       "codigo": "render(<Boundary><p>inside</p></Boundary>); expect(screen.getByText('inside')).toBeInTheDocument(); expect(screen.queryByRole('alert')).toBeNull();",
+       "fb": "With no error at all, the children appear and there is no alert."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "function X(): never { throw new Error('x'); } render(<><p>outside</p><Boundary><X /></Boundary></>, { onCaughtError() {} }); expect(screen.getByRole('alert')).toHaveTextContent('This part did not open.'); expect(screen.getByText('outside')).toBeInTheDocument();",
+       "fb": "A child broke and the notice did not appear. `static getDerivedStateFromError()` returns the new state, and `render` chooses what to show."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let bad = true; function X() { if (bad) throw new Error('x'); return <p>recovered</p>; } render(<Boundary><X /></Boundary>, { onCaughtError() {} }); bad = false; await user.click(screen.getByRole('button', { name: 'Try again' })); expect(screen.getByText('recovered')).toBeInTheDocument(); expect(screen.queryByRole('alert')).toBeNull();",
+       "fb": "`Try again` must reset the state, so the children are drawn once more."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "function X(): never { throw new Error('x'); } render(<Boundary><X /></Boundary>, { onCaughtError() {} }); await user.click(screen.getByRole('button', { name: 'Try again' })); expect(screen.getByRole('alert')).toBeInTheDocument();",
+       "fb": "If the child breaks again on the second attempt, the notice comes back."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "O estado é um só: quebrou ou não quebrou.",
+      "en": "There is a single state: broke or did not."
+     },
+     {
+      "pt": "Numa classe, `state = { quebrou: false }`, e o segundo parâmetro de `Component<Props, State>` diz o tipo dele.",
+      "en": "In a class, `state = { broke: false }`, and the second parameter of `Component<Props, State>` gives its type."
+     },
+     {
+      "pt": "`static getDerivedStateFromError() { return { quebrou: true }; }`, e no botão `this.setState({ quebrou: false })`.",
+      "en": "`static getDerivedStateFromError() { return { broke: true }; }`, and on the button `this.setState({ broke: false })`."
+     }
+    ],
+    "certo": {
+     "pt": "Ponha uma por região da tela, e uma por fora de tudo. Para a equipe saber do erro, `createRoot` aceita `onCaughtError`, onde se liga o registro.",
+     "en": "Put one per region of the screen, and one around everything. For the team to know about the error, `createRoot` accepts `onCaughtError`, where logging is wired."
+    },
+    "pecas": {
+     "pt": [
+      "static getDerivedStateFromError()",
+      "state = { quebrou: false }",
+      "this.state.quebrou",
+      "this.setState({ quebrou: false })"
+     ],
+     "en": [
+      "static getDerivedStateFromError()",
+      "state = { broke: false }",
+      "this.state.broke",
+      "this.setState({ broke: false })"
+     ]
+    },
+    "react": true,
+    "mostra": true,
+    "quem": "lumen",
+    "id": "m09-4.2"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Escreva `useDados(buscar, ler)`. Ele começa em `carregando`, chama `buscar(sinal)`, passa o resultado por `ler` (que **lança** se o dado não presta) e vira `pronto` com o valor, ou `falhou`. Devolve `[tela, recarregar]`: `recarregar()` volta a `carregando` e busca de novo. Se `buscar` mudar, volta a `carregando` **na hora**, sem mostrar o dado antigo como se fosse do novo. Ao desmontar, cancela.",
+     "en": "Write `useData(load, read)`. It starts in `loading`, calls `load(signal)`, passes the result through `read` (which **throws** if the data is no good) and becomes `ready` with the value, or `failed`. It returns `[screenState, reload]`: `reload()` goes back to `loading` and fetches again. If `load` changes, it goes back to `loading` **at once**, without showing the old data as if it belonged to the new one. On unmount, it cancels."
+    },
+    "base": {
+     "pt": {
+      "/App.tsx": "import { useEffect, useState } from 'react';\n\nexport type Tela<T> = { tipo: 'carregando' } | { tipo: 'falhou'; mensagem: string } | { tipo: 'pronto'; valor: T };\n\nexport function useDados(buscar: (sinal: AbortSignal) => Promise<unknown>, ler: (bruto: unknown) => unknown): [Tela<unknown>, () => void] {\n  return [{ tipo: 'carregando' }, () => {}];\n}\n\nconst fonte = async () => ['Lua', 'Sol'];\nconst nomes = (x: unknown) => {\n  if (!Array.isArray(x)) throw new Error('não é lista');\n  return x.map(String);\n};\nexport function Mostra() {\n  const [tela, recarregar] = useDados(fonte, nomes);\n  return <p>{tela.tipo} <button type=\"button\" onClick={recarregar}>Recarregar</button></p>;\n}"
+     },
+     "en": {
+      "/App.tsx": "import { useEffect, useState } from 'react';\n\nexport type ScreenState<T> = { kind: 'loading' } | { kind: 'failed'; message: string } | { kind: 'ready'; value: T };\n\nexport function useData(load: (signal: AbortSignal) => Promise<unknown>, read: (raw: unknown) => unknown): [ScreenState<unknown>, () => void] {\n  return [{ kind: 'loading' }, () => {}];\n}\n\nconst source = async () => ['Moon', 'Sun'];\nconst names = (x: unknown) => {\n  if (!Array.isArray(x)) throw new Error('not a list');\n  return x.map(String);\n};\nexport function Demo() {\n  const [screenState, reload] = useData(source, names);\n  return <p>{screenState.kind} <button type=\"button\" onClick={reload}>Reload</button></p>;\n}"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/App.tsx": "import { useEffect, useState } from 'react';\n\nexport type Tela<T> = { tipo: 'carregando' } | { tipo: 'falhou'; mensagem: string } | { tipo: 'pronto'; valor: T };\n\nexport function useDados<T>(buscar: (sinal: AbortSignal) => Promise<unknown>, ler: (bruto: unknown) => T): [Tela<T>, () => void] {\n  const [guardado, setGuardado] = useState<{ de: typeof buscar; tela: Tela<T> } | null>(null);\n  const [tentativa, setTentativa] = useState(0);\n\n  useEffect(() => {\n    const controle = new AbortController();\n    const mostrar = (tela: Tela<T>) => { if (!controle.signal.aborted) setGuardado({ de: buscar, tela }); };\n    buscar(controle.signal)\n      .then((bruto) => mostrar({ tipo: 'pronto', valor: ler(bruto) }))\n      .catch((e: unknown) => mostrar({ tipo: 'falhou', mensagem: e instanceof Error ? e.message : String(e) }));\n    return () => controle.abort();\n  }, [buscar, ler, tentativa]);\n\n  function recarregar() {\n    setGuardado(null);\n    setTentativa((n) => n + 1);\n  }\n  // o que chegou só vale para a busca que o trouxe\n  return [guardado?.de === buscar ? guardado.tela : { tipo: 'carregando' }, recarregar];\n}\n\nconst fonte = async () => ['Lua', 'Sol'];\nconst nomes = (x: unknown) => {\n  if (!Array.isArray(x)) throw new Error('não é lista');\n  return x.map(String);\n};\nexport function Mostra() {\n  const [tela, recarregar] = useDados(fonte, nomes);\n  return <p>{tela.tipo === 'pronto' ? tela.valor.join(', ') : tela.tipo} <button type=\"button\" onClick={recarregar}>Recarregar</button></p>;\n}"
+     },
+     "en": {
+      "/App.tsx": "import { useEffect, useState } from 'react';\n\nexport type ScreenState<T> = { kind: 'loading' } | { kind: 'failed'; message: string } | { kind: 'ready'; value: T };\n\nexport function useData<T>(load: (signal: AbortSignal) => Promise<unknown>, read: (raw: unknown) => T): [ScreenState<T>, () => void] {\n  const [kept, setKept] = useState<{ from: typeof load; screenState: ScreenState<T> } | null>(null);\n  const [attempt, setAttempt] = useState(0);\n\n  useEffect(() => {\n    const controller = new AbortController();\n    const show = (screenState: ScreenState<T>) => { if (!controller.signal.aborted) setKept({ from: load, screenState }); };\n    load(controller.signal)\n      .then((raw) => show({ kind: 'ready', value: read(raw) }))\n      .catch((e: unknown) => show({ kind: 'failed', message: e instanceof Error ? e.message : String(e) }));\n    return () => controller.abort();\n  }, [load, read, attempt]);\n\n  function reload() {\n    setKept(null);\n    setAttempt((n) => n + 1);\n  }\n  // what arrived only counts for the load that brought it\n  return [kept?.from === load ? kept.screenState : { kind: 'loading' }, reload];\n}\n\nconst source = async () => ['Moon', 'Sun'];\nconst names = (x: unknown) => {\n  if (!Array.isArray(x)) throw new Error('not a list');\n  return x.map(String);\n};\nexport function Demo() {\n  const [screenState, reload] = useData(source, names);\n  return <p>{screenState.kind === 'ready' ? screenState.value.join(', ') : screenState.kind} <button type=\"button\" onClick={reload}>Reload</button></p>;\n}"
+     }
+    },
+    "principal": {
+     "pt": "/App.tsx",
+     "en": "/App.tsx"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "tipo",
+       "codigo": "function _Usa() { const [t] = useDados(async () => 1, (x) => String(x)); type _a = Vale<Igual<typeof t, Tela<string>>>; return t; }",
+       "fb": "O tipo do valor vem do que `ler` devolve: `useDados<T>(..., ler: (bruto: unknown) => T): [Tela<T>, () => void]`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = async () => 2, l = (x: unknown) => Number(x) * 10; const { result } = renderHook(() => useDados(b, l)); expect(result.current[0]).toEqual({ tipo: 'carregando' }); await waitFor(() => expect(result.current[0]).toEqual({ tipo: 'pronto', valor: 20 }));",
+       "fb": "Começa em `carregando` e termina em `pronto`, com o valor que `ler` devolveu."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = async () => 2, l = () => { throw new Error('xyz'); }; const { result } = renderHook(() => useDados(b, l)); await waitFor(() => expect(result.current[0]).toEqual({ tipo: 'falhou', mensagem: 'xyz' })); const c = async () => { throw new Error('rede'); }; const o = renderHook(() => useDados(c, String)); await waitFor(() => expect(o.result.current[0]).toEqual({ tipo: 'falhou', mensagem: 'rede' }));",
+       "fb": "Se `buscar` **ou** `ler` falhar, a tela vira `falhou`, com a mensagem do erro."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let n = 0; const b = async () => ++n, l = (x: unknown) => x; const { result } = renderHook(() => useDados(b, l)); await waitFor(() => expect(result.current[0].tipo).toBe('pronto')); await act(async () => { result.current[1](); }); await waitFor(() => expect(result.current[0]).toEqual({ tipo: 'pronto', valor: 2 }));",
+       "fb": "`recarregar()` precisa buscar de novo. Um contador de tentativas nas dependências resolve."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let s: AbortSignal | null = null; const b = (x: AbortSignal) => { s = x; return new Promise(() => {}); }, l = (x: unknown) => x; const { unmount } = renderHook(() => useDados(b, l)); expect(s!.aborted).toBe(false); unmount(); expect(s!.aborted).toBe(true);",
+       "fb": "Quando o componente sai, o pedido precisa ser cancelado."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const s: AbortSignal[] = []; const a = async (x: AbortSignal) => { s.push(x); return 'a'; }, b = (x: AbortSignal) => { s.push(x); return new Promise(() => {}); }, l = (x: unknown) => x; const { result, rerender } = renderHook(({ q }: { q: (x: AbortSignal) => Promise<unknown> }) => useDados(q, l), { initialProps: { q: a } }); await waitFor(() => expect(result.current[0].tipo).toBe('pronto')); rerender({ q: b }); expect(result.current[0]).toEqual({ tipo: 'carregando' }); expect(s[0].aborted).toBe(true);",
+       "fb": "Troquei `buscar` (outra peça, por exemplo) e o hook continuou mostrando o dado da anterior. Guarde de qual busca veio o que você tem."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "tipo",
+       "codigo": "function _Usa() { const [t] = useData(async () => 1, (x) => String(x)); type _a = Vale<Igual<typeof t, ScreenState<string>>>; return t; }",
+       "fb": "The value's type comes from what `read` returns: `useData<T>(..., read: (raw: unknown) => T): [ScreenState<T>, () => void]`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = async () => 2, l = (x: unknown) => Number(x) * 10; const { result } = renderHook(() => useData(b, l)); expect(result.current[0]).toEqual({ kind: 'loading' }); await waitFor(() => expect(result.current[0]).toEqual({ kind: 'ready', value: 20 }));",
+       "fb": "It starts in `loading` and ends in `ready`, with the value `read` returned."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = async () => 2, l = () => { throw new Error('xyz'); }; const { result } = renderHook(() => useData(b, l)); await waitFor(() => expect(result.current[0]).toEqual({ kind: 'failed', message: 'xyz' })); const c = async () => { throw new Error('network'); }; const o = renderHook(() => useData(c, String)); await waitFor(() => expect(o.result.current[0]).toEqual({ kind: 'failed', message: 'network' }));",
+       "fb": "If `load` **or** `read` fails, the screen becomes `failed`, with the error's message."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let n = 0; const b = async () => ++n, l = (x: unknown) => x; const { result } = renderHook(() => useData(b, l)); await waitFor(() => expect(result.current[0].kind).toBe('ready')); await act(async () => { result.current[1](); }); await waitFor(() => expect(result.current[0]).toEqual({ kind: 'ready', value: 2 }));",
+       "fb": "`reload()` must fetch again. An attempt counter in the dependencies does it."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let s: AbortSignal | null = null; const b = (x: AbortSignal) => { s = x; return new Promise(() => {}); }, l = (x: unknown) => x; const { unmount } = renderHook(() => useData(b, l)); expect(s!.aborted).toBe(false); unmount(); expect(s!.aborted).toBe(true);",
+       "fb": "When the component leaves, the request must be cancelled."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const s: AbortSignal[] = []; const a = async (x: AbortSignal) => { s.push(x); return 'a'; }, b = (x: AbortSignal) => { s.push(x); return new Promise(() => {}); }, l = (x: unknown) => x; const { result, rerender } = renderHook(({ q }: { q: (x: AbortSignal) => Promise<unknown> }) => useData(q, l), { initialProps: { q: a } }); await waitFor(() => expect(result.current[0].kind).toBe('ready')); rerender({ q: b }); expect(result.current[0]).toEqual({ kind: 'loading' }); expect(s[0].aborted).toBe(true);",
+       "fb": "I swapped `load` (another piece, say) and the hook kept showing the previous one's data. Keep track of which load brought what you have."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "É o efeito da lição passada, com dois acréscimos: `ler` e `recarregar`.",
+      "en": "It is last lesson's effect, with two additions: `read` and `reload`."
+     },
+     {
+      "pt": "`const [tentativa, setTentativa] = useState(0)`, e `tentativa` na lista de dependências.",
+      "en": "`const [attempt, setAttempt] = useState(0)`, and `attempt` in the dependency list."
+     },
+     {
+      "pt": "Chame `ler(bruto)` **dentro** do `then`: se lançar, o mesmo `catch` recebe. Guarde o resultado com a busca de onde veio, `{ de: buscar, tela }`, e devolva `carregando` quando `guardado?.de !== buscar`.",
+      "en": "Call `read(raw)` **inside** the `then`: if it throws, the same `catch` receives it. Keep the result with the load it came from, `{ from: load, screenState }`, and return `loading` when `kept?.from !== load`."
+     }
+    ],
+    "certo": {
+     "pt": "Trinta linhas que você entende por dentro. O TanStack Query faz isto e ainda cache, repetição e atualização: em projeto grande, use-o, sabendo o que ele resolve.",
+     "en": "Thirty lines you understand inside out. TanStack Query does this plus caching, retries and refreshing: on a big project use it, knowing what it solves."
+    },
+    "pecas": {
+     "pt": [
+      "{ de: buscar, tela }",
+      "guardado?.de === buscar",
+      "ler(bruto)",
+      "[buscar, ler, tentativa]",
+      "e instanceof Error"
+     ],
+     "en": [
+      "{ from: load, screenState }",
+      "kept?.from === load",
+      "read(raw)",
+      "[load, read, attempt]",
+      "e instanceof Error"
+     ]
+    },
+    "react": true,
+    "mostra": true,
+    "id": "m09-4.3"
+   },
+   {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "`useDados(() => buscar(id), ler)` entrou em laço: a tela não sai de `carregando`, e a rede não para. O hook está certo. O que há com a chamada?",
+     "en": "`useData(() => load(id), read)` went into a loop: the screen never leaves `loading`, and the network never rests. The hook is right. What about the call?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O `id` precisa ser passado ao hook em texto, e não dentro de uma função",
+       "en": "The `id` must be passed to the hook as text, not inside a function"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A função pode carregar o `id` sem problema. O caso é a identidade dela.",
+       "en": "The function can carry the `id` just fine. The issue is its identity."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Um hook não aceita função como argumento, só valores já calculados",
+       "en": "A hook does not accept a function as an argument, only computed values"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aceita: `useEffect` recebe uma.",
+       "en": "It does: `useEffect` takes one."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Falta um `await` antes de `buscar`, e a promessa nunca termina",
+       "en": "An `await` is missing before `load`, and the promise never settles"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Se nunca terminasse, haveria um pedido só, eterno.",
+       "en": "If it never settled, there would be a single, eternal request."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A seta nasce de novo a cada render, e muda a dependência do efeito",
+       "en": "The arrow is born again on each render, and changes the effect's dependency"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. `useCallback(() => buscar(id), [id])` dá a ela uma identidade que só muda com o `id`.",
+       "en": "Yes. `useCallback(() => load(id), [id])` gives it an identity that changes only with the `id`."
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "pt": "O que mudou entre dois renders seguidos?",
+      "en": "What changed between two consecutive renders?"
+     },
+     {
+      "pt": "O `id` é o mesmo. E a função?",
+      "en": "The `id` is the same. And the function?"
+     },
+     {
+      "pt": "É outra. Estabilize com `useCallback`.",
+      "en": "It is another one. Stabilise it with `useCallback`."
+     }
+    ],
+    "explicacao": {
+     "pt": "O React Compiler costuma estabilizar essa função sozinho. Sem ele, ninguém avisa: a regra `exhaustive-deps` do ESLint confere as listas de dependências, não a função que você passa ao **seu** hook. Por isso o hook precisa dizer, na documentação dele, que `buscar` **e `ler`** devem ser estáveis.",
+     "en": "The React Compiler usually stabilises this function by itself. Without it, nobody warns you: ESLint's `exhaustive-deps` rule checks dependency lists, not the function you pass to **your own** hook. So the hook must say, in its documentation, that `load` **and `read`** have to be stable."
+    },
+    "quem": "rosa",
+    "id": "m09-4.4"
+   }
+  ],
+  "diario": {
+   "pt": "Um hook junta busca, prova e cancelamento. E uma barreira segura o que quebrar no desenho.",
+   "en": "One hook gathers fetching, proof and cancelling. And a boundary holds whatever breaks while drawing."
+  }
+ },
+ {
+  "id": "m09-missao",
+  "mundo": "09",
+  "tipo": "desafio",
+  "titulo": {
+   "pt": "O catálogo que compila e ainda falha",
+   "en": "The catalogue that compiles and still fails"
+  },
+  "minutos": 26,
+  "quem": "lumen",
+  "cartoes": [],
+  "exercicios": [
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Este código está verde no compilador e quebra em produção: um registro veio sem preço, outro com o preço em texto. Escreva `lerResposta(texto)`. JSON quebrado ou sem a lista `itens` **lança** um erro com frase clara. Do contrário, devolve as boas e os inválidos, com posição e um motivo que distingue **preço ausente** de **preço inválido**.",
+     "en": "This code is green in the compiler and breaks in production: one record came with no price, another with the price as text. Write `readReply(text)`. Broken JSON, or JSON with no `items` list, **throws** an error with a clear sentence. Otherwise it returns the good ones and the invalid ones, with position and a reason that tells **price missing** from **price invalid**."
+    },
+    "base": {
+     "pt": {
+      "/main.ts": "export type Peca = { id: string; nome: string; preco: number };\nexport type Invalido = { posicao: number; motivo: string };\nexport type Leitura = { pecas: readonly Peca[]; invalidos: readonly Invalido[] };\nexport type Tela =\n  | { tipo: 'carregando' }\n  | { tipo: 'falhou' }\n  | { tipo: 'pronto'; leitura: Leitura };\n\nexport function lerResposta(texto: string): Leitura {\n  const dados: { itens: Peca[] } = JSON.parse(texto);\n  return { pecas: dados.itens, invalidos: [] };\n}"
+     },
+     "en": {
+      "/main.ts": "export type Piece = { id: string; name: string; price: number };\nexport type Invalid = { position: number; reason: string };\nexport type Reading = { pieces: readonly Piece[]; invalid: readonly Invalid[] };\nexport type ScreenState =\n  | { kind: 'loading' }\n  | { kind: 'failed' }\n  | { kind: 'ready'; reading: Reading };\n\nexport function readReply(text: string): Reading {\n  const data: { items: Piece[] } = JSON.parse(text);\n  return { pieces: data.items, invalid: [] };\n}"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/main.ts": "export type Peca = { id: string; nome: string; preco: number };\nexport type Invalido = { posicao: number; motivo: string };\nexport type Leitura = { pecas: readonly Peca[]; invalidos: readonly Invalido[] };\nexport type Tela =\n  | { tipo: 'carregando' }\n  | { tipo: 'falhou' }\n  | { tipo: 'pronto'; leitura: Leitura };\n\nconst ehTexto = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';\n\nfunction lerPeca(bruto: unknown): Peca | string {\n  if (typeof bruto !== 'object' || bruto === null) return 'não é um registro';\n  if (!('id' in bruto) || !ehTexto(bruto.id)) return 'id ausente';\n  if (!('nome' in bruto) || !ehTexto(bruto.nome)) return 'nome ausente';\n  if (!('preco' in bruto) || bruto.preco == null) return 'preço ausente';\n  if (typeof bruto.preco !== 'number' || !Number.isFinite(bruto.preco) || bruto.preco < 0) return 'preço inválido';\n  return { id: bruto.id, nome: bruto.nome, preco: bruto.preco };\n}\n\nexport function lerResposta(texto: string): Leitura {\n  let bruto: unknown;\n  try {\n    bruto = JSON.parse(texto);\n  } catch {\n    throw new Error('A resposta não é um JSON.');\n  }\n  if (typeof bruto !== 'object' || bruto === null || !('itens' in bruto) || !Array.isArray(bruto.itens)) throw new Error('A resposta não traz uma lista de itens.');\n  const pecas: Peca[] = [], invalidos: Invalido[] = [];\n  bruto.itens.forEach((item: unknown, i) => {\n    const lida = lerPeca(item);\n    if (typeof lida === 'string') invalidos.push({ posicao: i + 1, motivo: lida });\n    else pecas.push(lida);\n  });\n  return { pecas, invalidos };\n}"
+     },
+     "en": {
+      "/main.ts": "export type Piece = { id: string; name: string; price: number };\nexport type Invalid = { position: number; reason: string };\nexport type Reading = { pieces: readonly Piece[]; invalid: readonly Invalid[] };\nexport type ScreenState =\n  | { kind: 'loading' }\n  | { kind: 'failed' }\n  | { kind: 'ready'; reading: Reading };\n\nconst isText = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';\n\nfunction readPiece(raw: unknown): Piece | string {\n  if (typeof raw !== 'object' || raw === null) return 'not a record';\n  if (!('id' in raw) || !isText(raw.id)) return 'id missing';\n  if (!('name' in raw) || !isText(raw.name)) return 'name missing';\n  if (!('price' in raw) || raw.price == null) return 'price missing';\n  if (typeof raw.price !== 'number' || !Number.isFinite(raw.price) || raw.price < 0) return 'price invalid';\n  return { id: raw.id, name: raw.name, price: raw.price };\n}\n\nexport function readReply(text: string): Reading {\n  let raw: unknown;\n  try {\n    raw = JSON.parse(text);\n  } catch {\n    throw new Error('The reply is not JSON.');\n  }\n  if (typeof raw !== 'object' || raw === null || !('items' in raw) || !Array.isArray(raw.items)) throw new Error('The reply has no list of items.');\n  const pieces: Piece[] = [], invalid: Invalid[] = [];\n  raw.items.forEach((item: unknown, i) => {\n    const parsed = readPiece(item);\n    if (typeof parsed === 'string') invalid.push({ position: i + 1, reason: parsed });\n    else pieces.push(parsed);\n  });\n  return { pieces, invalid };\n}"
+     }
+    },
+    "principal": {
+     "pt": "/main.ts",
+     "en": "/main.ts"
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "teste",
+       "codigo": "expect(lerResposta(JSON.stringify({ itens: [{ id: 'a', nome: 'x', preco: 0 }] }))).toEqual({ pecas: [{ id: 'a', nome: 'x', preco: 0 }], invalidos: [] });",
+       "fb": "Uma peça boa, com preço 0, passa."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const r = lerResposta(JSON.stringify({ itens: [{ id: 'a', nome: 'x', preco: 1 }, { id: 'b', nome: 'y' }, { id: 'c', nome: 'z', preco: '90' }] })); expect(r.pecas.map(p => p.id)).toEqual(['a']); expect(r.invalidos.map(i => i.posicao)).toEqual([2, 3]);",
+       "fb": "O registro sem preço e o com preço em texto vão para `invalidos`, nas posições 2 e 3."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const r = lerResposta(JSON.stringify({ itens: [{ id: 'b', nome: 'y' }, { id: 'c', nome: 'z', preco: '90' }, { id: 'd', nome: 'w', preco: null }, { id: 'e', nome: 'w', preco: -2 }] })); const m = r.invalidos.map(i => i.motivo); expect(m[0]).toMatch(/ausente/); expect(m[1]).toMatch(/inv[áa]lido/); expect(m[2]).toMatch(/ausente/); expect(m[3]).toMatch(/inv[áa]lido/);",
+       "fb": "Sem preço (ou `null`): “preço ausente”. `'90'` e negativo: “preço inválido”."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "for (const t of ['', '<html>', '{', 'null', '[]', '{}', '{\"itens\": 3}']) { let e: unknown = null; try { lerResposta(t); } catch (x) { e = x; } expect(e).toBeInstanceOf(Error); expect((e as Error).message).not.toMatch(/undefined|JSON at|Unexpected|Cannot read/); }",
+       "fb": "Resposta quebrada, ou sem a lista `itens`: lance um erro com a **sua** frase, não com a mensagem crua do `JSON.parse`."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "teste",
+       "codigo": "expect(readReply(JSON.stringify({ items: [{ id: 'a', name: 'x', price: 0 }] }))).toEqual({ pieces: [{ id: 'a', name: 'x', price: 0 }], invalid: [] });",
+       "fb": "A good piece, with price 0, passes."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const r = readReply(JSON.stringify({ items: [{ id: 'a', name: 'x', price: 1 }, { id: 'b', name: 'y' }, { id: 'c', name: 'z', price: '90' }] })); expect(r.pieces.map(p => p.id)).toEqual(['a']); expect(r.invalid.map(i => i.position)).toEqual([2, 3]);",
+       "fb": "The record with no price and the one with a text price go to `invalid`, at positions 2 and 3."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const r = readReply(JSON.stringify({ items: [{ id: 'b', name: 'y' }, { id: 'c', name: 'z', price: '90' }, { id: 'd', name: 'w', price: null }, { id: 'e', name: 'w', price: -2 }] })); const m = r.invalid.map(i => i.reason); expect(m[0]).toMatch(/missing/); expect(m[1]).toMatch(/invalid/); expect(m[2]).toMatch(/missing/); expect(m[3]).toMatch(/invalid/);",
+       "fb": "No price (or `null`): “price missing”. `'90'` and negative: “price invalid”."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "for (const t of ['', '<html>', '{', 'null', '[]', '{}', '{\"items\": 3}']) { let e: unknown = null; try { readReply(t); } catch (x) { e = x; } expect(e).toBeInstanceOf(Error); expect((e as Error).message).not.toMatch(/undefined|JSON at|Unexpected|Cannot read/); }",
+       "fb": "A broken reply, or one with no `items` list: throw an error with **your** sentence, not `JSON.parse`'s raw message."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Duas perguntas diferentes: a resposta presta? E cada registro presta?",
+      "en": "Two different questions: is the reply any good? And is each record any good?"
+     },
+     {
+      "pt": "A primeira lança erro; a segunda separa. Reaproveite a ideia de `lerPeca(x: unknown): Peca | string`.",
+      "en": "The first throws; the second splits. Reuse the idea of `readPiece(x: unknown): Piece | string`."
+     },
+     {
+      "pt": "`let bruto: unknown; try { bruto = JSON.parse(texto); } catch { throw new Error('A resposta não é um JSON.'); }`, e depois `'itens' in bruto && Array.isArray(bruto.itens)`.",
+      "en": "`let raw: unknown; try { raw = JSON.parse(text); } catch { throw new Error('The reply is not JSON.'); }`, and then `'items' in raw && Array.isArray(raw.items)`."
+     }
+    ],
+    "certo": {
+     "pt": "A anotação `{ itens: Peca[] }` era só uma promessa. Agora existe uma prova.",
+     "en": "The annotation `{ items: Piece[] }` was only a promise. Now there is a proof."
+    },
+    "quem": "lumen",
+    "id": "m09-missao.1"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Agora a tela, com `lerResposta` pronta. `Catalogo` recebe `buscar(sinal)`, que devolve o texto da resposta. Trate carregando, falha com `Tentar de novo`, vazio e sucesso. Registros inválidos aparecem num `role=\"status\"`, um por item (`Registro 2: preço ausente`), sem esconder as peças boas, que ficam na lista `Peças` como `Lua: R$ 120,00`: o `Intl.NumberFormat` escreve o dinheiro do jeito do Brasil. Na falha, uma frase para gente; o erro cru vai para o `console.error`. `Tentar de novo` some ao ser clicado: leve o foco a algo que fica, como um título.",
+     "en": "Now the screen, with `readReply` ready. `Catalogue` takes `load(signal)`, which returns the reply's text. Handle loading, failure with `Try again`, empty and success. Invalid records appear in a `role=\"status\"`, one per item (`Record 2: price missing`), without hiding the good pieces, which go in the `Pieces` list as `Moon: $120.00`: `Intl.NumberFormat` writes money the way the country does. On failure, a sentence for people; the raw error goes to `console.error`. `Try again` vanishes when clicked: move focus to something that stays, such as a heading."
+    },
+    "base": {
+     "pt": {
+      "/App.tsx": "import { useEffect, useState } from 'react';\nimport { lerResposta, type Tela } from './catalogo';\n\nexport function Catalogo({ buscar }: { buscar: (sinal: AbortSignal) => Promise<string> }) {\n  const [tela, setTela] = useState<Tela>({ tipo: 'carregando' });\n  return <p>{tela.tipo}</p>;\n}\n\nconst RESPOSTA = JSON.stringify({ itens: [{ id: 'a', nome: 'Lua', preco: 120 }, { id: 'b', nome: 'Sol' }, { id: 'c', nome: 'Mar', preco: '90' }, { id: 'd', nome: 'Cortesia', preco: 0 }] });\nconst demo = () => new Promise<string>((ok) => setTimeout(() => ok(RESPOSTA), 700));\nexport const Mostra = () => <Catalogo buscar={demo} />;",
+      "/catalogo.ts": "export type Peca = { id: string; nome: string; preco: number };\nexport type Invalido = { posicao: number; motivo: string };\nexport type Leitura = { pecas: readonly Peca[]; invalidos: readonly Invalido[] };\nexport type Tela =\n  | { tipo: 'carregando' }\n  | { tipo: 'falhou' }\n  | { tipo: 'pronto'; leitura: Leitura };\n\nconst ehTexto = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';\n\nfunction lerPeca(bruto: unknown): Peca | string {\n  if (typeof bruto !== 'object' || bruto === null) return 'não é um registro';\n  if (!('id' in bruto) || !ehTexto(bruto.id)) return 'id ausente';\n  if (!('nome' in bruto) || !ehTexto(bruto.nome)) return 'nome ausente';\n  if (!('preco' in bruto) || bruto.preco == null) return 'preço ausente';\n  if (typeof bruto.preco !== 'number' || !Number.isFinite(bruto.preco) || bruto.preco < 0) return 'preço inválido';\n  return { id: bruto.id, nome: bruto.nome, preco: bruto.preco };\n}\n\nexport function lerResposta(texto: string): Leitura {\n  let bruto: unknown;\n  try {\n    bruto = JSON.parse(texto);\n  } catch {\n    throw new Error('A resposta não é um JSON.');\n  }\n  if (typeof bruto !== 'object' || bruto === null || !('itens' in bruto) || !Array.isArray(bruto.itens)) throw new Error('A resposta não traz uma lista de itens.');\n  const pecas: Peca[] = [], invalidos: Invalido[] = [];\n  bruto.itens.forEach((item: unknown, i) => {\n    const lida = lerPeca(item);\n    if (typeof lida === 'string') invalidos.push({ posicao: i + 1, motivo: lida });\n    else pecas.push(lida);\n  });\n  return { pecas, invalidos };\n}"
+     },
+     "en": {
+      "/App.tsx": "import { useEffect, useState } from 'react';\nimport { readReply, type ScreenState } from './catalogue';\n\nexport function Catalogue({ load }: { load: (signal: AbortSignal) => Promise<string> }) {\n  const [screenState, setScreenState] = useState<ScreenState>({ kind: 'loading' });\n  return <p>{screenState.kind}</p>;\n}\n\nconst REPLY = JSON.stringify({ items: [{ id: 'a', name: 'Moon', price: 120 }, { id: 'b', name: 'Sun' }, { id: 'c', name: 'Sea', price: '90' }, { id: 'd', name: 'Courtesy', price: 0 }] });\nconst demo = () => new Promise<string>((ok) => setTimeout(() => ok(REPLY), 700));\nexport const Demo = () => <Catalogue load={demo} />;",
+      "/catalogue.ts": "export type Piece = { id: string; name: string; price: number };\nexport type Invalid = { position: number; reason: string };\nexport type Reading = { pieces: readonly Piece[]; invalid: readonly Invalid[] };\nexport type ScreenState =\n  | { kind: 'loading' }\n  | { kind: 'failed' }\n  | { kind: 'ready'; reading: Reading };\n\nconst isText = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';\n\nfunction readPiece(raw: unknown): Piece | string {\n  if (typeof raw !== 'object' || raw === null) return 'not a record';\n  if (!('id' in raw) || !isText(raw.id)) return 'id missing';\n  if (!('name' in raw) || !isText(raw.name)) return 'name missing';\n  if (!('price' in raw) || raw.price == null) return 'price missing';\n  if (typeof raw.price !== 'number' || !Number.isFinite(raw.price) || raw.price < 0) return 'price invalid';\n  return { id: raw.id, name: raw.name, price: raw.price };\n}\n\nexport function readReply(text: string): Reading {\n  let raw: unknown;\n  try {\n    raw = JSON.parse(text);\n  } catch {\n    throw new Error('The reply is not JSON.');\n  }\n  if (typeof raw !== 'object' || raw === null || !('items' in raw) || !Array.isArray(raw.items)) throw new Error('The reply has no list of items.');\n  const pieces: Piece[] = [], invalid: Invalid[] = [];\n  raw.items.forEach((item: unknown, i) => {\n    const parsed = readPiece(item);\n    if (typeof parsed === 'string') invalid.push({ position: i + 1, reason: parsed });\n    else pieces.push(parsed);\n  });\n  return { pieces, invalid };\n}"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/App.tsx": "import { useEffect, useRef, useState } from 'react';\nimport { lerResposta, type Tela } from './catalogo';\n\nconst reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });\n\nexport function Catalogo({ buscar }: { buscar: (sinal: AbortSignal) => Promise<string> }) {\n  const [tela, setTela] = useState<Tela>({ tipo: 'carregando' });\n  const [tentativa, setTentativa] = useState(0);\n  const tituloRef = useRef<HTMLHeadingElement>(null);\n\n  useEffect(() => {\n    const controle = new AbortController();\n    buscar(controle.signal)\n      .then((texto) => {\n        const leitura = lerResposta(texto);\n        if (!controle.signal.aborted) setTela({ tipo: 'pronto', leitura });\n      })\n      .catch((e: unknown) => {\n        if (!controle.signal.aborted) setTela({ tipo: 'falhou' });\n        if (!controle.signal.aborted) console.error(e); // o motivo cru é para a equipe\n      });\n    return () => controle.abort();\n  }, [buscar, tentativa]);\n\n  function tentar() {\n    tituloRef.current?.focus(); // o botão com o foco vai sumir\n    setTela({ tipo: 'carregando' });\n    setTentativa((n) => n + 1);\n  }\n\n  const { pecas, invalidos } = tela.tipo === 'pronto' ? tela.leitura : { pecas: [], invalidos: [] };\n  return (\n    <section>\n      <h2 ref={tituloRef} tabIndex={-1}>Catálogo</h2>\n      <div role=\"status\">\n        {tela.tipo === 'carregando' && <p>Abrindo o catálogo...</p>}\n        {invalidos.length > 0 && (\n          <>\n            <p>{invalidos.length} com problema, fora da lista:</p>\n            <ul>{invalidos.map((x) => <li key={x.posicao}>Registro {x.posicao}: {x.motivo}</li>)}</ul>\n          </>\n        )}\n      </div>\n      {tela.tipo === 'falhou' && (\n        <div role=\"alert\">\n          <p>Não conseguimos abrir o catálogo. Tente de novo em instantes.</p>\n          <button type=\"button\" onClick={tentar}>Tentar de novo</button>\n        </div>\n      )}\n      {tela.tipo === 'pronto' && pecas.length === 0 && <p>Nenhuma peça por aqui.</p>}\n      {pecas.length > 0 && <ul aria-label=\"Peças\">{pecas.map((p) => <li key={p.id}>{p.nome}: {reais.format(p.preco)}</li>)}</ul>}\n    </section>\n  );\n}\n\nconst RESPOSTA = JSON.stringify({ itens: [{ id: 'a', nome: 'Lua', preco: 120 }, { id: 'b', nome: 'Sol' }, { id: 'c', nome: 'Mar', preco: '90' }, { id: 'd', nome: 'Cortesia', preco: 0 }] });\nconst demo = () => new Promise<string>((ok) => setTimeout(() => ok(RESPOSTA), 700));\nexport const Mostra = () => <Catalogo buscar={demo} />;",
+      "/catalogo.ts": "export type Peca = { id: string; nome: string; preco: number };\nexport type Invalido = { posicao: number; motivo: string };\nexport type Leitura = { pecas: readonly Peca[]; invalidos: readonly Invalido[] };\nexport type Tela =\n  | { tipo: 'carregando' }\n  | { tipo: 'falhou' }\n  | { tipo: 'pronto'; leitura: Leitura };\n\nconst ehTexto = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';\n\nfunction lerPeca(bruto: unknown): Peca | string {\n  if (typeof bruto !== 'object' || bruto === null) return 'não é um registro';\n  if (!('id' in bruto) || !ehTexto(bruto.id)) return 'id ausente';\n  if (!('nome' in bruto) || !ehTexto(bruto.nome)) return 'nome ausente';\n  if (!('preco' in bruto) || bruto.preco == null) return 'preço ausente';\n  if (typeof bruto.preco !== 'number' || !Number.isFinite(bruto.preco) || bruto.preco < 0) return 'preço inválido';\n  return { id: bruto.id, nome: bruto.nome, preco: bruto.preco };\n}\n\nexport function lerResposta(texto: string): Leitura {\n  let bruto: unknown;\n  try {\n    bruto = JSON.parse(texto);\n  } catch {\n    throw new Error('A resposta não é um JSON.');\n  }\n  if (typeof bruto !== 'object' || bruto === null || !('itens' in bruto) || !Array.isArray(bruto.itens)) throw new Error('A resposta não traz uma lista de itens.');\n  const pecas: Peca[] = [], invalidos: Invalido[] = [];\n  bruto.itens.forEach((item: unknown, i) => {\n    const lida = lerPeca(item);\n    if (typeof lida === 'string') invalidos.push({ posicao: i + 1, motivo: lida });\n    else pecas.push(lida);\n  });\n  return { pecas, invalidos };\n}"
+     },
+     "en": {
+      "/App.tsx": "import { useEffect, useRef, useState } from 'react';\nimport { readReply, type ScreenState } from './catalogue';\n\nconst money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });\n\nexport function Catalogue({ load }: { load: (signal: AbortSignal) => Promise<string> }) {\n  const [screenState, setScreenState] = useState<ScreenState>({ kind: 'loading' });\n  const [attempt, setAttempt] = useState(0);\n  const titleRef = useRef<HTMLHeadingElement>(null);\n\n  useEffect(() => {\n    const controller = new AbortController();\n    load(controller.signal)\n      .then((text) => {\n        const reading = readReply(text);\n        if (!controller.signal.aborted) setScreenState({ kind: 'ready', reading });\n      })\n      .catch((e: unknown) => {\n        if (!controller.signal.aborted) setScreenState({ kind: 'failed' });\n        if (!controller.signal.aborted) console.error(e); // the raw reason is for the team\n      });\n    return () => controller.abort();\n  }, [load, attempt]);\n\n  function retry() {\n    titleRef.current?.focus(); // the focused button is about to vanish\n    setScreenState({ kind: 'loading' });\n    setAttempt((n) => n + 1);\n  }\n\n  const { pieces, invalid } = screenState.kind === 'ready' ? screenState.reading : { pieces: [], invalid: [] };\n  return (\n    <section>\n      <h2 ref={titleRef} tabIndex={-1}>Catalogue</h2>\n      <div role=\"status\">\n        {screenState.kind === 'loading' && <p>Opening the catalogue...</p>}\n        {invalid.length > 0 && (\n          <>\n            <p>{invalid.length} with problems, left out:</p>\n            <ul>{invalid.map((x) => <li key={x.position}>Record {x.position}: {x.reason}</li>)}</ul>\n          </>\n        )}\n      </div>\n      {screenState.kind === 'failed' && (\n        <div role=\"alert\">\n          <p>We could not open the catalogue. Try again in a moment.</p>\n          <button type=\"button\" onClick={retry}>Try again</button>\n        </div>\n      )}\n      {screenState.kind === 'ready' && pieces.length === 0 && <p>No pieces here.</p>}\n      {pieces.length > 0 && <ul aria-label=\"Pieces\">{pieces.map((p) => <li key={p.id}>{p.name}: {money.format(p.price)}</li>)}</ul>}\n    </section>\n  );\n}\n\nconst REPLY = JSON.stringify({ items: [{ id: 'a', name: 'Moon', price: 120 }, { id: 'b', name: 'Sun' }, { id: 'c', name: 'Sea', price: '90' }, { id: 'd', name: 'Courtesy', price: 0 }] });\nconst demo = () => new Promise<string>((ok) => setTimeout(() => ok(REPLY), 700));\nexport const Demo = () => <Catalogue load={demo} />;",
+      "/catalogue.ts": "export type Piece = { id: string; name: string; price: number };\nexport type Invalid = { position: number; reason: string };\nexport type Reading = { pieces: readonly Piece[]; invalid: readonly Invalid[] };\nexport type ScreenState =\n  | { kind: 'loading' }\n  | { kind: 'failed' }\n  | { kind: 'ready'; reading: Reading };\n\nconst isText = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';\n\nfunction readPiece(raw: unknown): Piece | string {\n  if (typeof raw !== 'object' || raw === null) return 'not a record';\n  if (!('id' in raw) || !isText(raw.id)) return 'id missing';\n  if (!('name' in raw) || !isText(raw.name)) return 'name missing';\n  if (!('price' in raw) || raw.price == null) return 'price missing';\n  if (typeof raw.price !== 'number' || !Number.isFinite(raw.price) || raw.price < 0) return 'price invalid';\n  return { id: raw.id, name: raw.name, price: raw.price };\n}\n\nexport function readReply(text: string): Reading {\n  let raw: unknown;\n  try {\n    raw = JSON.parse(text);\n  } catch {\n    throw new Error('The reply is not JSON.');\n  }\n  if (typeof raw !== 'object' || raw === null || !('items' in raw) || !Array.isArray(raw.items)) throw new Error('The reply has no list of items.');\n  const pieces: Piece[] = [], invalid: Invalid[] = [];\n  raw.items.forEach((item: unknown, i) => {\n    const parsed = readPiece(item);\n    if (typeof parsed === 'string') invalid.push({ position: i + 1, reason: parsed });\n    else pieces.push(parsed);\n  });\n  return { pieces, invalid };\n}"
+     }
+    },
+    "principal": {
+     "pt": "/App.tsx",
+     "en": "/App.tsx"
+    },
+    "editaveis": {
+     "pt": [
+      "/App.tsx"
+     ],
+     "en": [
+      "/App.tsx"
+     ]
+    },
+    "provas": {
+     "pt": [
+      {
+       "tipo": "teste",
+       "codigo": "render(<Catalogo buscar={() => new Promise(() => {})} />); expect(screen.getByRole('status')).toHaveTextContent('Abrindo'); expect(screen.queryByRole('list')).toBeNull();",
+       "fb": "Enquanto espera: um `role=\"status\"` com `Abrindo o catálogo...`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = async () => RESPOSTA; render(<Catalogo buscar={b} />); const l = await screen.findByRole('list', { name: 'Peças' }); expect(within(l).getAllByRole('listitem').map(x => x.textContent?.replace(/\\s/g, ' '))).toEqual(['Lua: R$ 120,00', 'Cortesia: R$ 0,00']);",
+       "fb": "As duas peças boas ficam numa lista chamada `Peças`, com o preço em reais: `new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(120)`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = async () => RESPOSTA; render(<Catalogo buscar={b} />); const s = await screen.findByText(/Registro 2/); expect(s).toHaveTextContent('preço ausente'); expect(screen.getByText(/Registro 3/)).toHaveTextContent('preço inválido'); expect(screen.getAllByRole('status').flatMap(x => within(x).queryAllByRole('listitem'))).toHaveLength(2);",
+       "fb": "Os dois registros ruins precisam aparecer num `role=\"status\"`, com posição e motivo."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let n = 0; const b = async () => { if (n++ === 0) throw new Error('rede fora'); return RESPOSTA; }; render(<Catalogo buscar={b} />); expect(await screen.findByRole('alert')).toBeInTheDocument(); expect(screen.getByRole('alert')).not.toHaveTextContent('rede fora'); await user.click(screen.getByRole('button', { name: 'Tentar de novo' })); expect(document.body).not.toHaveFocus(); expect(await screen.findByRole('list', { name: 'Peças' })).toBeInTheDocument(); expect(screen.queryByRole('alert')).toBeNull();",
+       "fb": "Falhou: `role=\"alert\"` e o botão `Tentar de novo`, que busca outra vez e traz as peças. A mensagem crua do erro não vai para a tela, e o foco não pode sumir com o botão: ponha um ref e `tabIndex={-1}` num título."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = async () => '<html>'; render(<Catalogo buscar={b} />); expect(await screen.findByRole('alert')).toBeInTheDocument();",
+       "fb": "Uma resposta que não é JSON também é falha: o erro de `lerResposta` precisa chegar à tela."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = async () => '{\"itens\": []}'; const { container } = render(<Catalogo buscar={b} />); await waitFor(() => expect(container).toHaveTextContent('Nenhuma peça por aqui.')); expect(screen.queryByRole('alert')).toBeNull();",
+       "fb": "Catálogo vazio não é erro: diga `Nenhuma peça por aqui.`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = async () => RESPOSTA; const { container } = render(<Catalogo buscar={b} />); await screen.findByRole('list', { name: 'Peças' }); expect(await _axe(container)).toEqual([]);",
+       "fb": "A verificação de acessibilidade achou um problema."
+      }
+     ],
+     "en": [
+      {
+       "tipo": "teste",
+       "codigo": "render(<Catalogue load={() => new Promise(() => {})} />); expect(screen.getByRole('status')).toHaveTextContent('Opening'); expect(screen.queryByRole('list')).toBeNull();",
+       "fb": "While waiting: a `role=\"status\"` with `Opening the catalogue...`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = async () => REPLY; render(<Catalogue load={b} />); const l = await screen.findByRole('list', { name: 'Pieces' }); expect(within(l).getAllByRole('listitem').map(x => x.textContent?.replace(/\\s/g, ' '))).toEqual(['Moon: $120.00', 'Courtesy: $0.00']);",
+       "fb": "The two good pieces go in a list named `Pieces`, with the price in dollars: `new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(120)`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = async () => REPLY; render(<Catalogue load={b} />); const s = await screen.findByText(/Record 2/); expect(s).toHaveTextContent('price missing'); expect(screen.getByText(/Record 3/)).toHaveTextContent('price invalid'); expect(screen.getAllByRole('status').flatMap(x => within(x).queryAllByRole('listitem'))).toHaveLength(2);",
+       "fb": "The two bad records must appear in a `role=\"status\"`, with position and reason."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "let n = 0; const b = async () => { if (n++ === 0) throw new Error('network down'); return REPLY; }; render(<Catalogue load={b} />); expect(await screen.findByRole('alert')).toBeInTheDocument(); expect(screen.getByRole('alert')).not.toHaveTextContent('network down'); await user.click(screen.getByRole('button', { name: 'Try again' })); expect(document.body).not.toHaveFocus(); expect(await screen.findByRole('list', { name: 'Pieces' })).toBeInTheDocument(); expect(screen.queryByRole('alert')).toBeNull();",
+       "fb": "Failed: `role=\"alert\"` and the `Try again` button, which fetches again and brings the pieces. The error's raw message does not go on screen, and focus must not vanish with the button: put a ref and `tabIndex={-1}` on a heading."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = async () => '<html>'; render(<Catalogue load={b} />); expect(await screen.findByRole('alert')).toBeInTheDocument();",
+       "fb": "A reply that is not JSON is a failure too: `readReply`'s error must reach the screen."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = async () => '{\"items\": []}'; const { container } = render(<Catalogue load={b} />); await waitFor(() => expect(container).toHaveTextContent('No pieces here.')); expect(screen.queryByRole('alert')).toBeNull();",
+       "fb": "An empty catalogue is not an error: say `No pieces here.`."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "const b = async () => REPLY; const { container } = render(<Catalogue load={b} />); await screen.findByRole('list', { name: 'Pieces' }); expect(await _axe(container)).toEqual([]);",
+       "fb": "The accessibility check found a problem."
+      }
+     ]
+    },
+    "pistas": [
+     {
+      "pt": "Ligue o que já fez: o efeito da lição 3, a tentativa da lição 4 e os quatro casos da lição 1.",
+      "en": "Connect what you already built: lesson 3's effect, lesson 4's attempt and lesson 1's four cases."
+     },
+     {
+      "pt": "Chame `lerResposta(texto)` dentro do `then`, para o erro dela cair no mesmo `catch`.",
+      "en": "Call `readReply(text)` inside the `then`, so its error lands in the same `catch`."
+     },
+     {
+      "pt": "Em `pronto`: primeiro `{invalidos.length > 0 && <div role=\"status\">...</div>}`, depois o vazio ou `<ul aria-label=\"Peças\">`.",
+      "en": "In `ready`: first `{invalid.length > 0 && <div role=\"status\">...</div>}`, then empty or `<ul aria-label=\"Pieces\">`."
+     }
+    ],
+    "certo": {
+     "pt": "A tela conta tudo o que sabe e nada do que não sabe.",
+     "en": "The screen tells everything it knows and nothing it does not."
+    },
+    "react": true,
+    "mostra": true,
+    "quem": "rosa",
+    "id": "m09-missao.2"
+   },
+   {
+    "tipo": "codigo",
+    "pergunta": {
+     "pt": "Escreva os testes que impedem a volta do defeito. Se for clicar em algo, comece com `const user = userEvent.setup()`. A tela já está pronta, e **quatro** versões quebradas esperam: uma inventa preço, uma esconde os inválidos, uma trata vazio como espera e outra nunca sai do carregando quando falha.",
+     "en": "Write the tests that keep the defect from coming back. If you click on something, start with `const user = userEvent.setup()`. The screen is ready, and **four** broken versions await: one invents a price, one hides the invalid records, one treats empty as waiting and another never leaves loading when it fails."
+    },
+    "base": {
+     "pt": {
+      "/App.test.tsx": "import { expect, test } from 'vitest';\nimport { render, screen } from '@testing-library/react';\nimport { Catalogo } from './App';\n\nconst responde = (itens: unknown[]) => async () => JSON.stringify({ itens });\n\ntest('mostra as peças boas', async () => {\n  render(<Catalogo buscar={responde([{ id: 'a', nome: 'Lua', preco: 120 }])} />);\n  expect(await screen.findByText(/120,00/)).toBeInTheDocument();\n});",
+      "/App.tsx": "import { useEffect, useRef, useState } from 'react';\nimport { lerResposta, type Tela } from './catalogo';\n\nconst reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });\n\nexport function Catalogo({ buscar }: { buscar: (sinal: AbortSignal) => Promise<string> }) {\n  const [tela, setTela] = useState<Tela>({ tipo: 'carregando' });\n  const [tentativa, setTentativa] = useState(0);\n  const tituloRef = useRef<HTMLHeadingElement>(null);\n\n  useEffect(() => {\n    const controle = new AbortController();\n    buscar(controle.signal)\n      .then((texto) => {\n        const leitura = lerResposta(texto);\n        if (!controle.signal.aborted) setTela({ tipo: 'pronto', leitura });\n      })\n      .catch((e: unknown) => {\n        if (!controle.signal.aborted) setTela({ tipo: 'falhou' });\n        if (!controle.signal.aborted) console.error(e); // o motivo cru é para a equipe\n      });\n    return () => controle.abort();\n  }, [buscar, tentativa]);\n\n  function tentar() {\n    tituloRef.current?.focus(); // o botão com o foco vai sumir\n    setTela({ tipo: 'carregando' });\n    setTentativa((n) => n + 1);\n  }\n\n  const { pecas, invalidos } = tela.tipo === 'pronto' ? tela.leitura : { pecas: [], invalidos: [] };\n  return (\n    <section>\n      <h2 ref={tituloRef} tabIndex={-1}>Catálogo</h2>\n      <div role=\"status\">\n        {tela.tipo === 'carregando' && <p>Abrindo o catálogo...</p>}\n        {invalidos.length > 0 && (\n          <>\n            <p>{invalidos.length} com problema, fora da lista:</p>\n            <ul>{invalidos.map((x) => <li key={x.posicao}>Registro {x.posicao}: {x.motivo}</li>)}</ul>\n          </>\n        )}\n      </div>\n      {tela.tipo === 'falhou' && (\n        <div role=\"alert\">\n          <p>Não conseguimos abrir o catálogo. Tente de novo em instantes.</p>\n          <button type=\"button\" onClick={tentar}>Tentar de novo</button>\n        </div>\n      )}\n      {tela.tipo === 'pronto' && pecas.length === 0 && <p>Nenhuma peça por aqui.</p>}\n      {pecas.length > 0 && <ul aria-label=\"Peças\">{pecas.map((p) => <li key={p.id}>{p.nome}: {reais.format(p.preco)}</li>)}</ul>}\n    </section>\n  );\n}",
+      "/catalogo.ts": "export type Peca = { id: string; nome: string; preco: number };\nexport type Invalido = { posicao: number; motivo: string };\nexport type Leitura = { pecas: readonly Peca[]; invalidos: readonly Invalido[] };\nexport type Tela =\n  | { tipo: 'carregando' }\n  | { tipo: 'falhou' }\n  | { tipo: 'pronto'; leitura: Leitura };\n\nconst ehTexto = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';\n\nfunction lerPeca(bruto: unknown): Peca | string {\n  if (typeof bruto !== 'object' || bruto === null) return 'não é um registro';\n  if (!('id' in bruto) || !ehTexto(bruto.id)) return 'id ausente';\n  if (!('nome' in bruto) || !ehTexto(bruto.nome)) return 'nome ausente';\n  if (!('preco' in bruto) || bruto.preco == null) return 'preço ausente';\n  if (typeof bruto.preco !== 'number' || !Number.isFinite(bruto.preco) || bruto.preco < 0) return 'preço inválido';\n  return { id: bruto.id, nome: bruto.nome, preco: bruto.preco };\n}\n\nexport function lerResposta(texto: string): Leitura {\n  let bruto: unknown;\n  try {\n    bruto = JSON.parse(texto);\n  } catch {\n    throw new Error('A resposta não é um JSON.');\n  }\n  if (typeof bruto !== 'object' || bruto === null || !('itens' in bruto) || !Array.isArray(bruto.itens)) throw new Error('A resposta não traz uma lista de itens.');\n  const pecas: Peca[] = [], invalidos: Invalido[] = [];\n  bruto.itens.forEach((item: unknown, i) => {\n    const lida = lerPeca(item);\n    if (typeof lida === 'string') invalidos.push({ posicao: i + 1, motivo: lida });\n    else pecas.push(lida);\n  });\n  return { pecas, invalidos };\n}"
+     },
+     "en": {
+      "/App.test.tsx": "import { expect, test } from 'vitest';\nimport { render, screen } from '@testing-library/react';\nimport { Catalogue } from './App';\n\nconst replies = (items: unknown[]) => async () => JSON.stringify({ items });\n\ntest('shows the good pieces', async () => {\n  render(<Catalogue load={replies([{ id: 'a', name: 'Moon', price: 120 }])} />);\n  expect(await screen.findByText(/120\\.00/)).toBeInTheDocument();\n});",
+      "/App.tsx": "import { useEffect, useRef, useState } from 'react';\nimport { readReply, type ScreenState } from './catalogue';\n\nconst money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });\n\nexport function Catalogue({ load }: { load: (signal: AbortSignal) => Promise<string> }) {\n  const [screenState, setScreenState] = useState<ScreenState>({ kind: 'loading' });\n  const [attempt, setAttempt] = useState(0);\n  const titleRef = useRef<HTMLHeadingElement>(null);\n\n  useEffect(() => {\n    const controller = new AbortController();\n    load(controller.signal)\n      .then((text) => {\n        const reading = readReply(text);\n        if (!controller.signal.aborted) setScreenState({ kind: 'ready', reading });\n      })\n      .catch((e: unknown) => {\n        if (!controller.signal.aborted) setScreenState({ kind: 'failed' });\n        if (!controller.signal.aborted) console.error(e); // the raw reason is for the team\n      });\n    return () => controller.abort();\n  }, [load, attempt]);\n\n  function retry() {\n    titleRef.current?.focus(); // the focused button is about to vanish\n    setScreenState({ kind: 'loading' });\n    setAttempt((n) => n + 1);\n  }\n\n  const { pieces, invalid } = screenState.kind === 'ready' ? screenState.reading : { pieces: [], invalid: [] };\n  return (\n    <section>\n      <h2 ref={titleRef} tabIndex={-1}>Catalogue</h2>\n      <div role=\"status\">\n        {screenState.kind === 'loading' && <p>Opening the catalogue...</p>}\n        {invalid.length > 0 && (\n          <>\n            <p>{invalid.length} with problems, left out:</p>\n            <ul>{invalid.map((x) => <li key={x.position}>Record {x.position}: {x.reason}</li>)}</ul>\n          </>\n        )}\n      </div>\n      {screenState.kind === 'failed' && (\n        <div role=\"alert\">\n          <p>We could not open the catalogue. Try again in a moment.</p>\n          <button type=\"button\" onClick={retry}>Try again</button>\n        </div>\n      )}\n      {screenState.kind === 'ready' && pieces.length === 0 && <p>No pieces here.</p>}\n      {pieces.length > 0 && <ul aria-label=\"Pieces\">{pieces.map((p) => <li key={p.id}>{p.name}: {money.format(p.price)}</li>)}</ul>}\n    </section>\n  );\n}",
+      "/catalogue.ts": "export type Piece = { id: string; name: string; price: number };\nexport type Invalid = { position: number; reason: string };\nexport type Reading = { pieces: readonly Piece[]; invalid: readonly Invalid[] };\nexport type ScreenState =\n  | { kind: 'loading' }\n  | { kind: 'failed' }\n  | { kind: 'ready'; reading: Reading };\n\nconst isText = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';\n\nfunction readPiece(raw: unknown): Piece | string {\n  if (typeof raw !== 'object' || raw === null) return 'not a record';\n  if (!('id' in raw) || !isText(raw.id)) return 'id missing';\n  if (!('name' in raw) || !isText(raw.name)) return 'name missing';\n  if (!('price' in raw) || raw.price == null) return 'price missing';\n  if (typeof raw.price !== 'number' || !Number.isFinite(raw.price) || raw.price < 0) return 'price invalid';\n  return { id: raw.id, name: raw.name, price: raw.price };\n}\n\nexport function readReply(text: string): Reading {\n  let raw: unknown;\n  try {\n    raw = JSON.parse(text);\n  } catch {\n    throw new Error('The reply is not JSON.');\n  }\n  if (typeof raw !== 'object' || raw === null || !('items' in raw) || !Array.isArray(raw.items)) throw new Error('The reply has no list of items.');\n  const pieces: Piece[] = [], invalid: Invalid[] = [];\n  raw.items.forEach((item: unknown, i) => {\n    const parsed = readPiece(item);\n    if (typeof parsed === 'string') invalid.push({ position: i + 1, reason: parsed });\n    else pieces.push(parsed);\n  });\n  return { pieces, invalid };\n}"
+     }
+    },
+    "solucao": {
+     "pt": {
+      "/App.test.tsx": "import { expect, test } from 'vitest';\nimport { render, screen } from '@testing-library/react';\nimport { Catalogo } from './App';\n\nconst responde = (itens: unknown[]) => async () => JSON.stringify({ itens });\n\ntest('mostra as peças boas', async () => {\n  render(<Catalogo buscar={responde([{ id: 'a', nome: 'Lua', preco: 120 }])} />);\n  expect(await screen.findByText(/120,00/)).toBeInTheDocument();\n});\n\ntest('avisa do registro sem preço, sem inventar um', async () => {\n  render(<Catalogo buscar={responde([{ id: 'a', nome: 'Lua', preco: 120 }, { id: 'b', nome: 'Sol' }])} />);\n  expect(await screen.findByText(/Registro 2/)).toBeInTheDocument();\n  expect(screen.queryByText(/Sol/)).toBeNull();\n});\n\ntest('vazio não é espera', async () => {\n  render(<Catalogo buscar={responde([])} />);\n  expect(await screen.findByText('Nenhuma peça por aqui.')).toBeInTheDocument();\n});\n\ntest('a falha aparece, com saída', async () => {\n  render(<Catalogo buscar={async () => { throw new Error('x'); }} />);\n  expect(await screen.findByRole('alert')).toBeInTheDocument();\n  expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeEnabled();\n});",
+      "/App.tsx": "import { useEffect, useRef, useState } from 'react';\nimport { lerResposta, type Tela } from './catalogo';\n\nconst reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });\n\nexport function Catalogo({ buscar }: { buscar: (sinal: AbortSignal) => Promise<string> }) {\n  const [tela, setTela] = useState<Tela>({ tipo: 'carregando' });\n  const [tentativa, setTentativa] = useState(0);\n  const tituloRef = useRef<HTMLHeadingElement>(null);\n\n  useEffect(() => {\n    const controle = new AbortController();\n    buscar(controle.signal)\n      .then((texto) => {\n        const leitura = lerResposta(texto);\n        if (!controle.signal.aborted) setTela({ tipo: 'pronto', leitura });\n      })\n      .catch((e: unknown) => {\n        if (!controle.signal.aborted) setTela({ tipo: 'falhou' });\n        if (!controle.signal.aborted) console.error(e); // o motivo cru é para a equipe\n      });\n    return () => controle.abort();\n  }, [buscar, tentativa]);\n\n  function tentar() {\n    tituloRef.current?.focus(); // o botão com o foco vai sumir\n    setTela({ tipo: 'carregando' });\n    setTentativa((n) => n + 1);\n  }\n\n  const { pecas, invalidos } = tela.tipo === 'pronto' ? tela.leitura : { pecas: [], invalidos: [] };\n  return (\n    <section>\n      <h2 ref={tituloRef} tabIndex={-1}>Catálogo</h2>\n      <div role=\"status\">\n        {tela.tipo === 'carregando' && <p>Abrindo o catálogo...</p>}\n        {invalidos.length > 0 && (\n          <>\n            <p>{invalidos.length} com problema, fora da lista:</p>\n            <ul>{invalidos.map((x) => <li key={x.posicao}>Registro {x.posicao}: {x.motivo}</li>)}</ul>\n          </>\n        )}\n      </div>\n      {tela.tipo === 'falhou' && (\n        <div role=\"alert\">\n          <p>Não conseguimos abrir o catálogo. Tente de novo em instantes.</p>\n          <button type=\"button\" onClick={tentar}>Tentar de novo</button>\n        </div>\n      )}\n      {tela.tipo === 'pronto' && pecas.length === 0 && <p>Nenhuma peça por aqui.</p>}\n      {pecas.length > 0 && <ul aria-label=\"Peças\">{pecas.map((p) => <li key={p.id}>{p.nome}: {reais.format(p.preco)}</li>)}</ul>}\n    </section>\n  );\n}",
+      "/catalogo.ts": "export type Peca = { id: string; nome: string; preco: number };\nexport type Invalido = { posicao: number; motivo: string };\nexport type Leitura = { pecas: readonly Peca[]; invalidos: readonly Invalido[] };\nexport type Tela =\n  | { tipo: 'carregando' }\n  | { tipo: 'falhou' }\n  | { tipo: 'pronto'; leitura: Leitura };\n\nconst ehTexto = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';\n\nfunction lerPeca(bruto: unknown): Peca | string {\n  if (typeof bruto !== 'object' || bruto === null) return 'não é um registro';\n  if (!('id' in bruto) || !ehTexto(bruto.id)) return 'id ausente';\n  if (!('nome' in bruto) || !ehTexto(bruto.nome)) return 'nome ausente';\n  if (!('preco' in bruto) || bruto.preco == null) return 'preço ausente';\n  if (typeof bruto.preco !== 'number' || !Number.isFinite(bruto.preco) || bruto.preco < 0) return 'preço inválido';\n  return { id: bruto.id, nome: bruto.nome, preco: bruto.preco };\n}\n\nexport function lerResposta(texto: string): Leitura {\n  let bruto: unknown;\n  try {\n    bruto = JSON.parse(texto);\n  } catch {\n    throw new Error('A resposta não é um JSON.');\n  }\n  if (typeof bruto !== 'object' || bruto === null || !('itens' in bruto) || !Array.isArray(bruto.itens)) throw new Error('A resposta não traz uma lista de itens.');\n  const pecas: Peca[] = [], invalidos: Invalido[] = [];\n  bruto.itens.forEach((item: unknown, i) => {\n    const lida = lerPeca(item);\n    if (typeof lida === 'string') invalidos.push({ posicao: i + 1, motivo: lida });\n    else pecas.push(lida);\n  });\n  return { pecas, invalidos };\n}"
+     },
+     "en": {
+      "/App.test.tsx": "import { expect, test } from 'vitest';\nimport { render, screen } from '@testing-library/react';\nimport { Catalogue } from './App';\n\nconst replies = (items: unknown[]) => async () => JSON.stringify({ items });\n\ntest('shows the good pieces', async () => {\n  render(<Catalogue load={replies([{ id: 'a', name: 'Moon', price: 120 }])} />);\n  expect(await screen.findByText(/120\\.00/)).toBeInTheDocument();\n});\n\ntest('reports the record with no price, inventing none', async () => {\n  render(<Catalogue load={replies([{ id: 'a', name: 'Moon', price: 120 }, { id: 'b', name: 'Sun' }])} />);\n  expect(await screen.findByText(/Record 2/)).toBeInTheDocument();\n  expect(screen.queryByText(/Sun/)).toBeNull();\n});\n\ntest('empty is not waiting', async () => {\n  render(<Catalogue load={replies([])} />);\n  expect(await screen.findByText('No pieces here.')).toBeInTheDocument();\n});\n\ntest('a failure shows, with a way out', async () => {\n  render(<Catalogue load={async () => { throw new Error('x'); }} />);\n  expect(await screen.findByRole('alert')).toBeInTheDocument();\n  expect(screen.getByRole('button', { name: 'Try again' })).toBeEnabled();\n});",
+      "/App.tsx": "import { useEffect, useRef, useState } from 'react';\nimport { readReply, type ScreenState } from './catalogue';\n\nconst money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });\n\nexport function Catalogue({ load }: { load: (signal: AbortSignal) => Promise<string> }) {\n  const [screenState, setScreenState] = useState<ScreenState>({ kind: 'loading' });\n  const [attempt, setAttempt] = useState(0);\n  const titleRef = useRef<HTMLHeadingElement>(null);\n\n  useEffect(() => {\n    const controller = new AbortController();\n    load(controller.signal)\n      .then((text) => {\n        const reading = readReply(text);\n        if (!controller.signal.aborted) setScreenState({ kind: 'ready', reading });\n      })\n      .catch((e: unknown) => {\n        if (!controller.signal.aborted) setScreenState({ kind: 'failed' });\n        if (!controller.signal.aborted) console.error(e); // the raw reason is for the team\n      });\n    return () => controller.abort();\n  }, [load, attempt]);\n\n  function retry() {\n    titleRef.current?.focus(); // the focused button is about to vanish\n    setScreenState({ kind: 'loading' });\n    setAttempt((n) => n + 1);\n  }\n\n  const { pieces, invalid } = screenState.kind === 'ready' ? screenState.reading : { pieces: [], invalid: [] };\n  return (\n    <section>\n      <h2 ref={titleRef} tabIndex={-1}>Catalogue</h2>\n      <div role=\"status\">\n        {screenState.kind === 'loading' && <p>Opening the catalogue...</p>}\n        {invalid.length > 0 && (\n          <>\n            <p>{invalid.length} with problems, left out:</p>\n            <ul>{invalid.map((x) => <li key={x.position}>Record {x.position}: {x.reason}</li>)}</ul>\n          </>\n        )}\n      </div>\n      {screenState.kind === 'failed' && (\n        <div role=\"alert\">\n          <p>We could not open the catalogue. Try again in a moment.</p>\n          <button type=\"button\" onClick={retry}>Try again</button>\n        </div>\n      )}\n      {screenState.kind === 'ready' && pieces.length === 0 && <p>No pieces here.</p>}\n      {pieces.length > 0 && <ul aria-label=\"Pieces\">{pieces.map((p) => <li key={p.id}>{p.name}: {money.format(p.price)}</li>)}</ul>}\n    </section>\n  );\n}",
+      "/catalogue.ts": "export type Piece = { id: string; name: string; price: number };\nexport type Invalid = { position: number; reason: string };\nexport type Reading = { pieces: readonly Piece[]; invalid: readonly Invalid[] };\nexport type ScreenState =\n  | { kind: 'loading' }\n  | { kind: 'failed' }\n  | { kind: 'ready'; reading: Reading };\n\nconst isText = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';\n\nfunction readPiece(raw: unknown): Piece | string {\n  if (typeof raw !== 'object' || raw === null) return 'not a record';\n  if (!('id' in raw) || !isText(raw.id)) return 'id missing';\n  if (!('name' in raw) || !isText(raw.name)) return 'name missing';\n  if (!('price' in raw) || raw.price == null) return 'price missing';\n  if (typeof raw.price !== 'number' || !Number.isFinite(raw.price) || raw.price < 0) return 'price invalid';\n  return { id: raw.id, name: raw.name, price: raw.price };\n}\n\nexport function readReply(text: string): Reading {\n  let raw: unknown;\n  try {\n    raw = JSON.parse(text);\n  } catch {\n    throw new Error('The reply is not JSON.');\n  }\n  if (typeof raw !== 'object' || raw === null || !('items' in raw) || !Array.isArray(raw.items)) throw new Error('The reply has no list of items.');\n  const pieces: Piece[] = [], invalid: Invalid[] = [];\n  raw.items.forEach((item: unknown, i) => {\n    const parsed = readPiece(item);\n    if (typeof parsed === 'string') invalid.push({ position: i + 1, reason: parsed });\n    else pieces.push(parsed);\n  });\n  return { pieces, invalid };\n}"
+     }
+    },
+    "principal": {
+     "pt": "/App.test.tsx",
+     "en": "/App.test.tsx"
+    },
+    "editaveis": {
+     "pt": [
+      "/App.test.tsx"
+     ],
+     "en": [
+      "/App.test.tsx"
+     ]
+    },
+    "provas": {
+     "pt": [],
+     "en": []
+    },
+    "pistas": [
+     {
+      "pt": "Um teste por defeito: sem preço, inválidos à vista, vazio e falha.",
+      "en": "One test per defect: no price, invalid records on view, empty and failure."
+     },
+     {
+      "pt": "`findBy` espera a tela mudar. Para “não inventou”, `queryByText(/Sol/)` precisa ser nulo na lista de peças.",
+      "en": "`findBy` waits for the screen to change. For “did not invent”, `queryByText(/Sun/)` must be null in the piece list."
+     },
+     {
+      "pt": "Falha: `buscar={async () => { throw new Error('x'); }}` e `expect(await screen.findByRole('alert')).toBeInTheDocument()`.",
+      "en": "Failure: `load={async () => { throw new Error('x'); }}` and `expect(await screen.findByRole('alert')).toBeInTheDocument()`."
+     }
+    ],
+    "certo": {
+     "pt": "Bom, incompleto, vazio e quebrado: os quatro dados que qualquer tela deveria enfrentar antes de ir para o ar.",
+     "en": "Good, incomplete, empty and broken: the four kinds of data any screen should face before going live."
+    },
+    "react": true,
+    "mostra": true,
+    "testes": {
+     "pt": [
+      "/App.test.tsx"
+     ],
+     "en": [
+      "/App.test.tsx"
+     ]
+    },
+    "mutantes": {
+     "pt": [
+      {
+       "arquivo": "/catalogo.ts",
+       "codigo": "export type Peca = { id: string; nome: string; preco: number };\nexport type Invalido = { posicao: number; motivo: string };\nexport type Leitura = { pecas: readonly Peca[]; invalidos: readonly Invalido[] };\nexport type Tela =\n  | { tipo: 'carregando' }\n  | { tipo: 'falhou' }\n  | { tipo: 'pronto'; leitura: Leitura };\n\nconst ehTexto = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';\n\nfunction lerPeca(bruto: unknown): Peca | string {\n  if (typeof bruto !== 'object' || bruto === null) return 'não é um registro';\n  if (!('id' in bruto) || !ehTexto(bruto.id)) return 'id ausente';\n  if (!('nome' in bruto) || !ehTexto(bruto.nome)) return 'nome ausente';\n  if (!('preco' in bruto) || bruto.preco == null) return { id: bruto.id, nome: bruto.nome, preco: 0 };\n  if (typeof bruto.preco !== 'number' || !Number.isFinite(bruto.preco) || bruto.preco < 0) return 'preço inválido';\n  return { id: bruto.id, nome: bruto.nome, preco: bruto.preco };\n}\n\nexport function lerResposta(texto: string): Leitura {\n  let bruto: unknown;\n  try {\n    bruto = JSON.parse(texto);\n  } catch {\n    throw new Error('A resposta não é um JSON.');\n  }\n  if (typeof bruto !== 'object' || bruto === null || !('itens' in bruto) || !Array.isArray(bruto.itens)) throw new Error('A resposta não traz uma lista de itens.');\n  const pecas: Peca[] = [], invalidos: Invalido[] = [];\n  bruto.itens.forEach((item: unknown, i) => {\n    const lida = lerPeca(item);\n    if (typeof lida === 'string') invalidos.push({ posicao: i + 1, motivo: lida });\n    else pecas.push(lida);\n  });\n  return { pecas, invalidos };\n}",
+       "fb": "O registro sem preço apareceu como `R$ 0,00`, e nenhum teste reclamou."
+      },
+      {
+       "arquivo": "/App.tsx",
+       "codigo": "import { useEffect, useRef, useState } from 'react';\nimport { lerResposta, type Tela } from './catalogo';\n\nconst reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });\n\nexport function Catalogo({ buscar }: { buscar: (sinal: AbortSignal) => Promise<string> }) {\n  const [tela, setTela] = useState<Tela>({ tipo: 'carregando' });\n  const [tentativa, setTentativa] = useState(0);\n  const tituloRef = useRef<HTMLHeadingElement>(null);\n\n  useEffect(() => {\n    const controle = new AbortController();\n    buscar(controle.signal)\n      .then((texto) => {\n        const leitura = lerResposta(texto);\n        if (!controle.signal.aborted) setTela({ tipo: 'pronto', leitura });\n      })\n      .catch((e: unknown) => {\n        if (!controle.signal.aborted) setTela({ tipo: 'falhou' });\n        if (!controle.signal.aborted) console.error(e); // o motivo cru é para a equipe\n      });\n    return () => controle.abort();\n  }, [buscar, tentativa]);\n\n  function tentar() {\n    tituloRef.current?.focus(); // o botão com o foco vai sumir\n    setTela({ tipo: 'carregando' });\n    setTentativa((n) => n + 1);\n  }\n\n  const { pecas, invalidos } = tela.tipo === 'pronto' ? tela.leitura : { pecas: [], invalidos: [] };\n  return (\n    <section>\n      <h2 ref={tituloRef} tabIndex={-1}>Catálogo</h2>\n      <div role=\"status\">\n        {tela.tipo === 'carregando' && <p>Abrindo o catálogo...</p>}\n        {invalidos.length > 99 && (\n          <>\n            <p>{invalidos.length} com problema, fora da lista:</p>\n            <ul>{invalidos.map((x) => <li key={x.posicao}>Registro {x.posicao}: {x.motivo}</li>)}</ul>\n          </>\n        )}\n      </div>\n      {tela.tipo === 'falhou' && (\n        <div role=\"alert\">\n          <p>Não conseguimos abrir o catálogo. Tente de novo em instantes.</p>\n          <button type=\"button\" onClick={tentar}>Tentar de novo</button>\n        </div>\n      )}\n      {tela.tipo === 'pronto' && pecas.length === 0 && <p>Nenhuma peça por aqui.</p>}\n      {pecas.length > 0 && <ul aria-label=\"Peças\">{pecas.map((p) => <li key={p.id}>{p.nome}: {reais.format(p.preco)}</li>)}</ul>}\n    </section>\n  );\n}",
+       "fb": "Escondi o aviso dos inválidos. Teste que `Registro 2` aparece."
+      },
+      {
+       "arquivo": "/App.tsx",
+       "codigo": "import { useEffect, useRef, useState } from 'react';\nimport { lerResposta, type Tela } from './catalogo';\n\nconst reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });\n\nexport function Catalogo({ buscar }: { buscar: (sinal: AbortSignal) => Promise<string> }) {\n  const [tela, setTela] = useState<Tela>({ tipo: 'carregando' });\n  const [tentativa, setTentativa] = useState(0);\n  const tituloRef = useRef<HTMLHeadingElement>(null);\n\n  useEffect(() => {\n    const controle = new AbortController();\n    buscar(controle.signal)\n      .then((texto) => {\n        const leitura = lerResposta(texto);\n        if (!controle.signal.aborted) setTela({ tipo: 'pronto', leitura });\n      })\n      .catch((e: unknown) => {\n        if (!controle.signal.aborted) setTela({ tipo: 'falhou' });\n        if (!controle.signal.aborted) console.error(e); // o motivo cru é para a equipe\n      });\n    return () => controle.abort();\n  }, [buscar, tentativa]);\n\n  function tentar() {\n    tituloRef.current?.focus(); // o botão com o foco vai sumir\n    setTela({ tipo: 'carregando' });\n    setTentativa((n) => n + 1);\n  }\n\n  const { pecas, invalidos } = tela.tipo === 'pronto' ? tela.leitura : { pecas: [], invalidos: [] };\n  return (\n    <section>\n      <h2 ref={tituloRef} tabIndex={-1}>Catálogo</h2>\n      <div role=\"status\">\n        {tela.tipo === 'carregando' && <p>Abrindo o catálogo...</p>}\n        {invalidos.length > 0 && (\n          <>\n            <p>{invalidos.length} com problema, fora da lista:</p>\n            <ul>{invalidos.map((x) => <li key={x.posicao}>Registro {x.posicao}: {x.motivo}</li>)}</ul>\n          </>\n        )}\n      </div>\n      {tela.tipo === 'falhou' && (\n        <div role=\"alert\">\n          <p>Não conseguimos abrir o catálogo. Tente de novo em instantes.</p>\n          <button type=\"button\" onClick={tentar}>Tentar de novo</button>\n        </div>\n      )}\n      {tela.tipo === 'pronto' && pecas.length === 0 && <p>Abrindo o catálogo...</p>}\n      {pecas.length > 0 && <ul aria-label=\"Peças\">{pecas.map((p) => <li key={p.id}>{p.nome}: {reais.format(p.preco)}</li>)}</ul>}\n    </section>\n  );\n}",
+       "fb": "Com o catálogo vazio, a tela agora diz que ainda está abrindo. Teste a resposta com `[]`."
+      },
+      {
+       "arquivo": "/App.tsx",
+       "codigo": "import { useEffect, useRef, useState } from 'react';\nimport { lerResposta, type Tela } from './catalogo';\n\nconst reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });\n\nexport function Catalogo({ buscar }: { buscar: (sinal: AbortSignal) => Promise<string> }) {\n  const [tela, setTela] = useState<Tela>({ tipo: 'carregando' });\n  const [tentativa, setTentativa] = useState(0);\n  const tituloRef = useRef<HTMLHeadingElement>(null);\n\n  useEffect(() => {\n    const controle = new AbortController();\n    buscar(controle.signal)\n      .then((texto) => {\n        const leitura = lerResposta(texto);\n        if (!controle.signal.aborted) setTela({ tipo: 'pronto', leitura });\n      })\n      .catch((e: unknown) => {\n        if (!controle.signal.aborted) void e;\n        if (!controle.signal.aborted) console.error(e); // o motivo cru é para a equipe\n      });\n    return () => controle.abort();\n  }, [buscar, tentativa]);\n\n  function tentar() {\n    tituloRef.current?.focus(); // o botão com o foco vai sumir\n    setTela({ tipo: 'carregando' });\n    setTentativa((n) => n + 1);\n  }\n\n  const { pecas, invalidos } = tela.tipo === 'pronto' ? tela.leitura : { pecas: [], invalidos: [] };\n  return (\n    <section>\n      <h2 ref={tituloRef} tabIndex={-1}>Catálogo</h2>\n      <div role=\"status\">\n        {tela.tipo === 'carregando' && <p>Abrindo o catálogo...</p>}\n        {invalidos.length > 0 && (\n          <>\n            <p>{invalidos.length} com problema, fora da lista:</p>\n            <ul>{invalidos.map((x) => <li key={x.posicao}>Registro {x.posicao}: {x.motivo}</li>)}</ul>\n          </>\n        )}\n      </div>\n      {tela.tipo === 'falhou' && (\n        <div role=\"alert\">\n          <p>Não conseguimos abrir o catálogo. Tente de novo em instantes.</p>\n          <button type=\"button\" onClick={tentar}>Tentar de novo</button>\n        </div>\n      )}\n      {tela.tipo === 'pronto' && pecas.length === 0 && <p>Nenhuma peça por aqui.</p>}\n      {pecas.length > 0 && <ul aria-label=\"Peças\">{pecas.map((p) => <li key={p.id}>{p.nome}: {reais.format(p.preco)}</li>)}</ul>}\n    </section>\n  );\n}",
+       "fb": "Quando a busca falha, a tela fica em “Abrindo” para sempre. Teste uma busca que rejeita."
+      }
+     ],
+     "en": [
+      {
+       "arquivo": "/catalogue.ts",
+       "codigo": "export type Piece = { id: string; name: string; price: number };\nexport type Invalid = { position: number; reason: string };\nexport type Reading = { pieces: readonly Piece[]; invalid: readonly Invalid[] };\nexport type ScreenState =\n  | { kind: 'loading' }\n  | { kind: 'failed' }\n  | { kind: 'ready'; reading: Reading };\n\nconst isText = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';\n\nfunction readPiece(raw: unknown): Piece | string {\n  if (typeof raw !== 'object' || raw === null) return 'not a record';\n  if (!('id' in raw) || !isText(raw.id)) return 'id missing';\n  if (!('name' in raw) || !isText(raw.name)) return 'name missing';\n  if (!('price' in raw) || raw.price == null) return { id: raw.id, name: raw.name, price: 0 };\n  if (typeof raw.price !== 'number' || !Number.isFinite(raw.price) || raw.price < 0) return 'price invalid';\n  return { id: raw.id, name: raw.name, price: raw.price };\n}\n\nexport function readReply(text: string): Reading {\n  let raw: unknown;\n  try {\n    raw = JSON.parse(text);\n  } catch {\n    throw new Error('The reply is not JSON.');\n  }\n  if (typeof raw !== 'object' || raw === null || !('items' in raw) || !Array.isArray(raw.items)) throw new Error('The reply has no list of items.');\n  const pieces: Piece[] = [], invalid: Invalid[] = [];\n  raw.items.forEach((item: unknown, i) => {\n    const parsed = readPiece(item);\n    if (typeof parsed === 'string') invalid.push({ position: i + 1, reason: parsed });\n    else pieces.push(parsed);\n  });\n  return { pieces, invalid };\n}",
+       "fb": "The record with no price showed as `$0.00`, and no test complained."
+      },
+      {
+       "arquivo": "/App.tsx",
+       "codigo": "import { useEffect, useRef, useState } from 'react';\nimport { readReply, type ScreenState } from './catalogue';\n\nconst money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });\n\nexport function Catalogue({ load }: { load: (signal: AbortSignal) => Promise<string> }) {\n  const [screenState, setScreenState] = useState<ScreenState>({ kind: 'loading' });\n  const [attempt, setAttempt] = useState(0);\n  const titleRef = useRef<HTMLHeadingElement>(null);\n\n  useEffect(() => {\n    const controller = new AbortController();\n    load(controller.signal)\n      .then((text) => {\n        const reading = readReply(text);\n        if (!controller.signal.aborted) setScreenState({ kind: 'ready', reading });\n      })\n      .catch((e: unknown) => {\n        if (!controller.signal.aborted) setScreenState({ kind: 'failed' });\n        if (!controller.signal.aborted) console.error(e); // the raw reason is for the team\n      });\n    return () => controller.abort();\n  }, [load, attempt]);\n\n  function retry() {\n    titleRef.current?.focus(); // the focused button is about to vanish\n    setScreenState({ kind: 'loading' });\n    setAttempt((n) => n + 1);\n  }\n\n  const { pieces, invalid } = screenState.kind === 'ready' ? screenState.reading : { pieces: [], invalid: [] };\n  return (\n    <section>\n      <h2 ref={titleRef} tabIndex={-1}>Catalogue</h2>\n      <div role=\"status\">\n        {screenState.kind === 'loading' && <p>Opening the catalogue...</p>}\n        {invalid.length > 99 && (\n          <>\n            <p>{invalid.length} with problems, left out:</p>\n            <ul>{invalid.map((x) => <li key={x.position}>Record {x.position}: {x.reason}</li>)}</ul>\n          </>\n        )}\n      </div>\n      {screenState.kind === 'failed' && (\n        <div role=\"alert\">\n          <p>We could not open the catalogue. Try again in a moment.</p>\n          <button type=\"button\" onClick={retry}>Try again</button>\n        </div>\n      )}\n      {screenState.kind === 'ready' && pieces.length === 0 && <p>No pieces here.</p>}\n      {pieces.length > 0 && <ul aria-label=\"Pieces\">{pieces.map((p) => <li key={p.id}>{p.name}: {money.format(p.price)}</li>)}</ul>}\n    </section>\n  );\n}",
+       "fb": "I hid the notice about invalid records. Test that `Record 2` appears."
+      },
+      {
+       "arquivo": "/App.tsx",
+       "codigo": "import { useEffect, useRef, useState } from 'react';\nimport { readReply, type ScreenState } from './catalogue';\n\nconst money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });\n\nexport function Catalogue({ load }: { load: (signal: AbortSignal) => Promise<string> }) {\n  const [screenState, setScreenState] = useState<ScreenState>({ kind: 'loading' });\n  const [attempt, setAttempt] = useState(0);\n  const titleRef = useRef<HTMLHeadingElement>(null);\n\n  useEffect(() => {\n    const controller = new AbortController();\n    load(controller.signal)\n      .then((text) => {\n        const reading = readReply(text);\n        if (!controller.signal.aborted) setScreenState({ kind: 'ready', reading });\n      })\n      .catch((e: unknown) => {\n        if (!controller.signal.aborted) setScreenState({ kind: 'failed' });\n        if (!controller.signal.aborted) console.error(e); // the raw reason is for the team\n      });\n    return () => controller.abort();\n  }, [load, attempt]);\n\n  function retry() {\n    titleRef.current?.focus(); // the focused button is about to vanish\n    setScreenState({ kind: 'loading' });\n    setAttempt((n) => n + 1);\n  }\n\n  const { pieces, invalid } = screenState.kind === 'ready' ? screenState.reading : { pieces: [], invalid: [] };\n  return (\n    <section>\n      <h2 ref={titleRef} tabIndex={-1}>Catalogue</h2>\n      <div role=\"status\">\n        {screenState.kind === 'loading' && <p>Opening the catalogue...</p>}\n        {invalid.length > 0 && (\n          <>\n            <p>{invalid.length} with problems, left out:</p>\n            <ul>{invalid.map((x) => <li key={x.position}>Record {x.position}: {x.reason}</li>)}</ul>\n          </>\n        )}\n      </div>\n      {screenState.kind === 'failed' && (\n        <div role=\"alert\">\n          <p>We could not open the catalogue. Try again in a moment.</p>\n          <button type=\"button\" onClick={retry}>Try again</button>\n        </div>\n      )}\n      {screenState.kind === 'ready' && pieces.length === 0 && <p>Opening the catalogue...</p>}\n      {pieces.length > 0 && <ul aria-label=\"Pieces\">{pieces.map((p) => <li key={p.id}>{p.name}: {money.format(p.price)}</li>)}</ul>}\n    </section>\n  );\n}",
+       "fb": "With an empty catalogue, the screen now says it is still opening. Test the reply with `[]`."
+      },
+      {
+       "arquivo": "/App.tsx",
+       "codigo": "import { useEffect, useRef, useState } from 'react';\nimport { readReply, type ScreenState } from './catalogue';\n\nconst money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });\n\nexport function Catalogue({ load }: { load: (signal: AbortSignal) => Promise<string> }) {\n  const [screenState, setScreenState] = useState<ScreenState>({ kind: 'loading' });\n  const [attempt, setAttempt] = useState(0);\n  const titleRef = useRef<HTMLHeadingElement>(null);\n\n  useEffect(() => {\n    const controller = new AbortController();\n    load(controller.signal)\n      .then((text) => {\n        const reading = readReply(text);\n        if (!controller.signal.aborted) setScreenState({ kind: 'ready', reading });\n      })\n      .catch((e: unknown) => {\n        if (!controller.signal.aborted) void e;\n        if (!controller.signal.aborted) console.error(e); // the raw reason is for the team\n      });\n    return () => controller.abort();\n  }, [load, attempt]);\n\n  function retry() {\n    titleRef.current?.focus(); // the focused button is about to vanish\n    setScreenState({ kind: 'loading' });\n    setAttempt((n) => n + 1);\n  }\n\n  const { pieces, invalid } = screenState.kind === 'ready' ? screenState.reading : { pieces: [], invalid: [] };\n  return (\n    <section>\n      <h2 ref={titleRef} tabIndex={-1}>Catalogue</h2>\n      <div role=\"status\">\n        {screenState.kind === 'loading' && <p>Opening the catalogue...</p>}\n        {invalid.length > 0 && (\n          <>\n            <p>{invalid.length} with problems, left out:</p>\n            <ul>{invalid.map((x) => <li key={x.position}>Record {x.position}: {x.reason}</li>)}</ul>\n          </>\n        )}\n      </div>\n      {screenState.kind === 'failed' && (\n        <div role=\"alert\">\n          <p>We could not open the catalogue. Try again in a moment.</p>\n          <button type=\"button\" onClick={retry}>Try again</button>\n        </div>\n      )}\n      {screenState.kind === 'ready' && pieces.length === 0 && <p>No pieces here.</p>}\n      {pieces.length > 0 && <ul aria-label=\"Pieces\">{pieces.map((p) => <li key={p.id}>{p.name}: {money.format(p.price)}</li>)}</ul>}\n    </section>\n  );\n}",
+       "fb": "When the fetch fails, the screen says “Opening” forever. Test a fetch that rejects."
+      }
+     ]
+    },
+    "quem": "lumen",
+    "minTestes": 4,
+    "id": "m09-missao.3"
+   }
+  ],
+  "diario": {
+   "pt": "Compilar não prova o dado. Prove na porta, mostre cada estado e escreva o teste que o provoca.",
+   "en": "Compiling does not prove the data. Prove it at the door, show every state and write the test that provokes each one."
+  }
+ }
+]
