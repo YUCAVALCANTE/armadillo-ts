@@ -17,7 +17,7 @@ export function colorir(cod) {
   fr.append(cod.slice(u)); return fr;
 }
 // Trecho de código só para ler
-export const trecho = cod => h('pre', { class: 'trecho', tabindex: '0', role: 'region', 'aria-label': L('Trecho de código', 'Code snippet') }, h('code', {}, colorir(cod)));
+export const trecho = cod => h('pre', { class: 'trecho', tabindex: '0', role: 'region', 'aria-label': `${L('Trecho de código', 'Code snippet')}: ${String(cod).trim().split('\n')[0].slice(0, 60)}` }, h('code', {}, colorir(cod)));
 
 const SIMBOLOS = [['  ', '⇥'], ['{}', '{ }'], ['()', '( )'], ['[]', '[ ]'], ['<>', '< >'], ["''", "' '"], ['=>', '=>'], ['|', '|'], ['?', '?'], [': ', ':'], [';', ';']];
 

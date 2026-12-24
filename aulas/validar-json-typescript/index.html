@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Validar JSON no TypeScript: do unknown ao dado confiável · Armadillo.ts</title>
+<meta name="description" content="resposta.json() não prova nada. Confira cada campo na entrada, aproveite os registros bons e conte os que ficaram de fora.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/validar-json-typescript/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/validar-json-typescript/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Validar JSON no TypeScript: do unknown ao dado confiável · Armadillo.ts">
+<meta property="og:description" content="resposta.json() não prova nada. Confira cada campo na entrada, aproveite os registros bons e conte os que ficaram de fora.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/validar-json-typescript/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Validar JSON no TypeScript: do unknown ao dado confiável","description":"resposta.json() não prova nada. Confira cada campo na entrada, aproveite os registros bons e conte os que ficaram de fora.","url":"https://yucavalcante.com/armadillo-ts/aulas/validar-json-typescript/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Validação na fronteira"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Validar JSON no TypeScript","item":"https://yucavalcante.com/armadillo-ts/aulas/validar-json-typescript/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m09-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 09</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 09 · Janela</p>
+      <h1>Validar JSON no TypeScript: do unknown ao dado confiável</h1>
+      <p class="lead">resposta.json() não prova nada. Confira cada campo na entrada, aproveite os registros bons e conte os que ficaram de fora.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m09.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Uma porta só</h3>
+      <p><code>r.json()</code> devolve <code>Promise&lt;any&gt;</code>: o compilador aceita qualquer coisa que você diga sobre ele. Escreva <code>const dados: unknown = await r.json()</code> e passe por uma função que <strong>prova</strong>. Desse ponto para dentro, os tipos valem.</p>
+      <p>Vale para tudo que entra: rede, <code>localStorage</code>, endereço da página, mensagem de outra janela, arquivo.</p>
+      <h3>Um registro ruim não condena o resto</h3>
+      <p>Num catálogo de 200 peças, uma sem preço não deve derrubar as outras 199. Nem deve sumir calada, nem virar preço 0. Separe: as boas para a lista, as ruins para um <strong>aviso</strong> com a posição e o motivo.</p>
+      <p>Em projetos maiores, uma biblioteca de esquema (Zod, Valibot, ArkType) escreve essa prova e tira o tipo do esquema: <code>type Peca = z.infer&lt;typeof Peca&gt;</code>. O princípio é o mesmo, e agora você sabe o que ela faz por você.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>type Peca = { nome: string; preco: number };
+
+function lerPeca(bruto: unknown): Peca | null {
+  if (typeof bruto !== &#x27;object&#x27; || bruto === null) return null;
+  if (!(&#x27;nome&#x27; in bruto) || typeof bruto.nome !== &#x27;string&#x27;) return null;
+  if (!(&#x27;preco&#x27; in bruto) || typeof bruto.preco !== &#x27;number&#x27;) return null;
+  return { nome: bruto.nome, preco: bruto.preco }; // só o que foi provado
+}</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Validação na fronteira</dt><dd>Provar a forma do dado no ponto em que ele entra no programa.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Escreva <code>lerCatalogo(bruto: unknown)</code>. Se não for uma lista, devolva <code>{ certo: false, motivo }</code>. Se for, <code>{ certo: true, pecas, invalidos }</code>: as peças boas (<code>id</code> e <code>nome</code> não vazios, <code>preco</code> finito e maior ou igual a 0) e, para cada ruim, a <code>posicao</code> (a partir de 1) e um <code>motivo</code> que cite o <strong>campo</strong> errado. Não corrija nada: <code>&#x27;90&#x27;</code> não é número.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>export type Peca = { id: string; nome: string; preco: number };
+export type Invalido = { posicao: number; motivo: string };
+export type Leitura =
+  | { certo: true; pecas: Peca[]; invalidos: Invalido[] }
+  | { certo: false; motivo: string };
+
+const ehTexto = (x: unknown): x is string =&gt; typeof x === &#x27;string&#x27; &amp;&amp; x.trim() !== &#x27;&#x27;;
+
+function lerPeca(bruto: unknown): Peca | string {
+  if (typeof bruto !== &#x27;object&#x27; || bruto === null) return &#x27;não é um registro&#x27;;
+  if (!(&#x27;id&#x27; in bruto) || !ehTexto(bruto.id)) return &#x27;id ausente ou vazio&#x27;;
+  if (!(&#x27;nome&#x27; in bruto) || !ehTexto(bruto.nome)) return &#x27;nome ausente ou vazio&#x27;;
+  if (!(&#x27;preco&#x27; in bruto) || typeof bruto.preco !== &#x27;number&#x27; || !Number.isFinite(bruto.preco) || bruto.preco &lt; 0) return &#x27;preco ausente ou inválido&#x27;;
+  return { id: bruto.id, nome: bruto.nome, preco: bruto.preco };
+}
+
+export function lerCatalogo(bruto: unknown): Leitura {
+  if (!Array.isArray(bruto)) return { certo: false, motivo: &#x27;O catálogo não veio como lista.&#x27; };
+  const pecas: Peca[] = [];
+  const invalidos: Invalido[] = [];
+  bruto.forEach((item: unknown, i) =&gt; {
+    const lida = lerPeca(item);
+    if (typeof lida === &#x27;string&#x27;) invalidos.push({ posicao: i + 1, motivo: lida });
+    else pecas.push(lida);
+  });
+  return { certo: true, pecas, invalidos };
+}
+
+console.log(lerCatalogo([{ id: &#x27;a&#x27;, nome: &#x27;Lua&#x27;, preco: 0 }, { id: &#x27;b&#x27;, nome: &#x27;Sol&#x27; }, { id: &#x27;c&#x27;, nome: &#x27;Mar&#x27;, preco: &#x27;90&#x27; }]));</code></pre>
+      <p class="conclusao">Nenhum <code>as</code>, nenhum preço inventado, e quem cuida do catálogo sabe exatamente qual registro consertar.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Prove na porta, guarde o que presta e avise do que não presta. Nunca invente.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m09-2">Jogar “O que vem de fora”</a></p>
+  </section>
+  <details lang="en"><summary>In English: What comes from outside</summary>
+      <p><code>r.json()</code> returns <code>Promise&lt;any&gt;</code>: the compiler accepts whatever you say about it. Write <code>const data: unknown = await r.json()</code> and pass it through a function that <strong>proves</strong>. From that point inwards, the types hold.</p>
+      <p>It goes for everything that comes in: network, <code>localStorage</code>, the page address, a message from another window, a file.</p>
+      <p>In a catalogue of 200 pieces, one with no price should not bring down the other 199. Nor should it vanish silently, nor become price 0. Split them: the good ones to the list, the bad ones to a <strong>notice</strong> with position and reason.</p>
+      <p>In bigger projects, a schema library (Zod, Valibot, ArkType) writes this proof and derives the type from the schema: <code>type Piece = z.infer&lt;typeof Piece&gt;</code>. The principle is the same, and now you know what it does for you.</p>
+    <p>Prove at the door, keep what is good and report what is not. Never invent.</p>
+    <p><a href="../../?lang=en#/licao/m09-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../estados-de-carregamento-react/">Carregando, vazio, erro e pronto: estados de tela em React</a></li><li>Depois: <a href="../useeffect-abortcontroller-corrida/">useEffect e AbortController: a resposta que chega atrasada</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

@@ -1,5 +1,12 @@
 /* Armadillo.ts · a catedral de vitrais, à noite, com luz atravessando o vidro
    Pedra #14172f, âmbar #f0b44a, azul-vitral #6fb6e8, tinta #f3efe6 (GDD: vitral artesanal). */
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 600; src: url(../../fontes/cormorant-garamond-latin-600-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 700; src: url(../../fontes/cormorant-garamond-latin-700-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-weight: 400; src: url(../../fontes/inter-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-weight: 600; src: url(../../fontes/inter-latin-600-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-weight: 700; src: url(../../fontes/inter-latin-700-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; src: url(../../fontes/jetbrains-mono-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 600; src: url(../../fontes/jetbrains-mono-latin-600-normal.woff2) format('woff2'); font-display: swap; }
 :root {
   --fundo: #14172f;
   --painel: #1b1f3c;
@@ -56,8 +63,11 @@ h1 { font-weight: 700; letter-spacing: -.01em; }
 .pg-fala { grid-template-columns: 270px 1fr; } .pg-balao { border-radius: 8px; } .pg-guia, .pg-amigo { background: #e9dcc0; border-radius: 120px 120px 6px 6px; padding: 34px 14px 12px; box-sizing: border-box; border: 5px solid #0b0d1c; } .pg-amigo { width: 150px; }
 /* cada bicho na sua janela */
 .palco-arte { display: none; } .p-desc { background: none; }
-.pers li .p-rosto, .pers li:nth-child(1) .p-rosto { width: 100% !important; max-width: 330px; height: 330px; box-sizing: border-box; margin: 0 auto 16px; padding: 70px 24px 16px; border-radius: 165px 165px 8px 8px; border: 9px solid #3a4068; outline: 0; background: #f3dfae url(../conteudo/arte/janela-1.svg) center / cover; filter: none; animation: none; display: flex; align-items: flex-end; justify-content: center; } .pers li .p-rosto svg { max-height: 100%; }
-.pers li:nth-child(2) .p-rosto { background-image: url(../conteudo/arte/janela-2.svg); } .pers li:nth-child(3) .p-rosto { background-image: url(../conteudo/arte/janela-3.svg); }
+.pers li .p-rosto, .pers li:nth-child(1) .p-rosto { width: 100% !important; max-width: 330px; height: 330px; box-sizing: border-box; margin: 0 auto 16px; padding: 70px 24px 16px; border-radius: 165px 165px 8px 8px; border: 9px solid #3a4068; outline: 0; background: #f3dfae url(../arte/janela-1.svg) center / cover; filter: none; animation: none; display: flex; align-items: flex-end; justify-content: center; } .pers li .p-rosto svg { max-height: 100%; }
+.pers li:nth-child(2) .p-rosto { background-image: url(../arte/janela-2.svg); } .pers li:nth-child(3) .p-rosto { background-image: url(../arte/janela-3.svg); }
 .pers .p-papel { color: #f5c46a; background: none; border: 0; box-shadow: none; padding: 0; }
 .placa.placa .guia { background: #e9dcc0; border-radius: 8px; } .rodape-guia { background: none; }
 @media (max-width: 880px) { .com-lugares .no { width: 150px; } .com-lugares .no .lugar { width: 96px; } .com-lugares .no-nome, .com-lugares .no-n { font-size: 1rem; } .atos-rot .ato-rot { padding: 3px 14px; } .atos-rot .ato-nome { font-size: 1.35rem; } .pg-rodada { grid-template-columns: minmax(0, 1fr); } .pg-tela { padding: 10px; } .pg-fala { grid-template-columns: 130px 1fr; } .pg-guia { padding: 26px 8px 8px; } }
+
+.m-licoes { margin: 4px 0 0; padding-left: 1.1em; } .m-licoes a { color: var(--segunda-txt); display: inline-block; padding: 3px 0; }
+.marca span { white-space: nowrap; }

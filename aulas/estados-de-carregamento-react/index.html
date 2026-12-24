@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Carregando, vazio, erro e pronto: estados de tela em React · Armadillo.ts</title>
+<meta name="description" content="Modele a espera como união, mostre uma tela por vez e avise também quem usa leitor de tela, com role status e alert.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/estados-de-carregamento-react/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/estados-de-carregamento-react/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Carregando, vazio, erro e pronto: estados de tela em React · Armadillo.ts">
+<meta property="og:description" content="Modele a espera como união, mostre uma tela por vez e avise também quem usa leitor de tela, com role status e alert.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/estados-de-carregamento-react/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Carregando, vazio, erro e pronto: estados de tela em React","description":"Modele a espera como união, mostre uma tela por vez e avise também quem usa leitor de tela, com role status e alert.","url":"https://yucavalcante.com/armadillo-ts/aulas/estados-de-carregamento-react/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Estado assíncrono"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Carregando, vazio, erro e pronto","item":"https://yucavalcante.com/armadillo-ts/aulas/estados-de-carregamento-react/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m09-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 09</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 09 · Janela</p>
+      <h1>Carregando, vazio, erro e pronto: estados de tela em React</h1>
+      <p class="lead">Modele a espera como união, mostre uma tela por vez e avise também quem usa leitor de tela, com role status e alert.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m09.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A espera também é um estado</h3>
+      <p>Uma busca passa por <strong>carregando</strong> e termina em <strong>pronto</strong> ou <strong>falhou</strong>. Com três <code>useState</code> soltos (<code>carregando</code>, <code>erro</code>, <code>dados</code>), dá para mostrar o giro e o erro ao mesmo tempo. Com a união do mundo 4, não dá.</p>
+      <p>E há um quarto caso que quase todo mundo esquece: <strong>pronto e vazio</strong>. “Nenhuma peça” é uma resposta. Uma tela em branco parece defeito.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>type Peca = { id: string; nome: string };
+type Tela =
+  | { tipo: &#x27;carregando&#x27; }
+  | { tipo: &#x27;falhou&#x27;; mensagem: string }
+  | { tipo: &#x27;pronto&#x27;; pecas: readonly Peca[] };</code></pre>
+      <h3>Quem não vê também espera</h3>
+      <p>O giro é só visual. Um <code>role=&quot;status&quot;</code> anuncia a mudança com calma; <code>role=&quot;alert&quot;</code> interrompe, e fica para a falha. E a falha precisa dizer o que <strong>fazer</strong>: tentar de novo é um botão, não um conselho.</p>
+      <p>“Error 500” é para o registro da equipe. Para a pessoa: “Não conseguimos abrir o catálogo. Tente de novo.”</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Estado assíncrono</dt><dd>Os momentos de uma busca: esperando, falhou, chegou.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Escreva <code>Catalogo</code>, que recebe a <code>tela</code> e desenha cada caso: carregando, um <code>role=&quot;status&quot;</code> com <code>Abrindo o catálogo...</code>; falhou, um <code>role=&quot;alert&quot;</code> com a mensagem e um botão <code>Tentar de novo</code>; vazio, <code>Nenhuma peça por aqui.</code>; com peças, a lista.</p>
+      <p class="arquivo"><code>App.tsx</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo App.tsx"><code>export type Peca = { id: string; nome: string };
+export type Tela =
+  | { tipo: &#x27;carregando&#x27; }
+  | { tipo: &#x27;falhou&#x27;; mensagem: string }
+  | { tipo: &#x27;pronto&#x27;; pecas: readonly Peca[] };
+
+export function Catalogo({ tela, tentar }: { tela: Tela; tentar: () =&gt; void }) {
+  return (
+    &lt;section&gt;
+      &lt;p role=&quot;status&quot;&gt;{tela.tipo === &#x27;carregando&#x27; &amp;&amp; &#x27;Abrindo o catálogo...&#x27;}&lt;/p&gt;
+      {tela.tipo === &#x27;falhou&#x27; &amp;&amp; (
+        &lt;div role=&quot;alert&quot;&gt;
+          &lt;p&gt;{tela.mensagem}&lt;/p&gt;
+          &lt;button type=&quot;button&quot; onClick={tentar}&gt;Tentar de novo&lt;/button&gt;
+        &lt;/div&gt;
+      )}
+      {tela.tipo === &#x27;pronto&#x27; &amp;&amp; tela.pecas.length === 0 &amp;&amp; &lt;p&gt;Nenhuma peça por aqui.&lt;/p&gt;}
+      {tela.tipo === &#x27;pronto&#x27; &amp;&amp; tela.pecas.length &gt; 0 &amp;&amp; &lt;ul&gt;{tela.pecas.map((p) =&gt; &lt;li key={p.id}&gt;{p.nome}&lt;/li&gt;)}&lt;/ul&gt;}
+    &lt;/section&gt;
+  );
+}
+
+export const Mostra = () =&gt; (
+  &lt;&gt;
+    &lt;Catalogo tela={{ tipo: &#x27;carregando&#x27; }} tentar={() =&gt; {}} /&gt;
+    &lt;Catalogo tela={{ tipo: &#x27;falhou&#x27;, mensagem: &#x27;Não conseguimos abrir o catálogo.&#x27; }} tentar={() =&gt; {}} /&gt;
+    &lt;Catalogo tela={{ tipo: &#x27;pronto&#x27;, pecas: [{ id: &#x27;a&#x27;, nome: &#x27;Lua&#x27; }] }} tentar={() =&gt; {}} /&gt;
+  &lt;/&gt;
+);</code></pre>
+      <p class="conclusao">Quatro telas honestas, e nenhuma em branco. O componente nem sabe de onde os dados vêm, e por isso é tão fácil de testar.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Carregando, vazio, falhou e pronto: quatro telas, uma por vez.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m09-1">Jogar “Enquanto não chega”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Until it arrives</summary>
+      <p>A fetch goes through <strong>loading</strong> and ends in <strong>ready</strong> or <strong>failed</strong>. With three loose <code>useState</code>s (<code>loading</code>, <code>error</code>, <code>data</code>), you can show the spinner and the error at once. With world 4&#x27;s union, you cannot.</p>
+      <p>And there is a fourth case almost everyone forgets: <strong>ready and empty</strong>. “No pieces” is an answer. A blank screen looks like a defect.</p>
+      <p>A spinner is purely visual. A <code>role=&quot;status&quot;</code> announces the change politely; <code>role=&quot;alert&quot;</code> interrupts, and is for failure. And a failure must say what to <strong>do</strong>: trying again is a button, not advice.</p>
+      <p>“Error 500” is for the team&#x27;s log. For the person: “We could not open the catalogue. Try again.”</p>
+    <p>Loading, empty, failed and ready: four screens, one at a time.</p>
+    <p><a href="../../?lang=en#/licao/m09-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../useactionstate-testing-library-react/">useActionState, useOptimistic e Testing Library</a></li><li>Depois: <a href="../validar-json-typescript/">Validar JSON no TypeScript: do unknown ao dado confiável</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

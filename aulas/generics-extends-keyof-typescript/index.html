@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>extends e keyof em generics: o mínimo que o molde exige · Armadillo.ts</title>
+<meta name="description" content="Restrinja um genérico com extends e escreva funções seguras por nome de campo com K extends keyof T e T[K].">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/generics-extends-keyof-typescript/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/generics-extends-keyof-typescript/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="extends e keyof em generics: o mínimo que o molde exige · Armadillo.ts">
+<meta property="og:description" content="Restrinja um genérico com extends e escreva funções seguras por nome de campo com K extends keyof T e T[K].">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/generics-extends-keyof-typescript/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"extends e keyof em generics: o mínimo que o molde exige","description":"Restrinja um genérico com extends e escreva funções seguras por nome de campo com K extends keyof T e T[K].","url":"https://yucavalcante.com/armadillo-ts/aulas/generics-extends-keyof-typescript/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["keyof"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"extends e keyof em generics","item":"https://yucavalcante.com/armadillo-ts/aulas/generics-extends-keyof-typescript/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m05-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 05</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 05 · Moldes</p>
+      <h1>extends e keyof em generics: o mínimo que o molde exige</h1>
+      <p class="lead">Restrinja um genérico com extends e escreva funções seguras por nome de campo com K extends keyof T e T[K].</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m05.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>extends: o mínimo</h3>
+      <p>Dentro da função, <code>T</code> pode ser qualquer coisa, então o compilador não deixa ler campo nenhum. Uma <strong>restrição</strong> diz o mínimo: <code>&lt;T extends { altura: number }&gt;</code> aceita tudo que tenha altura, e devolve o tipo inteiro, com os outros campos.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>function maior&lt;T extends { altura: number }&gt;(a: T, b: T): T {
+  return a.altura &gt;= b.altura ? a : b;
+}
+const m = maior({ nome: &#x27;lua&#x27;, altura: 25 }, { nome: &#x27;sol&#x27;, altura: 80 });
+m.nome; // o nome não se perdeu</code></pre>
+      <h3>keyof: o nome dos campos</h3>
+      <p><code>keyof Peca</code> é a união dos nomes dos campos: <code>&#x27;nome&#x27; | &#x27;altura&#x27;</code>. E <code>Peca[&#x27;altura&#x27;]</code> é o tipo daquele campo. Juntos, eles ligam um nome ao valor que mora nele.</p>
+      <p>Na função abaixo, <code>campo(peca, &#x27;altura&#x27;)</code> com o nome digitado errado não compila, e a resposta vem com o tipo daquele campo, não uma mistura de todos.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>function campo&lt;T, K extends keyof T&gt;(objeto: T, chave: K): T[K] {
+  return objeto[chave];
+}
+const alt = campo({ nome: &#x27;lua&#x27;, altura: 25 }, &#x27;altura&#x27;); // number</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>keyof</dt><dd>A união dos nomes dos campos de um tipo.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Escreva <code>ordenarPor(lista, chave)</code>: devolve uma lista <strong>nova</strong>, em ordem crescente do campo pedido, sem mexer na original. Só aceite nomes de campo que existem. E escreva <code>agrupar(lista, chaveDe)</code>, que recebe uma função e devolve um <code>Map</code> da chave para os itens.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>export function ordenarPor&lt;T&gt;(lista: readonly T[], chave: keyof T): T[] {
+  return [...lista].sort((a, b) =&gt; (a[chave] &lt; b[chave] ? -1 : a[chave] &gt; b[chave] ? 1 : 0));
+}
+
+export function agrupar&lt;T, C&gt;(lista: readonly T[], chaveDe: (item: T) =&gt; C): Map&lt;C, T[]&gt; {
+  const grupos = new Map&lt;C, T[]&gt;();
+  for (const item of lista) {
+    const chave = chaveDe(item);
+    const grupo = grupos.get(chave);
+    if (grupo) grupo.push(item);
+    else grupos.set(chave, [item]);
+  }
+  return grupos;
+}
+
+const pecas = [
+  { nome: &#x27;sol&#x27;, altura: 80, cor: &#x27;ambar&#x27; },
+  { nome: &#x27;lua&#x27;, altura: 25, cor: &#x27;azul&#x27; },
+  { nome: &#x27;mar&#x27;, altura: 40, cor: &#x27;azul&#x27; },
+];
+console.log(ordenarPor(pecas, &#x27;altura&#x27;));</code></pre>
+      <p class="conclusao">Duas funções que você reencontra em todo projeto. O JavaScript novo já traz <code>toSorted</code> e <code>Map.groupBy</code>, com assinaturas parecidas com as suas. Um cuidado: <code>&lt;</code> serve para número e código; para nome de gente use <code>localeCompare</code>, porque com <code>&lt;</code> <code>&#x27;Ágata&#x27;</code> vem depois de <code>&#x27;Zeca&#x27;</code>.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>extends</code> é o mínimo que o molde exige; <code>T[K]</code> é o tipo que mora naquele campo.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m05-2">Jogar “O que o molde exige”</a></p>
+  </section>
+  <details lang="en"><summary>In English: What the mold demands</summary>
+      <p>Inside the function <code>T</code> could be anything, so the compiler will not let you read any field. A <strong>constraint</strong> states the minimum: <code>&lt;T extends { height: number }&gt;</code> accepts anything with a height, and gives back the whole type, other fields included.</p>
+      <p><code>keyof Piece</code> is the union of its field names: <code>&#x27;name&#x27; | &#x27;height&#x27;</code>. And <code>Piece[&#x27;height&#x27;]</code> is that field&#x27;s type. Together they link a name to the value living there.</p>
+      <p>In the function below, <code>field(piece, &#x27;height&#x27;)</code> with a mistyped name does not compile, and the answer comes with that field&#x27;s type, not a mix of them all.</p>
+    <p><code>extends</code> is the least the mold demands; <code>T[K]</code> is the type living in that field.</p>
+    <p><a href="../../?lang=en#/licao/m05-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../generics-typescript/">Generics no TypeScript: o que são e quando fazem sentido</a></li><li>Depois: <a href="../mapped-types-e-tipos-genericos/">Tipos genéricos, mapped types, Extract e Exclude</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

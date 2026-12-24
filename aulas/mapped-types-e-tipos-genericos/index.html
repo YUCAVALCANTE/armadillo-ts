@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Tipos genéricos, mapped types, Extract e Exclude · Armadillo.ts</title>
+<meta name="description" content="Crie tipos que nascem de outros: resultado genérico, tipos mapeados e escolha dentro de uma união, sem copiar à mão.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/mapped-types-e-tipos-genericos/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/mapped-types-e-tipos-genericos/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Tipos genéricos, mapped types, Extract e Exclude · Armadillo.ts">
+<meta property="og:description" content="Crie tipos que nascem de outros: resultado genérico, tipos mapeados e escolha dentro de uma união, sem copiar à mão.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/mapped-types-e-tipos-genericos/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Tipos genéricos, mapped types, Extract e Exclude","description":"Crie tipos que nascem de outros: resultado genérico, tipos mapeados e escolha dentro de uma união, sem copiar à mão.","url":"https://yucavalcante.com/armadillo-ts/aulas/mapped-types-e-tipos-genericos/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Tipo mapeado"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Tipos genéricos, mapped types, Extract e Exclude","item":"https://yucavalcante.com/armadillo-ts/aulas/mapped-types-e-tipos-genericos/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m05-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 05</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 05 · Moldes</p>
+      <h1>Tipos genéricos, mapped types, Extract e Exclude</h1>
+      <p class="lead">Crie tipos que nascem de outros: resultado genérico, tipos mapeados e escolha dentro de uma união, sem copiar à mão.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m05.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Tipos genéricos</h3>
+      <p>Tipos também recebem parâmetros. No mundo 4 você escreveu um resultado para o preço; <code>Resultado&lt;T&gt;</code> serve para qualquer leitura. <code>Array&lt;T&gt;</code>, <code>Map&lt;K, V&gt;</code> e <code>Promise&lt;T&gt;</code> são o mesmo mecanismo.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>type Resultado&lt;T, E = string&gt; =
+  | { certo: true; valor: T }
+  | { certo: false; erro: E };
+
+type Leitura = Resultado&lt;number&gt;;
+type Busca = Resultado&lt;string[], 404 | 500&gt;;</code></pre>
+      <h3>Um campo muda, os outros acompanham</h3>
+      <p>Um tipo <strong>mapeado</strong> percorre as chaves: <code>{ [K in keyof T]?: string }</code> tem os mesmos campos de <code>T</code>, todos opcionais e com texto. É a forma dos erros de um formulário. <code>Partial</code>, <code>Pick</code> e <code>Record</code>, do mundo 2, são tipos mapeados que já vêm prontos.</p>
+      <p>Criou um campo no tipo original? Os derivados ganham junto. Copiou à mão? Um dia fica para trás.</p>
+      <h3>Todas as chaves de uma vez</h3>
+      <p><code>T[&#x27;altura&#x27;]</code> lê um campo. E <code>T[keyof T]</code> lê <strong>todos de uma vez</strong>: o resultado é a união do que mora em cada um. Junte com um tipo mapeado e você tem uma receita muito usada: monte algo <strong>por campo</strong> e depois abra tudo numa união.</p>
+      <p>Repare no <code>-?</code>: ele <strong>tira</strong> o opcional que veio do tipo original. Sem ele, um campo opcional poria <code>undefined</code> dentro da união.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>type Peca = { nome: string; altura: number; nota?: string };
+
+type Par = { [K in keyof Peca]-?: [K, Peca[K]] }[keyof Peca];
+// [&#x27;nome&#x27;, string] | [&#x27;altura&#x27;, number] | [&#x27;nota&#x27;, string | undefined]
+
+const certo: Par = [&#x27;altura&#x27;, 25];
+const errado: Par = [&#x27;altura&#x27;, &#x27;lua&#x27;]; // erro: altura guarda número</code></pre>
+      <h3>Escolher dentro da união</h3>
+      <p>Você já conhece <code>Partial</code>, <code>Pick</code>, <code>Omit</code> e <code>Record</code>. Outros seis completam o dia a dia, e trabalham com uniões e funções: <code>Extract&lt;U, X&gt;</code> fica com os casos que combinam, <code>Exclude&lt;U, X&gt;</code> tira, <code>NonNullable&lt;T&gt;</code> tira <code>null</code> e <code>undefined</code>. <code>ReturnType&lt;typeof f&gt;</code> é o que a função devolve, <code>Parameters&lt;typeof f&gt;</code> o que ela recebe, e <code>Awaited&lt;...&gt;</code> abre a promessa.</p>
+      <p>Uma armadilha: <code>Omit&lt;Peca, &#x27;codgo&#x27;&gt;</code>, com a chave digitada errada, <strong>compila</strong> e não tira nada. <code>Pick</code> confere as chaves; <code>Omit</code> não.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 3"><code>type Encomenda =
+  | { situacao: &#x27;emObra&#x27;; artesao: string }
+  | { situacao: &#x27;entregue&#x27;; prazo: string };
+
+type EmObra = Extract&lt;Encomenda, { situacao: &#x27;emObra&#x27; }&gt;;   // só o caso com artesao
+type Situacao = Encomenda[&#x27;situacao&#x27;];                       // &#x27;emObra&#x27; | &#x27;entregue&#x27;
+
+declare function carregar(id: string): Promise&lt;Encomenda[]&gt;;
+type Carregada = Awaited&lt;ReturnType&lt;typeof carregar&gt;&gt;;       // Encomenda[]</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Tipo mapeado</dt><dd>Um tipo montado percorrendo as chaves de outro.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Escreva o tipo <code>Resultado&lt;T&gt;</code> (campos <code>certo</code>, <code>valor</code> e <code>erro</code>) e a função <code>mapear</code>: ela transforma o valor quando deu certo e <strong>repassa</strong> a falha intacta quando não deu. Depois <code>ambos</code>: junta dois resultados num par, e na falha devolve o erro do <strong>primeiro</strong> que falhou.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>export type Resultado&lt;T&gt; = { certo: true; valor: T } | { certo: false; erro: string };
+
+export function mapear&lt;A, B&gt;(r: Resultado&lt;A&gt;, fn: (valor: A) =&gt; B): Resultado&lt;B&gt; {
+  return r.certo ? { certo: true, valor: fn(r.valor) } : r;
+}
+
+export function ambos&lt;A, B&gt;(a: Resultado&lt;A&gt;, b: Resultado&lt;B&gt;): Resultado&lt;[A, B]&gt; {
+  if (!a.certo) return a;
+  if (!b.certo) return b;
+  return { certo: true, valor: [a.valor, b.valor] };
+}</code></pre>
+      <p class="conclusao">Agora a falha viaja por várias etapas sem um único <code>try</code>, e o tipo lembra dela em todas.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Escreva um tipo e derive os outros. O que é copiado à mão fica para trás.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m05-3">Jogar “Tipos que nascem de tipos”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Types born from types</summary>
+      <p>Types take parameters too. In world 4 you wrote a result for the price; <code>Result&lt;T&gt;</code> works for any reading. <code>Array&lt;T&gt;</code>, <code>Map&lt;K, V&gt;</code> and <code>Promise&lt;T&gt;</code> are the same mechanism.</p>
+      <p>A <strong>mapped</strong> type walks the keys: <code>{ [K in keyof T]?: string }</code> has the same fields as <code>T</code>, all optional and holding text. It is the shape of a form&#x27;s errors. <code>Partial</code>, <code>Pick</code> and <code>Record</code>, from world 2, are mapped types that come ready-made.</p>
+      <p>Added a field to the original type? The derived ones get it too. Copied by hand? One day it falls behind.</p>
+      <p><code>T[&#x27;height&#x27;]</code> reads one field. And <code>T[keyof T]</code> reads <strong>all of them at once</strong>: the result is the union of what lives in each. Combine it with a mapped type and you get a much-used recipe: build something <strong>per field</strong>, then open it all into a union.</p>
+      <p>Notice the <code>-?</code>: it <strong>removes</strong> the optional inherited from the original type. Without it, an optional field would put <code>undefined</code> into the union.</p>
+      <p>You already know <code>Partial</code>, <code>Pick</code>, <code>Omit</code> and <code>Record</code>. Six more round out daily work, and they deal with unions and functions: <code>Extract&lt;U, X&gt;</code> keeps the matching cases, <code>Exclude&lt;U, X&gt;</code> removes them, <code>NonNullable&lt;T&gt;</code> removes <code>null</code> and <code>undefined</code>. <code>ReturnType&lt;typeof f&gt;</code> is what the function returns, <code>Parameters&lt;typeof f&gt;</code> what it takes, and <code>Awaited&lt;...&gt;</code> opens the promise.</p>
+      <p>One trap: <code>Omit&lt;Piece, &#x27;cde&#x27;&gt;</code>, with a mistyped key, <strong>compiles</strong> and removes nothing. <code>Pick</code> checks the keys; <code>Omit</code> does not.</p>
+    <p>Write one type and derive the rest. What is copied by hand falls behind.</p>
+    <p><a href="../../?lang=en#/licao/m05-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../generics-extends-keyof-typescript/">extends e keyof em generics: o mínimo que o molde exige</a></li><li>Depois: <a href="../conditional-types-infer-typescript/">Conditional types e infer: quando usar e quando parar</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

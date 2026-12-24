@@ -10,6 +10,7 @@ const E = {
   2551: a => L(`\`${a[0]}\` não existe, mas \`${a.at(-1)}\` existe: parece erro de digitação.`, `\`${a[0]}\` does not exist, but \`${a.at(-1)}\` does: it looks like a typo.`),
   2353: a => L(`Um objeto escrito na hora não pode levar propriedade que o tipo não conhece: \`${a[0]}\`. Costuma ser erro de digitação ou contrato incompleto.`, `An object written in place cannot carry a property the type does not know: \`${a[0]}\`. Usually a typo or an incomplete contract.`),
   2561: a => L(`A propriedade \`${a[0]}\` não existe no tipo; o compilador sugere um nome parecido.`, `Property \`${a[0]}\` is not in the type; the compiler suggests a similar name.`),
+  2820: a => L(`\`${a[0]}\` não está na lista de valores aceitos; o compilador sugere \`${a.at(-1)}\`.`, `\`${a[0]}\` is not on the list of accepted values; the compiler suggests \`${a.at(-1)}\`.`),
   2741: a => L(`Falta a propriedade obrigatória \`${a[0]}\`.`, `The required property \`${a[0]}\` is missing.`),
   2739: () => L('Faltam propriedades obrigatórias. A mensagem lista quais.', 'Required properties are missing. The message lists them.'),
   2740: () => L('Faltam várias propriedades: provavelmente é outro tipo de valor, não um esquecimento.', 'Many properties are missing: probably a different kind of value, not an oversight.'),

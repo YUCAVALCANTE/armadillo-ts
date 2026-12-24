@@ -28,7 +28,7 @@ function executar(p) {
 function previa(p, quadro, titulo) {
   return new Promise(ok => {
     const f = document.createElement('iframe');
-    f.setAttribute('sandbox', 'allow-scripts allow-forms'); f.setAttribute('allow', 'focus-without-user-activation *'); f.title = titulo; f.className = 'previa-quadro';
+    f.setAttribute('sandbox', 'allow-scripts allow-forms'); f.setAttribute('allow', 'focus-without-user-activation *'); f.title = titulo; f.className = 'previa-quadro'; if (quadro.closest('[aria-hidden]')) f.tabIndex = -1;
     const fim = r => { clearTimeout(t); ok(r); };
     const t = setTimeout(() => { limpar(); fim({ erro: { nome: 'Tempo', msg: '' }, saida: [], provas: {}, avisos: [] }); }, 25000);
     const ouve = e => {

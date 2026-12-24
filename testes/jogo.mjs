@@ -1,17 +1,16 @@
-// Armadillo.ts · ponta a ponta: um navegador joga as 72 lições e missões até o fim, com as respostas tiradas do próprio
-// conteúdo, inclusive o Python de verdade (Pyodide + scikit-learn) em cada missão de código. Confere também: errar faz a
+// Armadillo.ts · ponta a ponta: um navegador joga as 50 lições e missões até o fim, com as respostas tiradas do próprio
+// conteúdo e o código compilado e testado de verdade (TypeScript, React e Testing Library). Confere também: errar faz a
 // pergunta voltar, XP sobe, o mapa libera em ordem, o projeto final dá nota e entrega os arquivos, as telas abrem, e o
-// console fica limpo. As bancadas são resolvidas com as mesmas contas do jogo (js/jogo/logica.js).
+// console fica limpo. O detalhe de cada prova fica em testes/oficina.mjs; aqui vale o caminho de quem joga.
 // Uso: node testes/jogo.mjs http://localhost:8765/   (servidor na raiz do repositório)
 //   FOTOS=/pasta guarda uma captura de cada bancada e missão · CELULAR=1 joga em tela de celular
-//   MUNDOS=03,07 joga só esses mundos · PYODIDE=/pasta usa uma cópia local do Pyodide em vez da CDN · LINGUA=en joga em inglês
+//   MUNDOS=03,07 joga só esses mundos · LINGUA=en joga em inglês
 import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const require = createRequire(import.meta.url);
-const { confusao, mae, acuraciaKnn, corteArvore } = await import('../js/jogo/logica.js');
 const { chromium } = require('playwright');
 
 const BASE = (process.argv[2] || 'http://localhost:8765/').replace(/\/?$/, '/');
@@ -35,29 +34,21 @@ const b = await chromium.launch();
 
 async function novaPagina(estado) {
   const ctx = await b.newContext({ viewport: process.env.CELULAR ? { width: 390, height: 844 } : { width: 1280, height: 800 }, locale: 'pt-BR' });
-  if (process.env.PYODIDE) await ctx.route('https://cdn.jsdelivr.net/**', r => {
-    const f = path.join(process.env.PYODIDE, r.request().url().split('/').pop());
-    const tipo = { js: 'text/javascript', wasm: 'application/wasm', json: 'application/json' }[f.split('.').pop()] || 'application/octet-stream';
-    return fs.existsSync(f) ? r.fulfill({ path: f, contentType: tipo, headers: { 'access-control-allow-origin': '*' } }) : r.abort();
-  });
   const p = await ctx.newPage();
+  // a prévia roda num iframe sem origem: as fontes dela pedem um cabeçalho que o GitHub Pages manda e este servidor local não
   // 404 só conta fora de /code-fauna/ (os arquivos comuns moram no hub e não existem neste servidor local)
-  p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) erros.push(m.text()); });
+  p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|fontes\/.* from origin 'null'/.test(m.text())) erros.push(m.text()); });
   p.on('response', r => { if (r.status() >= 400 && !new URL(r.url()).pathname.startsWith('/code-fauna/')) erros.push(`${r.status()} ${r.url()}`); });
   p.on('pageerror', e => erros.push('PAGEERROR ' + e.message));
   p.on('request', r => { if (/supabase\.co\/rest\/v1\/eventos/.test(r.url())) envios.push(r.url()); });
-  if (estado) await ctx.addInitScript(e => { if (!localStorage.getItem('armadillo-ts:v1')) localStorage.setItem('armadillo-ts:v1', JSON.stringify(e)); }, estado);
+  if (estado) await ctx.addInitScript(e => { if (origin !== 'null' && !localStorage.getItem('armadillo-ts:v1')) localStorage.setItem('armadillo-ts:v1', JSON.stringify(e)); }, estado);
   return p;
 }
 const comConcluidas = n => ({ v: 1, ajustes: { idioma: LG, sons: false, metricas: false }, licoes: Object.fromEntries(IDS.slice(0, n).map(id => [id, { concluida: true, concluidaEm: Date.now(), passo: 0 }])), xp: 0, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], previsoes: [], diagnostico: null, antesVisto: true });
 
-// Valores possíveis de um controle deslizante (mínimo + k passos)
-const passos = ({ min, max, passo }) => Array.from({ length: Math.round((max - min) / passo) + 1 }, (_, k) => +(min + k * passo).toFixed(6));
-
 async function resolverBancada(p, ex) {
   const d = ex.bancada, area = p.locator('.bancada').last();
   const conferir = () => p.locator('.foco-acoes .foco-btn:visible').click();
-  const deslizar = (v, n = 0) => area.locator('input[type=range]').nth(n).evaluate((el, x) => { el.value = String(x); el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
   const arrumar = async certos => {
     for (let pos = 0; pos < certos.length; pos++) for (let g = 0; g < 20; g++) {
       const atuais = (await area.locator('.cartao-txt').allInnerTexts()).map(soLetras);
@@ -67,30 +58,14 @@ async function resolverBancada(p, ex) {
   };
   if (d.tipo === 'ordenar') { await arrumar(d.cartoes.map(c => soLetras(tx(c.texto)))); await conferir(); await p.waitForTimeout(1900); }
   else if (d.tipo === 'classificar') { for (let i = 0; i < d.itens.length; i++) await area.locator('.cl-item').nth(i).locator(`input[value="${d.itens[i].certa}"]`).check(); await conferir(); }
-  else if (d.tipo === 'limiar') {
-    const m = d.meta || {}, custo = c => m.custo ? c.fn * m.custo.fn + c.fp * m.custo.fp : 0;
-    const passa = c => (m.recall_min == null || c.recall >= m.recall_min - 1e-9) && (m.precisao_min == null || c.precisao >= m.precisao_min - 1e-9) && (m.custo_max == null || custo(c) <= m.custo_max + 1e-9);
-    const v = passos({ min: 0, max: 1, passo: d.passo || 0.05 }).find(l => passa(confusao(d.itens, l)));
-    ok(v != null, `${ex.id}: nenhum limiar cumpre a meta`); await deslizar(v); await conferir();
-  } else if (d.tipo === 'reta') {
-    let melhor = null;
-    for (const a of passos(d.a)) for (const b of passos(d.b)) { const e = mae(d.pontos, a, b); if (!melhor || e < melhor[2]) melhor = [a, b, e]; }
-    ok(melhor[2] <= d.meta.mae_max + 1e-9, `${ex.id}: nenhuma reta dos controles cumpre a meta`);
-    await deslizar(melhor[0], 0); await deslizar(melhor[1], 1); await conferir();
-  } else if (d.tipo === 'vizinhos') {
-    const melhorK = Math.max(...d.ks.map(k => acuraciaKnn(d.treino, d.val, k)));
-    ok(d.aceita.every(k => acuraciaKnn(d.treino, d.val, k) === melhorK), `${ex.id}: "aceita" não bate com o melhor k da validação`);
-    await area.locator(`.k-op input[value="${d.aceita[0]}"]`).check(); await conferir();
-  } else if (d.tipo === 'corte') {
-    const xs = d.pontos.map(q => q[0]);
-    const v = passos({ min: Math.min(...xs), max: Math.max(...xs) + d.passo, passo: d.passo }).find(c => corteArvore(d.pontos, c).erros <= d.meta.erros_max);
-    ok(v != null, `${ex.id}: nenhum corte cumpre a meta`); await deslizar(v); await conferir();
-  } else if (d.tipo === 'centros') {
-    for (let g = 0; g < 40; g++) {
-      const bts = area.locator('.acoes-banc .btn');
-      if (await bts.first().isDisabled()) break;
-      await bts.nth(g % 2).click(); await p.waitForTimeout(30);
+  else if (d.tipo === 'linha') { await area.locator(`.cl-linha input[value="${d.certa}"]`).check(); await conferir(); }
+  else if (d.tipo === 'encaixe') {
+    // as peças mudam de lista ao entrar no vão: cada uma é achada de novo pelo texto do código
+    for (const it of d.itens.filter(x => x.cabe)) {
+      const alvo = soLetras(tx(it.codigo)), textos = (await area.locator('.enc-peca code').allTextContents()).map(soLetras);
+      await area.locator('.enc-peca').nth(textos.indexOf(alvo)).click();
     }
+    await conferir();
   }
 }
 
@@ -113,18 +88,19 @@ async function jogar(p, id, { errarPrimeira = false } = {}) {
       let k = ex.opcoes.findIndex(o => o.ok);
       if (!errou) { k = ex.opcoes.findIndex(o => !o.ok); errou = true; }
       await p.locator('.opcao').nth(k).click(); await btn.click();
-    } else if (ex.tipo === 'numero') {
-      await p.locator('.campo-num').fill(LG === 'pt' ? String(ex.valor).replace('.', ',') : String(ex.valor)); await btn.click();
     } else if (ex.tipo === 'codigo') {
-      await p.locator('.foco textarea').fill(tx(ex.solucao)); await btn.click();
-      await p.locator('.foco-rodape.ok, .foco-rodape.nao').waitFor({ timeout: 120000 });
+      for (const [arq, txt] of Object.entries(tx(ex.solucao))) {
+        if (txt === tx(ex.base)[arq]) continue; // arquivo só de leitura, igual ao da base
+        const aba = p.locator('.foco .ed-aba').filter({ hasText: arq.slice(1) });
+        if (await aba.count()) await aba.first().click();
+        await p.locator('.foco .ed-area').fill(txt);
+      }
+      await btn.click();
+      await p.locator('.foco-rodape.ok, .foco-rodape.nao').waitFor({ timeout: 90000 });
       await foto(p, exId);
-      let passou = await p.locator('.foco-rodape.ok').count();
-      // SEM_PYTHON=1: sem acesso ao Pyodide (máquina sem rede), segue pela solução comentada para testar o resto
-      if (!passou && process.env.SEM_PYTHON) { await p.getByRole('button', { name: T('Ver a solução e seguir', 'See the solution and move on') }).click(); await p.waitForTimeout(80); passou = 1; continue; }
-      ok(passou, `${exId}: a solução não passou no navegador: ${(await p.locator('.foco-retorno').innerText()).slice(0, 200)}`);
+      const passou = await p.locator('.foco-rodape.ok').count();
+      ok(passou, `${exId}: a solução não passou no navegador: ${(await p.locator('.foco-retorno').innerText()).slice(0, 900)}`);
       if (!passou) return { travou: true };
-      if (!ex.semPrancha && /plotar\(|fronteira\(/.test(ex.solucao.pt)) ok(await p.locator('.prancha-missao svg .pr-alfinete, .prancha-missao svg .pr-linha, .prancha-missao svg .pr-barra, .prancha-missao svg .pr-regiao').count() > 0, `${exId}: a prancha ficou vazia`);
     } else {
       if (ex.previsao) { await p.locator('.pv-op input').nth(ex.previsao.certa).check(); await p.locator('.pv-conf input').nth(1).check(); await btn.click(); await p.waitForSelector('.bancada'); }
       await foto(p, exId);
@@ -150,20 +126,18 @@ await Promise.all(Array.from({ length: Math.min(3, fila.length) }, async () => {
         if (id === 'm01-1') ok(r.viuRepetida, 'a pergunta errada não voltou no fim da lição');
         if (r.travou) break;
         if (id === m.desafio) await foto(p, `${id}-fim`);
-        if (DEF[id].projeto && !process.env.SEM_PYTHON) {
-          ok(/100/.test(await p.locator('.rubrica caption').innerText()), 'a nota do projeto não apareceu');
-          const baixado = {};
-          for (const [k, nome] of ['pipeline.py', 'README.md'].entries()) {
-            const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('.atlas-arquivos .btn').nth(k).click()]);
-            ok(dl.suggestedFilename() === nome, `arquivo do projeto: ${dl.suggestedFilename()}`);
-            baixado[nome] = fs.readFileSync(await dl.path(), 'utf8');
-            if (process.env.SAIDA) fs.writeFileSync(path.join(process.env.SAIDA, nome), baixado[nome]);
-          }
-          ok(baixado['pipeline.py'].includes('sklearn') && !/undefined/.test(baixado['README.md']), 'os arquivos do projeto saíram incompletos');
+        if (DEF[id].projeto) {
+          ok(/100/.test(await p.locator('.fim-projeto table').innerText()), 'a nota do projeto não apareceu');
+          const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('.obra-arquivos .btn').click()]);
+          ok(/^(janela-viva|living-window)\.zip$/.test(dl.suggestedFilename()), `arquivo do projeto: ${dl.suggestedFilename()}`);
+          const zip = fs.readFileSync(await dl.path(), 'latin1'); // o zip sai sem compressão: dá para ler os nomes e o conteúdo
+          for (const f of ['package.json', 'tsconfig.json', 'eslint.config.js', 'src/App.tsx', 'src/main.tsx', 'README.md', '.github/workflows/ci.yml']) ok(zip.includes(f), `o projeto baixado não tem ${f}`);
+          ok(!/undefined\n|\[object Object\]/.test(zip), 'o projeto baixado saiu com buraco');
+          if (process.env.SAIDA) fs.copyFileSync(await dl.path(), path.join(process.env.SAIDA, dl.suggestedFilename()));
         }
       }
       const st = await p.evaluate(() => JSON.parse(localStorage.getItem('armadillo-ts:v1')));
-      ok(ids.every(id => st.licoes[id]?.concluida || (process.env.SEM_PYTHON && DEF[id].projeto)), `mundo ${m.numero}: nem tudo ficou concluído`);
+      ok(ids.every(id => st.licoes[id]?.concluida), `mundo ${m.numero}: nem tudo ficou concluído`);
       ok(st.xp >= 80, `mundo ${m.numero}: XP baixo (${st.xp})`);
       console.log(`  ✓ mundo ${m.numero}`);
     } catch (e) { ok(false, `mundo ${m.numero}: ${e.message.split('\n')[0]}`); }
@@ -176,7 +150,7 @@ if (!quais) {
   let p = await novaPagina();
   await p.goto(`${BASE}?lang=pt`); await p.waitForSelector('.capa-cartela');
   ok(await p.locator('.voltar-cf').count() === 1, 'falta o botão "< Code Fauna" no topo');
-  ok(await p.locator('.marcos').count() === 18, 'o mapa não mostra os 18 mundos');
+  ok(await p.locator('.capa-rosacea .petala').count() === 10, 'a rosácea não mostra os 10 mundos');
   await p.goto(`${BASE}?lang=pt#/licao/${IDS[1]}`); await p.waitForTimeout(400);
   ok(!(await p.locator('.foco').count()), 'abriu uma lição travada pelo endereço');
   await p.context().close();
@@ -187,7 +161,7 @@ if (!quais) {
     ok(await p.locator(sel).count() > 0, `a tela ${rota || 'início'} não mostrou ${sel}`);
   }
   await p.goto(`${BASE}?lang=en#/`); await p.waitForSelector('.capa-cartela');
-  ok(/World 01/i.test(await p.locator('.alas').textContent()), 'a versão em inglês não traduziu o mapa');
+  ok(/World 01/i.test(await p.locator('#app').textContent()), 'a versão em inglês não traduziu o mapa');
   await p.context().close();
 
   // diagnóstico num navegador limpo: acertar tudo libera o mundo 01
@@ -195,7 +169,7 @@ if (!quais) {
   await p.goto(`${BASE}?lang=pt#/diagnostico/02`); await p.waitForSelector('.foco-btn', { state: 'attached' });
   for (let g = 0; g < 12 && !(await p.locator('.fim-licao').count()); g++) {
     const ex = EX[await p.locator('.exercicio').getAttribute('data-ex')];
-    if (ex.tipo === 'escolha') await p.locator('.opcao').nth(ex.opcoes.findIndex(o => o.ok)).click(); else await p.locator('.campo-num').fill(String(ex.valor).replace('.', ','));
+    await p.locator('.opcao').nth(ex.opcoes.findIndex(o => o.ok)).click();
     await p.locator('.foco-btn').click(); await p.waitForTimeout(60); await p.locator('.foco-btn').click(); await p.waitForTimeout(60);
   }
   const st = await p.evaluate(() => JSON.parse(localStorage.getItem('armadillo-ts:v1')));

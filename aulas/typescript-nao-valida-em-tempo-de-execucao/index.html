@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>TypeScript em tempo de execução: o tipo some quando roda · Armadillo.ts</title>
+<meta name="description" content="O TypeScript apaga os tipos antes de rodar. Entenda erasableSyntaxOnly, arquivos .d.ts e por que dado externo ainda precisa de validação.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/typescript-nao-valida-em-tempo-de-execucao/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/typescript-nao-valida-em-tempo-de-execucao/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="TypeScript em tempo de execução: o tipo some quando roda · Armadillo.ts">
+<meta property="og:description" content="O TypeScript apaga os tipos antes de rodar. Entenda erasableSyntaxOnly, arquivos .d.ts e por que dado externo ainda precisa de validação.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/typescript-nao-valida-em-tempo-de-execucao/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"TypeScript em tempo de execução: o tipo some quando roda","description":"O TypeScript apaga os tipos antes de rodar. Entenda erasableSyntaxOnly, arquivos .d.ts e por que dado externo ainda precisa de validação.","url":"https://yucavalcante.com/armadillo-ts/aulas/typescript-nao-valida-em-tempo-de-execucao/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Apagamento de tipos"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"TypeScript em tempo de execução","item":"https://yucavalcante.com/armadillo-ts/aulas/typescript-nao-valida-em-tempo-de-execucao/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m01-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 01</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 01 · Casco</p>
+      <h1>TypeScript em tempo de execução: o tipo some quando roda</h1>
+      <p class="lead">O TypeScript apaga os tipos antes de rodar. Entenda erasableSyntaxOnly, arquivos .d.ts e por que dado externo ainda precisa de validação.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m01.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Apagado antes de rodar</h3>
+      <p>O navegador não conhece TypeScript. Antes de rodar, os tipos são <strong>apagados</strong>: <code>const preco: number = x</code> vira <code>const preco = x</code>. Nenhuma conferência sobra no programa.</p>
+      <p>Daí saem duas regras. Um: <code>if (x é Peca)</code> não existe; só dá para testar valores (<code>typeof</code>, <code>in</code>, comparação). Dois: anotar um dado externo <strong>não o confere</strong>. Se o servidor mudar o campo, o tipo continua dizendo o que você escreveu.</p>
+      <h3>Quem confere e quem só apaga</h3>
+      <p>Num projeto de hoje são <strong>ferramentas diferentes</strong>. O Vite e o próprio Node apagam os tipos para rodar depressa e <strong>não conferem nada</strong>. Quem confere é o <code>tsc</code>. Se ele não roda na esteira de integração, o seu projeto “em TypeScript” vai ao ar com erro de tipo.</p>
+      <p>Atenção a um verde falso. Num projeto com <strong>um</strong> <code>tsconfig</code>, use <code>tsc --noEmit</code>. O molde do Vite tem três: o <code>tsconfig.json</code> da raiz só aponta para os outros (<code>references</code>). Ali, <code>tsc --noEmit</code> termina bem <strong>sem conferir arquivo nenhum</strong>; o certo é <code>tsc -b</code>.</p>
+      <p>O rigor mora no <code>tsconfig.json</code>. <code>strict</code> já vem ligado desde o TypeScript 6 e inclui <code>strictNullChecks</code> e <code>noImplicitAny</code>. Vale ligar também <code>noUncheckedIndexedAccess</code>: ele lembra que <code>lista[0]</code> pode não existir.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>{
+  &quot;compilerOptions&quot;: {
+    &quot;strict&quot;: true,
+    &quot;noUncheckedIndexedAccess&quot;: true,
+    &quot;noEmit&quot;: true
+  }
+}</code></pre>
+      <h3>O que não dá para só apagar</h3>
+      <p>Quase tudo do TypeScript some sem deixar rastro. As exceções <strong>geram código</strong>: <code>enum</code> vira um objeto, e <code>constructor(private nome: string)</code> vira uma atribuição. O Node, que só apaga, recusa os dois. Por isso projeto novo troca <code>enum</code> por uma união de literais, e liga <code>erasableSyntaxOnly</code> para barrar o resto.</p>
+      <p>Em projeto antigo você vai encontrar <code>enum</code>, e não precisa sair apagando: ele funciona. Só saiba que <code>Cor.Azul</code> existe rodando, e um <code>type</code> não.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>enum CorAntiga { Azul = &#x27;azul&#x27;, Rubi = &#x27;rubi&#x27; }  // gera um objeto
+type Cor = &#x27;azul&#x27; | &#x27;rubi&#x27;;                      // some por inteiro
+
+const a: CorAntiga = CorAntiga.Azul;
+const b: Cor = &#x27;azul&#x27;;
+const c: CorAntiga = &#x27;azul&#x27;; // erro: enum de texto só aceita o próprio nome</code></pre>
+      <h3>De onde vêm os tipos</h3>
+      <p>Cada arquivo é um <strong>módulo</strong>: <code>export</code> mostra, <code>import</code> traz. Quando você traz só um tipo, escreva <code>import type</code>: a linha inteira some, e quem apaga não precisa adivinhar se aquilo é tipo ou valor. O molde do Vite cobra isso com <code>verbatimModuleSyntax</code>.</p>
+      <p>Biblioteca escrita em JavaScript pode trazer os tipos em arquivos <code>.d.ts</code>, que só <strong>declaram</strong>. Se não traz, a comunidade publica à parte: <code>npm i -D @types/react</code>. Esse arquivo é uma promessa escrita por alguém: se a versão dele não bate com a da biblioteca, o tipo mente.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 3"><code>import type { ReactNode } from &#x27;react&#x27;;   // só o tipo: some ao rodar
+import { useState } from &#x27;react&#x27;;         // valor: continua no programa
+
+declare const VERSAO: string;             // “existe, confie”: ninguém confere</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Apagamento de tipos</dt><dd>Os tipos existem só para o compilador e somem do JavaScript gerado.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Este programa compila e quebra. O tipo promete que toda peça tem <code>medida</code>, mas o lote chegou de fora com uma peça sem. Conserte o <strong>contrato</strong> para dizer a verdade e deixe a função tratar a falta com o texto <code>sem medida</code>.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>type Peca = { nome: string; medida?: { altura: number } };
+
+// chegou de fora: o compilador acredita na anotação
+const lote: Peca[] = JSON.parse(&#x27;[{&quot;nome&quot;:&quot;folha&quot;,&quot;medida&quot;:{&quot;altura&quot;:30}},{&quot;nome&quot;:&quot;lua&quot;}]&#x27;);
+
+export function descrever(peca: Peca): string {
+  if (!peca.medida) return `${peca.nome}: sem medida`;
+  return `${peca.nome}: ${peca.medida.altura} cm`;
+}
+
+for (const p of lote) console.log(descrever(p));</code></pre>
+      <p class="conclusao">Assim que o contrato parou de mentir, o compilador passou a ajudar. O <code>JSON.parse</code> continua sem conferir nada: isso você resolve de vez no mundo 9.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>O tipo é apagado antes de rodar. O <code>tsc</code> confere forma; regra e dado externo pedem teste e validação.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m01-4">Jogar “O tipo some quando roda”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Types vanish at run time</summary>
+      <p>The browser does not know TypeScript. Before running, types are <strong>erased</strong>: <code>const price: number = x</code> becomes <code>const price = x</code>. No check is left in the program.</p>
+      <p>Two rules follow. One: there is no <code>if (x is Piece)</code>; you can only test values (<code>typeof</code>, <code>in</code>, comparison). Two: annotating external data <strong>does not check it</strong>. If the server changes the field, the type keeps saying what you wrote.</p>
+      <p>In today&#x27;s projects these are <strong>different tools</strong>. Vite and Node itself erase types to run fast and <strong>check nothing</strong>. The checker is <code>tsc</code>. If it does not run in continuous integration, your “TypeScript” project ships with type errors.</p>
+      <p>Watch out for a false green. In a project with <strong>one</strong> <code>tsconfig</code>, use <code>tsc --noEmit</code>. The Vite template has three: the root <code>tsconfig.json</code> only points at the others (<code>references</code>). There, <code>tsc --noEmit</code> succeeds <strong>without checking a single file</strong>; use <code>tsc -b</code>.</p>
+      <p>Strictness lives in <code>tsconfig.json</code>. <code>strict</code> is on by default since TypeScript 6 and includes <code>strictNullChecks</code> and <code>noImplicitAny</code>. Also worth turning on: <code>noUncheckedIndexedAccess</code>, which reminds you that <code>list[0]</code> may not exist.</p>
+      <p>Almost everything in TypeScript vanishes without a trace. The exceptions <strong>generate code</strong>: an <code>enum</code> becomes an object, and <code>constructor(private name: string)</code> becomes an assignment. Node, which only erases, refuses both. So new projects swap <code>enum</code> for a union of literals and turn on <code>erasableSyntaxOnly</code> to block the rest.</p>
+      <p>In older projects you will meet <code>enum</code>, and there is no need to rush and delete it: it works. Just know that <code>Color.Blue</code> exists at run time, and a <code>type</code> does not.</p>
+      <p>Each file is a <strong>module</strong>: <code>export</code> shows, <code>import</code> brings in. When you bring in only a type, write <code>import type</code>: the whole line vanishes, and the eraser does not have to guess whether it is a type or a value. The Vite template demands it with <code>verbatimModuleSyntax</code>.</p>
+      <p>A library written in JavaScript may ship its types in <code>.d.ts</code> files, which only <strong>declare</strong>. If it does not, the community publishes them separately: <code>npm i -D @types/react</code>. That file is a promise someone wrote: if its version does not match the library&#x27;s, the type lies.</p>
+    <p>Types are erased before running. <code>tsc</code> checks shape; rules and external data need tests and validation.</p>
+    <p><a href="../../?lang=en#/licao/m01-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../any-ou-unknown-typescript/">any ou unknown no TypeScript: qual usar e por quê</a></li><li>Depois: <a href="../interface-typescript-campos-opcionais/">Interface no TypeScript: campos opcionais, readonly e a tipagem por forma</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

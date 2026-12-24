@@ -105,13 +105,12 @@ for (const [modo, opts] of TELAS) {
   await abrir(`#/licao/${esc.id}`, estado(esc));
   await p.locator('.opcao').nth(esc.ex.opcoes.findIndex(o => !o.ok)).click(); await auditar(p, 'lição: escolha marcada');
   await p.click('.foco-btn'); await auditar(p, 'lição: retorno de resposta errada');
-  const num = achar('numero');
-  await abrir(`#/licao/${num.id}`, estado(num));
+  await abrir(`#/licao/${esc.id}`, estado(esc));
   await p.getByRole('button', { name: /Ver pista/ }).click(); await p.getByRole('button', { name: /Ver pista/ }).click();
-  await auditar(p, 'lição: número com pistas abertas');
+  await auditar(p, 'lição: pistas abertas');
   await p.getByRole('button', { name: 'Revisar conceito' }).click(); await auditar(p, 'lição: janela "Revisar conceito"'); await p.keyboard.press('Escape');
 
-  for (const tipo of ['ordenar', 'classificar', 'limiar', 'reta', 'vizinhos', 'corte', 'centros']) {
+  for (const tipo of ['ordenar', 'classificar', 'encaixe', 'linha']) {
     const a = achar(tipo);
     await abrir(`#/licao/${a.id}`, estado(a));
     if (a.ex.previsao) {
@@ -123,21 +122,21 @@ for (const [modo, opts] of TELAS) {
     await focoVisivel(p, `bancada ${tipo}`);
   }
 
-  // missão de código, sem baixar o Python: o editor, os dados abertos, a falta de conexão e a solução comentada
-  await p.route('https://cdn.jsdelivr.net/**', q => q.abort());
+  // missão de código: o editor, o erro do compilador, os testes que falham e a solução comentada
   const cod = achar('codigo');
-  await abrir(`#/licao/${cod.id}`, estado(cod)); await auditar(p, 'missão de código'); await focoVisivel(p, 'missão de código');
-  const comDados = IDS.find(id => DEF[id].exercicios.some(e => e.tipo === 'codigo' && e.arquivos && !e.semPrancha)), jd = DEF[comDados].exercicios.findIndex(e => e.tipo === 'codigo' && e.arquivos);
-  await abrir(`#/licao/${comDados}`, estado({ ate: IDS.indexOf(comDados), id: comDados, passo: (DEF[comDados].cartoes || []).length + jd }));
-  await p.locator('.ficha-dados summary').click(); await auditar(p, 'missão de código: dados abertos');
-  await p.locator('.foco textarea').fill(DEF[comDados].exercicios[jd].solucao.pt); await p.click('.foco-btn'); await p.waitForSelector('.foco-rodape.nao'); await auditar(p, 'missão de código: Python sem conexão');
-  await p.locator('.foco-retorno .btn').click(); await auditar(p, 'missão de código: solução comentada');
-
+  await abrir(`#/licao/${cod.id}`, estado(cod)); await p.waitForTimeout(2500); await auditar(p, 'missão de código'); await focoVisivel(p, 'missão de código');
+  await p.locator('.foco .ed-area').fill("const n: number = 'doze';\n"); await p.waitForSelector('.diag li', { timeout: 30000 }); await auditar(p, 'missão de código: erro do compilador');
+  for (let k = 0; k < 3; k++) { await p.click('.foco-btn'); await p.waitForSelector('.foco-rodape.nao', { timeout: 60000 }); if (k === 0) await auditar(p, 'missão de código: ainda não'); if (k < 2) { await p.locator('.foco .ed-area').press('End'); await p.locator('.foco .ed-area').pressSequentially(' '); } }
+  await p.locator('.foco-retorno .btn.mini, .foco-retorno .btn.alt').first().click(); await auditar(p, 'missão de código: solução comentada');
+  // tela do React com prévia ao lado e testes escritos pela pessoa
+  const comTela = IDS.find(id => DEF[id].exercicios.some(e => e.tipo === 'codigo' && e.mostra)), jt = DEF[comTela].exercicios.findIndex(e => e.tipo === 'codigo' && e.mostra), exT = DEF[comTela].exercicios[jt];
+  await abrir(`#/licao/${comTela}`, estado({ ate: IDS.indexOf(comTela), id: comTela, passo: (DEF[comTela].cartoes || []).length + jt }));
+  await p.locator('.foco .ed-area').fill(Object.values(exT.solucao.pt)[0]); await p.click('.foco-btn'); await p.waitForSelector('.foco-rodape.ok', { timeout: 60000 }); await auditar(p, 'missão com tela em React: prévia');
   // fim de lição: abre no último exercício (escolha ou número) e responde certo
-  const ultimo = IDS.find(id => ['escolha', 'numero'].includes(DEF[id].exercicios.at(-1).tipo));
+  const ultimo = IDS.find(id => DEF[id].exercicios.at(-1).tipo === 'escolha');
   const dU = DEF[ultimo], k = IDS.indexOf(ultimo), exU = dU.exercicios.at(-1);
   await abrir(`#/licao/${ultimo}`, estado({ ate: k, id: ultimo, passo: (dU.cartoes || []).length + dU.exercicios.length - 1 }));
-  if (exU.tipo === 'escolha') await p.locator('.opcao').nth(exU.opcoes.findIndex(o => o.ok)).click(); else await p.fill('.campo-num', String(exU.valor));
+  await p.locator('.opcao').nth(exU.opcoes.findIndex(o => o.ok)).click();
   await p.click('.foco-btn'); await auditar(p, 'lição: retorno de resposta certa');
   await p.click('.foco-btn'); await p.waitForSelector('.fim-licao'); await auditar(p, 'fim de lição');
 
@@ -158,7 +157,7 @@ for (const [modo, opts] of TELAS) {
   await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
   await p.waitForTimeout(800);
   await auditar(p, 'ementa');
-  await p.goto(BASE + 'aulas/baseline-machine-learning/'); await auditar(p, 'página de aula');
+  await p.goto(BASE + 'aulas/o-que-e-typescript/'); await auditar(p, 'página de aula');
   await p.goto(BASE + 'aulas/'); await auditar(p, 'índice das aulas');
   await p.route('**/armadillo-ts/**', q => { const u = new URL(q.request().url()); return q.continue({ url: BASE + u.pathname.replace('/armadillo-ts/', '') }); });
   await p.goto(BASE + '404.html'); await auditar(p, 'página 404');

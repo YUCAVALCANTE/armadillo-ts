@@ -287,8 +287,8 @@
      },
      {
       "texto": {
-       "pt": "Compila e quebra mais adiante, numa conta com `altura`",
-       "en": "It compiles and breaks further on, in a sum with `height`"
+       "pt": "Compila, e o defeito aparece mais adiante, onde alguém usa `altura`",
+       "en": "It compiles, and the defect shows up further on, where someone uses `height`"
       },
       "ok": true,
       "fb": {
@@ -329,8 +329,8 @@
       "en": "Once, in the output. Who checks it?"
      },
      {
-      "pt": "Ninguém: o defeito aparece no primeiro `altura.toFixed(1)`.",
-      "en": "Nobody: the defect shows up at the first `height.toFixed(1)`."
+      "pt": "Ninguém: `altura.toFixed(1)` quebra, e `altura + 1` dá um texto errado sem avisar.",
+      "en": "Nobody: `height.toFixed(1)` breaks, and `height + 1` silently gives the wrong text."
      }
     ],
     "explicacao": {
@@ -380,12 +380,12 @@
     },
     "texto": [
      {
-      "pt": "`keyof Peca` é a união dos nomes dos campos: `'nome' | 'altura'`. E `Peca['altura']` é o tipo daquele campo. Juntos, eles ligam um nome ao valor que mora nele:",
-      "en": "`keyof Piece` is the union of its field names: `'name' | 'height'`. And `Piece['height']` is that field's type. Together they link a name to the value living there:"
+      "pt": "`keyof Peca` é a união dos nomes dos campos: `'nome' | 'altura'`. E `Peca['altura']` é o tipo daquele campo. Juntos, eles ligam um nome ao valor que mora nele.",
+      "en": "`keyof Piece` is the union of its field names: `'name' | 'height'`. And `Piece['height']` is that field's type. Together they link a name to the value living there."
      },
      {
-      "pt": "Em `campo(peca, 'altura')` a letra errada não compila, e a resposta vem com o tipo daquele campo, não uma mistura de todos.",
-      "en": "In `field(piece, 'height')` a typo does not compile, and the answer comes with that field's type, not a mix of them all."
+      "pt": "Na função abaixo, `campo(peca, 'altura')` com o nome digitado errado não compila, e a resposta vem com o tipo daquele campo, não uma mistura de todos.",
+      "en": "In the function below, `field(piece, 'height')` with a mistyped name does not compile, and the answer comes with that field's type, not a mix of them all."
      }
     ],
     "quem": "rosa",
@@ -426,7 +426,7 @@
      "fbs": {
       "5": {
        "pt": "`T[K]` aqui é `number`: a conta é válida.",
-       "en": "`T[K]` here is `number`: the sum is valid."
+       "en": "`T[K]` here is `number`: the calculation is valid."
       },
       "8": {
        "pt": "Toda lista tem `length`, então ele faz parte de `keyof number[]`.",
@@ -465,7 +465,7 @@
       "/main.ts": "export function ordenarPor(lista: object[], chave: string): object[] {\n  return lista;\n}\n\nexport function agrupar(lista: object[], chaveDe: (item: object) => string): Map<string, object[]> {\n  return new Map();\n}\n\nconst pecas = [\n  { nome: 'sol', altura: 80, cor: 'ambar' },\n  { nome: 'lua', altura: 25, cor: 'azul' },\n  { nome: 'mar', altura: 40, cor: 'azul' },\n];\nconsole.log(ordenarPor(pecas, 'altura'));"
      },
      "en": {
-      "/main.ts": "export function sortBy(list: object[], key: string): object[] {\n  return list;\n}\n\nexport function groupBy(list: object[], keyOf: (item: object) => string): Map<string, object[]> {\n  return new Map();\n}\n\nconst pieces = [\n  { name: 'sun', height: 80, color: 'amber' },\n  { name: 'moon', height: 25, color: 'blue' },\n  { name: 'mar', height: 40, color: 'blue' },\n];\nconsole.log(sortBy(pieces, 'height'));"
+      "/main.ts": "export function sortBy(list: object[], key: string): object[] {\n  return list;\n}\n\nexport function groupBy(list: object[], keyOf: (item: object) => string): Map<string, object[]> {\n  return new Map();\n}\n\nconst pieces = [\n  { name: 'sun', height: 80, color: 'amber' },\n  { name: 'moon', height: 25, color: 'blue' },\n  { name: 'sea', height: 40, color: 'blue' },\n];\nconsole.log(sortBy(pieces, 'height'));"
      }
     },
     "solucao": {
@@ -473,7 +473,7 @@
       "/main.ts": "export function ordenarPor<T>(lista: readonly T[], chave: keyof T): T[] {\n  return [...lista].sort((a, b) => (a[chave] < b[chave] ? -1 : a[chave] > b[chave] ? 1 : 0));\n}\n\nexport function agrupar<T, C>(lista: readonly T[], chaveDe: (item: T) => C): Map<C, T[]> {\n  const grupos = new Map<C, T[]>();\n  for (const item of lista) {\n    const chave = chaveDe(item);\n    const grupo = grupos.get(chave);\n    if (grupo) grupo.push(item);\n    else grupos.set(chave, [item]);\n  }\n  return grupos;\n}\n\nconst pecas = [\n  { nome: 'sol', altura: 80, cor: 'ambar' },\n  { nome: 'lua', altura: 25, cor: 'azul' },\n  { nome: 'mar', altura: 40, cor: 'azul' },\n];\nconsole.log(ordenarPor(pecas, 'altura'));"
      },
      "en": {
-      "/main.ts": "export function sortBy<T>(list: readonly T[], key: keyof T): T[] {\n  return [...list].sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0));\n}\n\nexport function groupBy<T, C>(list: readonly T[], keyOf: (item: T) => C): Map<C, T[]> {\n  const groups = new Map<C, T[]>();\n  for (const item of list) {\n    const key = keyOf(item);\n    const group = groups.get(key);\n    if (group) group.push(item);\n    else groups.set(key, [item]);\n  }\n  return groups;\n}\n\nconst pieces = [\n  { name: 'sun', height: 80, color: 'amber' },\n  { name: 'moon', height: 25, color: 'blue' },\n  { name: 'mar', height: 40, color: 'blue' },\n];\nconsole.log(sortBy(pieces, 'height'));"
+      "/main.ts": "export function sortBy<T>(list: readonly T[], key: keyof T): T[] {\n  return [...list].sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0));\n}\n\nexport function groupBy<T, C>(list: readonly T[], keyOf: (item: T) => C): Map<C, T[]> {\n  const groups = new Map<C, T[]>();\n  for (const item of list) {\n    const key = keyOf(item);\n    const group = groups.get(key);\n    if (group) group.push(item);\n    else groups.set(key, [item]);\n  }\n  return groups;\n}\n\nconst pieces = [\n  { name: 'sun', height: 80, color: 'amber' },\n  { name: 'moon', height: 25, color: 'blue' },\n  { name: 'sea', height: 40, color: 'blue' },\n];\nconsole.log(sortBy(pieces, 'height'));"
      }
     },
     "principal": {
@@ -517,7 +517,7 @@
       {
        "tipo": "tipo",
        "codigo": "const _p = [{ name: 'a', height: 1 }];\n// @ts-expect-error\nsortBy(_p, 'heigth');",
-       "fb": "`sortBy(pieces, 'altra')` compiled. Constrain the key: `key: keyof T`."
+       "fb": "`sortBy(pieces, 'heigth')` compiled. Constrain the key: `key: keyof T`."
       },
       {
        "tipo": "tipo",
@@ -740,8 +740,8 @@
     },
     "texto": [
      {
-      "pt": "Sete utilitários resolvem o dia a dia, e você já conhece quatro. Os outros trabalham com uniões e funções: `Extract<U, X>` fica com os casos que combinam, `Exclude<U, X>` tira, `NonNullable<T>` tira `null` e `undefined`. `ReturnType<typeof f>` é o que a função devolve, `Parameters<typeof f>` o que ela recebe, e `Awaited<...>` abre a promessa.",
-      "en": "Seven or so utilities cover daily work, and you already know four. The others work on unions and functions: `Extract<U, X>` keeps the matching cases, `Exclude<U, X>` removes them, `NonNullable<T>` removes `null` and `undefined`. `ReturnType<typeof f>` is what the function returns, `Parameters<typeof f>` what it takes, and `Awaited<...>` opens the promise."
+      "pt": "Você já conhece `Partial`, `Pick`, `Omit` e `Record`. Outros seis completam o dia a dia, e trabalham com uniões e funções: `Extract<U, X>` fica com os casos que combinam, `Exclude<U, X>` tira, `NonNullable<T>` tira `null` e `undefined`. `ReturnType<typeof f>` é o que a função devolve, `Parameters<typeof f>` o que ela recebe, e `Awaited<...>` abre a promessa.",
+      "en": "You already know `Partial`, `Pick`, `Omit` and `Record`. Six more round out daily work, and they deal with unions and functions: `Extract<U, X>` keeps the matching cases, `Exclude<U, X>` removes them, `NonNullable<T>` removes `null` and `undefined`. `ReturnType<typeof f>` is what the function returns, `Parameters<typeof f>` what it takes, and `Awaited<...>` opens the promise."
      },
      {
       "pt": "Uma armadilha: `Omit<Peca, 'codgo'>`, com a chave digitada errada, **compila** e não tira nada. `Pick` confere as chaves; `Omit` não.",
@@ -1431,13 +1431,13 @@
     "tipo": "escolha",
     "pergunta": {
      "pt": "Uma revisão traz `type Rotulo<T> = T extends 'azul' ? 'Azul' : T extends 'rubi' ? 'Rubi' : T extends 'ambar' ? 'Âmbar' : never` para mostrar o nome das cores na tela. O que você sugere?",
-     "en": "A review brings `type Tag<T> = T extends 'blue' ? 'Blue' : T extends 'ruby' ? 'Ruby' : T extends 'amber' ? 'Amber' : never` to show colour names on screen. What do you suggest?"
+     "en": "A review brings `type Tag<T> = T extends 'blue' ? 'Blue' : T extends 'ruby' ? 'Ruby' : T extends 'amber' ? 'Amber' : never` to show color names on screen. What do you suggest?"
     },
     "opcoes": [
      {
       "texto": {
        "pt": "Manter e acrescentar um caso por cor, porque tipo é mais seguro que objeto",
-       "en": "Keep it and add one case per colour, because a type is safer than an object"
+       "en": "Keep it and add one case per color, because a type is safer than an object"
       },
       "ok": false,
       "fb": {
@@ -1448,23 +1448,23 @@
      {
       "texto": {
        "pt": "Trocar por `string`, porque nome de cor não precisa de tipo nenhum",
-       "en": "Replace it with `string`, because colour names need no type at all"
+       "en": "Replace it with `string`, because color names need no type at all"
       },
       "ok": false,
       "fb": {
        "pt": "Aí ninguém avisa quando falta o nome de uma cor.",
-       "en": "Then nobody warns you when a colour's name is missing."
+       "en": "Then nobody warns you when a color's name is missing."
       }
      },
      {
       "texto": {
        "pt": "Um objeto `Record<Cor, string>`: resolve na tela e cobra cor nova",
-       "en": "A `Record<Color, string>` object: it works on screen and demands new colours"
+       "en": "A `Record<Color, string>` object: it works on screen and demands new colors"
       },
       "ok": true,
       "fb": {
        "pt": "Isso. A tela precisa de um **valor**. O objeto existe quando o programa roda, e o `Record` acusa a cor que faltar.",
-       "en": "Yes. The screen needs a **value**. The object exists when the program runs, and `Record` flags any missing colour."
+       "en": "Yes. The screen needs a **value**. The object exists when the program runs, and `Record` flags any missing color."
       }
      },
      {
@@ -1490,7 +1490,7 @@
      },
      {
       "pt": "Um objeto com uma entrada por cor, tipado como `Record<Cor, string>`.",
-      "en": "An object with one entry per colour, typed as `Record<Color, string>`."
+      "en": "An object with one entry per color, typed as `Record<Color, string>`."
      }
     ],
     "explicacao": {
@@ -1719,7 +1719,7 @@
       {
        "tipo": "teste",
        "codigo": "expect(buildTable([{ name: 'moon', height: 25 }], [{ field: 'name', title: 'N' }, { field: 'height', title: 'A', format: v => `${v / 10} cm` }])).toEqual([['N', 'A'], ['moon', '2.5 cm']]);",
-       "fb": "Titles on the first row, and each cell formatted when there is a `format`: `[['N', 'A'], ['lua', '2.5 cm']]`."
+       "fb": "Titles on the first row, and each cell formatted when there is a `format`: `[['N', 'A'], ['moon', '2.5 cm']]`."
       },
       {
        "tipo": "teste",

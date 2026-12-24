@@ -1,7 +1,7 @@
 """Mundo 01 · Shell: anotação e inferência, literais, any contra unknown, e o que sobra quando o programa roda."""
 from base import P, T, banca, classificar, codigo, encaixe, escolha, glossario, ideia, licao, linha, op
 
-glossario({"lua": "moon", "roxo": "purple", "somaFrete": "addShipping", "frete": "shipping", "area": "area", "precoCentavos": "priceInCents", "bruto": "raw", "lerPreco": "readPrice", "rotulo": "caption", "espessura": "thickness",
+glossario({"moldura": "frame", "lua": "moon", "roxo": "purple", "somaFrete": "addShipping", "frete": "shipping", "area": "area", "precoCentavos": "priceInCents", "bruto": "raw", "lerPreco": "readPrice", "rotulo": "caption", "espessura": "thickness",
            "resposta": "response", "tamanho": "size", "paleta": "palette", "corDaJanela": "windowColor", "pintar": "paint", "pronta": "ready", "medida": "measure", "lerMedida": "readMeasure", "montarEtiqueta": "makeLabel",
            "emReais": "inReais", "lote": "batch", "descrever": "describe", "conteudo": "content", "desconto": "discount", "comDesconto": "withDiscount", "corPadrao": "defaultColor", "fundo": "background", "borda": "border", "tema": "theme", "entrada": "input", "outra": "other", "fixo": "fixed", "escolhida": "chosen", "corredor": "hallway", "dobro": "double", "soma": "sum", "grandes": "tall", "dado": "incoming", "Tamanho": "Size"})
 
@@ -54,7 +54,7 @@ function area(largura: number, altura: number) {
 
 const medida = { largura: 40, altura: '60' };
 const total = area(medida.largura, medida.altura);
-const etiqueta = 'Área: ' + total;
+const etiqueta = '«Área|Area»: ' + total;
 """, 6, "Argument of type 'string' is not assignable to parameter of type 'number'.",
               [("Procure o ponto em que um valor entra num lugar que já disse o que aceita.", "Look for the spot where a value enters a place that already said what it accepts."),
                ("Um objeto pode guardar texto e número sem problema. Uma função com `: number` não aceita qualquer coisa.", "An object can hold text and numbers with no trouble. A function with `: number` does not take just anything."),
@@ -108,8 +108,8 @@ console.log(vidro.toFixed(2));
         ideia(("const guarda o detalhe, let alarga", "const keeps the detail, let widens"), [
             ("`const cor = 'azul'` tem o tipo `'azul'`: um **tipo literal**, porque nunca vai mudar. `let cor = 'azul'` vira `string`, porque pode mudar para qualquer texto. Isso se chama alargamento.",
              "`const color = 'blue'` has the type `'blue'`: a **literal type**, because it will never change. `let color = 'blue'` becomes `string`, because it may change to any text. This is called widening."),
-            ("Dentro de um objeto, a propriedade também alarga, mesmo com `const` na frente: o objeto é fixo, o conteúdo não. Para congelar tudo, use `as const`.",
-             "Inside an object the property widens too, even with `const` in front: the object is fixed, its contents are not. To freeze everything, use `as const`.")],
+            ("Dentro de um objeto, a propriedade também alarga, mesmo com `const` na frente: o objeto é fixo, o conteúdo não. Para fixar tudo **no tipo**, use `as const` (rodando, o objeto continua mudável).",
+             "Inside an object the property widens too, even with `const` in front: the object is fixed, its contents are not. To pin everything **in the type**, use `as const` (at run time the object can still change).")],
             quem="rosa", **T("""
 const cor = 'azul';            // tipo: 'azul' || type: 'blue'
 let outra = 'azul';            // tipo: string || type: string
@@ -153,7 +153,7 @@ let escolhida = 'azul';
 const vidro = { cor: 'azul' };
 const fixo = { cor: 'verde' } as const;
 """)),
-        codigo(("O tema da catedral tem um erro de digitação que ninguém viu. Faça o compilador conferir que **toda** cor é um código `#...`, sem perder os nomes: `tema.borda` tem de continuar existindo e `tema.xyz` tem de dar erro. Para ler o código: `type Cor` dá um nome ao tipo, e `keyof typeof tema` quer dizer “um dos nomes de `tema`” (você estuda os dois no mundo 2).", "The cathedral theme has a typo nobody saw. Make the compiler check that **every** color is a `#...` code, without losing the names: `theme.border` must still exist and `theme.xyz` must be an error. To read the code: `type Color` names a type, and `keyof typeof theme` means “one of the names in `theme`” (you study both in world 2)."), """
+        codigo(("O tema da catedral tem um erro de digitação que ninguém viu. Faça o compilador conferir que **toda** cor é um código `#...`, sem perder os nomes: `tema.borda` tem de continuar existindo e `tema.xyz` tem de dar erro. Use `satisfies`, sem escrever a lista de nomes à mão. Para ler o código: `type Cor` dá um nome ao tipo, e `keyof typeof tema` quer dizer “um dos nomes de `tema`” (você estuda os dois no mundo 2).", "The cathedral theme has a typo nobody saw. Make the compiler check that **every** color is a `#...` code, without losing the names: `theme.border` must still exist and `theme.xyz` must be an error. Use `satisfies`, without writing the list of names by hand. To read the code: `type Color` names a type, and `keyof typeof theme` means “one of the names in `theme`” (you study both in world 2)."), """
 type Cor = `#${string}`;
 
 const tema = {
@@ -182,14 +182,14 @@ export function pintar(nome: keyof typeof tema): Cor {
 
 console.log(pintar('borda'));
 """, [("tipo", "type _a = Vale<Igual<keyof typeof tema, 'fundo' | 'borda' | 'texto'>>;", "O tema esqueceu os nomes das cores: uma anotação `Record<string, Cor>` apaga as chaves. Procure a palavra que confere sem apagar.", "The theme forgot its color names: a `Record<string, Color>` annotation erases the keys. Look for the word that checks without erasing."),
-      ("texto", "satisfies", "Compila, mas nada impede a próxima cor sem `#` de chegar até o uso. Confira o objeto inteiro contra o contrato, no lugar onde ele nasce.", "It compiles, but nothing stops the next color without `#` from reaching its use. Check the whole object against the contract, where it is born."),
+      ("texto", "satisfies", "Falta o `satisfies`. Sem conferência, a próxima cor sem `#` só aparece no uso; com a lista de nomes escrita à mão, há dois lugares para manter iguais.", "`satisfies` is missing. With no check, the next color without `#` only shows up where it is used; with the names listed by hand, you have two places to keep in sync."),
       ("roda", "tema.borda === '#f0b44a'", "A borda deve ser `#f0b44a`.", "The border should be `#f0b44a`.")],
                [("Você quer duas coisas ao mesmo tempo: conferir e não esquecer. Qual das três formas do cartão faz isso?", "You want two things at once: check and not forget. Which of the three forms on the card does that?"),
                 ("`{ ... } satisfies Tipo` vai depois da chave que fecha o objeto.", "`{ ... } satisfies Type` goes after the brace that closes the object."),
                 ("`} satisfies Record<string, Cor>;` e o compilador aponta `borda`: falta o `#`.", "`} satisfies Record<string, Color>;` and the compiler points at `border`: the `#` is missing.")],
                ("O erro agora aparece na linha da cor errada, e não três arquivos depois. Além disso, `keyof typeof tema` continua sabendo os três nomes.", "The error now shows on the line of the wrong color, not three files later. And `keyof typeof theme` still knows all three names."),
                pecas=["satisfies", "as const", "Record<string, Cor>"]),
-    ], ("Anote as fronteiras, deixe o miolo inferir. `as const` congela; `satisfies` confere sem esquecer.", "Annotate the boundaries, let the inside be inferred. `as const` freezes; `satisfies` checks without forgetting.")),
+    ], ("Anote as fronteiras, deixe o miolo inferir. `as const` fixa os literais no tipo; `satisfies` confere sem esquecer.", "Annotate the boundaries, let the inside be inferred. `as const` pins the literals in the type; `satisfies` checks without forgetting.")),
 
     licao(("any apaga a luz", "any turns off the light"), 9, [
         ideia(("O vidro que aceita tudo", "The pane that accepts anything"), [

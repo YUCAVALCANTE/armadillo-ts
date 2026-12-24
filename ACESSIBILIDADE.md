@@ -1,11 +1,21 @@
-# Acessibilidade · site da ementa do Armadillo.ts
+# Acessibilidade do Armadillo.ts
 
-Meta: WCAG 2.2 nível AA.
+Meta: WCAG 2.2 nível AA, no jogo, na ementa e nas aulas.
 
-- Teste automático (`testes/acessibilidade.mjs`, roda no CI): axe-core com as regras WCAG 2.0, 2.1 e 2.2 A/AA e boas práticas, em português e inglês, no computador (1280 px), no celular (390 px) e em 320 px, com e sem animação, e com todos os mundos da ementa abertos. Também confere rolagem lateral e alvos de toque de pelo menos 24 px.
-- Todo o conteúdo está no HTML antes do JavaScript; o script só troca o idioma, anima o painel e filtra a ementa.
-- Botão de pausar animações no topo (fica guardado no navegador) e respeito a "reduzir movimento" do sistema.
-- Ementa em `<details>`/`<summary>`: abre com teclado e leitor de tela sem script.
-- O mascote tem descrição em texto; a arte decorativa fica escondida dos leitores de tela.
-- Nenhuma informação depende só de cor: status e alertas têm texto.
-- Testes com pessoas e tecnologias assistivas ainda são necessários antes de declarar conformidade total.
+## O que o jogo faz
+
+- **Tudo com teclado.** Nenhum exercício pede arrastar: encaixar, ordenar, marcar e escolher são botões e campos nativos. No editor, a tecla Tab segue para o próximo controle, e o recuo tem um botão próprio: ninguém fica preso.
+- **Leitor de tela.** Cada bancada diz o que mudou numa região viva. Os erros do compilador são uma lista de texto com arquivo e linha, e cada item leva à linha no editor; o sublinhado colorido é só um reforço.
+- **Nunca só cor.** Certo e errado têm ícone e palavra; o que está travado tem cadeado e texto.
+- **Movimento.** Respeita "reduzir movimento" do sistema e tem um ajuste próprio. Na ementa há um botão de pausar.
+- **Leitura.** Ajuste de texto maior, linhas curtas, fontes locais, três pistas por pergunta e nenhum limite de tempo.
+- **Sem JavaScript**, a ementa e as 40 aulas continuam completas.
+- **O assunto também é aula**: o mundo 8 ensina rótulo, erro ligado ao campo e foco, e as telas que a pessoa escreve passam pelo axe.
+
+## Como conferimos
+
+`testes/acessibilidade.mjs` roda em todo pull request: axe-core com as regras WCAG 2.0, 2.1 e 2.2 A/AA e boas práticas, no computador (1280 px), num celular e em 320 px, passando pelo mapa, lições, cada bancada, editor, erros, prévia, revisão, caderno, certificado, conta, ementa, aulas e 404. Também confere rolagem lateral, alvos de toque de pelo menos 24 px e foco escondido atrás da faixa de baixo.
+
+## O que ainda falta
+
+Teste automático não prova conformidade. Ainda não houve teste com pessoas que usam leitor de tela, ampliação ou controle por voz. Encontrou uma barreira? Abra uma issue contando a tela e a tecnologia que você usa.

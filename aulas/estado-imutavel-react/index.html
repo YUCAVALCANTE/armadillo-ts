@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Estado imutável em React: troque o objeto, não mexa nele · Armadillo.ts</title>
+<meta name="description" content="O React compara a referência. Atualize objetos e listas aninhadas com cópias em cada nível do caminho que mudou.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/estado-imutavel-react/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/estado-imutavel-react/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Estado imutável em React: troque o objeto, não mexa nele · Armadillo.ts">
+<meta property="og:description" content="O React compara a referência. Atualize objetos e listas aninhadas com cópias em cada nível do caminho que mudou.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/estado-imutavel-react/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Estado imutável em React: troque o objeto, não mexa nele","description":"O React compara a referência. Atualize objetos e listas aninhadas com cópias em cada nível do caminho que mudou.","url":"https://yucavalcante.com/armadillo-ts/aulas/estado-imutavel-react/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Imutabilidade"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Estado imutável em React","item":"https://yucavalcante.com/armadillo-ts/aulas/estado-imutavel-react/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m07-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 07</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 07 · Luz</p>
+      <h1>Estado imutável em React: troque o objeto, não mexa nele</h1>
+      <p class="lead">O React compara a referência. Atualize objetos e listas aninhadas com cópias em cada nível do caminho que mudou.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m07.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>O React compara a referência</h3>
+      <p><code>pecas.push(nova); setPecas(pecas)</code> entrega a <strong>mesma</strong> lista. O React compara com <code>Object.is</code>, vê que nada mudou e não desenha. Pior: a foto do render anterior foi alterada pelas costas.</p>
+      <p>Entregue sempre um valor novo: <code>[...pecas, nova]</code>, <code>pecas.filter(...)</code>, <code>pecas.map(...)</code>, <code>{ ...peca, aceso: true }</code>.</p>
+      <h3>Cópia rasa</h3>
+      <p><code>{ ...pedido }</code> copia só o primeiro andar. <code>copia.endereco</code> ainda é o mesmo objeto. Para mudar a cidade, copie cada andar do caminho, e só ele, como no exemplo.</p>
+      <p>Com <code>Set</code> e <code>Map</code> é igual: crie outro, <code>new Set(antigo)</code>, e mude o novo. Se o caminho tem quatro andares, o problema costuma ser a forma do estado: achate-a.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>type Pedido = { cliente: string; endereco: { rua: string; cidade: string } };
+
+const mudarCidade = (pedido: Pedido, cidade: string): Pedido =&gt; ({
+  ...pedido,
+  endereco: { ...pedido.endereco, cidade },
+});</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Imutabilidade</dt><dd>Não alterar o que existe: criar uma versão nova com a mudança.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Escreva as três trocas do estado da janela, sem mexer no que recebem: <code>alternar(paineis, id)</code> acende ou apaga aquele painel; <code>pintar(paineis, id, cor)</code> muda <code>vidro.cor</code>; <code>marcar(ids, id)</code> recebe um <code>ReadonlySet</code>, e devolve outro com o <code>id</code> incluído ou, se já estava, retirado. Painel que não mudou continua <strong>o mesmo objeto</strong>.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>export type Painel = { id: string; aceso: boolean; vidro: { cor: string; altura: number } };
+
+export function alternar(paineis: readonly Painel[], id: string): Painel[] {
+  return paineis.map((p) =&gt; (p.id === id ? { ...p, aceso: !p.aceso } : p));
+}
+
+export function pintar(paineis: readonly Painel[], id: string, cor: string): Painel[] {
+  return paineis.map((p) =&gt; (p.id === id ? { ...p, vidro: { ...p.vidro, cor } } : p));
+}
+
+export function marcar(ids: ReadonlySet&lt;string&gt;, id: string): Set&lt;string&gt; {
+  const novas = new Set(ids);
+  if (!novas.delete(id)) novas.add(id);
+  return novas;
+}</code></pre>
+      <p class="conclusao">Guardar o mesmo objeto quando nada mudou é o que permite ao React pular o que está igual.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Estado novo é objeto novo, em cada andar do caminho que mudou.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m07-2">Jogar “Troque, não mexa”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Replace, do not touch</summary>
+      <p><code>pieces.push(added); setPieces(pieces)</code> hands over the <strong>same</strong> list. React compares with <code>Object.is</code>, sees nothing changed and does not draw. Worse: the previous render&#x27;s snapshot was altered behind its back.</p>
+      <p>Always hand over a new value: <code>[...pieces, added]</code>, <code>pieces.filter(...)</code>, <code>pieces.map(...)</code>, <code>{ ...piece, lit: true }</code>.</p>
+      <p><code>{ ...order }</code> copies only the first level. <code>copy.address</code> is still the same object. To change the city, copy each level along the way, and only those, as in the example.</p>
+      <p>With <code>Set</code> and <code>Map</code> it is the same: create another, <code>new Set(old)</code>, and change the new one. If the path has four levels, the problem is usually the shape of the state: flatten it.</p>
+    <p>New state means a new object, at every level of the path that changed.</p>
+    <p><a href="../../?lang=en#/licao/m07-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../usestate-typescript-regras-dos-hooks/">useState com TypeScript e as regras dos hooks</a></li><li>Depois: <a href="../estado-derivado-e-elevar-estado-react/">Estado derivado e onde guardar o estado em React</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

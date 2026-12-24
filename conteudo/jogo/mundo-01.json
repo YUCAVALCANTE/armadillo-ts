@@ -89,7 +89,7 @@
      "tipo": "linha",
      "codigo": {
       "pt": "function area(largura: number, altura: number) {\n  return largura * altura;\n}\n\nconst medida = { largura: 40, altura: '60' };\nconst total = area(medida.largura, medida.altura);\nconst etiqueta = 'Área: ' + total;",
-      "en": "function area(width: number, height: number) {\n  return width * height;\n}\n\nconst measure = { width: 40, height: '60' };\nconst total = area(measure.width, measure.height);\nconst label = 'Área: ' + total;"
+      "en": "function area(width: number, height: number) {\n  return width * height;\n}\n\nconst measure = { width: 40, height: '60' };\nconst total = area(measure.width, measure.height);\nconst label = 'Area: ' + total;"
      },
      "certa": 6,
      "erro": {
@@ -362,8 +362,8 @@
       "en": "`const color = 'blue'` has the type `'blue'`: a **literal type**, because it will never change. `let color = 'blue'` becomes `string`, because it may change to any text. This is called widening."
      },
      {
-      "pt": "Dentro de um objeto, a propriedade também alarga, mesmo com `const` na frente: o objeto é fixo, o conteúdo não. Para congelar tudo, use `as const`.",
-      "en": "Inside an object the property widens too, even with `const` in front: the object is fixed, its contents are not. To freeze everything, use `as const`."
+      "pt": "Dentro de um objeto, a propriedade também alarga, mesmo com `const` na frente: o objeto é fixo, o conteúdo não. Para fixar tudo **no tipo**, use `as const` (rodando, o objeto continua mudável).",
+      "en": "Inside an object the property widens too, even with `const` in front: the object is fixed, its contents are not. To pin everything **in the type**, use `as const` (at run time the object can still change)."
      }
     ],
     "quem": "rosa",
@@ -480,7 +480,7 @@
      "tipo": "encaixe",
      "alvo": {
       "pt": "type Moldura = 'azul' | 'verde' | 'ambar';",
-      "en": "type Moldura = 'blue' | 'green' | 'amber';"
+      "en": "type Frame = 'blue' | 'green' | 'amber';"
      },
      "itens": [
       {
@@ -578,8 +578,8 @@
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "O tema da catedral tem um erro de digitação que ninguém viu. Faça o compilador conferir que **toda** cor é um código `#...`, sem perder os nomes: `tema.borda` tem de continuar existindo e `tema.xyz` tem de dar erro. Para ler o código: `type Cor` dá um nome ao tipo, e `keyof typeof tema` quer dizer “um dos nomes de `tema`” (você estuda os dois no mundo 2).",
-     "en": "The cathedral theme has a typo nobody saw. Make the compiler check that **every** color is a `#...` code, without losing the names: `theme.border` must still exist and `theme.xyz` must be an error. To read the code: `type Color` names a type, and `keyof typeof theme` means “one of the names in `theme`” (you study both in world 2)."
+     "pt": "O tema da catedral tem um erro de digitação que ninguém viu. Faça o compilador conferir que **toda** cor é um código `#...`, sem perder os nomes: `tema.borda` tem de continuar existindo e `tema.xyz` tem de dar erro. Use `satisfies`, sem escrever a lista de nomes à mão. Para ler o código: `type Cor` dá um nome ao tipo, e `keyof typeof tema` quer dizer “um dos nomes de `tema`” (você estuda os dois no mundo 2).",
+     "en": "The cathedral theme has a typo nobody saw. Make the compiler check that **every** color is a `#...` code, without losing the names: `theme.border` must still exist and `theme.xyz` must be an error. Use `satisfies`, without writing the list of names by hand. To read the code: `type Color` names a type, and `keyof typeof theme` means “one of the names in `theme`” (you study both in world 2)."
     },
     "base": {
      "pt": {
@@ -611,7 +611,7 @@
       {
        "tipo": "texto",
        "codigo": "satisfies",
-       "fb": "Compila, mas nada impede a próxima cor sem `#` de chegar até o uso. Confira o objeto inteiro contra o contrato, no lugar onde ele nasce."
+       "fb": "Falta o `satisfies`. Sem conferência, a próxima cor sem `#` só aparece no uso; com a lista de nomes escrita à mão, há dois lugares para manter iguais."
       },
       {
        "tipo": "roda",
@@ -628,7 +628,7 @@
       {
        "tipo": "texto",
        "codigo": "satisfies",
-       "fb": "It compiles, but nothing stops the next color without `#` from reaching its use. Check the whole object against the contract, where it is born."
+       "fb": "`satisfies` is missing. With no check, the next color without `#` only shows up where it is used; with the names listed by hand, you have two places to keep in sync."
       },
       {
        "tipo": "roda",
@@ -671,8 +671,8 @@
    }
   ],
   "diario": {
-   "pt": "Anote as fronteiras, deixe o miolo inferir. `as const` congela; `satisfies` confere sem esquecer.",
-   "en": "Annotate the boundaries, let the inside be inferred. `as const` freezes; `satisfies` checks without forgetting."
+   "pt": "Anote as fronteiras, deixe o miolo inferir. `as const` fixa os literais no tipo; `satisfies` confere sem esquecer.",
+   "en": "Annotate the boundaries, let the inside be inferred. `as const` pins the literals in the type; `satisfies` checks without forgetting."
   }
  },
  {

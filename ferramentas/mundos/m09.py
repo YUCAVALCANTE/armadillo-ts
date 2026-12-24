@@ -57,20 +57,19 @@ export const Mostra = () => (
 );
 """, TELA.replace("type ", "export type ") + """
 export function Catalogo({ tela, tentar }: { tela: Tela; tentar: () => void }) {
-  switch (tela.tipo) {
-    case 'carregando':
-      return <p role="status">«Abrindo o catálogo...|Opening the catalogue...»</p>;
-    case 'falhou':
-      return (
+  return (
+    <section>
+      <p role="status">{tela.tipo === 'carregando' && '«Abrindo o catálogo...|Opening the catalogue...»'}</p>
+      {tela.tipo === 'falhou' && (
         <div role="alert">
           <p>{tela.mensagem}</p>
           <button type="button" onClick={tentar}>«Tentar de novo|Try again»</button>
         </div>
-      );
-    case 'pronto':
-      if (tela.pecas.length === 0) return <p>«Nenhuma peça por aqui.|No pieces here.»</p>;
-      return <ul>{tela.pecas.map((p) => <li key={p.id}>{p.nome}</li>)}</ul>;
-  }
+      )}
+      {tela.tipo === 'pronto' && tela.pecas.length === 0 && <p>«Nenhuma peça por aqui.|No pieces here.»</p>}
+      {tela.tipo === 'pronto' && tela.pecas.length > 0 && <ul>{tela.pecas.map((p) => <li key={p.id}>{p.nome}</li>)}</ul>}
+    </section>
+  );
 }
 
 export const Mostra = () => (
@@ -83,9 +82,9 @@ export const Mostra = () => (
 """, [("teste", "render(<Catalogo tela={{ tipo: 'carregando' }} tentar={() => {}} />); expect(screen.getByRole('status')).toHaveTextContent('«Abrindo o catálogo|Opening the catalogue»'); expect(screen.queryByRole('list')).toBeNull();", "Carregando: um `role=\"status\"` com `Abrindo o catálogo...`, e nenhuma lista.", "Loading: a `role=\"status\"` with `Opening the catalogue...`, and no list."),
       ("teste", "const f = vi.fn(); render(<Catalogo tela={{ tipo: 'falhou', mensagem: 'xyz' }} tentar={f} />); expect(screen.getByRole('alert')).toHaveTextContent('xyz'); await user.click(screen.getByRole('button', { name: '«Tentar de novo|Try again»' })); expect(f).toHaveBeenCalledTimes(1);", "Falhou: um `role=\"alert\"` com a mensagem recebida, e o botão `Tentar de novo` chama `tentar`.", "Failed: a `role=\"alert\"` with the given message, and the `Try again` button calls `retry`."),
       ("teste", "const { container } = render(<Catalogo tela={{ tipo: 'pronto', pecas: [] }} tentar={() => {}} />); expect(container).toHaveTextContent('«Nenhuma peça por aqui.|No pieces here.»'); expect(screen.queryByRole('list')).toBeNull();", "Vazio: diga `Nenhuma peça por aqui.`, sem lista vazia.", "Empty: say `No pieces here.`, with no empty list."),
-      ("teste", "render(<Catalogo tela={{ tipo: 'pronto', pecas: [{ id: 'a', nome: 'x' }, { id: 'b', nome: 'y' }] }} tentar={() => {}} />); expect(screen.getAllByRole('listitem')).toHaveLength(2); expect(screen.queryByRole('status')).toBeNull(); expect(screen.queryByRole('alert')).toBeNull();", "Com duas peças: dois itens, sem aviso de espera nem de erro.", "With two pieces: two items, with no waiting or error notice.")],
-               [("Quantas telas diferentes há? Conte o vazio.", "How many different screens are there? Count the empty one."), ("`switch (tela.tipo)`, e dentro de `'pronto'` um `if` para a lista vazia.", "`switch (screenState.kind)`, and inside `'ready'` an `if` for the empty list."), ("`<div role=\"alert\"><p>{tela.mensagem}</p><button type=\"button\" onClick={tentar}>Tentar de novo</button></div>`", "`<div role=\"alert\"><p>{screenState.message}</p><button type=\"button\" onClick={retry}>Try again</button></div>`")],
-               ("Quatro telas honestas, e nenhuma em branco. O componente nem sabe de onde os dados vêm, e por isso é tão fácil de testar.", "Four honest screens, none of them blank. The component does not even know where the data comes from, which is why it is so easy to test."), pecas=["switch (tela.tipo)", "role=\"status\"", "role=\"alert\"", "onClick={tentar}"], react=True),
+      ("teste", "render(<Catalogo tela={{ tipo: 'pronto', pecas: [{ id: 'a', nome: 'x' }, { id: 'b', nome: 'y' }] }} tentar={() => {}} />); expect(screen.getAllByRole('listitem')).toHaveLength(2); expect(screen.queryByRole('status')?.textContent ?? '').toBe(''); expect(screen.queryByRole('alert')).toBeNull();", "Com duas peças: dois itens, sem aviso de espera nem de erro.", "With two pieces: two items, with no waiting or error notice.")],
+               [("Quantas telas diferentes há? Conte o vazio.", "How many different screens are there? Count the empty one."), ("Deixe o `role=\"status\"` sempre na tela e mude só o texto dele: uma região que nasce já com texto nem sempre é lida. Depois, um pedaço para cada `tela.tipo`.", "Keep the `role=\"status\"` always on screen and change only its text: a region born with text is not always read out. Then, one part for each `screenState.kind`."), ("`<div role=\"alert\"><p>{tela.mensagem}</p><button type=\"button\" onClick={tentar}>Tentar de novo</button></div>`", "`<div role=\"alert\"><p>{screenState.message}</p><button type=\"button\" onClick={retry}>Try again</button></div>`")],
+               ("Quatro telas honestas, e nenhuma em branco. O componente nem sabe de onde os dados vêm, e por isso é tão fácil de testar.", "Four honest screens, none of them blank. The component does not even know where the data comes from, which is why it is so easy to test."), pecas=["tela.tipo === 'pronto' &&", "role=\"status\"", "role=\"alert\"", "onClick={tentar}"], react=True),
         escolha(("O código faz `const r = await fetch('/pecas'); const dados = await r.json();` dentro de um `try`. O servidor responde **404** com uma página de erro em JSON. O que acontece?", "The code does `const r = await fetch('/pieces'); const data = await r.json();` inside a `try`. The server answers **404** with an error page in JSON. What happens?"), [
             op("Nada falha: `dados` recebe o JSON do erro, como se fosse o catálogo", "Nothing fails: `data` gets the error's JSON, as if it were the catalogue", "Isso. `fetch` só rejeita quando a **rede** falha. Confira `r.ok` antes de ler.", "Yes. `fetch` only rejects when the **network** fails. Check `r.ok` before reading.", ok=True),
             op("O `fetch` rejeita, e o `catch` recebe um erro com o número 404", "`fetch` rejects, and the `catch` gets an error with the number 404", "É o que quase todo mundo espera. O 404 é uma resposta, e a promessa se cumpre.", "It is what nearly everyone expects. A 404 is a response, and the promise is fulfilled."),
@@ -210,8 +209,8 @@ console.log(lerCatalogo([{ id: 'a', nome: '«Lua|Moon»', preco: 0 }, { id: 'b',
 
     licao(("A resposta atrasada", "The late reply"), 13, [
         ideia(("Efeito", "Effect"), [
-            ("`useEffect` liga o componente a algo **de fora** do React: rede, relógio, janela. Ele roda depois do render, quando um valor da lista de dependências mudou. A função que ele devolve é a **limpeza**: roda antes do próximo efeito e quando o componente sai.",
-             "`useEffect` connects the component to something **outside** React: network, clock, window. It runs after the render, when a value in the dependency list changed. The function it returns is the **cleanup**: it runs before the next effect and when the component leaves."),
+            ("`useEffect` liga o componente a algo **de fora** do React: rede, relógio, janela. Ele roda depois do primeiro render e, dali em diante, quando um valor da lista de dependências muda. Com `[]`, só na montagem; sem lista, depois de todo render. A função que ele devolve é a **limpeza**: roda antes do próximo efeito e quando o componente sai.",
+             "`useEffect` connects the component to something **outside** React: network, clock, window. It runs after the first render and, from then on, when a value in the dependency list changes. With `[]`, only on mount; with no list, after every render. The function it returns is the **cleanup**: it runs before the next effect and when the component leaves."),
             ("Efeito não é “quando mudar, faça”. Para uma conta, calcule no render. Para um clique, use a função do clique.",
              "An effect is not “when this changes, do that”. For a calculation, compute while rendering. For a click, use the click's function.")],
             termo=(("Limpeza (cleanup)", "Cleanup"), ("A função que desfaz o que o efeito ligou.", "The function that undoes what the effect connected."))),
@@ -228,7 +227,10 @@ function useTexto(url: string) {
   useEffect(() => {
     const controle = new AbortController();
     fetch(url, { signal: controle.signal })
-      .then((r) => r.text())
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.text();
+      })
       .then(setTexto)
       .catch((e: unknown) => { if (!controle.signal.aborted) console.error(e); });
     return () => controle.abort();
@@ -299,7 +301,7 @@ export function Busca({ buscar }: { buscar: Buscar }) {
     <section>
       <label>«Peça|Piece» <input value={termo} onChange={(e) => setTermo(e.target.value)} /></label>
       <p role="status">{termo !== '' && !chegou && '«Buscando...|Searching...»'}</p>
-      {chegou?.nomes === null && <p role="alert">«Não deu para buscar. Tente de novo.|The search failed. Try again.»</p>}
+      {chegou?.nomes === null && <p role="alert">«Não deu para buscar. Mude o texto para buscar outra vez.|Could not search. Change the text to search again.»</p>}
       <ul>{chegou?.nomes?.map((n) => <li key={n}>{n}</li>)}</ul>
     </section>
   );
@@ -320,7 +322,7 @@ export const Mostra = () => <Busca buscar={demo} />;
         ("teste", "let ok = (_r: string[]) => {}; render(<BUSCA buscar={() => new Promise<string[]>(r => { ok = r; })} />); await user.type(screen.getByRole('textbox'), 'a'); expect(screen.getByRole('status')).toHaveTextContent('«Buscando|Searching»'); await act(async () => ok(['x'])); expect(screen.queryByRole('status')?.textContent ?? '').not.toMatch(/«Buscando|Searching»/);".replace("BUSCA", "«Busca|Search»"), "Enquanto a resposta não chega, um `role=\"status\"` com `Buscando...`. Quando chega, o texto sai.", "Until the reply arrives, a `role=\"status\"` with `Searching...`. When it arrives, the text goes away.")],
                [("Quem sabe que o pedido velho não interessa mais? A limpeza do efeito.", "Who knows the old request no longer matters? The effect's cleanup."), ("Crie o `AbortController` dentro do efeito e devolva `() => controle.abort()`.", "Create the `AbortController` inside the effect and return `() => controller.abort()`."), ("Antes de cada `set`, dentro do `then` e do `catch`: `if (controle.signal.aborted) return;`. E guarde a resposta **com o termo** dela: `{ termo, nomes }`. Se o termo da tela é outro, ainda está buscando.", "Before each `set`, inside the `then` and the `catch`: `if (controller.signal.aborted) return;`. And keep the reply **with its term**: `{ term, names }`. If the term on screen is another, it is still searching.")],
                ("O defeito que só aparece com rede ruim, consertado e com um teste que o provoca de propósito.", "The defect that only shows on a bad network, fixed and with a test that provokes it on purpose."), pecas=["new AbortController()", "return () => controle.abort();", "controle.signal.aborted", "role=\"alert\""], react=True),
-        codigo(("Quem digita “rosácea” dispara oito buscas. Escreva o hook `useAtrasado(valor, ms)`: ele devolve o valor, mas só depois que ele fica parado por `ms` milissegundos. Na tela, `const calmo = useAtrasado(termo, 300)` e o efeito passa a depender de `calmo`.",
+        codigo(("Quem digita “rosácea” dispara sete buscas. Escreva o hook `useAtrasado(valor, ms)`: ele devolve o valor, mas só depois que ele fica parado por `ms` milissegundos. Na tela, `const calmo = useAtrasado(termo, 300)` e o efeito passa a depender de `calmo`.",
                 "Typing “rosette” fires seven requests. Write the hook `useDelayed(value, ms)`: it returns the value, but only after it stays still for `ms` milliseconds. On screen, `const calm = useDelayed(term, 300)` and the effect now depends on `calm`."), """
 import { useEffect, useState } from 'react';
 
@@ -403,7 +405,7 @@ class Rede extends Component<{ children: ReactNode }, { erro: Error | null }> {
             ("Um componente filho que lança `new Error('...')` ao desenhar", "A child component throwing `new Error('...')` while drawing", "segura", "É para isso que ela existe.", "That is what it is for."),
             ("Um erro lançado no JSX da própria barreira", "An error thrown in the boundary's own JSX", "seu", "Ela só cuida de quem está **dentro**. Ponha outra por fora, ou simplifique o aviso.", "It only looks after what is **inside**. Put another outside, or simplify the notice.")],
                     [("O erro acontece enquanto o React desenha um filho dela?", "Does the error happen while React draws one of its children?"), ("Clique, promessa e temporizador rodam fora do render.", "Clicks, promises and timers run outside rendering."), ("Só o `toUpperCase` no JSX e o filho que lança são segurados.", "Only the `toUpperCase` in the JSX and the throwing child are caught.")],
-                    ("Uma exceção útil: erro dentro de uma **ação** do React 19 (`useActionState`, transições) chega à barreira.", "One useful exception: an error inside a React 19 **action** (`useActionState`, transitions) does reach the boundary.")),
+                    ("Uma exceção útil: erro dentro de uma **ação** do `useActionState`, ou do `startTransition` que vem do `useTransition`, chega à barreira. O `startTransition` importado direto de `react` não avisa a barreira: trate o erro ali mesmo, com `try/catch`.", "One useful exception: an error inside an **action** from `useActionState`, or from the `startTransition` that `useTransition` returns, does reach the boundary. The `startTransition` imported straight from `react` does not tell the boundary: handle the error right there with `try/catch`.")),
         codigo(("Escreva `Barreira`. Quando um filho quebra ao desenhar, ela mostra um `role=\"alert\"` com `Este pedaço não abriu.` e um botão `Tentar de novo`, que desenha os filhos outra vez. O que está fora dela continua na tela.",
                 "Write `Boundary`. When a child breaks while drawing, it shows a `role=\"alert\"` with `This part did not open.` and a `Try again` button, which draws the children once more. Whatever is outside it stays on screen."), """
 import { Component, type ReactNode } from 'react';
@@ -521,13 +523,13 @@ export function Mostra() {
         ("teste", "const s: AbortSignal[] = []; const a = async (x: AbortSignal) => { s.push(x); return 'a'; }, b = (x: AbortSignal) => { s.push(x); return new Promise(() => {}); }, l = (x: unknown) => x; const { result, rerender } = renderHook(({ q }: { q: (x: AbortSignal) => Promise<unknown> }) => USE(q, l), { initialProps: { q: a } }); await waitFor(() => expect(result.current[0].tipo).toBe('pronto')); rerender({ q: b }); expect(result.current[0]).toEqual({ tipo: 'carregando' }); expect(s[0].aborted).toBe(true);".replace("USE", "«useDados|useData»"), "Troquei `buscar` (outra peça, por exemplo) e o hook continuou mostrando o dado da anterior. Guarde de qual busca veio o que você tem.", "I swapped `load` (another piece, say) and the hook kept showing the previous one's data. Keep track of which load brought what you have.")],
                [("É o efeito da lição passada, com dois acréscimos: `ler` e `recarregar`.", "It is last lesson's effect, with two additions: `read` and `reload`."), ("`const [tentativa, setTentativa] = useState(0)`, e `tentativa` na lista de dependências.", "`const [attempt, setAttempt] = useState(0)`, and `attempt` in the dependency list."), ("Chame `ler(bruto)` **dentro** do `then`: se lançar, o mesmo `catch` recebe. Guarde o resultado com a busca de onde veio, `{ de: buscar, tela }`, e devolva `carregando` quando `guardado?.de !== buscar`.", "Call `read(raw)` **inside** the `then`: if it throws, the same `catch` receives it. Keep the result with the load it came from, `{ from: load, screenState }`, and return `loading` when `kept?.from !== load`.")],
                ("Trinta linhas que você entende por dentro. O TanStack Query faz isto e ainda cache, repetição e atualização: em projeto grande, use-o, sabendo o que ele resolve.", "Thirty lines you understand inside out. TanStack Query does this plus caching, retries and refreshing: on a big project use it, knowing what it solves."), pecas=["{ de: buscar, tela }", "guardado?.de === buscar", "ler(bruto)", "[buscar, ler, tentativa]", "e instanceof Error"], react=True),
-        escolha(("`useDados(() => buscar(id), ler)` entrou em laço: a tela pisca e a rede não para. O hook está certo. O que há com a chamada?", "`useData(() => load(id), read)` went into a loop: the screen flickers and the network never rests. The hook is right. What about the call?"), [
+        escolha(("`useDados(() => buscar(id), ler)` entrou em laço: a tela não sai de `carregando`, e a rede não para. O hook está certo. O que há com a chamada?", "`useData(() => load(id), read)` went into a loop: the screen never leaves `loading`, and the network never rests. The hook is right. What about the call?"), [
             op("A seta nasce de novo a cada render, e muda a dependência do efeito", "The arrow is born again on each render, and changes the effect's dependency", "Isso. `useCallback(() => buscar(id), [id])` dá a ela uma identidade que só muda com o `id`.", "Yes. `useCallback(() => load(id), [id])` gives it an identity that changes only with the `id`.", ok=True),
             op("O `id` precisa ser passado ao hook em texto, e não dentro de uma função", "The `id` must be passed to the hook as text, not inside a function", "A função pode carregar o `id` sem problema. O caso é a identidade dela.", "The function can carry the `id` just fine. The issue is its identity."),
             op("Um hook não aceita função como argumento, só valores já calculados", "A hook does not accept a function as an argument, only computed values", "Aceita: `useEffect` recebe uma.", "It does: `useEffect` takes one."),
             op("Falta um `await` antes de `buscar`, e a promessa nunca termina", "An `await` is missing before `load`, and the promise never settles", "Se nunca terminasse, haveria um pedido só, eterno.", "If it never settled, there would be a single, eternal request.")],
                 [("O que mudou entre dois renders seguidos?", "What changed between two consecutive renders?"), ("O `id` é o mesmo. E a função?", "The `id` is the same. And the function?"), ("É outra. Estabilize com `useCallback`.", "It is another one. Stabilise it with `useCallback`.")],
-                ("O React Compiler costuma estabilizar essa função sozinho. Sem ele, ninguém avisa: a regra `exhaustive-deps` do ESLint confere as listas de dependências, não a função que você passa ao **seu** hook. Por isso o hook precisa dizer, na documentação dele, que `buscar` deve ser estável.", "The React Compiler usually stabilises this function by itself. Without it, nobody warns you: ESLint's `exhaustive-deps` rule checks dependency lists, not the function you pass to **your own** hook. So the hook must say, in its documentation, that `load` has to be stable."), quem="rosa"),
+                ("O React Compiler costuma estabilizar essa função sozinho. Sem ele, ninguém avisa: a regra `exhaustive-deps` do ESLint confere as listas de dependências, não a função que você passa ao **seu** hook. Por isso o hook precisa dizer, na documentação dele, que `buscar` **e `ler`** devem ser estáveis.", "The React Compiler usually stabilises this function by itself. Without it, nobody warns you: ESLint's `exhaustive-deps` rule checks dependency lists, not the function you pass to **your own** hook. So the hook must say, in its documentation, that `load` **and `read`** have to be stable."), quem="rosa"),
     ], ("Um hook junta busca, prova e cancelamento. E uma barreira segura o que quebrar no desenho.", "One hook gathers fetching, proof and cancelling. And a boundary holds whatever breaks while drawing."), quem="lumen"),
 ]
 
@@ -571,7 +573,7 @@ export function lerResposta(texto: string): Leitura {
 """.replace("ehTexto", "«ehTexto|isText»").replace("lida", "«lida|parsed»")
 
 _mesa = """
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { lerResposta, type Tela } from './catalogo';
 
 const reais = new Intl.NumberFormat('«pt-BR|en-US»', { style: 'currency', currency: '«BRL|USD»' });
@@ -579,6 +581,7 @@ const reais = new Intl.NumberFormat('«pt-BR|en-US»', { style: 'currency', curr
 export function Catalogo({ buscar }: { buscar: (sinal: AbortSignal) => Promise<string> }) {
   const [tela, setTela] = useState<Tela>({ tipo: 'carregando' });
   const [tentativa, setTentativa] = useState(0);
+  const tituloRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     const controle = new AbortController();
@@ -595,31 +598,32 @@ export function Catalogo({ buscar }: { buscar: (sinal: AbortSignal) => Promise<s
   }, [buscar, tentativa]);
 
   function tentar() {
+    tituloRef.current?.focus(); // o botão com o foco vai sumir || the focused button is about to vanish
     setTela({ tipo: 'carregando' });
     setTentativa((n) => n + 1);
   }
 
-  if (tela.tipo === 'carregando') return <p role="status">«Abrindo o catálogo...|Opening the catalogue...»</p>;
-  if (tela.tipo === 'falhou') {
-    return (
-      <div role="alert">
-        <p>«Não conseguimos abrir o catálogo. Tente de novo em instantes.|We could not open the catalogue. Try again in a moment.»</p>
-        <button type="button" onClick={tentar}>«Tentar de novo|Try again»</button>
-      </div>
-    );
-  }
-  const { pecas, invalidos } = tela.leitura;
+  const { pecas, invalidos } = tela.tipo === 'pronto' ? tela.leitura : { pecas: [], invalidos: [] };
   return (
     <section>
-      {invalidos.length > 0 && (
-        <div role="status">
-          <p>{invalidos.length} «com problema, fora da lista|with problems, left out»:</p>
-          <ul>{invalidos.map((x) => <li key={x.posicao}>«Registro|Record» {x.posicao}: {x.motivo}</li>)}</ul>
+      <h2 ref={tituloRef} tabIndex={-1}>«Catálogo|Catalogue»</h2>
+      <div role="status">
+        {tela.tipo === 'carregando' && <p>«Abrindo o catálogo...|Opening the catalogue...»</p>}
+        {invalidos.length > 0 && (
+          <>
+            <p>{invalidos.length} «com problema, fora da lista|with problems, left out»:</p>
+            <ul>{invalidos.map((x) => <li key={x.posicao}>«Registro|Record» {x.posicao}: {x.motivo}</li>)}</ul>
+          </>
+        )}
+      </div>
+      {tela.tipo === 'falhou' && (
+        <div role="alert">
+          <p>«Não conseguimos abrir o catálogo. Tente de novo em instantes.|We could not open the catalogue. Try again in a moment.»</p>
+          <button type="button" onClick={tentar}>«Tentar de novo|Try again»</button>
         </div>
       )}
-      {pecas.length === 0 ? <p>«Nenhuma peça por aqui.|No pieces here.»</p> : (
-        <ul aria-label="«Peças|Pieces»">{pecas.map((p) => <li key={p.id}>{p.nome}: {reais.format(p.preco)}</li>)}</ul>
-      )}
+      {tela.tipo === 'pronto' && pecas.length === 0 && <p>«Nenhuma peça por aqui.|No pieces here.»</p>}
+      {pecas.length > 0 && <ul aria-label="«Peças|Pieces»">{pecas.map((p) => <li key={p.id}>{p.nome}: {reais.format(p.preco)}</li>)}</ul>}
     </section>
   );
 }
@@ -644,8 +648,8 @@ export function lerResposta(texto: string): Leitura {
         ("teste", "for (const t of ['', '<html>', '{', 'null', '[]', '{}', '{\"itens\": 3}']) { let e: unknown = null; try { lerResposta(t); } catch (x) { e = x; } expect(e).toBeInstanceOf(Error); expect((e as Error).message).not.toMatch(/undefined|JSON at|Unexpected|Cannot read/); }", "Resposta quebrada, ou sem a lista `itens`: lance um erro com a **sua** frase, não com a mensagem crua do `JSON.parse`.", "A broken reply, or one with no `items` list: throw an error with **your** sentence, not `JSON.parse`'s raw message.")],
            [("Duas perguntas diferentes: a resposta presta? E cada registro presta?", "Two different questions: is the reply any good? And is each record any good?"), ("A primeira lança erro; a segunda separa. Reaproveite a ideia de `lerPeca(x: unknown): Peca | string`.", "The first throws; the second splits. Reuse the idea of `readPiece(x: unknown): Piece | string`."), ("`let bruto: unknown; try { bruto = JSON.parse(texto); } catch { throw new Error('A resposta não é um JSON.'); }`, e depois `'itens' in bruto && Array.isArray(bruto.itens)`.", "`let raw: unknown; try { raw = JSON.parse(text); } catch { throw new Error('The reply is not JSON.'); }`, and then `'items' in raw && Array.isArray(raw.items)`.")],
            ("A anotação `{ itens: Peca[] }` era só uma promessa. Agora existe uma prova.", "The annotation `{ items: Piece[] }` was only a promise. Now there is a proof."), quem="lumen"),
-    codigo(("Agora a tela, com `lerResposta` pronta. `Catalogo` recebe `buscar(sinal)`, que devolve o texto da resposta. Trate carregando, falha com `Tentar de novo`, vazio e sucesso. Registros inválidos aparecem num `role=\"status\"`, um por item (`Registro 2: preço ausente`), sem esconder as peças boas, que ficam na lista `Peças` como `Lua: R$ 120,00`: o `Intl.NumberFormat` escreve o dinheiro do jeito do Brasil. Na falha, uma frase para gente; o erro cru vai para o `console.error`.",
-            "Now the screen, with `readReply` ready. `Catalogue` takes `load(signal)`, which returns the reply's text. Handle loading, failure with `Try again`, empty and success. Invalid records appear in a `role=\"status\"`, one per item (`Record 2: price missing`), without hiding the good pieces, which go in the `Pieces` list as `Moon: $120.00`: `Intl.NumberFormat` writes money the way the country does. On failure, a sentence for people; the raw error goes to `console.error`."), {
+    codigo(("Agora a tela, com `lerResposta` pronta. `Catalogo` recebe `buscar(sinal)`, que devolve o texto da resposta. Trate carregando, falha com `Tentar de novo`, vazio e sucesso. Registros inválidos aparecem num `role=\"status\"`, um por item (`Registro 2: preço ausente`), sem esconder as peças boas, que ficam na lista `Peças` como `Lua: R$ 120,00`: o `Intl.NumberFormat` escreve o dinheiro do jeito do Brasil. Na falha, uma frase para gente; o erro cru vai para o `console.error`. `Tentar de novo` some ao ser clicado: leve o foco a algo que fica, como um título.",
+            "Now the screen, with `readReply` ready. `Catalogue` takes `load(signal)`, which returns the reply's text. Handle loading, failure with `Try again`, empty and success. Invalid records appear in a `role=\"status\"`, one per item (`Record 2: price missing`), without hiding the good pieces, which go in the `Pieces` list as `Moon: $120.00`: `Intl.NumberFormat` writes money the way the country does. On failure, a sentence for people; the raw error goes to `console.error`. `Try again` vanishes when clicked: move focus to something that stays, such as a heading."), {
         "/App.tsx": """
 import { useEffect, useState } from 'react';
 import { lerResposta, type Tela } from './catalogo';
@@ -657,8 +661,8 @@ export function Catalogo({ buscar }: { buscar: (sinal: AbortSignal) => Promise<s
 """ + _demo, "/catalogo.ts": _validar}, {"/App.tsx": _mesa + _demo}, [
         ("teste", "render(<Catalogo buscar={() => new Promise(() => {})} />); expect(screen.getByRole('status')).toHaveTextContent('«Abrindo|Opening»'); expect(screen.queryByRole('list')).toBeNull();", "Enquanto espera: um `role=\"status\"` com `Abrindo o catálogo...`.", "While waiting: a `role=\"status\"` with `Opening the catalogue...`."),
         ("teste", "const b = async () => «RESPOSTA|REPLY»; render(<Catalogo buscar={b} />); const l = await screen.findByRole('list', { name: '«Peças|Pieces»' }); expect(within(l).getAllByRole('listitem').map(x => x.textContent?.replace(/\\s/g, ' '))).toEqual(['«Lua|Moon»: «R$ 120,00|$120.00»', '«Cortesia|Courtesy»: «R$ 0,00|$0.00»']);", "As duas peças boas ficam numa lista chamada `Peças`, com o preço em reais: `new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(120)`.", "The two good pieces go in a list named `Pieces`, with the price in dollars: `new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(120)`."),
-        ("teste", "const b = async () => «RESPOSTA|REPLY»; render(<Catalogo buscar={b} />); const s = await screen.findByText(/«Registro 2|Record 2»/); expect(s).toHaveTextContent('«preço ausente|price missing»'); expect(screen.getByText(/«Registro 3|Record 3»/)).toHaveTextContent('«preço inválido|price invalid»'); expect(screen.getByRole('status')).toContain; expect(within(screen.getByRole('status')).getAllByRole('listitem')).toHaveLength(2);".replace(" expect(screen.getByRole('status')).toContain;", ""), "Os dois registros ruins precisam aparecer num `role=\"status\"`, com posição e motivo.", "The two bad records must appear in a `role=\"status\"`, with position and reason."),
-        ("teste", "let n = 0; const b = async () => { if (n++ === 0) throw new Error('«rede fora|network down»'); return «RESPOSTA|REPLY»; }; render(<Catalogo buscar={b} />); expect(await screen.findByRole('alert')).toBeInTheDocument(); expect(screen.getByRole('alert')).not.toHaveTextContent('«rede fora|network down»'); await user.click(screen.getByRole('button', { name: '«Tentar de novo|Try again»' })); expect(await screen.findByRole('list', { name: '«Peças|Pieces»' })).toBeInTheDocument(); expect(screen.queryByRole('alert')).toBeNull();", "Falhou: `role=\"alert\"` e o botão `Tentar de novo`, que busca outra vez e traz as peças. A mensagem crua do erro não vai para a tela.", "Failed: `role=\"alert\"` and the `Try again` button, which fetches again and brings the pieces. The error's raw message does not go on screen."),
+        ("teste", "const b = async () => «RESPOSTA|REPLY»; render(<Catalogo buscar={b} />); const s = await screen.findByText(/«Registro 2|Record 2»/); expect(s).toHaveTextContent('«preço ausente|price missing»'); expect(screen.getByText(/«Registro 3|Record 3»/)).toHaveTextContent('«preço inválido|price invalid»'); expect(screen.getByRole('status')).toContain; expect(screen.getAllByRole('status').flatMap(x => within(x).queryAllByRole('listitem'))).toHaveLength(2);".replace(" expect(screen.getByRole('status')).toContain;", ""), "Os dois registros ruins precisam aparecer num `role=\"status\"`, com posição e motivo.", "The two bad records must appear in a `role=\"status\"`, with position and reason."),
+        ("teste", "let n = 0; const b = async () => { if (n++ === 0) throw new Error('«rede fora|network down»'); return «RESPOSTA|REPLY»; }; render(<Catalogo buscar={b} />); expect(await screen.findByRole('alert')).toBeInTheDocument(); expect(screen.getByRole('alert')).not.toHaveTextContent('«rede fora|network down»'); await user.click(screen.getByRole('button', { name: '«Tentar de novo|Try again»' })); expect(document.body).not.toHaveFocus(); expect(await screen.findByRole('list', { name: '«Peças|Pieces»' })).toBeInTheDocument(); expect(screen.queryByRole('alert')).toBeNull();", "Falhou: `role=\"alert\"` e o botão `Tentar de novo`, que busca outra vez e traz as peças. A mensagem crua do erro não vai para a tela, e o foco não pode sumir com o botão: ponha um ref e `tabIndex={-1}` num título.", "Failed: `role=\"alert\"` and the `Try again` button, which fetches again and brings the pieces. The error's raw message does not go on screen, and focus must not vanish with the button: put a ref and `tabIndex={-1}` on a heading."),
         ("teste", "const b = async () => '<html>'; render(<Catalogo buscar={b} />); expect(await screen.findByRole('alert')).toBeInTheDocument();", "Uma resposta que não é JSON também é falha: o erro de `lerResposta` precisa chegar à tela.", "A reply that is not JSON is a failure too: `readReply`'s error must reach the screen."),
         ("teste", "const b = async () => '{\"itens\": []}'; const { container } = render(<Catalogo buscar={b} />); await waitFor(() => expect(container).toHaveTextContent('«Nenhuma peça por aqui.|No pieces here.»')); expect(screen.queryByRole('alert')).toBeNull();", "Catálogo vazio não é erro: diga `Nenhuma peça por aqui.`.", "An empty catalogue is not an error: say `No pieces here.`."),
         ("teste", "const b = async () => «RESPOSTA|REPLY»; const { container } = render(<Catalogo buscar={b} />); await screen.findByRole('list', { name: '«Peças|Pieces»' }); expect(await _axe(container)).toEqual([]);", "A verificação de acessibilidade achou um problema.", "The accessibility check found a problem.")],

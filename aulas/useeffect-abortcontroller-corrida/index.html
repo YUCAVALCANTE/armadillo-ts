@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>useEffect e AbortController: a resposta que chega atrasada · Armadillo.ts</title>
+<meta name="description" content="Evite que o pedido velho fale por último: limpeza do efeito, cancelamento e espera curta antes de buscar enquanto se digita.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/useeffect-abortcontroller-corrida/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/useeffect-abortcontroller-corrida/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="useEffect e AbortController: a resposta que chega atrasada · Armadillo.ts">
+<meta property="og:description" content="Evite que o pedido velho fale por último: limpeza do efeito, cancelamento e espera curta antes de buscar enquanto se digita.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/useeffect-abortcontroller-corrida/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"useEffect e AbortController: a resposta que chega atrasada","description":"Evite que o pedido velho fale por último: limpeza do efeito, cancelamento e espera curta antes de buscar enquanto se digita.","url":"https://yucavalcante.com/armadillo-ts/aulas/useeffect-abortcontroller-corrida/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Limpeza (cleanup)"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"useEffect e AbortController","item":"https://yucavalcante.com/armadillo-ts/aulas/useeffect-abortcontroller-corrida/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m09-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 09</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 09 · Janela</p>
+      <h1>useEffect e AbortController: a resposta que chega atrasada</h1>
+      <p class="lead">Evite que o pedido velho fale por último: limpeza do efeito, cancelamento e espera curta antes de buscar enquanto se digita.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m09.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Efeito</h3>
+      <p><code>useEffect</code> liga o componente a algo <strong>de fora</strong> do React: rede, relógio, janela. Ele roda depois do primeiro render e, dali em diante, quando um valor da lista de dependências muda. Com <code>[]</code>, só na montagem; sem lista, depois de todo render. A função que ele devolve é a <strong>limpeza</strong>: roda antes do próximo efeito e quando o componente sai.</p>
+      <p>Efeito não é “quando mudar, faça”. Para uma conta, calcule no render. Para um clique, use a função do clique.</p>
+      <h3>Corrida</h3>
+      <p>A pessoa digita “lu” e depois “lua”. Saem duas buscas. Se a de “lu” demorar mais, ela chega <strong>por último</strong> e cobre o resultado certo. Na sua máquina, com rede rápida, nunca acontece.</p>
+      <p>O <code>AbortController</code> cancela o pedido velho na limpeza. E um pedido cancelado rejeita com <code>AbortError</code>: não é falha, não mostre erro.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>import { useEffect, useState } from &#x27;react&#x27;;
+
+function useTexto(url: string) {
+  const [texto, setTexto] = useState(&#x27;&#x27;);
+  useEffect(() =&gt; {
+    const controle = new AbortController();
+    fetch(url, { signal: controle.signal })
+      .then((r) =&gt; {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.text();
+      })
+      .then(setTexto)
+      .catch((e: unknown) =&gt; { if (!controle.signal.aborted) console.error(e); });
+    return () =&gt; controle.abort();
+  }, [url]);
+  return texto;
+}</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Limpeza (cleanup)</dt><dd>A função que desfaz o que o efeito ligou.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Esta busca mostra o resultado errado quando a primeira resposta demora mais. Conserte: cancele o pedido anterior com <code>AbortController</code> (a função <code>buscar</code> aceita um <code>signal</code>), não mostre erro para o cancelado, e mostre falha de verdade num <code>role=&quot;alert&quot;</code>. Enquanto espera, um <code>role=&quot;status&quot;</code> diz <code>Buscando...</code>. Erro antigo some na busca seguinte, e campo vazio não mostra resultado nenhum.</p>
+      <p class="arquivo"><code>App.tsx</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo App.tsx"><code>import { useEffect, useState } from &#x27;react&#x27;;
+
+type Resposta = { termo: string; nomes: string[] | null }; // null: falhou
+type Buscar = (termo: string, sinal: AbortSignal) =&gt; Promise&lt;string[]&gt;;
+
+export function Busca({ buscar }: { buscar: Buscar }) {
+  const [termo, setTermo] = useState(&#x27;&#x27;);
+  const [resposta, setResposta] = useState&lt;Resposta | null&gt;(null);
+
+  useEffect(() =&gt; {
+    if (termo === &#x27;&#x27;) return;
+    const controle = new AbortController();
+    buscar(termo, controle.signal)
+      .then((nomes) =&gt; { if (!controle.signal.aborted) setResposta({ termo, nomes }); })
+      .catch(() =&gt; { if (!controle.signal.aborted) setResposta({ termo, nomes: null }); });
+    return () =&gt; controle.abort();
+  }, [termo, buscar]);
+
+  // a resposta só vale para o termo que a pediu
+  const chegou = termo !== &#x27;&#x27; &amp;&amp; resposta?.termo === termo ? resposta : null;
+  return (
+    &lt;section&gt;
+      &lt;label&gt;Peça &lt;input value={termo} onChange={(e) =&gt; setTermo(e.target.value)} /&gt;&lt;/label&gt;
+      &lt;p role=&quot;status&quot;&gt;{termo !== &#x27;&#x27; &amp;&amp; !chegou &amp;&amp; &#x27;Buscando...&#x27;}&lt;/p&gt;
+      {chegou?.nomes === null &amp;&amp; &lt;p role=&quot;alert&quot;&gt;Não deu para buscar. Mude o texto para buscar outra vez.&lt;/p&gt;}
+      &lt;ul&gt;{chegou?.nomes?.map((n) =&gt; &lt;li key={n}&gt;{n}&lt;/li&gt;)}&lt;/ul&gt;
+    &lt;/section&gt;
+  );
+}
+
+const TODAS = [&#x27;Lua&#x27;, &#x27;Luar&#x27;, &#x27;Sol&#x27;, &#x27;Mar&#x27;];
+const demo: Buscar = (termo, sinal) =&gt; new Promise((ok, falha) =&gt; {
+  const espera = setTimeout(() =&gt; ok(TODAS.filter((n) =&gt; n.toLowerCase().includes(termo.toLowerCase()))), termo.length &lt; 3 ? 900 : 200);
+  sinal.addEventListener(&#x27;abort&#x27;, () =&gt; { clearTimeout(espera); falha(new DOMException(&#x27;abort&#x27;, &#x27;AbortError&#x27;)); });
+});
+export const Mostra = () =&gt; &lt;Busca buscar={demo} /&gt;;</code></pre>
+      <p class="conclusao">O defeito que só aparece com rede ruim, consertado e com um teste que o provoca de propósito.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>O pedido velho não pode falar por último. Cancele na limpeza e ignore o que sobrar.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m09-3">Jogar “A resposta atrasada”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The late reply</summary>
+      <p><code>useEffect</code> connects the component to something <strong>outside</strong> React: network, clock, window. It runs after the first render and, from then on, when a value in the dependency list changes. With <code>[]</code>, only on mount; with no list, after every render. The function it returns is the <strong>cleanup</strong>: it runs before the next effect and when the component leaves.</p>
+      <p>An effect is not “when this changes, do that”. For a calculation, compute while rendering. For a click, use the click&#x27;s function.</p>
+      <p>The person types “mo” and then “moon”. Two requests go out. If the one for “mo” takes longer, it arrives <strong>last</strong> and covers the right result. On your machine, with a fast network, it never happens.</p>
+      <p><code>AbortController</code> cancels the old request in the cleanup. And a cancelled request rejects with <code>AbortError</code>: it is not a failure, so do not show an error.</p>
+    <p>The old request must not have the last word. Cancel it in the cleanup and ignore what is left.</p>
+    <p><a href="../../?lang=en#/licao/m09-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../validar-json-typescript/">Validar JSON no TypeScript: do unknown ao dado confiável</a></li><li>Depois: <a href="../custom-hook-typescript-error-boundary/">Hook personalizado e error boundary em React com TypeScript</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

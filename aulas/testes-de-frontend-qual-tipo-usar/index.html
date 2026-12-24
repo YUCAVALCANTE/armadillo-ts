@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Testes de front-end: unidade, componente ou ponta a ponta? · Armadillo.ts</title>
+<meta name="description" content="Pegue cada defeito no andar mais barato e acabe com o teste que falha às vezes, recebendo de fora o relógio, a rede e a sorte.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/testes-de-frontend-qual-tipo-usar/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/testes-de-frontend-qual-tipo-usar/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Testes de front-end: unidade, componente ou ponta a ponta? · Armadillo.ts">
+<meta property="og:description" content="Pegue cada defeito no andar mais barato e acabe com o teste que falha às vezes, recebendo de fora o relógio, a rede e a sorte.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/testes-de-frontend-qual-tipo-usar/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Testes de front-end: unidade, componente ou ponta a ponta?","description":"Pegue cada defeito no andar mais barato e acabe com o teste que falha às vezes, recebendo de fora o relógio, a rede e a sorte.","url":"https://yucavalcante.com/armadillo-ts/aulas/testes-de-frontend-qual-tipo-usar/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Ponta a ponta (e2e)"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Testes de front-end","item":"https://yucavalcante.com/armadillo-ts/aulas/testes-de-frontend-qual-tipo-usar/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m10-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 10</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 10 · Catedral</p>
+      <h1>Testes de front-end: unidade, componente ou ponta a ponta?</h1>
+      <p class="lead">Pegue cada defeito no andar mais barato e acabe com o teste que falha às vezes, recebendo de fora o relógio, a rede e a sorte.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m10.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Muito barato embaixo, pouco caro em cima</h3>
+      <p><strong>Tipos</strong> pegam nomes e formas erradas, de graça. <strong>Testes de regra</strong> cobrem os casos do domínio, em milissegundos. <strong>Testes de componente</strong> provam que a tela liga tudo. <strong>Ponta a ponta</strong>, no navegador com o site montado, provam os dois ou três caminhos que não podem quebrar.</p>
+      <p>Um estudo de 2026 com 633 defeitos de 16 projetos TypeScript achou mais problemas de configuração (28%) e de uso errado de API (14%) do que de tipos (12%). Por isso o build de verdade também precisa de teste.</p>
+      <h3>O que faz um teste falhar às vezes</h3>
+      <p>Relógio, fuso, sorteio, rede e ordem. Um teste que depende deles passa hoje e falha na virada do mês. A saída é <strong>receber de fora</strong>: <code>estaAtrasada(prazo, hoje)</code>, <code>Catalogo({ buscar })</code>. No teste, você escolhe o dia.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Ponta a ponta (e2e)</dt><dd>Um teste que usa o site montado, num navegador, como uma pessoa.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p><code>estaAtrasada</code> usa o relógio por dentro e erra o dia: <code>new Date(&#x27;2026-05-10&#x27;)</code> é meia-noite em <strong>UTC</strong>, quando em São Paulo ainda são 21h do dia 9. Refaça: receba <code>hoje</code> como <code>&#x27;2026-05-10&#x27;</code>. A encomenda está atrasada se o prazo já <strong>passou</strong> e ela não foi entregue. Escreva também <code>diaLocal(data)</code>, que dá o dia de um <code>Date</code> no fuso da pessoa.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>type Encomenda = { prazo: string; situacao: &#x27;aberta&#x27; | &#x27;emObra&#x27; | &#x27;entregue&#x27; };
+
+export function estaAtrasada(encomenda: Encomenda, hoje: string): boolean {
+  return encomenda.situacao !== &#x27;entregue&#x27; &amp;&amp; encomenda.prazo &lt; hoje;
+}
+
+export function diaLocal(data: Date): string {
+  const dois = (n: number) =&gt; String(n).padStart(2, &#x27;0&#x27;);
+  return `${data.getFullYear()}-${dois(data.getMonth() + 1)}-${dois(data.getDate())}`;
+}</code></pre>
+      <p class="conclusao">O teste agora vale em qualquer dia e em qualquer fuso. <code>new Date()</code> aparece uma vez só, na borda.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Pegue cada defeito no andar mais barato, e receba de fora o que varia: relógio, rede, sorte.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m10-3">Jogar “Onde testar”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Where to test</summary>
+      <p><strong>Types</strong> catch wrong names and shapes, for free. <strong>Rule tests</strong> cover the domain&#x27;s cases, in milliseconds. <strong>Component tests</strong> prove the screen connects it all. <strong>End-to-end</strong> tests, in the browser against the built site, prove the two or three paths that must not break.</p>
+      <p>A 2026 study of 633 bugs in 16 TypeScript projects found more trouble with configuration (28%) and misused APIs (14%) than with types (12%). That is why the real build needs testing too.</p>
+      <p>Clock, time zone, randomness, network and order. A test depending on them passes today and fails at month&#x27;s end. The way out is to <strong>take them from outside</strong>: <code>isLate(deadline, today)</code>, <code>Catalogue({ load })</code>. In the test, you pick the day.</p>
+    <p>Catch each defect on the cheapest floor, and take from outside whatever varies: clock, network, chance.</p>
+    <p><a href="../../?lang=en#/licao/m10-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../context-api-typescript-memo/">Context API com TypeScript, memo e filtro no endereço</a></li><li>Depois: <a href="../vite-tsc-ci-deploy-react/">Vite, tsc e CI: publicar um app React com TypeScript</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

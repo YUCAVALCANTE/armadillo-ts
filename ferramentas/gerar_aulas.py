@@ -20,15 +20,30 @@ JOGO = RAIZ / "conteudo/jogo"
 
 
 def rico(s):
-    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", e(s))
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    """As mesmas marcas de js/jogo/ui.js: crases simples ou duplas, negrito e link."""
+    partes = re.split(r"(\*\*[^*]+\*\*|`` .+? ``|`[^`]+`|\[[^\]]+\]\(https://[^)\s]+\))", s)
+    saida = []
+    for x in partes:
+        if m := re.fullmatch(r"\[([^\]]+)\]\((https://[^)\s]+)\)", x):
+            saida.append(f'<a href="{e(m[2])}">{e(m[1])}</a>')
+        elif len(x) > 6 and x.startswith("`` ") and x.endswith(" ``"):
+            saida.append(f"<code>{e(x[3:-3])}</code>")
+        elif len(x) > 2 and x[0] == x[-1] == "`":
+            saida.append(f"<code>{e(x[1:-1])}</code>")
+        elif len(x) > 4 and x.startswith("**") and x.endswith("**"):
+            saida.append(f"<strong>{e(x[2:-2])}</strong>")
+        else:
+            saida.append(e(x))
+    return "".join(saida)
 
 
 def paragrafos(txt, lg="pt", recuo="      "):
     return "\n".join(f"{recuo}<p>{rico(p[lg])}</p>" for p in (txt if isinstance(txt, list) else [txt]))
 
 
-def codigo(txt, rot="Código Python"):
+def codigo(txt, rot="Código TypeScript"):
+    if isinstance(txt, dict):  # vários arquivos: cada um com o seu nome
+        return "\n".join(f'      <p class="arquivo"><code>{e(nome.lstrip("/"))}</code></p>\n' + codigo(x, f"Código do arquivo {nome.lstrip('/')}") for nome, x in txt.items())
     return f'      <pre class="codigo" tabindex="0" role="region" aria-label="{rot}"><code>{e(txt)}</code></pre>'
 
 
@@ -55,7 +70,7 @@ def json_ld(d):
     dado = [{"@context": "https://schema.org", "@type": "LearningResource", "name": titulo, "description": desc, "url": url, "inLanguage": "pt-BR", "isAccessibleForFree": True,
              "learningResourceType": ["Lesson", "Game"], "educationalLevel": "Intermediário", "teaches": [c["termo"]["termo"]["pt"] for c in d["cartoes"] if c.get("termo")] or [d["titulo"]["pt"]],
              "image": URL + "img/og.png", "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-             "isPartOf": {"@type": "Course", "name": "Curso de machine learning grátis com Python · Armadillo.ts", "url": URL, "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}}},
+             "isPartOf": {"@type": "Course", "name": "Curso de TypeScript e React grátis · Armadillo.ts", "url": URL, "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}}},
             {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Code Fauna", "item": "https://yucavalcante.com/code-fauna/"},
                 {"@type": "ListItem", "position": 2, "name": "Armadillo.ts", "item": URL},
@@ -67,7 +82,7 @@ def exemplo(d):
     """Um exercício do jogo já resolvido: a missão com código, quando há; senão a primeira pergunta com explicação."""
     ex = next((x for x in d["exercicios"] if x["tipo"] == "codigo"), None)
     if ex:
-        return "\n".join([paragrafos(ex["pergunta"]), codigo(ex["solucao"]["pt"], "Solução em Python"), f'      <p class="conclusao">{rico(ex["certo"]["pt"])}</p>'])
+        return "\n".join([paragrafos(ex["pergunta"]), codigo(ex["solucao"]["pt"], "Solução"), f'      <p class="conclusao">{rico(ex["certo"]["pt"])}</p>'])
     ex = next(x for x in d["exercicios"] if x["tipo"] in ("escolha", "numero"))
     r = next(o["texto"]["pt"] for o in ex["opcoes"] if o.get("ok")) if ex["tipo"] == "escolha" else str(ex["valor"]).replace(".", ",") + (" " + (ex["unidade"]["pt"] if isinstance(ex["unidade"], dict) else ex["unidade"]) if ex.get("unidade") else "")
     fb = next((o["fb"]["pt"] for o in ex.get("opcoes", []) if o.get("ok") and o.get("fb")), None) or ex["explicacao"]["pt"]
@@ -108,7 +123,7 @@ def html_pagina(titulo, desc, url, raiz, corpo, extra="", tipo="article"):
 
 def cena(d, m, raiz):
     f = d.get("figura") or m["lugar"]
-    return f'<div class="cena" aria-hidden="true"><img src="{raiz}img/cenas/{f}.svg" alt="" width="560" height="420"></div>'
+    return f'<div class="cena" aria-hidden="true"><img src="{raiz}img/cenas/{f}.svg" alt="" width="480" height="560"></div>'
 
 
 def pagina(m, d, todas):
@@ -147,8 +162,8 @@ def pagina(m, d, todas):
   <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
     <p>{rico(d["diario"]["pt"])}</p>
   </section>
-  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na bancada</h2>
-    <p>No jogo, esta lição vira prática: você mexe nos controles da bancada, escreve Python com scikit-learn de verdade no navegador e vê o resultado na prancha. Grátis, sem instalar nada e sem precisar de conta.</p>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
     <p><a class="btn" href="{jogar}">Jogar “{e(d["titulo"]["pt"])}”</a></p>
   </section>
   <details lang="en"><summary>In English: {e(d["titulo"]["en"])}</summary>
@@ -158,6 +173,8 @@ def pagina(m, d, todas):
   </details>
   <nav class="vizinhas" aria-label="Outras aulas"><ul>{viz}<li><a href="../">Todas as {len(todas)} aulas</a></li></ul></nav>
 </main>"""
+    conta = iter(range(1, 99))  # cada bloco de código com o próprio nome, para quem navega por regiões
+    corpo = re.sub(r'aria-label="(Código TypeScript|Solução)"', lambda k: f'aria-label="{k[1]}, bloco {next(conta)}"', corpo)
     return html_pagina(f"{titulo} · Armadillo.ts", desc, f"{URL}aulas/{slug}/", "../../", corpo, json_ld(d))
 
 
@@ -168,11 +185,11 @@ def indice(todas):
         blocos.append(f'  <section class="mundo" aria-labelledby="m{m["numero"]}">{cena({}, m, "../")}<div><h2 id="m{m["numero"]}"><small>Mundo {m["numero"]}</small> {e(m["titulo"]["pt"])}</h2><ul>{itens}</ul></div></section>')
     corpo = f"""{topo("../", "../", "Jogar")}
 <main id="aula" class="folha">
-  <h1>{len(todas)} aulas grátis de machine learning com Python</h1>
-  <p class="lead">Cada aula é uma lição do jogo escrita para ler: a ideia, um exemplo resolvido em Python e a regra para o caderno.</p>
+  <h1>{len(todas)} aulas grátis de TypeScript e React</h1>
+  <p class="lead">Cada aula é uma lição do jogo escrita para ler: a ideia, um exemplo resolvido em código e a regra para o caderno.</p>
 {chr(10).join(blocos)}
 </main>"""
-    return html_pagina("Aulas grátis de machine learning com Python · Armadillo.ts", f"{len(todas)} aulas curtas e gratuitas de machine learning com Python e scikit-learn: baseline, validação, regressão, árvores, SVM, k-means, PCA, métricas e pipeline.", f"{URL}aulas/", "../", corpo, tipo="website")
+    return html_pagina("Aulas grátis de TypeScript e React · Armadillo.ts", f"{len(todas)} aulas curtas e gratuitas de TypeScript e React: tipos, interfaces, uniões, genéricos, componentes, estado, formulários acessíveis, dados externos, testes e entrega.", f"{URL}aulas/", "../", corpo, tipo="website")
 
 
 def arquivos():

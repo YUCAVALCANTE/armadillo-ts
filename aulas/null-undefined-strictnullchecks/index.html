@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>null, undefined, ?. e ?? no TypeScript · Armadillo.ts</title>
+<meta name="description" content="Dois jeitos de faltar, encadeamento opcional e a diferença entre ?? e ||, que troca também o zero.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/null-undefined-strictnullchecks/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/null-undefined-strictnullchecks/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="null, undefined, ?. e ?? no TypeScript · Armadillo.ts">
+<meta property="og:description" content="Dois jeitos de faltar, encadeamento opcional e a diferença entre ?? e ||, que troca também o zero.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/null-undefined-strictnullchecks/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"null, undefined, ?. e ?? no TypeScript","description":"Dois jeitos de faltar, encadeamento opcional e a diferença entre ?? e ||, que troca também o zero.","url":"https://yucavalcante.com/armadillo-ts/aulas/null-undefined-strictnullchecks/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Quando não há nada"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"null, undefined, ?. e ?? no TypeScript","item":"https://yucavalcante.com/armadillo-ts/aulas/null-undefined-strictnullchecks/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m04-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 04</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 04 · Escolhas</p>
+      <h1>null, undefined, ?. e ?? no TypeScript</h1>
+      <p class="lead">Dois jeitos de faltar, encadeamento opcional e a diferença entre ?? e ||, que troca também o zero.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m04.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Dois jeitos de faltar</h3>
+      <p><code>undefined</code> aparece sozinho: campo que não existe, busca que não achou, função sem retorno. <code>null</code> alguém <strong>escreveu</strong>: “sabemos que não tem”. Algumas funções do próprio JavaScript devolvem <code>null</code> quando não acham, como <code>match</code> e <code>document.querySelector</code>: o tipo diz qual. Com <code>strict</code>, nenhum dos dois cabe em <code>string</code> sem aviso.</p>
+      <p>Esse aviso é o motivo de muita gente adotar TypeScript. “Cannot read properties of undefined” é o erro mais comum de JavaScript em produção, e é ele que o <code>strictNullChecks</code> tira do caminho.</p>
+      <h3>?. e ??</h3>
+      <p><code>cliente.endereco?.rua</code> para no <code>?.</code> e devolve <code>undefined</code> se <code>endereco</code> faltar. <code>valor ?? padrao</code> usa o padrão <strong>só</strong> para <code>null</code> e <code>undefined</code>. Já <code>||</code> troca também o 0, o texto vazio e o <code>false</code>.</p>
+      <p>Use <code>?.</code> onde a falta é <strong>esperada</strong>. Espalhar <code>?.</code> por garantia esconde o defeito: em vez de quebrar perto da causa, a tela fica em branco longe dela.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>type Cliente = { nome: string; apelido?: string; endereco?: { rua: string; andar?: number } };
+
+const andarDe = (c: Cliente) =&gt; c.endereco?.andar ?? &#x27;térreo&#x27;; // andar 0 continua 0</code></pre>
+  </section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Escreva <code>saudacao(cliente)</code>. Use o apelido; se ele faltar <strong>ou estiver vazio</strong>, use o nome. Se houver endereço com andar, acrescente <code> (andar 3)</code>, e o andar <strong>0</strong> também aparece.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>type Cliente = {
+  nome: string;
+  apelido?: string | null;
+  endereco?: { rua: string; andar?: number };
+};
+
+export function saudacao(cliente: Cliente): string {
+  const nome = cliente.apelido || cliente.nome;
+  const andar = cliente.endereco?.andar;
+  return `Olá, ${nome}${andar === undefined ? &#x27;&#x27; : ` (andar ${andar})`}`;
+}
+
+console.log(saudacao({ nome: &#x27;Rosa&#x27;, apelido: null, endereco: { rua: &#x27;A&#x27;, andar: 0 } }));
+console.log(saudacao({ nome: &#x27;Lúmen&#x27;, apelido: &#x27;&#x27; }));</code></pre>
+      <p class="conclusao">Dois campos, duas regras de ausência, e cada operador escolhido por um motivo.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>??</code> troca só o que falta; <code>||</code> troca tudo que é falso. Decida antes de escolher.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m04-2">Jogar “Quando não há nada”</a></p>
+  </section>
+  <details lang="en"><summary>In English: When there is nothing</summary>
+      <p><code>undefined</code> shows up on its own: a field that is not there, a search that found nothing, a function with no return. <code>null</code> was <strong>written</strong> by someone: “we know there is none”. Some of JavaScript&#x27;s own functions return <code>null</code> when they find nothing, such as <code>match</code> and <code>document.querySelector</code>: the type tells you which. With <code>strict</code>, neither fits into <code>string</code> unnoticed.</p>
+      <p>That warning is why many people adopt TypeScript. “Cannot read properties of undefined” is the most common JavaScript error in production, and it is the one <code>strictNullChecks</code> clears away.</p>
+      <p><code>customer.address?.street</code> stops at <code>?.</code> and returns <code>undefined</code> if <code>address</code> is missing. <code>value ?? fallback</code> uses the fallback <strong>only</strong> for <code>null</code> and <code>undefined</code>. <code>||</code>, on the other hand, also replaces 0, empty text and <code>false</code>.</p>
+      <p>Use <code>?.</code> where absence is <strong>expected</strong>. Sprinkling <code>?.</code> just in case hides the defect: instead of breaking near the cause, the screen goes blank far from it.</p>
+    <p><code>??</code> replaces only what is missing; <code>||</code> replaces everything falsy. Decide before choosing.</p>
+    <p><a href="../../?lang=en#/licao/m04-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../union-types-e-narrowing-typescript/">Union types e narrowing no TypeScript</a></li><li>Depois: <a href="../discriminated-unions-typescript/">Uniões discriminadas e never: um caso para cada estado</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

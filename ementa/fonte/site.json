@@ -6,22 +6,19 @@
  "slogan": "Shape it. Trust it.",
  "num": 35,
  "linha": "Code Fauna Core",
- "versao_css": 3,
+ "versao_css": 1,
  "esquema": "dark",
  "cores": {
   "fundo": "#14172f"
  },
- "fontes": {
-  "google": "family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600"
- },
  "seo": {
   "titulo": {
-   "pt": "Curso de TypeScript e React grátis · Armadillo.ts",
-   "en": "Free TypeScript and React course · Armadillo.ts"
+   "pt": "Ementa do curso de TypeScript e React grátis · Armadillo.ts",
+   "en": "Syllabus of the free TypeScript and React course · Armadillo.ts"
   },
   "desc": {
-   "pt": "Curso grátis de TypeScript e React, jogando: 10 mundos de tipos, interfaces, funções tipadas, uniões, genéricos, componentes, estado, formulários acessíveis e dados assíncronos validados. Em breve, em português e inglês.",
-   "en": "Free TypeScript and React course, played as a game: 10 worlds of types, interfaces, typed functions, unions, generics, components, state, accessible forms and validated async data. Coming soon, in Portuguese and English."
+   "pt": "Ementa do curso grátis de TypeScript e React: 10 mundos, 40 lições e projeto final com testes, do primeiro tipo ao app com hooks, formulários acessíveis, dados validados e CI. Com certificado.",
+   "en": "Syllabus of the free TypeScript and React course: 10 worlds, 40 lessons and a tested final project, from the first type to an app with hooks, accessible forms, validated data and CI. With a certificate."
   },
   "ensina": [
    "TypeScript",
@@ -31,7 +28,12 @@
    "genéricos",
    "componentes React",
    "formulários acessíveis",
-   "validação de dados"
+   "validação de dados",
+   "hooks",
+   "Testing Library",
+   "useReducer",
+   "error boundary",
+   "integração contínua"
   ]
  },
  "hero": {
@@ -96,12 +98,12 @@
  },
  "sobre": {
   "texto": {
-   "pt": "Armadillo.ts continua de onde o Silk.web parou: você já sabe JavaScript e agora aprende a modelar dados com tipos, entender o que o compilador garante e o que não garante, e construir um app React pequeno, acessível e testado.",
-   "en": "Armadillo.ts picks up where Silk.web left off: you already know JavaScript and now learn to model data with types, understand what the compiler does and doesn't guarantee, and build a small, accessible, tested React app."
+   "pt": "Armadillo.ts continua de onde o Silk.web parou: você já sabe JavaScript e agora modela dados com tipos, aprende o que o compilador garante e o que não garante, e constrói um aplicativo React acessível, testado e pronto para outra pessoa manter.",
+   "en": "Armadillo.ts picks up where Silk.web left off: you already know JavaScript and now you model data with types, learn what the compiler does and doesn't guarantee, and build an accessible, tested React app that someone else can maintain."
   },
   "publico": {
-   "pt": "Quem domina os fundamentos de JavaScript (variáveis, objetos, funções, eventos e DOM). Um diagnóstico indica os mundos do Silk.web para revisar, sem impedir a exploração.",
-   "en": "People who know JavaScript fundamentals (variables, objects, functions, events and the DOM). A diagnostic points to Silk.web worlds to review, without blocking exploration."
+   "pt": "Quem já escreve JavaScript: variáveis, objetos, funções, eventos e DOM. Se algo faltar, o Silk.web ensina essa base de graça.",
+   "en": "People who already write JavaScript: variables, objects, functions, events and the DOM. If something is missing, Silk.web teaches that foundation for free."
   },
   "lugar": {
    "pt": "Trilha de Programação, depois do Silk.web e antes do Hermit.rs. Combina com Ant.api, Gecko.test, Morpho.ux e Weaver.hub.",
@@ -481,8 +483,8 @@
    "en": "The living window"
   },
   "texto": {
-   "pt": "Construir um catálogo, agenda, painel de tarefas ou inventário em React tipado, com componentes, formulários acessíveis, filtros, dados simulados, estados assíncronos, pelo menos três testes e instruções de uso.",
-   "en": "Build a typed React catalogue, schedule, task board or inventory, with components, accessible forms, filters, simulated data, async states, at least three tests and usage instructions."
+   "pt": "Uma prefeitura encomenda à oficina o painel que controla os vitrais da catedral. Você faz o contrato dos dados, a validação do que chega, as regras, a tela acessível com atualização otimista e desfazer, os testes que pegam defeitos plantados e o README. No fim, baixa o projeto e roda no seu computador.",
+   "en": "A city council orders from the workshop the panel that tracks the cathedral's windows. You write the data contract, the validation of what arrives, the rules, the accessible screen with optimistic updates and undo, the tests that catch planted defects and the README. At the end you download the project and run it on your computer."
   }
  },
  "rubrica": [
@@ -532,21 +534,8 @@
   }
  ],
  "rubrica_nota": {
-  "pt": "Para o certificado: missões essenciais dos dez mundos e projeto final com pelo menos 75% na rubrica, sem falha crítica. É um certificado de conclusão de curso livre.",
-  "en": "For the certificate: the essential missions of all ten worlds and the final project with at least 75% on the rubric, with no critical failure. It's a free-course completion certificate."
- },
- "mvp": {
-  "texto": {
-   "pt": "O primeiro recorte traz os mundos 1 a 5, com editor, compilação, testes, o vitral com peças e as missões de modelagem de dados, mais um protótipo de componente do mundo 6.",
-   "en": "The first slice brings worlds 1 to 5, with an editor, compiling, tests, the stained glass with pieces and the data-modelling missions, plus a component prototype from world 6."
-  },
-  "mundos": [
-   "Shell",
-   "Shapes",
-   "Joints",
-   "Choices",
-   "Molds"
-  ]
+  "pt": "Para o certificado: as 40 lições, as 10 missões e o projeto final com pelo menos 75% na rubrica, sem falha crítica. É um certificado de conclusão de curso livre, com página pública de verificação.",
+  "en": "For the certificate: all 40 lessons, all 10 missions and the final project with at least 75% on the rubric, with no critical failure. It's a free-course completion certificate with a public verification page."
  },
  "principios_titulo": {
   "pt": "Peça que encaixa, e não só que compila",
@@ -594,14 +583,6 @@
    }
   }
  ],
- "enquanto": {
-  "slug": "silk-web",
-  "nome": "Silk.web",
-  "texto": {
-   "pt": "O Silk.web já está no ar e é gratuito: HTML, CSS e JavaScript, direto no navegador.",
-   "en": "Silk.web is already live and free: HTML, CSS and JavaScript, right in the browser."
-  }
- },
  "nivel": "Intermediário",
  "slogan_par": {
   "pt": "Dê forma. Confie.",
@@ -800,5 +781,24 @@
     "en": "You checked the input, set aside what does not fit and gave every situation a screen. And if the source renames “price” tomorrow? Your check will be the first to tell you."
    }
   }
+ },
+ "jogo": {
+  "texto": {
+   "pt": "{licoes} lições, 10 missões e {exercicios} exercícios. Você escreve o código, o compilador do TypeScript confere, os testes rodam e a tela aparece ao lado. Os testes que você escreve são postos à prova contra versões com defeito.",
+   "en": "{licoes} lessons, 10 missions and {exercicios} exercises. You write the code, the TypeScript compiler checks it, the tests run and the screen shows up beside it. The tests you write are tried against versions with defects."
+  },
+  "ferramentas": [
+   "TypeScript 6",
+   "React 19",
+   "Testing Library",
+   "Vitest",
+   "axe",
+   "Vite",
+   "ESLint"
+  ]
+ },
+ "comece": {
+  "pt": "O primeiro mundo leva menos de uma hora. O progresso fica no seu navegador, e a conta é opcional.",
+  "en": "The first world takes under an hour. Progress stays in your browser, and an account is optional."
  }
 }

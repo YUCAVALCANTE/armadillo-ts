@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>key em listas no React: por que não usar o índice · Armadillo.ts</title>
+<meta name="description" content="A chave é a identidade do item. Veja o texto que pula de linha quando a key é o índice, e como dar um id quando o dado nasce.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/key-em-listas-react/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/key-em-listas-react/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="key em listas no React: por que não usar o índice · Armadillo.ts">
+<meta property="og:description" content="A chave é a identidade do item. Veja o texto que pula de linha quando a key é o índice, e como dar um id quando o dado nasce.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/key-em-listas-react/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"key em listas no React: por que não usar o índice","description":"A chave é a identidade do item. Veja o texto que pula de linha quando a key é o índice, e como dar um id quando o dado nasce.","url":"https://yucavalcante.com/armadillo-ts/aulas/key-em-listas-react/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["key"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"key em listas no React","item":"https://yucavalcante.com/armadillo-ts/aulas/key-em-listas-react/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m08-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 08</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 08 · Molduras</p>
+      <h1>key em listas no React: por que não usar o índice</h1>
+      <p class="lead">A chave é a identidade do item. Veja o texto que pula de linha quando a key é o índice, e como dar um id quando o dado nasce.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m08.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>A chave é identidade</h3>
+      <p>Quando uma lista muda, o React precisa saber qual item é qual. A <code>key</code> responde. Com a mesma chave, ele <strong>reaproveita</strong> o componente, com o estado e o que estava digitado. Com chave nova, cria outro.</p>
+      <p>A chave precisa ser única entre irmãos e não mudar de um render para o outro. Um <code>id</code> que vem com o dado é o ideal.</p>
+      <h3>O índice mente</h3>
+      <p><code>key={i}</code> cala o aviso do console e cria um defeito pior. Se o primeiro item sai, o segundo passa a ser o <code>0</code> e <strong>herda</strong> o texto digitado e a caixa marcada do que saiu.</p>
+      <p><code>key={Math.random()}</code> é o contrário: tudo nasce de novo a cada render, e o campo perde o foco a cada letra. O índice só serve para uma lista que nunca muda de ordem nem de tamanho.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>type Peca = { id: string; nome: string };
+
+export const Lista = ({ pecas }: { pecas: readonly Peca[] }) =&gt; (
+  &lt;ul&gt;
+    {pecas.map((p) =&gt; (
+      &lt;li key={p.id}&gt;{p.nome} &lt;input aria-label={`Recado para ${p.nome}`} /&gt;&lt;/li&gt;
+    ))}
+  &lt;/ul&gt;
+);</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>key</dt><dd>O nome que diz ao React qual item é qual entre dois renders.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Remova a primeira tarefa e veja o defeito: o recado digitado nela passa para a de baixo. Conserte a identidade das linhas. Os dados chegam <strong>sem</strong> <code>id</code>, então <code>criar</code> precisa dar um a cada tarefa nova, e <code>iniciais</code> também.</p>
+      <p class="arquivo"><code>App.tsx</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo App.tsx"><code>import { useState } from &#x27;react&#x27;;
+
+type Tarefa = { id: string; nome: string };
+const criar = (nome: string): Tarefa =&gt; ({ id: crypto.randomUUID(), nome });
+const iniciais = [criar(&#x27;Cortar&#x27;), criar(&#x27;Soldar&#x27;)];
+
+export function Lista() {
+  const [tarefas, setTarefas] = useState&lt;Tarefa[]&gt;(iniciais);
+  return (
+    &lt;section&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setTarefas([criar(&#x27;Polir&#x27;), ...tarefas])}&gt;Adicionar no começo&lt;/button&gt;
+      &lt;ul&gt;
+        {tarefas.map((t) =&gt; (
+          &lt;li key={t.id}&gt;
+            &lt;label&gt;{t.nome} &lt;input /&gt;&lt;/label&gt;
+            &lt;button type=&quot;button&quot; onClick={() =&gt; setTarefas(tarefas.filter((x) =&gt; x !== t))}&gt;Remover {t.nome}&lt;/button&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/section&gt;
+  );
+}
+
+export const Mostra = Lista;</code></pre>
+      <p class="conclusao">Agora o recado segue a tarefa, para onde ela for.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>A chave é o nome do item, não a posição dele. Dê o <code>id</code> quando o dado nasce.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m08-1">Jogar “Quem é quem na lista”</a></p>
+  </section>
+  <details lang="en"><summary>In English: Who is who in the list</summary>
+      <p>When a list changes, React needs to know which item is which. The <code>key</code> answers. With the same key it <strong>reuses</strong> the component, along with its state and whatever was typed. With a new key, it creates another.</p>
+      <p>The key must be unique among siblings and must not change between renders. An <code>id</code> that comes with the data is ideal.</p>
+      <p><code>key={i}</code> silences the console warning and creates a worse defect. If the first item goes, the second becomes <code>0</code> and <strong>inherits</strong> the typed text and ticked box of the one that left.</p>
+      <p><code>key={Math.random()}</code> is the opposite: everything is born again on every render, and the field loses focus at every letter. The index only works for a list that never changes order or size.</p>
+    <p>The key is the item&#x27;s name, not its position. Give it the <code>id</code> when the data is born.</p>
+    <p><a href="../../?lang=en#/licao/m08-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../usereducer-typescript/">useReducer com TypeScript: regras num lugar só</a></li><li>Depois: <a href="../formulario-controlado-react-typescript/">Formulário controlado em React com TypeScript</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

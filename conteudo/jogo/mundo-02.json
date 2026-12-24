@@ -1417,8 +1417,8 @@
      }
     ],
     "certo": {
-     "pt": "Você achou um buraco famoso: `Partial` aceita `undefined` escrito de propósito. A opção `exactOptionalPropertyTypes` fecha isso no compilador, para quem quer o rigor máximo.",
-     "en": "You found a famous hole: `Partial` accepts an explicit `undefined`. The `exactOptionalPropertyTypes` option closes it in the compiler, for those who want maximum strictness."
+     "pt": "Você achou um buraco famoso: `Partial` aceita `undefined` escrito de propósito. A opção `exactOptionalPropertyTypes` fecha isso no compilador; com ela ligada, o próprio `nota: ... ?? peca.nota` precisa mudar, porque pode dar `undefined`. E um limite desta função: um campo novo em `Peca` entra sozinho em `Mudanca`, mas aqui ninguém o copia, e o compilador não avisa. Quem segura isso é um teste.",
+     "en": "You found a famous hole: `Partial` accepts an explicit `undefined`. The `exactOptionalPropertyTypes` option closes it in the compiler; with it on, `note: ... ?? piece.note` itself must change, because it may give `undefined`. And one limit of this function: a new field in `Piece` enters `Change` by itself, but nobody copies it here, and the compiler stays quiet. A test is what catches that."
     },
     "pecas": {
      "pt": [

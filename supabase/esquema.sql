@@ -50,7 +50,7 @@ grant execute on function public.apagar_minha_conta() to authenticated;
 ------------------------------------------------------------------------------------------
 -- 3. Certificado com código (base comum do hub, docs/certificados.md). As tabelas e funções já existem
 --    (code-fauna-tudo.sql). O Armadillo.ts guarda as lições como objeto { id: { concluida: true, ... } }
---    em dados.licoes; o curso fecha com as 54 lições e as 18 missões dos 18 mundos. Ao acrescentar lições, suba o mínimo.
+--    em dados.licoes; o curso fecha com as 40 lições e as 10 missões dos 10 mundos (50 ao todo). Ao acrescentar lições, suba o mínimo.
 ------------------------------------------------------------------------------------------
 -- A lista de tabelas aceitas é uma trava de segurança. Aqui ela só cresce: o que já está cadastrado continua,
 -- então rodar este arquivo não desfaz o de nenhum outro jogo, em qualquer ordem.
@@ -70,7 +70,7 @@ begin
   execute format('alter table public.certificado_cursos add constraint certificado_cursos_tabela_check check (tabela in (%s))', lista);
 end $$;
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo)
-values ('ts', 'ATS', 'Armadillo.ts · Machine learning com Python', 'Armadillo.ts · Machine learning with Python', 'progresso_ts', 'licoes', 'concluida', 72)
+values ('ts', 'ATS', 'Armadillo.ts · TypeScript e React', 'Armadillo.ts · TypeScript and React', 'progresso_ts', 'licoes', 'concluida', 50)
 on conflict (jogo) do update set curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 

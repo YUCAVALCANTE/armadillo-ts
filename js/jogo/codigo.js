@@ -21,9 +21,11 @@ export function exercicioCodigo(c) {
   const tipo = h('p', { class: 'ed-tipo', 'aria-live': 'polite' }, L('Toque num nome do código para ver o tipo dele.', 'Tap a name in the code to see its type.'));
   const quadro = h('div', { class: 'previa' }, h('p', { class: 'saida-vazia' }, L('Confira o código para montar a prévia.', 'Check the code to build the preview.')));
   const saida = h('div', { class: 'saida', role: 'region', 'aria-label': L('Saída do programa', 'Program output'), tabindex: '0' }), testes = h('div', { class: 'testes' });
-  const bloco = (k, ic, titulo, el) => h('section', { class: `ofi ofi-${k}` }, h('h3', { class: 'ofi-rot' }, icone(ic), titulo), el);
+  const bloco = (k, ic, titulo, el) => h('section', { class: `ofi ofi-${k}` }, h('h2', { class: 'ofi-rot' }, icone(ic), titulo), el);
   const bPrevia = bloco('previa', 'olho', L('Prévia', 'Preview'), quadro), bSaida = bloco('saida', 'seta', L('Saída', 'Output'), saida), bTestes = bloco('testes', 'teste', L('Testes', 'Tests'), testes);
-  bPrevia.hidden = !ex.mostra; bSaida.hidden = true; bTestes.hidden = !ex.testes;
+  // sem prévia para mostrar, o quadro continua desenhado fora da vista: com display none, campo nenhum lá dentro recebe foco e os testes que digitam falham
+  if (!ex.mostra) { bPrevia.className = 'visualmente-oculto'; bPrevia.setAttribute('aria-hidden', 'true'); }
+  bSaida.hidden = true; bTestes.hidden = !ex.testes;
   if (ex.testes) testes.append(h('p', { class: 'saida-vazia' }, L('Os seus testes aparecem aqui, um por um.', 'Your tests show up here, one by one.')));
   const ilus = c.ilustra();
   limpar(lado).append(ilus, h('div', { class: 'oficina' }, bloco('diag', 'encaixe', L('O compilador diz', 'The compiler says'), diag), bPrevia, bTestes, bSaida));

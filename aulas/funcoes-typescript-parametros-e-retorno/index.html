@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Funções no TypeScript: parâmetros, retorno e tipos com marca · Armadillo.ts</title>
+<meta name="description" content="Assinaturas que se explicam na chamada: objeto de opções no lugar de booleanos em fila, e tipos com marca para não trocar um id pelo outro.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/funcoes-typescript-parametros-e-retorno/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/funcoes-typescript-parametros-e-retorno/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Funções no TypeScript: parâmetros, retorno e tipos com marca · Armadillo.ts">
+<meta property="og:description" content="Assinaturas que se explicam na chamada: objeto de opções no lugar de booleanos em fila, e tipos com marca para não trocar um id pelo outro.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/funcoes-typescript-parametros-e-retorno/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Funções no TypeScript: parâmetros, retorno e tipos com marca","description":"Assinaturas que se explicam na chamada: objeto de opções no lugar de booleanos em fila, e tipos com marca para não trocar um id pelo outro.","url":"https://yucavalcante.com/armadillo-ts/aulas/funcoes-typescript-parametros-e-retorno/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Assinatura","Tipo de marca"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Funções no TypeScript","item":"https://yucavalcante.com/armadillo-ts/aulas/funcoes-typescript-parametros-e-retorno/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m03-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 03</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 03 · Encaixe</p>
+      <h1>Funções no TypeScript: parâmetros, retorno e tipos com marca</h1>
+      <p class="lead">Assinaturas que se explicam na chamada: objeto de opções no lugar de booleanos em fila, e tipos com marca para não trocar um id pelo outro.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m03.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>O que entra, o que sai</h3>
+      <p><code>function cortar(largura: number, margem = 2): number</code> já responde quase tudo: precisa de um número, aceita outro, devolve um. O valor padrão torna <code>margem</code> opcional <strong>e</strong> a infere como <code>number</code>.</p>
+      <p>O retorno poderia ser inferido, mas em função <strong>exportada</strong> vale escrever. Se alguém mexer no corpo e passar a devolver <code>undefined</code> num caminho, o erro aparece dentro da função, e não em vinte arquivos que a usam.</p>
+      <h3>Três booleanos em fila</h3>
+      <p><code>montar(&#x27;folha&#x27;, true, false, true)</code>: o tipo confere, e ninguém entende. Trocar dois booleanos de lugar compila e quebra a obra.</p>
+      <p>A partir do terceiro parâmetro, ou quando dois vizinhos têm o mesmo tipo, receba um <strong>objeto de opções</strong>: <code>montar(&#x27;folha&#x27;, { girada: true, restauro: true })</code>. Cada valor vai com o nome, e a ordem deixa de importar.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>type Opcoes = { margem?: number; girada?: boolean };
+
+function cortar(largura: number, { margem = 2, girada = false }: Opcoes = {}): string {
+  return `${largura - margem} mm${girada ? &#x27; (girada)&#x27; : &#x27;&#x27;}`;
+}
+
+cortar(120);
+cortar(120, { girada: true });</code></pre>
+      <h3>Um texto com marca</h3>
+      <p>Apelido não protege: <code>type Codigo = string</code> aceita qualquer texto. Quando trocar dois valores custa caro (o código da peça pelo do cliente), dê a cada um uma <strong>marca</strong>: um campo que só existe no tipo. Um texto comum deixa de caber, e um código não entra no lugar do outro.</p>
+      <p>A marca nasce num lugar só: a função que confere. É ali, depois da prova, que mora o único <code>as</code>. Rodando, continua sendo um texto comum, sem custo nenhum.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>type CodigoPeca = string &amp; { readonly __marca: &#x27;peca&#x27; };
+type CodigoCliente = string &amp; { readonly __marca: &#x27;cliente&#x27; };
+
+function codigoPeca(texto: string): CodigoPeca {
+  if (!/^V-[0-9]+$/.test(texto)) throw new Error(`código inválido: ${texto}`);
+  return texto as CodigoPeca; // o único “as”, depois da prova
+}</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Assinatura</dt><dd>Os parâmetros e o retorno de uma função: tudo o que quem chama precisa saber.</dd></div><div><dt>Tipo de marca</dt><dd>Um tipo comum mais um campo que só o compilador vê, para que dois textos iguais por fora não se misturem.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Refaça <code>formatar</code> com um objeto de opções. <code>casas</code> vale 2 se não vier, e <code>moeda</code> vale <code>&#x27;R$&#x27;</code>. O resultado é <code>R$ 12,50</code>: a moeda, um espaço e o valor com vírgula.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>type Opcoes = { casas?: number; moeda?: string };
+
+export function formatar(valor: number, { casas = 2, moeda = &#x27;R$&#x27; }: Opcoes = {}): string {
+  return `${moeda} ${valor.toFixed(casas).replace(&#x27;.&#x27;, &#x27;,&#x27;)}`;
+}
+
+console.log(formatar(12.5));</code></pre>
+      <p class="conclusao">Cada chamada agora diz o que está mudando. No trabalho, prefira <code>Intl.NumberFormat</code> para moeda: ele já conhece as regras de cada país.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Assinatura boa se lê na chamada. Dois vizinhos do mesmo tipo pedem um objeto de opções.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m03-1">Jogar “A assinatura conta a história”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The signature tells the story</summary>
+      <p><code>function cut(width: number, margin = 2): number</code> already answers almost everything: it needs a number, accepts another, returns one. The default value makes <code>margin</code> optional <strong>and</strong> infers it as <code>number</code>.</p>
+      <p>The return could be inferred, but in an <strong>exported</strong> function it pays to write it. If someone edits the body and starts returning <code>undefined</code> on some path, the error shows up inside the function, not in the twenty files that use it.</p>
+      <p><code>mount(&#x27;leaf&#x27;, true, false, true)</code>: the type checks, and nobody understands it. Swapping two booleans compiles and ruins the job.</p>
+      <p>From the third parameter on, or when two neighbours share a type, take an <strong>options object</strong>: <code>mount(&#x27;leaf&#x27;, { rotated: true, restoration: true })</code>. Each value travels with its name, and order stops mattering.</p>
+      <p>An alias does not protect: <code>type Code = string</code> accepts any text. When swapping two values is expensive (the piece&#x27;s code for the customer&#x27;s), give each a <strong>brand</strong>: a field that exists only in the type. Plain text no longer fits, and one code cannot take the other&#x27;s place.</p>
+      <p>The brand is born in a single place: the function that checks. That is where the only <code>as</code> lives, right after the proof. At run time it is still plain text, at no cost.</p>
+    <p>A good signature reads well at the call. Two neighbours of the same type call for an options object.</p>
+    <p><a href="../../?lang=en#/licao/m03-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../partial-pick-omit-keyof-typescript/">Partial, Pick, Omit, keyof e typeof: derive tipos sem copiar</a></li><li>Depois: <a href="../callbacks-typescript-tipo-de-funcao/">Callbacks no TypeScript: como tipar função que recebe função</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

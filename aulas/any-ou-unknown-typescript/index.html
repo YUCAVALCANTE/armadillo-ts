@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>any ou unknown no TypeScript: qual usar e por quê · Armadillo.ts</title>
+<meta name="description" content="any desliga a conferência e se espalha; unknown obriga a provar antes de usar. Compare os dois com exemplos e troque um pelo outro.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/any-ou-unknown-typescript/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/any-ou-unknown-typescript/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="any ou unknown no TypeScript: qual usar e por quê · Armadillo.ts">
+<meta property="og:description" content="any desliga a conferência e se espalha; unknown obriga a provar antes de usar. Compare os dois com exemplos e troque um pelo outro.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/any-ou-unknown-typescript/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"any ou unknown no TypeScript: qual usar e por quê","description":"any desliga a conferência e se espalha; unknown obriga a provar antes de usar. Compare os dois com exemplos e troque um pelo outro.","url":"https://yucavalcante.com/armadillo-ts/aulas/any-ou-unknown-typescript/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["unknown"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"any ou unknown no TypeScript","item":"https://yucavalcante.com/armadillo-ts/aulas/any-ou-unknown-typescript/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m01-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 01</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 01 · Casco</p>
+      <h1>any ou unknown no TypeScript: qual usar e por quê</h1>
+      <p class="lead">any desliga a conferência e se espalha; unknown obriga a provar antes de usar. Compare os dois com exemplos e troque um pelo outro.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m01.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>O vidro que aceita tudo</h3>
+      <p><code>any</code> não é um tipo qualquer: é a <strong>ausência de conferência</strong>. Com ele você lê propriedade que não existe, chama o que não é função, e nada avisa. Pior: ele se espalha. O que sai de um <code>any</code> também é <code>any</code>.</p>
+      <p>E ele chega sem ser convidado: <code>JSON.parse</code> devolve <code>any</code>, <code>resposta.json()</code> devolve <code>Promise&lt;any&gt;</code>, e bibliotecas antigas também. Um estudo de 2026 com 16 projetos TypeScript mostrou que boa parte das falhas mora nas bordas: ferramentas, configuração e uso errado de API, onde o tipo não alcança ou foi calado.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>const vidro = JSON.parse(&#x27;{&quot;altura&quot;: 60}&#x27;); // any
+vidro.largura.toFixed(2); // compila... e quebra rodando
+const area = vidro.altura * 2; // area também é any</code></pre>
+      <h3>unknown pergunta antes</h3>
+      <p><code>unknown</code> também aceita qualquer valor, mas <strong>não deixa usar</strong> sem provar o que é. É a caixa fechada: dá para carregar, não dá para abrir sem olhar.</p>
+      <p>Você prova com código comum de JavaScript: <code>typeof x === &#x27;string&#x27;</code>, <code>Array.isArray(x)</code>, <code>x instanceof Error</code>. Dentro do <code>if</code>, o compilador estreita o tipo sozinho.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>const dado: unknown = JSON.parse(&#x27;&quot;azul&quot;&#x27;);
+
+if (typeof dado === &#x27;string&#x27;) {
+  dado.toUpperCase(); // aqui dentro é string
+}</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>unknown</dt><dd>Um valor de tipo ainda não provado. Aceita tudo na entrada e nada no uso, até você testar.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O leitor de preços usa <code>any</code> e devolve lixo quando a etiqueta vem errada. Troque por <code>unknown</code> e devolva <strong>sempre</strong> um número de verdade: o próprio número, o texto convertido, ou <code>0</code> para qualquer outra coisa. <code>NaN</code> e <code>Infinity</code> não são preço.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>export function lerPreco(bruto: unknown): number {
+  if (typeof bruto === &#x27;number&#x27;) return Number.isFinite(bruto) ? bruto : 0;
+  if (typeof bruto === &#x27;string&#x27;) {
+    const valor = Number(bruto);
+    return Number.isFinite(valor) ? valor : 0;
+  }
+  return 0;
+}
+
+for (const x of [120, &#x27; 80 &#x27;, null, { preco: 5 }]) {
+  console.log(lerPreco(x));
+}</code></pre>
+      <p class="conclusao">Um <code>unknown</code> obrigou você a pensar em cada caso. E ficou uma lição: <code>NaN</code> tem tipo <code>number</code>. O tipo certo não garante o valor certo.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>any</code> desliga a conferência e se espalha. O que vem de fora entra como <code>unknown</code> e só sai provado.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m01-3">Jogar “any apaga a luz”</a></p>
+  </section>
+  <details lang="en"><summary>In English: any turns off the light</summary>
+      <p><code>any</code> is not just another type: it is the <strong>absence of checking</strong>. With it you can read a property that does not exist, call what is not a function, and nothing warns you. Worse: it spreads. Whatever comes out of an <code>any</code> is also <code>any</code>.</p>
+      <p>And it shows up uninvited: <code>JSON.parse</code> returns <code>any</code>, <code>response.json()</code> returns <code>Promise&lt;any&gt;</code>, and so do old libraries. A 2026 study of 16 TypeScript projects showed that much of what breaks lives at the edges: tooling, configuration and misused APIs, where types do not reach or were silenced.</p>
+      <p><code>unknown</code> also accepts any value, but it <strong>will not let you use it</strong> until you prove what it is. It is the closed box: you can carry it, but not open it without looking.</p>
+      <p>You prove it with ordinary JavaScript: <code>typeof x === &#x27;string&#x27;</code>, <code>Array.isArray(x)</code>, <code>x instanceof Error</code>. Inside the <code>if</code>, the compiler narrows the type by itself.</p>
+    <p><code>any</code> switches checking off and spreads. What comes from outside enters as <code>unknown</code> and only leaves proven.</p>
+    <p><a href="../../?lang=en#/licao/m01-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../inferencia-de-tipos-typescript/">Inferência de tipos no TypeScript: const, let, as const e satisfies</a></li><li>Depois: <a href="../typescript-nao-valida-em-tempo-de-execucao/">TypeScript em tempo de execução: o tipo some quando roda</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

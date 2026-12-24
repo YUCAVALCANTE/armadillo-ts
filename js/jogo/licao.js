@@ -119,6 +119,8 @@ export function abrirLicao(def, raiz, opts = {}) {
     const rosto = bicho(quemLado || 'armadillo', 'ret-bicho'); posar(rosto, ok ? 'feliz' : 'erro');
     limpar(retornoEl).append(rosto, h('div', { class: 'ret-icone', 'aria-hidden': 'true' }, icone(ok ? 'certo' : 'errado')),
       h('div', { class: 'ret-txt' }, h('p', { class: 'ret-titulo' }, titulo), ...linhas.filter(Boolean).map(x => x instanceof Node ? x : rico(x))));
+    const caixa = retornoEl.querySelector('.ret-txt'); // explicação maior que a faixa: dá para rolar com o teclado
+    if (caixa.scrollHeight > caixa.clientHeight) caixa.tabIndex = 0;
   }
   function avancar() {
     pos++;

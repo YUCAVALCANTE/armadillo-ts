@@ -160,6 +160,22 @@ type Aviso = (nome: string, altura: number) => void;
 const curto: Aviso = nome => console.log(nome);        // ignora o segundo || ignores the second
 const longo: Aviso = (nome, altura, cor) => {};        // erro: pede três || error: asks for three
 """, erra=[2322, 7006])),
+        ideia(("Uma função, várias assinaturas", "One function, several signatures"), [
+            ("Algumas funções declaram mais de um jeito de chamar: são as **sobrecargas**. O compilador tenta uma por uma, de cima para baixo. Se nenhuma serve, o erro é `No overload matches this call`, seguido do motivo de cada tentativa: ache a assinatura que você queria usar e leia só o motivo dela.",
+             "Some functions declare more than one way to be called: these are **overloads**. The compiler tries them one by one, top to bottom. If none fits, the error is `No overload matches this call`, followed by the reason for each attempt: find the signature you meant to use and read only its reason."),
+            ("Você vai ler isso mais do que escrever. Quando o retorno não muda, uma união no parâmetro basta.",
+             "You will read these more than write them. When the return does not change, a union in the parameter is enough.")],
+            quem="lumen", termo=(("Sobrecarga", "Overload"), ("Mais de uma assinatura para a mesma função, tentadas de cima para baixo.", "More than one signature for the same function, tried top to bottom.")), **T("""
+function lerMedidas(entrada: string): number;
+function lerMedidas(entrada: string[]): number[];
+function lerMedidas(entrada: string | string[]): number | number[] {
+  return Array.isArray(entrada) ? entrada.map(Number) : Number(entrada);
+}
+
+lerMedidas('30');         // number
+lerMedidas(['30', '45']); // number[]
+lerMedidas(30);           // erro: nenhuma das duas serve || error: neither one fits
+""".replace("lerMedidas", "«lerMedidas|readMeasures»").replace("entrada", "«entrada|input»"), erra=[2769])),
     ], [
         encaixe(("O depósito aceita um critério de busca. Quais funções cabem?", "The storeroom takes a search criterion. Which functions fit?"), """
 type Peca = { nome: string; altura: number };
@@ -278,8 +294,8 @@ test('«10 peças têm 10% de desconto|10 pieces get 10% off»', () => {
         ideia(("Promessa solta", "Floating promise"), [
             ("Chamar uma função `async` sem `await` nem `.catch` cria uma **promessa solta**: se ela falhar, ninguém fica sabendo. O `tsc` não reclama; quem pega é o ESLint, com `no-floating-promises`, que usa os tipos.",
              "Calling an `async` function with neither `await` nor `.catch` creates a **floating promise**: if it fails, nobody finds out. `tsc` does not complain; ESLint does, with `no-floating-promises`, which uses the types."),
-            ("O caso mais comum é `forEach` com `async`. Ele não espera nada: o programa segue antes de salvar. Para um por um, `for...of` com `await`; para todos juntos, `await Promise.all(lista.map(...))`.",
-             "The most common case is `forEach` with `async`. It waits for nothing: the program moves on before saving. One at a time, `for...of` with `await`; all together, `await Promise.all(list.map(...))`.")],
+            ("O caso mais comum é `forEach` com `async`, e esse quem acusa é outra regra, `no-misused-promises`: ligue as duas. O `forEach` não espera nada: o programa segue antes de salvar. Para um por um, `for...of` com `await`; para todos juntos, `await Promise.all(lista.map(...))`.",
+             "The most common case is `forEach` with `async`, and that one is caught by another rule, `no-misused-promises`: turn both on. `forEach` waits for nothing: the program moves on before saving. One at a time, `for...of` with `await`; all together, `await Promise.all(list.map(...))`.")],
             quem="rosa", **T("""
 declare function salvar(nome: string): Promise<void>;
 const nomes = ['folha', 'lua'];
@@ -290,8 +306,8 @@ for (const n of nomes) await salvar(n);         // uma de cada vez || one at a t
 await Promise.all(nomes.map(n => salvar(n)));   // todas juntas || all together
 """)),
         ideia(("Quando falha", "When it fails"), [
-            ("O `try/catch` pega a falha de tudo o que você **esperou** com `await` lá dentro. O `e` chega como `unknown`: prove com `e instanceof Error` antes de ler `e.message`, porque alguém pode ter lançado um texto.",
-             "A `try/catch` catches the failure of whatever you **awaited** inside it. The `e` arrives as `unknown`: prove it with `e instanceof Error` before reading `e.message`, because someone may have thrown a string."),
+            ("O `try/catch` pega a falha de tudo o que você **esperou** com `await` lá dentro. O `e` chega como `unknown`: prove com `e instanceof Error` antes de ler `e.message`, porque alguém pode ter lançado um texto. Isso vale para o bloco `catch`. No método `.catch(e => ...)` o `e` é `any`: escreva `.catch((e: unknown) => ...)`.",
+             "A `try/catch` catches the failure of whatever you **awaited** inside it. The `e` arrives as `unknown`: prove it with `e instanceof Error` before reading `e.message`, because someone may have thrown a string. That holds for the `catch` block. In the `.catch(e => ...)` method, `e` is `any`: write `.catch((e: unknown) => ...)`."),
             ("Só pegue a falha se tiver o que fazer com ela: tentar de novo, avisar, ou dar contexto. Para dar contexto sem perder a origem, passe a falha antiga em `cause`: o registro mostra as duas, a de fora e a de dentro.",
              "Only catch a failure if you have something to do with it: retry, tell someone, or add context. To add context without losing the origin, pass the old failure as `cause`: the log shows both, the outer one and the inner one.")],
             quem="lumen", **T("""
@@ -328,8 +344,8 @@ export async function etiqueta(codigo: string): Promise<string> {
             ("`pecas.map(p => salvar(p));`", "`pieces.map(p => save(p));`", "solta", "Cria dez promessas e joga a lista fora: ninguém espera.", "Creates ten promises and throws the list away: nobody waits.")],
                     [("Para cada linha: alguém espera a promessa? Quantas estão em voo ao mesmo tempo?", "For each line: does anyone await the promise? How many are in flight at once?"), ("`forEach` ignora o que a função devolve, inclusive promessas.", "`forEach` ignores what the function returns, promises included."), ("Só `for...of` com `await` faz uma por vez. As sem `await` por fora são soltas.", "Only `for...of` with `await` goes one at a time. Those with no `await` outside are floating.")],
                     ("Nenhuma das quatro atende ao limite de três com velocidade. Para isso se trabalha em **lotes**, que é o próximo exercício.", "None of the four meets the limit of three with speed. For that you work in **batches**, which is the next exercise."), quem="lumen"),
-        codigo(("Salve em **lotes**: `salvarTudo` salva `tamanhoLote` peças ao mesmo tempo, espera o lote acabar e só então começa o próximo. Devolva quantas foram salvas. Se uma falhar, a falha precisa **chegar a quem chamou**. Lote menor que 1 não existe: lance um `RangeError`.",
-                "Save in **batches**: `saveAll` saves `batchSize` pieces at the same time, waits for the batch to finish and only then starts the next one. Return how many were saved. If one fails, the failure must **reach the caller**. A batch below 1 does not exist: throw a `RangeError`."), """
+        codigo(("Salve em **lotes**: `salvarTudo` salva `tamanhoLote` peças ao mesmo tempo, espera o lote acabar e só então começa o próximo. Devolva quantas foram salvas. Se uma falhar, a falha precisa **chegar a quem chamou**. O lote é um inteiro a partir de 1; qualquer outro valor, inclusive `NaN`, lança um `RangeError`.",
+                "Save in **batches**: `saveAll` saves `batchSize` pieces at the same time, waits for the batch to finish and only then starts the next one. Return how many were saved. If one fails, the failure must **reach the caller**. The batch size is a whole number from 1 up; anything else, `NaN` included, throws a `RangeError`."), """
 type Salvar = (nome: string) => Promise<void>;
 
 export async function salvarTudo(nomes: readonly string[], salvar: Salvar, tamanhoLote: number): Promise<number> {
@@ -346,7 +362,7 @@ salvarTudo(['folha', 'lua', 'sol'], async n => { registro.push(n); }, 2)
 type Salvar = (nome: string) => Promise<void>;
 
 export async function salvarTudo(nomes: readonly string[], salvar: Salvar, tamanhoLote: number): Promise<number> {
-  if (tamanhoLote < 1) throw new RangeError('«tamanhoLote precisa ser 1 ou mais|batchSize must be 1 or more»');
+  if (!Number.isInteger(tamanhoLote) || tamanhoLote < 1) throw new RangeError('«tamanhoLote precisa ser um inteiro, 1 ou mais|batchSize must be a whole number, 1 or more»');
   for (let i = 0; i < nomes.length; i += tamanhoLote) {
     const lote = nomes.slice(i, i + tamanhoLote);
     await Promise.all(lote.map(n => salvar(n)));
@@ -362,7 +378,8 @@ salvarTudo(['folha', 'lua', 'sol'], async n => { registro.push(n); }, 2)
       ("teste", "let _v = 0, _m = 0; await salvarTudo(['a', 'b', 'c', 'd'], async () => { _m = Math.max(_m, ++_v); await _espera(5); _v--; }, 2); expect(_m).toBe(2);", "As peças estão indo uma por uma. Dentro do lote elas devem sair juntas, com `Promise.all`.", "The pieces are going one by one. Within a batch they should go out together, with `Promise.all`."),
       ("teste", "await expect(salvarTudo(['a', 'b'], async n => { if (n === 'b') throw new Error('x'); }, 1)).rejects.toThrow('x');", "Uma falha ao salvar sumiu. Ela precisa rejeitar a promessa de `salvarTudo`: não engula com `catch` vazio.", "A failure while saving vanished. It must reject the promise from `saveAll`: do not swallow it with an empty `catch`."),
       ("teste", "const _s = vi.fn(async () => { if (_s.mock.calls.length > 5) throw new Error('«laço sem fim|endless loop»'); }); await expect(salvarTudo(['a'], _s, 0)).rejects.toThrow(RangeError);", "Com lote 0 o laço não anda nunca, e a página trava. Recuse antes de começar: `throw new RangeError(...)`.", "With a batch of 0 the loop never moves, and the page freezes. Refuse before starting: `throw new RangeError(...)`."),
-      ("roda", "(await salvarTudo([], async () => {}, 3)) === 0", "Lista vazia devolve 0.", "An empty list returns 0.")],
+      ("roda", "(await salvarTudo([], async () => {}, 3)) === 0", "Lista vazia devolve 0.", "An empty list returns 0."),
+      ("teste", "await expect(salvarTudo(['a'], async () => {}, NaN)).rejects.toThrow(RangeError);", "Com `NaN`, `tamanhoLote < 1` é falso, o laço para sem salvar e a função diz que salvou. Use `Number.isInteger`.", "With `NaN`, `batchSize < 1` is false, the loop stops without saving and the function claims it saved. Use `Number.isInteger`.")],
                [("Desenhe a linha do tempo com 5 peças e lote de 2. Quando começa a terceira?", "Draw the timeline with 5 pieces and a batch of 2. When does the third one start?"), ("Um laço que anda de `tamanhoLote` em `tamanhoLote`, e `slice` para pegar o pedaço.", "A loop that steps by `batchSize`, and `slice` to take each chunk."), ("`for (let i = 0; i < nomes.length; i += tamanhoLote) await Promise.all(nomes.slice(i, i + tamanhoLote).map(n => salvar(n)));`", "`for (let i = 0; i < names.length; i += batchSize) await Promise.all(names.slice(i, i + batchSize).map(n => save(n)));`")],
                ("Rápido sem derrubar o servidor, e nenhuma falha some. Os tipos eram iguais do começo ao fim: aqui, só rodar mostrava a diferença.", "Fast without knocking the server over, and no failure vanishes. The types were identical from start to finish: here, only running showed the difference."),
                pecas=["await Promise.all(", ".slice(i, i + tamanhoLote)", ".map(n => salvar(n))"]),
@@ -379,7 +396,7 @@ export async function carregar(codigo: string, baixar: Baixar): Promise<string> 
 }
 
 carregar('V-1', async () => { throw new Error('«sem rede|offline»'); })
-  .catch(e => console.log(mensagemDe(e)));
+  .catch((e: unknown) => console.log(mensagemDe(e)));
 """, """
 type Baixar = (codigo: string) => Promise<string>;
 
@@ -398,13 +415,13 @@ export async function carregar(codigo: string, baixar: Baixar): Promise<string> 
 }
 
 carregar('V-1', async () => { throw new Error('«sem rede|offline»'); })
-  .catch(e => console.log(mensagemDe(e)));
+  .catch((e: unknown) => console.log(mensagemDe(e)));
 """, [("tipo", "type _a = Vale<Igual<typeof mensagemDe, (e: unknown) => string>>;", "Mantenha `(e: unknown) => string`: num `catch`, é isso que chega.", "Keep `(e: unknown) => string`: that is what a `catch` hands you."),
       ("roda", "mensagemDe(new Error('x')) === 'x' && mensagemDe(new TypeError('y')) === 'y'", "De um `Error`, ou de um filho dele como `TypeError`, saia só a mensagem. `String(e)` põe `Error: ` na frente.", "From an `Error`, or a child of it such as `TypeError`, return only the message. `String(e)` puts `Error: ` in front."),
       ("roda", "mensagemDe('z') === 'z'", "Se lançaram um texto, ele é a mensagem.", "If a string was thrown, it is the message."),
       ("roda", "[undefined, null, 7, { erro: 1 }].every(x => mensagemDe(x) === '«falha desconhecida|unknown failure»')", "`undefined`, `null`, número e objeto solto viram `falha desconhecida`.", "`undefined`, `null`, a number and a loose object become `unknown failure`."),
       ("teste", "expect(await carregar('V-1', async c => c + '!')).toBe('V-1!');", "Quando dá certo, devolva o que `baixar` trouxe.", "When it works, return what `download` brought."),
-      ("teste", "await expect(carregar('V-9', async () => { throw new Error('rede'); })).rejects.toThrow('V-9: rede');", "A falha nova deve dizer qual peça e por quê: `V-9: rede`. O `catch` só enxerga o que você esperou: é `return await`, não só `return`.", "The new failure must say which piece and why: `V-9: rede`. The `catch` only sees what you awaited: it is `return await`, not just `return`."),
+      ("teste", "await expect(carregar('V-9', async () => { throw new Error('rede'); })).rejects.toThrow('V-9: rede');", "A falha nova deve dizer qual peça e por quê: `V-9: rede`. O `catch` só enxerga o que você esperou: é `return await`, não só `return`.", "The new failure must say which piece and why: `V-9: network`. The `catch` only sees what you awaited: it is `return await`, not just `return`."),
       ("teste", "const _o = new Error('x'); const _e = await carregar('a', async () => { throw _o; }).then(() => null, e => e); expect(_e?.cause).toBe(_o);", "A falha original se perdeu. Passe-a adiante: `new Error(texto, { cause: e })`.", "The original failure was lost. Pass it on: `new Error(text, { cause: e })`.")],
                [("Três formas de falha, três caminhos. Qual teste prova que algo é um `Error`?", "Three kinds of failure, three paths. Which test proves something is an `Error`?"), ("`e instanceof Error` e `typeof e === 'string'`. Em `carregar`, um `try` com `return await`.", "`e instanceof Error` and `typeof e === 'string'`. In `load`, a `try` with `return await`."), ("`` catch (e) { throw new Error(`${codigo}: ${mensagemDe(e)}`, { cause: e }); } ``", "`` catch (e) { throw new Error(`${code}: ${messageOf(e)}`, { cause: e }); } ``")],
                ("O registro agora diz qual peça, por quê, e guarda a falha de origem. O `mensagemDe` você vai reencontrar em todo projeto, com outro nome.", "The log now says which piece, why, and keeps the original failure. You will meet `messageOf` again in every project, under another name."),
@@ -437,7 +454,7 @@ console.log(calcularEncaixe({ largura: 90, altura: 40 }, { largura: 45, altura: 
       ("teste", "expect(calcularEncaixe({ largura: 80, altura: 40 }, { largura: 45, altura: 80 })).toEqual({ cabe: false, girada: false, folga: 0 });", "De pé faltam 35. Girada sobra 0, que ainda é menos de 2: não cabe, e a folga é a da melhor posição, 0.", "Upright 35 are missing. Rotated, 0 is left, still less than 2: it does not fit, and the gap is that of the better position, 0."),
       ("teste", "expect(calcularEncaixe({ largura: 60, altura: 100 }, { largura: 50, altura: 95 })).toEqual({ cabe: false, girada: false, folga: -10 });", "Quando não cabe, a folga é a da melhor posição (a menos negativa): de pé faltam 10, girada faltam 50.", "When it does not fit, the gap is that of the better position (the least negative): upright 10 are missing, rotated 50 are.")],
            [("Uma pergunta se repete duas vezes, com a peça de pé e girada. Qual?", "One question is asked twice, upright and rotated. Which?"), ("Faça uma função que devolve a menor sobra: `Math.min(vao.largura - peca.largura, vao.altura - peca.altura)`.", "Make a function that returns the smaller leftover: `Math.min(opening.width - piece.width, opening.height - piece.height)`."), ("Chame com a peça e com `{ largura: peca.altura, altura: peca.largura }`. No fim, `folga: Math.max(reta, deLado)`.", "Call it with the piece and with `{ width: piece.height, height: piece.width }`. In the end, `gap: Math.max(straight, sideways)`.")],
-           ("Uma função pequena, usada duas vezes, resolveu a peça de pé e a girada sem repetir a conta.", "One small function, used twice, solved both upright and rotated without repeating the arithmetic.")),
+           ("Uma função pequena, usada duas vezes, resolveu a peça de pé e a girada sem repetir a conta. Reparou que `peca` e `vao` são vizinhos do mesmo tipo? Trocar os dois compila. Aqui a assinatura já era usada pela obra e ficou; numa função nova, prefira `calcularEncaixe({ peca, vao })`.", "One small function, used twice, solved both upright and rotated without repeating the arithmetic. Did you notice that `piece` and `opening` are neighbours of the same type? Swapping them compiles. Here the job already used this signature, so it stayed; in a new function, prefer `calculateFit({ piece, opening })`.")),
     codigo(("Agora os testes que vão junto com a função. São **cinco** defeitos plantados. Escreva pelo menos três testes, e dê a cada um um nome que diga a regra, não a conta.",
             "Now the tests that ship with the function. There are **five** planted defects. Write at least three tests, and give each one a name that states the rule, not the arithmetic."), {"/encaixe.ts": ENCAIXE, "/encaixe.test.ts": """
 import { expect, test } from 'vitest';

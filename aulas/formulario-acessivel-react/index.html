@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Formulário acessível em React: rótulo, erro e foco · Armadillo.ts</title>
+<meta name="description" content="Ligue o rótulo e o erro ao campo com label, aria-invalid e aria-describedby, e leve o foco ao primeiro erro com useRef.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/formulario-acessivel-react/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/formulario-acessivel-react/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Formulário acessível em React: rótulo, erro e foco · Armadillo.ts">
+<meta property="og:description" content="Ligue o rótulo e o erro ao campo com label, aria-invalid e aria-describedby, e leve o foco ao primeiro erro com useRef.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/formulario-acessivel-react/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Formulário acessível em React: rótulo, erro e foco","description":"Ligue o rótulo e o erro ao campo com label, aria-invalid e aria-describedby, e leve o foco ao primeiro erro com useRef.","url":"https://yucavalcante.com/armadillo-ts/aulas/formulario-acessivel-react/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["aria-describedby"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Formulário acessível em React","item":"https://yucavalcante.com/armadillo-ts/aulas/formulario-acessivel-react/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m08-3">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 08</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 08 · Molduras</p>
+      <h1>Formulário acessível em React: rótulo, erro e foco</h1>
+      <p class="lead">Ligue o rótulo e o erro ao campo com label, aria-invalid e aria-describedby, e leve o foco ao primeiro erro com useRef.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m08.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Três ligações</h3>
+      <p>Uma borda vermelha não diz nada a quem não a vê. O erro precisa de três ligações: o <strong>rótulo</strong> com o campo (<code>&lt;label htmlFor&gt;</code>), o campo marcado com <code>aria-invalid</code>, e a mensagem ligada por <code>aria-describedby</code>, para ser lida quando a pessoa chega ao campo.</p>
+      <p>Placeholder não é rótulo: some ao digitar, e costuma ter pouco contraste.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>import { useId } from &#x27;react&#x27;;
+
+function Campo({ rotulo, erro }: { rotulo: string; erro?: string }) {
+  const id = useId();
+  return (
+    &lt;p&gt;
+      &lt;label htmlFor={id}&gt;{rotulo}&lt;/label&gt;
+      &lt;input id={id} aria-invalid={erro !== undefined} aria-describedby={erro ? `${id}-erro` : undefined} /&gt;
+      {erro &amp;&amp; &lt;span id={`${id}-erro`}&gt;{erro}&lt;/span&gt;}
+    &lt;/p&gt;
+  );
+}</code></pre>
+      <h3>Quando avisar, e para onde ir</h3>
+      <p>Reclamar na primeira letra irrita; reclamar só no fim esconde. Um meio-termo bom: validar ao <strong>enviar</strong> e, dali em diante, atualizar enquanto a pessoa corrige.</p>
+      <p>Se o envio falhou, leve o <strong>foco</strong> ao primeiro campo com erro. Quem usa teclado ou leitor de tela não precisa caçar. Não desabilite o botão de enviar: um botão apagado não explica o que falta.</p>
+      <h3>useRef: alcançar o elemento</h3>
+      <p>Focar um campo não é desenhar: é dar uma ordem ao navegador. Para isso existe o <code>useRef</code>. <code>useRef&lt;HTMLInputElement&gt;(null)</code> guarda uma caixinha <code>{ current }</code> que sobrevive aos renders; você passa <code>ref={campoRef}</code> e o React põe o elemento lá dentro. Mudar <code>current</code> <strong>não</strong> desenha de novo.</p>
+      <p>O tipo é <code>HTMLInputElement | null</code> porque, antes do primeiro desenho, não há elemento: daí o <code>?.</code>. Use o ref em eventos, nunca durante o render. E no React 19 o <code>ref</code> é uma prop comum: se o componente repassa <code>...resto</code>, ele já chega ao <code>&lt;input&gt;</code>. O <code>forwardRef</code> que você vai ver em código antigo servia para isso.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>import { useRef } from &#x27;react&#x27;;
+
+export function Busca() {
+  const campoRef = useRef&lt;HTMLInputElement&gt;(null);
+  return (
+    &lt;p&gt;
+      &lt;input ref={campoRef} aria-label=&quot;Buscar&quot; /&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; campoRef.current?.focus()}&gt;Voltar à busca&lt;/button&gt;
+    &lt;/p&gt;
+  );
+}</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>aria-describedby</dt><dd>Liga um campo a um texto que é lido junto com ele.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Faça o formulário avisar direito. Ao enviar com erro: cada campo errado fica com <code>aria-invalid</code> e a mensagem ligada por <code>aria-describedby</code>, e o <strong>primeiro</strong> errado recebe o foco. Depois da primeira tentativa, o erro some assim que o campo é corrigido. Com tudo certo, chame <code>aoEnviar(pedido)</code>.</p>
+      <p class="arquivo"><code>App.tsx</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo App.tsx"><code>import { useId, useRef, useState, type ComponentProps, type SubmitEvent } from &#x27;react&#x27;;
+import { lerPedido, type Pedido, type Rascunho } from &#x27;./pedido&#x27;;
+
+type CampoProps = Omit&lt;ComponentProps&lt;&#x27;input&#x27;&gt;, &#x27;id&#x27; | &#x27;aria-invalid&#x27; | &#x27;aria-describedby&#x27;&gt; &amp; { rotulo: string; erro?: string };
+
+function Campo({ rotulo, erro, ...resto }: CampoProps) {
+  const id = useId();
+  return (
+    &lt;&gt;
+      &lt;label htmlFor={id}&gt;{rotulo}&lt;/label&gt;
+      &lt;input {...resto} id={id} aria-invalid={erro !== undefined} aria-describedby={erro ? `${id}-erro` : undefined} /&gt;
+      {erro &amp;&amp; &lt;p id={`${id}-erro`} className=&quot;erro&quot;&gt;{erro}&lt;/p&gt;}
+    &lt;/&gt;
+  );
+}
+
+export function Formulario({ aoEnviar }: { aoEnviar: (pedido: Pedido) =&gt; void }) {
+  const [rascunho, setRascunho] = useState&lt;Rascunho&gt;({ cliente: &#x27;&#x27;, quantidade: &#x27;&#x27; });
+  const [tentou, setTentou] = useState(false);
+  const clienteRef = useRef&lt;HTMLInputElement&gt;(null);
+  const quantidadeRef = useRef&lt;HTMLInputElement&gt;(null);
+  const leitura = lerPedido(rascunho);
+  const erros = tentou &amp;&amp; !leitura.certo ? leitura.erros : {};
+  const mudar = (campo: keyof Rascunho, valor: string) =&gt; setRascunho((r) =&gt; ({ ...r, [campo]: valor }));
+
+  function enviar(e: SubmitEvent&lt;HTMLFormElement&gt;) {
+    e.preventDefault();
+    if (leitura.certo) return aoEnviar(leitura.pedido);
+    setTentou(true);
+    (leitura.erros.cliente ? clienteRef : quantidadeRef).current?.focus();
+  }
+
+  return (
+    &lt;form onSubmit={enviar} noValidate&gt;
+      &lt;Campo ref={clienteRef} rotulo=&quot;Cliente&quot; value={rascunho.cliente} erro={erros.cliente} onChange={(e) =&gt; mudar(&#x27;cliente&#x27;, e.target.value)} /&gt;
+      &lt;Campo ref={quantidadeRef} rotulo=&quot;Quantidade&quot; inputMode=&quot;numeric&quot; value={rascunho.quantidade} erro={erros.quantidade} onChange={(e) =&gt; mudar(&#x27;quantidade&#x27;, e.target.value)} /&gt;
+      &lt;button type=&quot;submit&quot;&gt;Encomendar&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+
+export const Mostra = () =&gt; &lt;Formulario aoEnviar={() =&gt; {}} /&gt;;</code></pre>
+      <p class="arquivo"><code>pedido.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo pedido.ts"><code>export type Rascunho = { cliente: string; quantidade: string };
+export type Pedido = { cliente: string; quantidade: number };
+export type Erros = { [K in keyof Rascunho]?: string };
+
+export function lerPedido(r: Rascunho): { certo: true; pedido: Pedido } | { certo: false; erros: Erros } {
+  const erros: Erros = {};
+  const cliente = r.cliente.trim(), quantidade = /^\d{1,2}$/.test(r.quantidade.trim()) ? Number(r.quantidade) : 0;
+  if (!cliente) erros.cliente = &#x27;Escreva o nome de quem encomenda.&#x27;;
+  if (quantidade &lt; 1) erros.quantidade = &#x27;Use um número inteiro de 1 a 99.&#x27;;
+  return Object.keys(erros).length ? { certo: false, erros } : { certo: true, pedido: { cliente, quantidade } };
+}</code></pre>
+      <p class="conclusao">Quem não vê a tela, quem só usa o teclado e quem está com pressa recebem a mesma ajuda. Repetiu rótulo, campo e mensagem? É hora de um componente <code>Campo</code> com o <code>CampoProps</code> de antes.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Rótulo, erro ligado ao campo e foco no primeiro: três ligações que qualquer pessoa sente.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m08-3">Jogar “O erro que se entende”</a></p>
+  </section>
+  <details lang="en"><summary>In English: An error that makes sense</summary>
+      <p>A red border says nothing to someone who cannot see it. The error needs three links: the <strong>label</strong> to the field (<code>&lt;label htmlFor&gt;</code>), the field marked with <code>aria-invalid</code>, and the message linked by <code>aria-describedby</code>, so it is read when the person reaches the field.</p>
+      <p>A placeholder is not a label: it vanishes when you type, and tends to have low contrast.</p>
+      <p>Complaining at the first letter annoys; complaining only at the end hides. A good middle way: validate on <strong>submit</strong> and, from then on, update while the person corrects.</p>
+      <p>If submitting failed, move <strong>focus</strong> to the first field with an error. Keyboard and screen reader users need not hunt for it. Do not disable the submit button: a greyed-out button does not explain what is missing.</p>
+      <p>Focusing a field is not drawing: it is giving the browser an order. That is what <code>useRef</code> is for. <code>useRef&lt;HTMLInputElement&gt;(null)</code> keeps a little <code>{ current }</code> box that survives renders; you pass <code>ref={fieldRef}</code> and React puts the element inside. Changing <code>current</code> does <strong>not</strong> draw again.</p>
+      <p>Its type is <code>HTMLInputElement | null</code> because, before the first drawing, there is no element: hence the <code>?.</code>. Use the ref in events, never while rendering. And in React 19 <code>ref</code> is an ordinary prop: if the component passes <code>...rest</code> on, it already reaches the <code>&lt;input&gt;</code>. The <code>forwardRef</code> you will see in older code was for this.</p>
+    <p>A label, the error linked to the field and focus on the first: three links anyone can feel.</p>
+    <p><a href="../../?lang=en#/licao/m08-3">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../formulario-controlado-react-typescript/">Formulário controlado em React com TypeScript</a></li><li>Depois: <a href="../useactionstate-testing-library-react/">useActionState, useOptimistic e Testing Library</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

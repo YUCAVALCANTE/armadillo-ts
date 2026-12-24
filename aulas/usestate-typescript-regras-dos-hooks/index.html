@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>useState com TypeScript e as regras dos hooks · Armadillo.ts</title>
+<meta name="description" content="O estado é a foto de cada render. Entenda o clique que soma um só, a atualização por função e onde um hook pode ser chamado.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/usestate-typescript-regras-dos-hooks/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/usestate-typescript-regras-dos-hooks/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="useState com TypeScript e as regras dos hooks · Armadillo.ts">
+<meta property="og:description" content="O estado é a foto de cada render. Entenda o clique que soma um só, a atualização por função e onde um hook pode ser chamado.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/usestate-typescript-regras-dos-hooks/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"useState com TypeScript e as regras dos hooks","description":"O estado é a foto de cada render. Entenda o clique que soma um só, a atualização por função e onde um hook pode ser chamado.","url":"https://yucavalcante.com/armadillo-ts/aulas/usestate-typescript-regras-dos-hooks/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Estado","Hook"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"useState com TypeScript e as regras dos hooks","item":"https://yucavalcante.com/armadillo-ts/aulas/usestate-typescript-regras-dos-hooks/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m07-1">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 07</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 07 · Luz</p>
+      <h1>useState com TypeScript e as regras dos hooks</h1>
+      <p class="lead">O estado é a foto de cada render. Entenda o clique que soma um só, a atualização por função e onde um hook pode ser chamado.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m07.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Estado é memória entre renders</h3>
+      <p>Uma variável comum nasce de novo a cada render. <code>useState</code> guarda um valor entre um render e outro, e devolve um par: o valor e a função que pede a troca.</p>
+      <p>O tipo costuma ser deduzido do valor inicial. Quando o começo conta pouco, diga: <code>useState&lt;Peca | null&gt;(null)</code> ou <code>useState&lt;string[]&gt;([])</code>. Sem isso, a lista vazia vira <code>never[]</code>, e nada entra nela.</p>
+      <h3>Cada render vê a sua foto</h3>
+      <p><code>setBrilho(brilho + 1)</code> não muda a variável <code>brilho</code>. Pede um render novo, em que ela valerá outra coisa. Neste render, e em todas as funções criadas nele, ela é uma <strong>foto</strong>.</p>
+      <p>Quando o novo valor depende do anterior, passe uma função: <code>setBrilho(b =&gt; b + 1)</code>. O React a chama com o valor mais recente da fila.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>import { useState } from &#x27;react&#x27;;
+
+export function App() {
+  const [brilho, setBrilho] = useState(0);
+  const duas = () =&gt; {
+    setBrilho(brilho + 1); // 0 + 1
+    setBrilho(brilho + 1); // 0 + 1 de novo: a foto não mudou
+  };
+  return &lt;button type=&quot;button&quot; onClick={duas}&gt;Brilho: {brilho}&lt;/button&gt;;
+}</code></pre>
+      <h3>As regras dos hooks</h3>
+      <p>Função que começa com <code>use</code> é um <strong>hook</strong>. O React não sabe o nome dos seus estados: ele os reconhece pela <strong>ordem</strong> das chamadas. Por isso a ordem precisa ser a mesma em todo render.</p>
+      <p>Daí duas regras. Chame hooks só no <strong>topo</strong> do componente: nunca dentro de <code>if</code>, laço, função interna, ou depois de um <code>return</code>. E só em <strong>componentes</strong> ou em outros hooks. O ESLint confere com <code>rules-of-hooks</code>; o <code>tsc</code>, não. A exceção é <code>use</code>, do React 19, que pode ficar dentro de um <code>if</code>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>import { useState } from &#x27;react&#x27;;
+
+export function Painel({ nome }: { nome: string | null }) {
+  const [aceso, setAceso] = useState(false); // antes de qualquer return
+  if (nome === null) return null;
+  return &lt;button type=&quot;button&quot; onClick={() =&gt; setAceso(!aceso)}&gt;{nome}: {aceso ? &#x27;on&#x27; : &#x27;off&#x27;}&lt;/button&gt;;
+}</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Estado</dt><dd>O que um componente lembra entre um render e outro.</dd></div><div><dt>Hook</dt><dd>Uma função <code>use...</code> que liga o componente a algo do React, como estado ou efeito.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O botão <code>+3</code> soma só 1, e a peça escolhida nem compila. Conserte os dois: <code>+3</code> chama <code>subir</code> <strong>três vezes</strong> e tem de somar 3, e clicar numa peça mostra <code>Escolhida: V-2</code>. O brilho nunca passa de 10.</p>
+      <p class="arquivo"><code>App.tsx</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo App.tsx"><code>import { useState } from &#x27;react&#x27;;
+
+export function Painel() {
+  const [brilho, setBrilho] = useState(0);
+  const [escolhida, setEscolhida] = useState&lt;string | null&gt;(null);
+
+  function subir() {
+    setBrilho((b) =&gt; Math.min(10, b + 1));
+  }
+
+  return (
+    &lt;section&gt;
+      &lt;p&gt;Brilho: {brilho}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; { subir(); subir(); subir(); }}&gt;+3&lt;/button&gt;
+      {[&#x27;V-1&#x27;, &#x27;V-2&#x27;].map((codigo) =&gt; (
+        &lt;button type=&quot;button&quot; key={codigo} onClick={() =&gt; setEscolhida(codigo)}&gt;{codigo}&lt;/button&gt;
+      ))}
+      {escolhida &amp;&amp; &lt;p&gt;Escolhida: {escolhida}&lt;/p&gt;}
+    &lt;/section&gt;
+  );
+}
+
+export const Mostra = Painel;</code></pre>
+      <p class="conclusao">Três pedidos na fila, três somas. E o tipo agora conhece o “ninguém escolhido ainda”.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>O estado é uma foto de cada render. Se o novo depende do anterior, passe uma função.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m07-1">Jogar “A fotografia do estado”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The snapshot of state</summary>
+      <p>An ordinary variable is born again on every render. <code>useState</code> keeps a value between one render and the next, and returns a pair: the value and the function that requests a change.</p>
+      <p>The type is usually inferred from the initial value. When the start says little, spell it out: <code>useState&lt;Piece | null&gt;(null)</code> or <code>useState&lt;string[]&gt;([])</code>. Without it, the empty list becomes <code>never[]</code>, and nothing goes in.</p>
+      <p><code>setBrightness(brightness + 1)</code> does not change the variable <code>brightness</code>. It asks for a new render, in which it will hold something else. In this render, and in every function created in it, it is a <strong>snapshot</strong>.</p>
+      <p>When the new value depends on the previous one, pass a function: <code>setBrightness(b =&gt; b + 1)</code>. React calls it with the latest value in the queue.</p>
+      <p>A function starting with <code>use</code> is a <strong>hook</strong>. React does not know your states&#x27; names: it recognises them by the <strong>order</strong> of the calls. So the order must be the same on every render.</p>
+      <p>Hence two rules. Call hooks only at the <strong>top</strong> of the component: never inside an <code>if</code>, a loop, an inner function, or after a <code>return</code>. And only in <strong>components</strong> or other hooks. ESLint checks this with <code>rules-of-hooks</code>; <code>tsc</code> does not. The exception is React 19&#x27;s <code>use</code>, which may sit inside an <code>if</code>.</p>
+    <p>State is a snapshot of each render. If the new depends on the previous, pass a function.</p>
+    <p><a href="../../?lang=en#/licao/m07-1">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../render-puro-react/">Render puro em React: mesmas props, mesma tela</a></li><li>Depois: <a href="../estado-imutavel-react/">Estado imutável em React: troque o objeto, não mexa nele</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

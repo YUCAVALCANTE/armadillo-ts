@@ -489,6 +489,37 @@
      "pt": "type Aviso = (nome: string, altura: number) => void;\n\nconst curto: Aviso = nome => console.log(nome);        // ignora o segundo\nconst longo: Aviso = (nome, altura, cor) => {};        // erro: pede três",
      "en": "type Notice = (name: string, height: number) => void;\n\nconst short: Notice = name => console.log(name);        // ignores the second\nconst long: Notice = (name, height, color) => {};        // error: asks for three"
     }
+   },
+   {
+    "titulo": {
+     "pt": "Uma função, várias assinaturas",
+     "en": "One function, several signatures"
+    },
+    "texto": [
+     {
+      "pt": "Algumas funções declaram mais de um jeito de chamar: são as **sobrecargas**. O compilador tenta uma por uma, de cima para baixo. Se nenhuma serve, o erro é `No overload matches this call`, seguido do motivo de cada tentativa: ache a assinatura que você queria usar e leia só o motivo dela.",
+      "en": "Some functions declare more than one way to be called: these are **overloads**. The compiler tries them one by one, top to bottom. If none fits, the error is `No overload matches this call`, followed by the reason for each attempt: find the signature you meant to use and read only its reason."
+     },
+     {
+      "pt": "Você vai ler isso mais do que escrever. Quando o retorno não muda, uma união no parâmetro basta.",
+      "en": "You will read these more than write them. When the return does not change, a union in the parameter is enough."
+     }
+    ],
+    "quem": "lumen",
+    "termo": {
+     "termo": {
+      "pt": "Sobrecarga",
+      "en": "Overload"
+     },
+     "def": {
+      "pt": "Mais de uma assinatura para a mesma função, tentadas de cima para baixo.",
+      "en": "More than one signature for the same function, tried top to bottom."
+     }
+    },
+    "trecho": {
+     "pt": "function lerMedidas(entrada: string): number;\nfunction lerMedidas(entrada: string[]): number[];\nfunction lerMedidas(entrada: string | string[]): number | number[] {\n  return Array.isArray(entrada) ? entrada.map(Number) : Number(entrada);\n}\n\nlerMedidas('30');         // number\nlerMedidas(['30', '45']); // number[]\nlerMedidas(30);           // erro: nenhuma das duas serve",
+     "en": "function readMeasures(input: string): number;\nfunction readMeasures(input: string[]): number[];\nfunction readMeasures(input: string | string[]): number | number[] {\n  return Array.isArray(input) ? input.map(Number) : Number(input);\n}\n\nreadMeasures('30');         // number\nreadMeasures(['30', '45']); // number[]\nreadMeasures(30);           // error: neither one fits"
+    }
    }
   ],
   "exercicios": [
@@ -1179,8 +1210,8 @@
       "en": "Calling an `async` function with neither `await` nor `.catch` creates a **floating promise**: if it fails, nobody finds out. `tsc` does not complain; ESLint does, with `no-floating-promises`, which uses the types."
      },
      {
-      "pt": "O caso mais comum é `forEach` com `async`. Ele não espera nada: o programa segue antes de salvar. Para um por um, `for...of` com `await`; para todos juntos, `await Promise.all(lista.map(...))`.",
-      "en": "The most common case is `forEach` with `async`. It waits for nothing: the program moves on before saving. One at a time, `for...of` with `await`; all together, `await Promise.all(list.map(...))`."
+      "pt": "O caso mais comum é `forEach` com `async`, e esse quem acusa é outra regra, `no-misused-promises`: ligue as duas. O `forEach` não espera nada: o programa segue antes de salvar. Para um por um, `for...of` com `await`; para todos juntos, `await Promise.all(lista.map(...))`.",
+      "en": "The most common case is `forEach` with `async`, and that one is caught by another rule, `no-misused-promises`: turn both on. `forEach` waits for nothing: the program moves on before saving. One at a time, `for...of` with `await`; all together, `await Promise.all(list.map(...))`."
      }
     ],
     "quem": "rosa",
@@ -1196,8 +1227,8 @@
     },
     "texto": [
      {
-      "pt": "O `try/catch` pega a falha de tudo o que você **esperou** com `await` lá dentro. O `e` chega como `unknown`: prove com `e instanceof Error` antes de ler `e.message`, porque alguém pode ter lançado um texto.",
-      "en": "A `try/catch` catches the failure of whatever you **awaited** inside it. The `e` arrives as `unknown`: prove it with `e instanceof Error` before reading `e.message`, because someone may have thrown a string."
+      "pt": "O `try/catch` pega a falha de tudo o que você **esperou** com `await` lá dentro. O `e` chega como `unknown`: prove com `e instanceof Error` antes de ler `e.message`, porque alguém pode ter lançado um texto. Isso vale para o bloco `catch`. No método `.catch(e => ...)` o `e` é `any`: escreva `.catch((e: unknown) => ...)`.",
+      "en": "A `try/catch` catches the failure of whatever you **awaited** inside it. The `e` arrives as `unknown`: prove it with `e instanceof Error` before reading `e.message`, because someone may have thrown a string. That holds for the `catch` block. In the `.catch(e => ...)` method, `e` is `any`: write `.catch((e: unknown) => ...)`."
      },
      {
       "pt": "Só pegue a falha se tiver o que fazer com ela: tentar de novo, avisar, ou dar contexto. Para dar contexto sem perder a origem, passe a falha antiga em `cause`: o registro mostra as duas, a de fora e a de dentro.",
@@ -1358,8 +1389,8 @@
    {
     "tipo": "codigo",
     "pergunta": {
-     "pt": "Salve em **lotes**: `salvarTudo` salva `tamanhoLote` peças ao mesmo tempo, espera o lote acabar e só então começa o próximo. Devolva quantas foram salvas. Se uma falhar, a falha precisa **chegar a quem chamou**. Lote menor que 1 não existe: lance um `RangeError`.",
-     "en": "Save in **batches**: `saveAll` saves `batchSize` pieces at the same time, waits for the batch to finish and only then starts the next one. Return how many were saved. If one fails, the failure must **reach the caller**. A batch below 1 does not exist: throw a `RangeError`."
+     "pt": "Salve em **lotes**: `salvarTudo` salva `tamanhoLote` peças ao mesmo tempo, espera o lote acabar e só então começa o próximo. Devolva quantas foram salvas. Se uma falhar, a falha precisa **chegar a quem chamou**. O lote é um inteiro a partir de 1; qualquer outro valor, inclusive `NaN`, lança um `RangeError`.",
+     "en": "Save in **batches**: `saveAll` saves `batchSize` pieces at the same time, waits for the batch to finish and only then starts the next one. Return how many were saved. If one fails, the failure must **reach the caller**. The batch size is a whole number from 1 up; anything else, `NaN` included, throws a `RangeError`."
     },
     "base": {
      "pt": {
@@ -1371,10 +1402,10 @@
     },
     "solucao": {
      "pt": {
-      "/main.ts": "type Salvar = (nome: string) => Promise<void>;\n\nexport async function salvarTudo(nomes: readonly string[], salvar: Salvar, tamanhoLote: number): Promise<number> {\n  if (tamanhoLote < 1) throw new RangeError('tamanhoLote precisa ser 1 ou mais');\n  for (let i = 0; i < nomes.length; i += tamanhoLote) {\n    const lote = nomes.slice(i, i + tamanhoLote);\n    await Promise.all(lote.map(n => salvar(n)));\n  }\n  return nomes.length;\n}\n\nconst registro: string[] = [];\nsalvarTudo(['folha', 'lua', 'sol'], async n => { registro.push(n); }, 2)\n  .then(total => console.log(total, registro));"
+      "/main.ts": "type Salvar = (nome: string) => Promise<void>;\n\nexport async function salvarTudo(nomes: readonly string[], salvar: Salvar, tamanhoLote: number): Promise<number> {\n  if (!Number.isInteger(tamanhoLote) || tamanhoLote < 1) throw new RangeError('tamanhoLote precisa ser um inteiro, 1 ou mais');\n  for (let i = 0; i < nomes.length; i += tamanhoLote) {\n    const lote = nomes.slice(i, i + tamanhoLote);\n    await Promise.all(lote.map(n => salvar(n)));\n  }\n  return nomes.length;\n}\n\nconst registro: string[] = [];\nsalvarTudo(['folha', 'lua', 'sol'], async n => { registro.push(n); }, 2)\n  .then(total => console.log(total, registro));"
      },
      "en": {
-      "/main.ts": "type Save = (name: string) => Promise<void>;\n\nexport async function saveAll(names: readonly string[], save: Save, batchSize: number): Promise<number> {\n  if (batchSize < 1) throw new RangeError('batchSize must be 1 or more');\n  for (let i = 0; i < names.length; i += batchSize) {\n    const batch = names.slice(i, i + batchSize);\n    await Promise.all(batch.map(n => save(n)));\n  }\n  return names.length;\n}\n\nconst log: string[] = [];\nsaveAll(['leaf', 'moon', 'sun'], async n => { log.push(n); }, 2)\n  .then(total => console.log(total, log));"
+      "/main.ts": "type Save = (name: string) => Promise<void>;\n\nexport async function saveAll(names: readonly string[], save: Save, batchSize: number): Promise<number> {\n  if (!Number.isInteger(batchSize) || batchSize < 1) throw new RangeError('batchSize must be a whole number, 1 or more');\n  for (let i = 0; i < names.length; i += batchSize) {\n    const batch = names.slice(i, i + batchSize);\n    await Promise.all(batch.map(n => save(n)));\n  }\n  return names.length;\n}\n\nconst log: string[] = [];\nsaveAll(['leaf', 'moon', 'sun'], async n => { log.push(n); }, 2)\n  .then(total => console.log(total, log));"
      }
     },
     "principal": {
@@ -1412,6 +1443,11 @@
        "tipo": "roda",
        "codigo": "(await salvarTudo([], async () => {}, 3)) === 0",
        "fb": "Lista vazia devolve 0."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "await expect(salvarTudo(['a'], async () => {}, NaN)).rejects.toThrow(RangeError);",
+       "fb": "Com `NaN`, `tamanhoLote < 1` é falso, o laço para sem salvar e a função diz que salvou. Use `Number.isInteger`."
       }
      ],
      "en": [
@@ -1444,6 +1480,11 @@
        "tipo": "roda",
        "codigo": "(await saveAll([], async () => {}, 3)) === 0",
        "fb": "An empty list returns 0."
+      },
+      {
+       "tipo": "teste",
+       "codigo": "await expect(saveAll(['a'], async () => {}, NaN)).rejects.toThrow(RangeError);",
+       "fb": "With `NaN`, `batchSize < 1` is false, the loop stops without saving and the function claims it saved. Use `Number.isInteger`."
       }
      ]
     },
@@ -1487,18 +1528,18 @@
     },
     "base": {
      "pt": {
-      "/main.ts": "type Baixar = (codigo: string) => Promise<string>;\n\nexport function mensagemDe(e: unknown): string {\n  return String(e);\n}\n\nexport async function carregar(codigo: string, baixar: Baixar): Promise<string> {\n  return baixar(codigo);\n}\n\ncarregar('V-1', async () => { throw new Error('sem rede'); })\n  .catch(e => console.log(mensagemDe(e)));"
+      "/main.ts": "type Baixar = (codigo: string) => Promise<string>;\n\nexport function mensagemDe(e: unknown): string {\n  return String(e);\n}\n\nexport async function carregar(codigo: string, baixar: Baixar): Promise<string> {\n  return baixar(codigo);\n}\n\ncarregar('V-1', async () => { throw new Error('sem rede'); })\n  .catch((e: unknown) => console.log(mensagemDe(e)));"
      },
      "en": {
-      "/main.ts": "type Download = (code: string) => Promise<string>;\n\nexport function messageOf(e: unknown): string {\n  return String(e);\n}\n\nexport async function load(code: string, download: Download): Promise<string> {\n  return download(code);\n}\n\nload('V-1', async () => { throw new Error('offline'); })\n  .catch(e => console.log(messageOf(e)));"
+      "/main.ts": "type Download = (code: string) => Promise<string>;\n\nexport function messageOf(e: unknown): string {\n  return String(e);\n}\n\nexport async function load(code: string, download: Download): Promise<string> {\n  return download(code);\n}\n\nload('V-1', async () => { throw new Error('offline'); })\n  .catch((e: unknown) => console.log(messageOf(e)));"
      }
     },
     "solucao": {
      "pt": {
-      "/main.ts": "type Baixar = (codigo: string) => Promise<string>;\n\nexport function mensagemDe(e: unknown): string {\n  if (e instanceof Error) return e.message;\n  if (typeof e === 'string') return e;\n  return 'falha desconhecida';\n}\n\nexport async function carregar(codigo: string, baixar: Baixar): Promise<string> {\n  try {\n    return await baixar(codigo);\n  } catch (e) {\n    throw new Error(`${codigo}: ${mensagemDe(e)}`, { cause: e });\n  }\n}\n\ncarregar('V-1', async () => { throw new Error('sem rede'); })\n  .catch(e => console.log(mensagemDe(e)));"
+      "/main.ts": "type Baixar = (codigo: string) => Promise<string>;\n\nexport function mensagemDe(e: unknown): string {\n  if (e instanceof Error) return e.message;\n  if (typeof e === 'string') return e;\n  return 'falha desconhecida';\n}\n\nexport async function carregar(codigo: string, baixar: Baixar): Promise<string> {\n  try {\n    return await baixar(codigo);\n  } catch (e) {\n    throw new Error(`${codigo}: ${mensagemDe(e)}`, { cause: e });\n  }\n}\n\ncarregar('V-1', async () => { throw new Error('sem rede'); })\n  .catch((e: unknown) => console.log(mensagemDe(e)));"
      },
      "en": {
-      "/main.ts": "type Download = (code: string) => Promise<string>;\n\nexport function messageOf(e: unknown): string {\n  if (e instanceof Error) return e.message;\n  if (typeof e === 'string') return e;\n  return 'unknown failure';\n}\n\nexport async function load(code: string, download: Download): Promise<string> {\n  try {\n    return await download(code);\n  } catch (e) {\n    throw new Error(`${code}: ${messageOf(e)}`, { cause: e });\n  }\n}\n\nload('V-1', async () => { throw new Error('offline'); })\n  .catch(e => console.log(messageOf(e)));"
+      "/main.ts": "type Download = (code: string) => Promise<string>;\n\nexport function messageOf(e: unknown): string {\n  if (e instanceof Error) return e.message;\n  if (typeof e === 'string') return e;\n  return 'unknown failure';\n}\n\nexport async function load(code: string, download: Download): Promise<string> {\n  try {\n    return await download(code);\n  } catch (e) {\n    throw new Error(`${code}: ${messageOf(e)}`, { cause: e });\n  }\n}\n\nload('V-1', async () => { throw new Error('offline'); })\n  .catch((e: unknown) => console.log(messageOf(e)));"
      }
     },
     "principal": {
@@ -1572,7 +1613,7 @@
       {
        "tipo": "teste",
        "codigo": "await expect(load('V-9', async () => { throw new Error('network'); })).rejects.toThrow('V-9: network');",
-       "fb": "The new failure must say which piece and why: `V-9: rede`. The `catch` only sees what you awaited: it is `return await`, not just `return`."
+       "fb": "The new failure must say which piece and why: `V-9: network`. The `catch` only sees what you awaited: it is `return await`, not just `return`."
       },
       {
        "tipo": "teste",
@@ -1753,8 +1794,8 @@
      }
     ],
     "certo": {
-     "pt": "Uma função pequena, usada duas vezes, resolveu a peça de pé e a girada sem repetir a conta.",
-     "en": "One small function, used twice, solved both upright and rotated without repeating the arithmetic."
+     "pt": "Uma função pequena, usada duas vezes, resolveu a peça de pé e a girada sem repetir a conta. Reparou que `peca` e `vao` são vizinhos do mesmo tipo? Trocar os dois compila. Aqui a assinatura já era usada pela obra e ficou; numa função nova, prefira `calcularEncaixe({ peca, vao })`.",
+     "en": "One small function, used twice, solved both upright and rotated without repeating the arithmetic. Did you notice that `piece` and `opening` are neighbours of the same type? Swapping them compiles. Here the job already used this signature, so it stayed; in a new function, prefer `calculateFit({ piece, opening })`."
     },
     "id": "m03-missao.1"
    },

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Hook personalizado e error boundary em React com TypeScript · Armadillo.ts</title>
+<meta name="description" content="Junte busca, validação e cancelamento num hook tipado, e use uma barreira de erro para o defeito não derrubar a página toda.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/custom-hook-typescript-error-boundary/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/custom-hook-typescript-error-boundary/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Hook personalizado e error boundary em React com TypeScript · Armadillo.ts">
+<meta property="og:description" content="Junte busca, validação e cancelamento num hook tipado, e use uma barreira de erro para o defeito não derrubar a página toda.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/custom-hook-typescript-error-boundary/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Hook personalizado e error boundary em React com TypeScript","description":"Junte busca, validação e cancelamento num hook tipado, e use uma barreira de erro para o defeito não derrubar a página toda.","url":"https://yucavalcante.com/armadillo-ts/aulas/custom-hook-typescript-error-boundary/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Hook"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Hook personalizado e error boundary em React com TypeScript","item":"https://yucavalcante.com/armadillo-ts/aulas/custom-hook-typescript-error-boundary/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m09-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 09</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 09 · Janela</p>
+      <h1>Hook personalizado e error boundary em React com TypeScript</h1>
+      <p class="lead">Junte busca, validação e cancelamento num hook tipado, e use uma barreira de erro para o defeito não derrubar a página toda.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m09.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Hook próprio</h3>
+      <p>Buscar, cancelar, validar e guardar os quatro estados é muito código para repetir em cada tela. Ponha numa função que começa com <code>use</code>. Ela pode usar outros hooks, e cada componente que a chama tem o <strong>seu</strong> estado.</p>
+      <p>O genérico do mundo 5 volta: a função que lê o <code>unknown</code> decide o <code>T</code>. Quem chama não escolhe o tipo no grito, como naquele <code>api&lt;T&gt;()</code>.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>type Tela&lt;T&gt; = { tipo: &#x27;carregando&#x27; } | { tipo: &#x27;falhou&#x27;; mensagem: string } | { tipo: &#x27;pronto&#x27;; valor: T };
+
+declare function useDados&lt;T&gt;(url: string, ler: (bruto: unknown) =&gt; T): Tela&lt;T&gt;;</code></pre>
+      <h3>Quando o render quebra</h3>
+      <p>Se um componente lança um erro ao desenhar, o React <strong>tira a árvore inteira</strong> da tela. Uma <strong>barreira de erro</strong> (error boundary) segura a queda: mostra um aviso só naquele pedaço e deixa o resto vivo.</p>
+      <p>Ela pega erro de render, não de clique nem de <code>fetch</code>: esses são seus. Em 2026 ainda se escreve como classe, então a maioria usa a biblioteca <code>react-error-boundary</code>. <code>getDerivedStateFromError</code> recebe o erro e devolve o novo estado.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 2"><code>import { Component, type ReactNode } from &#x27;react&#x27;;
+
+class Rede extends Component&lt;{ children: ReactNode }, { erro: Error | null }&gt; {
+  state = { erro: null };
+  static getDerivedStateFromError(erro: Error) {
+    return { erro };
+  }
+  render() {
+    return this.state.erro ? &lt;p&gt;Este pedaço falhou.&lt;/p&gt; : this.props.children;
+  }
+}</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Hook</dt><dd>Uma função <code>use...</code> que usa estado e efeitos do React, para reaproveitar comportamento.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Escreva <code>Barreira</code>. Quando um filho quebra ao desenhar, ela mostra um <code>role=&quot;alert&quot;</code> com <code>Este pedaço não abriu.</code> e um botão <code>Tentar de novo</code>, que desenha os filhos outra vez. O que está fora dela continua na tela.</p>
+      <p class="arquivo"><code>App.tsx</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo App.tsx"><code>import { Component, type ReactNode } from &#x27;react&#x27;;
+
+type Props = { children: ReactNode };
+
+export class Barreira extends Component&lt;Props, { quebrou: boolean }&gt; {
+  state = { quebrou: false };
+
+  static getDerivedStateFromError() {
+    return { quebrou: true };
+  }
+
+  render() {
+    if (!this.state.quebrou) return this.props.children;
+    return (
+      &lt;div role=&quot;alert&quot;&gt;
+        &lt;p&gt;Este pedaço não abriu.&lt;/p&gt;
+        &lt;button type=&quot;button&quot; onClick={() =&gt; this.setState({ quebrou: false })}&gt;Tentar de novo&lt;/button&gt;
+      &lt;/div&gt;
+    );
+  }
+}
+
+let tentativas = 0;
+function Fragil() {
+  if (++tentativas &lt; 4) throw new Error(&#x27;vidro trincado&#x27;);
+  return &lt;p&gt;Consertado!&lt;/p&gt;;
+}
+export const Mostra = () =&gt; &lt;&gt;&lt;h1&gt;Catedral&lt;/h1&gt;&lt;Barreira&gt;&lt;Fragil /&gt;&lt;/Barreira&gt;&lt;/&gt;;</code></pre>
+      <p class="conclusao">Ponha uma por região da tela, e uma por fora de tudo. Para a equipe saber do erro, <code>createRoot</code> aceita <code>onCaughtError</code>, onde se liga o registro.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p>Um hook junta busca, prova e cancelamento. E uma barreira segura o que quebrar no desenho.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m09-4">Jogar “Um gancho para tudo isso”</a></p>
+  </section>
+  <details lang="en"><summary>In English: One hook for all of it</summary>
+      <p>Fetching, cancelling, validating and keeping the four states is a lot of code to repeat on every screen. Put it in a function starting with <code>use</code>. It may use other hooks, and each component calling it has <strong>its own</strong> state.</p>
+      <p>World 5&#x27;s generic returns: the function that reads the <code>unknown</code> decides the <code>T</code>. The caller does not shout the type into being, as in that <code>api&lt;T&gt;()</code>.</p>
+      <p>If a component throws while drawing, React <strong>removes the whole tree</strong> from the screen. An <strong>error boundary</strong> stops the fall: it shows a notice only in that part and keeps the rest alive.</p>
+      <p>It catches render errors, not click or <code>fetch</code> ones: those are yours. In 2026 it is still written as a class, so most people use the <code>react-error-boundary</code> library. <code>getDerivedStateFromError</code> receives the error and returns the new state.</p>
+    <p>One hook gathers fetching, proof and cancelling. And a boundary holds whatever breaks while drawing.</p>
+    <p><a href="../../?lang=en#/licao/m09-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../useeffect-abortcontroller-corrida/">useEffect e AbortController: a resposta que chega atrasada</a></li><li>Depois: <a href="../arquitetura-react-typescript-tsconfig/">Arquitetura de um app React com TypeScript e tsconfig estrito</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

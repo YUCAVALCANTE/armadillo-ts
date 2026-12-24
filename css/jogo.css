@@ -279,3 +279,7 @@ code { font-family: var(--mono); font-size: .9em; } :not(pre) > code { backgroun
   .pag-cab { flex-direction: column; align-items: flex-start; } .pag-bicho { width: 200px; align-self: flex-end; margin-top: -1rem; } .caderno-mundo { grid-template-columns: 84px 1fr; gap: .3rem .9rem; } .cert-labs { columns: 1; } .certificado { padding: 1rem .7rem; } .cert-validacao { flex-direction: column; text-align: center; } .diploma-bichos { margin-top: .5rem; justify-content: center; gap: .5rem; } .diploma-bichos > * { width: 40%; } .diploma-selo { position: static; margin: .5rem 0; } .ed-simbolos .simb { flex: 1 0 44px; }
 }
 @media print { body { background: #fff; color: #000; } .topo, .rodape-jogo, .cert-emitir, .pagina-cert > .voltar, .pagina-cert > .sobre, .pagina-cert > h1, .pagina-cert > .acoes, .conta-barra { display: none !important; } .certificado { box-shadow: none; } }
+.marca { flex: none; }
+@media (max-width: 480px) { .seq-pil { display: none; } }
+@media (max-width: 360px) { .topo-linha { width: calc(100% - .8rem); gap: 0; } .controles { gap: 0; } .idioma button { min-width: 34px; } .cartao-txt { min-width: 0; overflow-wrap: anywhere; } .cartao-inst { min-width: 0; } .ed-topo { flex-wrap: wrap; } }
+.cert-emitir, .cert-campo, .cert-campo input { min-width: 0; max-width: 100%; }

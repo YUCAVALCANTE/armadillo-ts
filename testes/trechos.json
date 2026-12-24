@@ -27,7 +27,7 @@
   "onde": "m01-1.1",
   "codigo": {
    "pt": "function area(largura: number, altura: number) {\n  return largura * altura;\n}\n\nconst medida = { largura: 40, altura: '60' };\nconst total = area(medida.largura, medida.altura);\nconst etiqueta = 'Área: ' + total;",
-   "en": "function area(width: number, height: number) {\n  return width * height;\n}\n\nconst measure = { width: 40, height: '60' };\nconst total = area(measure.width, measure.height);\nconst label = 'Área: ' + total;"
+   "en": "function area(width: number, height: number) {\n  return width * height;\n}\n\nconst measure = { width: 40, height: '60' };\nconst total = area(measure.width, measure.height);\nconst label = 'Area: ' + total;"
   },
   "linha": 6,
   "erra": 2345,
@@ -304,6 +304,19 @@
   "erra": [
    2322,
    7006
+  ],
+  "react": false,
+  "opcoes": null,
+  "arquivo": "/main.ts"
+ },
+ {
+  "onde": "m03-2.cartao3",
+  "codigo": {
+   "pt": "function lerMedidas(entrada: string): number;\nfunction lerMedidas(entrada: string[]): number[];\nfunction lerMedidas(entrada: string | string[]): number | number[] {\n  return Array.isArray(entrada) ? entrada.map(Number) : Number(entrada);\n}\n\nlerMedidas('30');         // number\nlerMedidas(['30', '45']); // number[]\nlerMedidas(30);           // erro: nenhuma das duas serve",
+   "en": "function readMeasures(input: string): number;\nfunction readMeasures(input: string[]): number[];\nfunction readMeasures(input: string | string[]): number | number[] {\n  return Array.isArray(input) ? input.map(Number) : Number(input);\n}\n\nreadMeasures('30');         // number\nreadMeasures(['30', '45']); // number[]\nreadMeasures(30);           // error: neither one fits"
+  },
+  "erra": [
+   2769
   ],
   "react": false,
   "opcoes": null,
@@ -800,8 +813,8 @@
  {
   "onde": "m09-3.cartao2",
   "codigo": {
-   "pt": "import { useEffect, useState } from 'react';\n\nfunction useTexto(url: string) {\n  const [texto, setTexto] = useState('');\n  useEffect(() => {\n    const controle = new AbortController();\n    fetch(url, { signal: controle.signal })\n      .then((r) => r.text())\n      .then(setTexto)\n      .catch((e: unknown) => { if (!controle.signal.aborted) console.error(e); });\n    return () => controle.abort();\n  }, [url]);\n  return texto;\n}",
-   "en": "import { useEffect, useState } from 'react';\n\nfunction useText(url: string) {\n  const [text, setText] = useState('');\n  useEffect(() => {\n    const controller = new AbortController();\n    fetch(url, { signal: controller.signal })\n      .then((r) => r.text())\n      .then(setText)\n      .catch((e: unknown) => { if (!controller.signal.aborted) console.error(e); });\n    return () => controller.abort();\n  }, [url]);\n  return text;\n}"
+   "pt": "import { useEffect, useState } from 'react';\n\nfunction useTexto(url: string) {\n  const [texto, setTexto] = useState('');\n  useEffect(() => {\n    const controle = new AbortController();\n    fetch(url, { signal: controle.signal })\n      .then((r) => {\n        if (!r.ok) throw new Error(`HTTP ${r.status}`);\n        return r.text();\n      })\n      .then(setTexto)\n      .catch((e: unknown) => { if (!controle.signal.aborted) console.error(e); });\n    return () => controle.abort();\n  }, [url]);\n  return texto;\n}",
+   "en": "import { useEffect, useState } from 'react';\n\nfunction useText(url: string) {\n  const [text, setText] = useState('');\n  useEffect(() => {\n    const controller = new AbortController();\n    fetch(url, { signal: controller.signal })\n      .then((r) => {\n        if (!r.ok) throw new Error(`HTTP ${r.status}`);\n        return r.text();\n      })\n      .then(setText)\n      .catch((e: unknown) => { if (!controller.signal.aborted) console.error(e); });\n    return () => controller.abort();\n  }, [url]);\n  return text;\n}"
   },
   "erra": [],
   "react": true,

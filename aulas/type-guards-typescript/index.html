@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Type guards no TypeScript: o predicado x is T · Armadillo.ts</title>
+<meta name="description" content="Escreva funções que provam o tipo de um valor, entenda por que o predicado pode mentir e quando um as é aceitável.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/type-guards-typescript/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/type-guards-typescript/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Type guards no TypeScript: o predicado x is T · Armadillo.ts">
+<meta property="og:description" content="Escreva funções que provam o tipo de um valor, entenda por que o predicado pode mentir e quando um as é aceitável.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/type-guards-typescript/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Type guards no TypeScript: o predicado x is T","description":"Escreva funções que provam o tipo de um valor, entenda por que o predicado pode mentir e quando um as é aceitável.","url":"https://yucavalcante.com/armadillo-ts/aulas/type-guards-typescript/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Predicado de tipo"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Type guards no TypeScript","item":"https://yucavalcante.com/armadillo-ts/aulas/type-guards-typescript/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m04-4">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 04</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 04 · Escolhas</p>
+      <h1>Type guards no TypeScript: o predicado x is T</h1>
+      <p class="lead">Escreva funções que provam o tipo de um valor, entenda por que o predicado pode mentir e quando um as é aceitável.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m04.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Predicado de tipo</h3>
+      <p>Quando o teste é longo, ponha numa função. Mas uma função que devolve <code>boolean</code> não estreita nada para quem chama. O retorno <code>x is Peca</code> diz: <strong>se eu devolver verdadeiro, trate como `Peca`</strong>.</p>
+      <p>Nos casos simples o compilador já deduz o predicado sozinho: desde a versão 5.5, <code>lista.filter(x =&gt; x !== undefined)</code> devolve a lista sem <code>undefined</code> no tipo.</p>
+      <h3>O falso também é prova</h3>
+      <p>Com <code>x: Peca | string</code>, o <code>else</code> de <code>if (ehPeca(x))</code> vira <code>string</code>: o compilador entende que falso quer dizer <strong>não é `Peca`</strong>. Se o predicado também recusa peça de nome vazio, o <code>else</code> mente, porque ali pode haver uma peça.</p>
+      <p>Para dado que chega como <code>unknown</code> não há problema: o <code>else</code> continua <code>unknown</code>. Se <code>x</code> já pode ser <code>Peca</code>, separe: um predicado para a <strong>forma</strong> e uma função <code>boolean</code> comum para a <strong>regra</strong>.</p>
+      <h3>Quando o as é aceitável</h3>
+      <p>Há casos em que você sabe mais do que o compilador. Regras da oficina para escrever <code>as</code>: só <strong>depois de uma prova</strong> que ele não consegue ver, num lugar <strong>só</strong>, com um comentário dizendo por quê. A marca do mundo 3 é um bom exemplo.</p>
+      <p>E se precisar calar uma linha, use <code>@ts-expect-error</code>, nunca <code>@ts-ignore</code>. Os dois calam; mas o primeiro vira erro no dia em que o problema for resolvido, e o segundo fica lá para sempre, escondendo o próximo.</p>
+      <h3>O predicado pode mentir</h3>
+      <p>O compilador <strong>não confere</strong> se o corpo prova o que o retorno afirma. <code>function ehPeca(x: unknown): x is Peca { return true; }</code> compila. É um <code>as</code> com cara de teste, e merece o mesmo cuidado, com testes de verdade para ele.</p>
+      <p>Detalhe que derruba muita gente: <code>typeof null === &#x27;object&#x27;</code>. Antes de olhar um campo, exclua o <code>null</code>. Depois, <code>&#x27;nome&#x27; in x</code> prova que o campo existe, e <code>typeof x.nome</code> prova o tipo dele.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>type Peca = { nome: string };
+
+function ehPeca(x: unknown): x is Peca {
+  return typeof x === &#x27;object&#x27; &amp;&amp; x !== null &amp;&amp; &#x27;nome&#x27; in x &amp;&amp; typeof x.nome === &#x27;string&#x27;;
+}</code></pre>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Predicado de tipo</dt><dd>Um retorno <code>x is T</code>: o verdadeiro da função vale como prova para o compilador.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Escreva <code>ehPeca</code>, um predicado que prova <code>Peca</code> a partir de <code>unknown</code>: <code>nome</code> é texto <strong>não vazio</strong>, <code>altura</code> é número finito, e <code>cor</code> é <code>&#x27;azul&#x27;</code> ou <code>&#x27;ambar&#x27;</code>. Depois use-o para que <code>aproveitar</code> devolva só as peças boas.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>export type Peca = { nome: string; altura: number; cor: &#x27;azul&#x27; | &#x27;ambar&#x27; };
+
+export function ehPeca(x: unknown): x is Peca {
+  return typeof x === &#x27;object&#x27; &amp;&amp; x !== null
+    &amp;&amp; &#x27;nome&#x27; in x &amp;&amp; typeof x.nome === &#x27;string&#x27; &amp;&amp; x.nome !== &#x27;&#x27;
+    &amp;&amp; &#x27;altura&#x27; in x &amp;&amp; typeof x.altura === &#x27;number&#x27; &amp;&amp; Number.isFinite(x.altura)
+    &amp;&amp; &#x27;cor&#x27; in x &amp;&amp; (x.cor === &#x27;azul&#x27; || x.cor === &#x27;ambar&#x27;);
+}
+
+export function aproveitar(lote: unknown[]): Peca[] {
+  return lote.filter(ehPeca);
+}
+
+console.log(aproveitar([{ nome: &#x27;lua&#x27;, altura: 25, cor: &#x27;azul&#x27; }, null, &#x27;sol&#x27;, { nome: &#x27;&#x27;, altura: 1, cor: &#x27;azul&#x27; }]));</code></pre>
+      <p class="conclusao">O <code>filter</code> entendeu o predicado e devolveu <code>Peca[]</code> sem nenhum <code>as</code>. Num projeto maior, uma biblioteca de esquema (Zod, Valibot) escreve esse teste por você.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>x is T</code> é uma promessa que o compilador não confere. Prove campo a campo, e teste a prova.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m04-4">Jogar “A prova escrita à mão”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The handwritten proof</summary>
+      <p>When the test is long, put it in a function. But a function returning <code>boolean</code> narrows nothing for its caller. The return <code>x is Piece</code> says: <strong>if I return true, treat it as a `Piece`</strong>.</p>
+      <p>In simple cases the compiler now infers the predicate by itself: since version 5.5, <code>list.filter(x =&gt; x !== undefined)</code> returns the list without <code>undefined</code> in its type.</p>
+      <p>With <code>x: Piece | string</code>, the <code>else</code> of <code>if (isPiece(x))</code> becomes <code>string</code>: the compiler takes false to mean <strong>it is not a `Piece`</strong>. If the predicate also refuses pieces with an empty name, the <code>else</code> lies, because a piece may be there.</p>
+      <p>For data arriving as <code>unknown</code> there is no problem: the <code>else</code> stays <code>unknown</code>. If <code>x</code> may already be a <code>Piece</code>, split it: a predicate for the <strong>shape</strong> and a plain <code>boolean</code> function for the <strong>rule</strong>.</p>
+      <p>Sometimes you know more than the compiler does. Workshop rules for writing <code>as</code>: only <strong>after a proof</strong> it cannot see, in <strong>one</strong> place, with a comment saying why. The brand from world 3 is a good example.</p>
+      <p>And if you must silence a line, use <code>@ts-expect-error</code>, never <code>@ts-ignore</code>. Both silence it; but the first becomes an error the day the problem is fixed, while the second stays forever, hiding the next one.</p>
+      <p>The compiler <strong>does not check</strong> whether the body proves what the return claims. <code>function isPiece(x: unknown): x is Piece { return true; }</code> compiles. It is an <code>as</code> dressed as a test, and deserves the same care, with real tests of its own.</p>
+      <p>A detail that trips many people: <code>typeof null === &#x27;object&#x27;</code>. Before looking at a field, rule out <code>null</code>. Then <code>&#x27;name&#x27; in x</code> proves the field exists, and <code>typeof x.name</code> proves its type.</p>
+    <p><code>x is T</code> is a promise the compiler does not check. Prove it field by field, and test the proof.</p>
+    <p><a href="../../?lang=en#/licao/m04-4">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../discriminated-unions-typescript/">Uniões discriminadas e never: um caso para cada estado</a></li><li>Depois: <a href="../generics-typescript/">Generics no TypeScript: o que são e quando fazem sentido</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>

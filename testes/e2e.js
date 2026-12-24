@@ -15,16 +15,17 @@ const ok = (c, m) => { if (c) oks++; else { falhas++; console.log('  FALHOU:', m
 
   await p.goto(BASE + 'ementa/?lang=pt');
   ok(await p.locator('.voltar-cf').count() === 1, 'ementa sem "< Code Fauna"');
-  ok((await p.textContent('#jornada h2')).includes('Quatro atos'), 'título da ementa em português');
+  ok((await p.textContent('#jornada h2')).includes('Uma janela de dez vidros'), 'título da ementa em português');
   ok(await p.locator('a[href="../"]').count() >= 1, 'a ementa não leva ao jogo (../)');
-  ok(await p.locator('.no').count() === 18, 'a ementa não lista os 18 mundos');
+  ok(await p.locator('.m-licoes a[href^="../aulas/"]').count() === 40, 'a ementa não leva às 40 aulas');
+  ok(await p.locator('.no').count() === 10, 'a ementa não lista os 10 mundos');
   await p.click('[data-set-lang="en"]');
-  ok((await p.textContent('#jornada h2')).includes('Four acts'), 'o botão de idioma não traduziu a ementa');
+  ok((await p.textContent('#jornada h2')).includes('A window of ten panes'), 'o botão de idioma não traduziu a ementa');
   ok(await p.evaluate(() => document.documentElement.lang) === 'en', 'lang do documento não mudou');
 
   // celular
   const m = await (await b.newContext({ ...devices['iPhone 13'] })).newPage();
-  for (const u of ['ementa/', '', 'aulas/baseline-machine-learning/']) {
+  for (const u of ['ementa/', '', 'aulas/o-que-e-typescript/']) {
     await m.goto(BASE + u); await m.waitForTimeout(500);
     ok(await m.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `rolagem lateral no celular em /${u}`);
   }
@@ -35,12 +36,12 @@ const ok = (c, m) => { if (c) oks++; else { falhas++; console.log('  FALHOU:', m
   await r.goto(BASE); await r.waitForSelector('.capa-cartela');
   ok(await r.evaluate(() => document.documentElement.classList.contains('sem-movimento')), 'jogo não respeitou movimento reduzido');
   // aulas
-  await p.goto(BASE + 'aulas/baseline-machine-learning/');
-  ok(await p.locator('a[href="../../#/licao/m01-2"]').count() >= 1, 'a aula não leva à lição no jogo');
+  await p.goto(BASE + 'aulas/o-que-e-typescript/');
+  ok(await p.locator('a[href="../../#/licao/m01-1"]').count() >= 1, 'a aula não leva à lição no jogo');
   ok(await p.locator('script[type="application/ld+json"]').count() === 1, 'a aula não tem JSON-LD');
   ok(!erros.length, 'erros no console: ' + erros.join(' | '));
   await p.goto(BASE + 'aulas/');
-  ok(await p.locator('.mundo li a').count() === 54, 'o índice não lista as 54 aulas');
+  ok(await p.locator('.mundo li a').count() === 40, 'o índice não lista as 40 aulas');
   await p.goto(BASE + '?lang=pt'); await p.waitForSelector('.capa-cartela');
   ok(await p.locator('.rodape-jogo a[href="aulas/"]').count() === 1, 'o jogo não leva às aulas abertas');
   // 404 (usa caminhos absolutos /armadillo-ts/, que só existem no GitHub Pages: por isso fica fora da conferência do console)

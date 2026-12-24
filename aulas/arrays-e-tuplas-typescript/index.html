@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Arrays e tuplas no TypeScript, e o índice que pode faltar · Armadillo.ts</title>
+<meta name="description" content="Tipos de lista, tuplas, readonly e noUncheckedIndexedAccess: por que lista[0] pode não existir e como o compilador ajuda a lembrar.">
+<meta name="theme-color" content="#14172f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/armadillo-ts/aulas/arrays-e-tuplas-typescript/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/armadillo-ts/aulas/arrays-e-tuplas-typescript/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Arrays e tuplas no TypeScript, e o índice que pode faltar · Armadillo.ts">
+<meta property="og:description" content="Tipos de lista, tuplas, readonly e noUncheckedIndexedAccess: por que lista[0] pode não existir e como o compilador ajuda a lembrar.">
+<meta property="og:url" content="https://yucavalcante.com/armadillo-ts/aulas/arrays-e-tuplas-typescript/">
+<meta property="og:image" content="https://yucavalcante.com/armadillo-ts/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tatu-bola de vitral num andaime de madeira diante da grande rosácea de uma catedral, com o nome Armadillo.ts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"LearningResource","name":"Arrays e tuplas no TypeScript, e o índice que pode faltar","description":"Tipos de lista, tuplas, readonly e noUncheckedIndexedAccess: por que lista[0] pode não existir e como o compilador ajuda a lembrar.","url":"https://yucavalcante.com/armadillo-ts/aulas/arrays-e-tuplas-typescript/","inLanguage":"pt-BR","isAccessibleForFree":true,"learningResourceType":["Lesson","Game"],"educationalLevel":"Intermediário","teaches":["Tupla"],"image":"https://yucavalcante.com/armadillo-ts/img/og.png","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@type":"Course","name":"Curso de TypeScript e React grátis · Armadillo.ts","url":"https://yucavalcante.com/armadillo-ts/","provider":{"@type":"Organization","name":"Code Fauna","url":"https://yucavalcante.com/code-fauna/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Fauna","item":"https://yucavalcante.com/code-fauna/"},{"@type":"ListItem","position":2,"name":"Armadillo.ts","item":"https://yucavalcante.com/armadillo-ts/"},{"@type":"ListItem","position":3,"name":"Arrays e tuplas no TypeScript, e o índice que pode faltar","item":"https://yucavalcante.com/armadillo-ts/aulas/arrays-e-tuplas-typescript/"}]}]</script>
+</head>
+<body>
+<!-- Gerado por ferramentas/gerar_aulas.py. Não edite à mão. -->
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;<span class="vt"> Code Fauna</span></span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="36" height="36"><span>Armadillo<b>.ts</b></span></a>
+  <a class="btn" href="../../#/licao/m02-2">Praticar no jogo</a>
+</div></header>
+<main id="aula" class="folha">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Armadillo.ts</a> › <a href="../">Aulas</a> › Mundo 02</nav>
+  <div class="abre">
+    <div>
+      <p class="kicker">Aula grátis · Mundo 02 · Formas</p>
+      <h1>Arrays e tuplas no TypeScript, e o índice que pode faltar</h1>
+      <p class="lead">Tipos de lista, tuplas, readonly e noUncheckedIndexedAccess: por que lista[0] pode não existir e como o compilador ajuda a lembrar.</p>
+    </div>
+    <div class="cena" aria-hidden="true"><img src="../../img/cenas/m02.svg" alt="" width="480" height="560"></div>
+  </div>
+  <section aria-labelledby="t-ideia"><h2 id="t-ideia">A ideia</h2>
+      <h3>Lista e tupla</h3>
+      <p><code>Peca[]</code> é uma lista de qualquer tamanho com um tipo só. <code>[number, number]</code> é uma <strong>tupla</strong>: tamanho fixo e um tipo por posição. É o que <code>useState</code> devolve no React, e por isso você escreve <code>const [cor, setCor] = ...</code>.</p>
+      <p>Sem anotação, <code>[30, 45]</code> é inferido como <code>number[]</code>, não como tupla: o compilador supõe que a lista pode crescer.</p>
+      <h3>O índice que mente</h3>
+      <p><code>pecas[10]</code> numa lista de três itens devolve <code>undefined</code>, mas o tipo diz <code>Peca</code>. É um buraco conhecido do TypeScript, mantido por praticidade. A opção <code>noUncheckedIndexedAccess</code> fecha: o tipo vira <code>Peca | undefined</code>.</p>
+      <p>Projetos novos ligam essa opção. Ela incomoda em laços com índice, e o remédio é bom: use <code>for...of</code>, <code>map</code>, <code>find</code> e <code>at</code>, que já dizem a verdade.</p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código TypeScript, bloco 1"><code>const pecas = [&#x27;folha&#x27;, &#x27;lua&#x27;, &#x27;sol&#x27;];
+
+const quarta = pecas[3];        // string | undefined
+quarta.toUpperCase();           // erro: pode não existir
+for (const p of pecas) p.toUpperCase(); // aqui existe sempre</code></pre>
+      <h3>Quem mexe na lista do outro</h3>
+      <p><code>sort</code>, <code>reverse</code>, <code>push</code> e <code>splice</code> <strong>mudam a lista original</strong>. Uma função que ordena o que recebeu estraga a lista de quem chamou, e no React isso faz a tela não atualizar.</p>
+      <p>Peça <code>readonly Peca[]</code> no parâmetro: o compilador proíbe os métodos que mudam. Para ordenar, <code>toSorted</code> devolve uma lista nova.</p>
+  </section>
+  <section aria-labelledby="t-termos"><h2 id="t-termos">Palavra nova</h2><dl><div><dt>Tupla</dt><dd>Uma lista de tamanho fixo em que cada posição tem o seu tipo.</dd></div></dl></section>
+  <section aria-labelledby="t-ex"><h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A função devia dizer qual é a peça mais alta, mas <strong>estraga a ordem</strong> do catálogo e quebra com a lista vazia. Proteja o parâmetro com <code>readonly</code>, não mude a lista e devolva <code>undefined</code> quando não houver peça.</p>
+      <p class="arquivo"><code>main.ts</code></p>
+      <pre class="codigo" tabindex="0" role="region" aria-label="Código do arquivo main.ts"><code>type Peca = { nome: string; altura: number };
+
+export function maisAlta(pecas: readonly Peca[]): Peca | undefined {
+  let maior = pecas[0];
+  for (const p of pecas) {
+    if (!maior || p.altura &gt; maior.altura) maior = p;
+  }
+  return maior;
+}
+
+const catalogo: Peca[] = [
+  { nome: &#x27;folha&#x27;, altura: 30 },
+  { nome: &#x27;sol&#x27;, altura: 45 },
+  { nome: &#x27;lua&#x27;, altura: 25 },
+];
+console.log(maisAlta(catalogo));
+console.log(catalogo.map(p =&gt; p.nome));</code></pre>
+      <p class="conclusao">Agora o contrato conta as duas verdades: eu não mexo na sua lista, e pode não haver resposta.</p>
+  </section>
+  <section class="caderno" aria-labelledby="t-cad"><h2 id="t-cad">Para o caderno</h2>
+    <p><code>readonly T[]</code> no parâmetro protege quem chama. Ligue <code>noUncheckedIndexedAccess</code>: índice pode falhar.</p>
+  </section>
+  <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p><a class="btn" href="../../#/licao/m02-2">Jogar “A lista e o buraco nela”</a></p>
+  </section>
+  <details lang="en"><summary>In English: The list and the hole in it</summary>
+      <p><code>Piece[]</code> is a list of any length with a single type. <code>[number, number]</code> is a <strong>tuple</strong>: fixed length and one type per position. That is what <code>useState</code> returns in React, which is why you write <code>const [color, setColor] = ...</code>.</p>
+      <p>With no annotation, <code>[30, 45]</code> is inferred as <code>number[]</code>, not a tuple: the compiler assumes the list may grow.</p>
+      <p><code>pieces[10]</code> on a three-item list returns <code>undefined</code>, yet the type says <code>Piece</code>. It is a known hole in TypeScript, kept for convenience. The <code>noUncheckedIndexedAccess</code> option closes it: the type becomes <code>Piece | undefined</code>.</p>
+      <p>New projects turn it on. It nags in index loops, and the cure is good: use <code>for...of</code>, <code>map</code>, <code>find</code> and <code>at</code>, which already tell the truth.</p>
+      <p><code>sort</code>, <code>reverse</code>, <code>push</code> and <code>splice</code> <strong>change the original list</strong>. A function that sorts what it was given ruins its caller&#x27;s list, and in React it makes the screen fail to update.</p>
+      <p>Ask for <code>readonly Piece[]</code> in the parameter: the compiler forbids the mutating methods. To sort, <code>toSorted</code> returns a new list.</p>
+    <p><code>readonly T[]</code> in a parameter protects the caller. Turn on <code>noUncheckedIndexedAccess</code>: indexing can fail.</p>
+    <p><a href="../../?lang=en#/licao/m02-2">Practise it in the game</a></p>
+  </details>
+  <nav class="vizinhas" aria-label="Outras aulas"><ul><li>Antes: <a href="../interface-typescript-campos-opcionais/">Interface no TypeScript: campos opcionais, readonly e a tipagem por forma</a></li><li>Depois: <a href="../interface-ou-type-e-record/">interface ou type, Record ou Map: como escolher no TypeScript</a></li><li><a href="../">Todas as 40 aulas</a></li></ul></nav>
+</main>
+<footer class="rodape">
+  <p>Armadillo.ts faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a> · <a href="https://github.com/YUCAVALCANTE/armadillo-ts">Código no GitHub</a></p>
+</footer>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</body>
+</html>
