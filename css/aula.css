@@ -33,7 +33,7 @@ a { color: var(--azul-e); text-underline-offset: .18em; } code, pre { font-famil
 .kicker { margin: 0; font-weight: 700; color: var(--ambar-e); }
 h1 { font-size: clamp(2.1rem, 5.4vw, 3.1rem); margin: .3rem 0 .7rem; } .lead { font-size: 1.14rem; color: var(--suave); margin: 0 0 .6rem; }
 h2 { font-size: 1.95rem; margin: 2.2rem 0 .6rem; } h2 small { display: block; font: 700 .95rem var(--texto); color: var(--ambar-e); } h3 { font-size: 1.5rem; margin: 1.6rem 0 .4rem; }
-.cena img { display: block; width: 100%; height: auto; border: 4px solid var(--chumbo); border-radius: 180px 180px 4px 4px; }
+.cena img { display: block; width: 100%; height: auto; }
 pre.codigo { margin: .8rem 0 1.1rem; padding: .9rem 1rem; overflow-x: auto; font-size: .92rem; line-height: 1.6; color: var(--luz); background: #12142a; border: 3px solid var(--chumbo); box-shadow: 0 0 0 1.5px var(--chumbo-c); border-radius: 4px; tab-size: 2; }
 .arquivo { margin: 1rem 0 -.4rem; font-weight: 700; } .arquivo code { background: none; padding: 0; }
 .rolagem { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: .97rem; } th { text-align: left; border-bottom: 3px solid var(--chumbo); padding: .4rem .6rem; } td { border-bottom: 1px solid #1b1a2b3d; padding: .4rem .6rem; }

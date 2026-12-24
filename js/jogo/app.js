@@ -233,7 +233,7 @@ function telaCaderno() {
     const regras = ids.filter(feita).map(id => C.licoes[id].diario).filter(Boolean);
     return h('section', { class: 'caderno-mundo' }, cena(m.lugar),
       h('h2', {}, rotuloMundo(m)),
-      termos.length ? h('dl', { class: 'termos' }, termos.flatMap(tm => [h('dt', {}, tx(tm.termo)), h('dd', {}, tx(tm.def))]))
+      termos.length ? h('dl', { class: 'termos' }, termos.flatMap(tm => [h('dt', {}, rico(tm.termo, 'span')), h('dd', {}, rico(tm.def, 'span'))]))
         : h('p', { class: 'vazio-txt' }, L('Página em branco: conclua uma lição deste mundo para as palavras aparecerem aqui.', 'Blank page: complete a lesson in this world for its words to show up here.')),
       regras.length ? h('ul', { class: 'regras' }, regras.map(r => rico(r, 'li'))) : null);
   });

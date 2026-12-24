@@ -92,7 +92,7 @@ def friso():
 
 def trinca():
     """O vidro da resposta errada: rachaduras que nascem no chumbo e se abrem para dentro, longe do texto."""
-    d = "M0 74L26 78L44 92M26 78L34 70L54 72M0 58L18 66L26 78M300 20L272 26L258 12L246 0M272 26L262 38L238 30M300 44L284 38L272 26M250 100L262 84L284 80L300 84M262 84L252 74"
+    d = "M300 100L284 84L286 66L274 54M284 84L266 86L256 96M286 66L300 58M266 86L262 74M0 100L12 88L10 74M12 88L26 90L34 98M300 0L290 12L292 24M290 12L278 8"
     return svg("0 0 300 100", f'<path d="{d}" fill="none" stroke="{CH}" stroke-width="2.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>', "", ' preserveAspectRatio="none"')
 
 
