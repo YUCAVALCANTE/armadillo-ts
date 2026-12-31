@@ -340,3 +340,15 @@ code, pre, .ed-area, .ed-cores, .ed-marcas { font-variant-ligatures: none !impor
 /* janela de entrar: ícone do tamanho do texto */
 .marca-prov { width: 22px; height: 22px; flex: none; }
 .provedores .btn { display: flex; align-items: center; justify-content: center; gap: .7rem; width: 100%; }
+
+/* ---------- o bicho dá um oi quando a pessoa fica parada (js/jogo/espera.js) ---------- */
+.oi { position: fixed; z-index: 40; padding: 4px 12px; border-radius: 14px 14px 14px 3px; font-weight: 700; font-size: 1rem; line-height: 1.3; white-space: nowrap; background: #FBF3E1; color: #3a2a6b; border: 1.5px solid currentColor; pointer-events: none; animation: oi 2.6s ease both; }
+@keyframes oi { 0% { opacity: 0; transform: translateY(8px) scale(.8); } 12%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .oi { display: none; } }
+.sem-movimento .oi { display: none; }
+.foco.acena .no-palco { animation: acena 1.2s ease-in-out 2; transform-origin: 50% 100%; }
+@keyframes acena { 0%, 100% { rotate: none; } 30% { rotate: -5deg; } 70% { rotate: 4deg; } }
+/* no celular, o botão de começar vem antes da rosácea: aparece na primeira tela */
+@media (max-width: 900px) { .capa .capa-cartela { order: 2; margin: .8rem 0 1.2rem; } .capa .capa-obra { order: 3; margin-bottom: 1.6rem; } }
+/* no fim da barra, a bola que rola não empurra a página para o lado */
+.foco-topo { overflow-x: clip; }
