@@ -2,6 +2,7 @@
 // À esquerda fica a janela do mundo, que acende um pedaço a cada passo (ou a oficina, quando há código); à direita, o painel.
 // Pistas em três degraus, "Revisar conceito" sempre à mão. Errou de primeira? A explicação aparece e a pergunta volta
 // uma vez no fim. Nas missões de código, o compilador e o React rodam no navegador, e cada falha explica o motivo.
+import { oiDaTela } from './espera.js';
 import { t, tx, L, getLang } from './i18n.js';
 import { h, limpar, anunciar, rico, fala, icone, bicho, cena, reagir, posar, tabelaDados } from './ui.js';
 import { criarBancada } from './bancadas.js';
@@ -92,6 +93,7 @@ export function abrirLicao(def, raiz, opts = {}) {
   if (comCodigo.length) preparar(comCodigo.some(x => x.react));
   limpar(raiz).append(tela);
   document.body.classList.add('em-foco');
+  oiDaTela(tela, () => [...lado.querySelectorAll('.lado-bicho .vivo'), ...palco.querySelectorAll('.fala-bicho')], b => reagir(b, 'feliz'));
 
   let acaoPrincipal = () => {};
   principal.addEventListener('click', () => acaoPrincipal());
