@@ -17,6 +17,23 @@
     const r = await (await axe).run(el || document.body, { preload: false, runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'], rules: { 'color-contrast': { enabled: false }, 'document-title': { enabled: false }, 'html-has-lang': { enabled: false } } });
     return r.violations.map(v => `${v.id}: ${v.nodes[0]?.html?.slice(0, 80)}`);
   };
+  // Com a janela do navegador fora de uso, focus() muda o elemento ativo mas não dispara os eventos de foco. Sem eles, o que o
+  // teste digita não chega ao React, e um código certo seria reprovado. Durante as provas, os eventos que faltarem saem daqui.
+  let provando = false;
+  const avisa = (el, tipo, outro) => el.dispatchEvent(new FocusEvent(tipo, { bubbles: tipo.startsWith('focusi') || tipo.startsWith('focuso'), composed: true, relatedTarget: outro }));
+  for (const nome of ['focus', 'blur']) {
+    const nativo = HTMLElement.prototype[nome];
+    HTMLElement.prototype[nome] = function (...a) {
+      const antes = document.activeElement; let veio = false;
+      const ouve = () => { veio = true; };
+      addEventListener(nome, ouve, true); nativo.apply(this, a); removeEventListener(nome, ouve, true);
+      const agora = document.activeElement;
+      if (!provando || veio || antes === agora) return;
+      const saiu = antes && antes !== document.body && antes.isConnected ? antes : null, entrou = agora && agora !== document.body ? agora : null;
+      if (saiu) { avisa(saiu, 'blur', entrou); avisa(saiu, 'focusout', entrou); }
+      if (entrou) { avisa(entrou, 'focus', saiu); avisa(entrou, 'focusin', saiu); }
+    };
+  }
   const erros = [];
   addEventListener('error', e => { e.preventDefault(); erros.push(OFICINA.erroDe(e.error || e.message)); });
   addEventListener('unhandledrejection', e => { e.preventDefault(); erros.push(OFICINA.erroDe(e.reason)); });
@@ -27,10 +44,10 @@
     const p = e.data;
     document.documentElement.lang = p.idioma || 'pt-BR';
     globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-    document.body.classList.add('provando');
+    document.body.classList.add('provando'); provando = true;
     RTL.configure({ asyncUtilTimeout: 1500, getElementError: t => { const x = new Error(String(t).split('\n')[0]); x.name = 'TestingLibraryElementError'; return x; } });
     const r = await OFICINA.rodar(p, carrega);
-    document.body.classList.remove('provando');
+    document.body.classList.remove('provando'); provando = false;
     globalThis.IS_REACT_ACT_ENVIRONMENT = false;
     if (!r.erro && p.mostra) {
       try {
