@@ -336,3 +336,7 @@ code, pre, .ed-area, .ed-cores, .ed-marcas { font-variant-ligatures: none !impor
 }
 @media (max-width: 700px) { .conta-btn { white-space: nowrap; } }
 @media (max-width: 359px) { .topo .botao-icone { min-width: 38px; padding: 0 .2rem; } }
+
+/* janela de entrar: ícone do tamanho do texto */
+.marca-prov { width: 22px; height: 22px; flex: none; }
+.provedores .btn { display: flex; align-items: center; justify-content: center; gap: .7rem; width: 100%; }

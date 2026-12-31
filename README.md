@@ -28,7 +28,7 @@ O projeto final, *A janela viva*, é uma encomenda real em seis etapas. No fim, 
 - **Oficina no navegador.** O compilador do TypeScript roda num worker (`js/ts/trabalhador.js`); o programa roda em outro worker (`js/ts/executor.js`) ou, quando há tela, num iframe isolado (`previa.html`) com React, Testing Library e axe. Nada sai do computador de quem joga.
 - **Testes postos à prova.** Quando a pessoa escreve testes, eles rodam contra versões com defeito de propósito: teste que não pega o defeito não passa.
 - **Sem servidor e sem etapa de build**: HTML, CSS e JavaScript servidos como arquivos. As bibliotecas ficam em `js/vendor/`, montadas por `ferramentas/vendor/`.
-- **Conta opcional**, a mesma dos outros jogos da coleção; sem ela, o progresso fica no navegador.
+- **Conta grátis**, a mesma dos outros jogos da coleção; sem ela, o progresso fica no navegador.
 
 ## Rodar e testar
 
