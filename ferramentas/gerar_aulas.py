@@ -163,7 +163,7 @@ def pagina(m, d, todas):
     <p>{rico(d["diario"]["pt"])}</p>
   </section>
   <section aria-labelledby="t-prat"><h2 id="t-prat">Agora, na oficina</h2>
-    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e sem precisar de conta.</p>
+    <p>No jogo, esta lição vira prática: você prevê o que o compilador diz, escreve o código, roda os testes e vê a tela no navegador. Grátis, sem instalar nada e com a primeira missão sem conta.</p>
     <p><a class="btn" href="{jogar}">Jogar “{e(d["titulo"]["pt"])}”</a></p>
   </section>
   <details lang="en"><summary>In English: {e(d["titulo"]["en"])}</summary>
