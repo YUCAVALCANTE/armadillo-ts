@@ -12,6 +12,8 @@ import { iniciarConta, botaoConta, usuario, telaDeConsulta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { som, ligarSom, somLigado } from './audio.js';
+import { vozDoBicho, ligarVoz, vozLigada } from './voz.js';
+import { andarNoMapa } from './caminho.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_IDIOMA = 'code-fauna-idioma'; // a mesma da ementa e do hub: o idioma acompanha a pessoa
@@ -25,6 +27,9 @@ async function carregarConteudo() {
   return { mundos: j.mundos, licoes, ordem: j.mundos.flatMap(m => [...m.licoes, m.desafio]) };
 }
 
+// clicar no Armadillo, em qualquer tela, faz ele falar
+document.addEventListener('click', e => { if (e.target.closest?.('.vivo-armadillo')) vozDoBicho(); });
+const viajante = () => h('span', { class: 'marco-anda', 'aria-hidden': 'true' }, h('img', { src: 'img/bichos/armadillo.svg', alt: '' })); // quem anda pela nave até a janela da vez
 function aplicarAjustes() {
   const a = E.estado().ajustes;
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,6 +38,7 @@ function aplicarAjustes() {
   const parado = a.animacoes === false || (a.animacoes == null && reduz);
   document.documentElement.classList.toggle('sem-movimento', parado);
   ligarSom(a.sons !== false);
+  ligarVoz(a.somBicho ?? a.sons !== false); // quem já jogava sem som continua sem som
 }
 
 function idiomaInicial() {
@@ -62,13 +68,14 @@ const mundoDe = id => C.mundos.find(m => m.jogavel && (m.licoes.includes(id) || 
 const rotuloMundo = m => `${t('mundo', { n: m.numero })} · ${tx(m.titulo)}`;
 
 // ---------- topo ----------
+const algumSom = () => somLigado() || vozLigada(); // o botão do topo cala tudo; na roda dentada cada um tem o seu
 const ICONE_SOM = on => icone(on ? 'som' : 'mudo');
 function montarTopo() {
   const topo = document.getElementById('topo');
   const st = E.estado();
-  const btnSom = h('button', { class: 'botao-icone', type: 'button', 'aria-pressed': String(somLigado()), 'aria-label': t('sons'), title: t('sons'), onclick: () => {
-    const v = !somLigado(); ligarSom(v); E.ajustar('sons', v); btnSom.setAttribute('aria-pressed', String(v)); limpar(btnSom).append(ICONE_SOM(v)); if (v) som('ok');
-  } }, ICONE_SOM(somLigado()));
+  const btnSom = h('button', { class: 'botao-icone', type: 'button', 'aria-pressed': String(algumSom()), 'aria-label': t('sons'), title: t('sons'), onclick: () => {
+    const v = !algumSom(); ligarSom(v); ligarVoz(v); E.ajustar('sons', v); E.ajustar('somBicho', v); btnSom.setAttribute('aria-pressed', String(v)); limpar(btnSom).append(ICONE_SOM(v)); if (v) som('ok');
+  } }, ICONE_SOM(algumSom()));
   limpar(topo).append(h('div', { class: 'envelope topo-linha' },
     h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
     h('a', { class: 'marca', href: '#/', 'aria-label': 'Armadillo.ts' }, h('img', { src: 'img/icone.svg', alt: '', width: 36, height: 36, class: 'marca-icone' }), h('span', { class: 'marca-txt', 'aria-hidden': 'true' }, 'Armadillo', h('b', {}, '.ts'))),
@@ -96,7 +103,8 @@ function abrirAjustes() {
   const fechar = () => { dlg.close(); dlg.remove(); if (voltar?.isConnected) voltar.focus?.(); };
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { class: 'botao-icone', type: 'button', 'aria-label': t('fechar'), onclick: () => fechar() }, icone('errado'))),
-    caixa(t('sons'), a.sons !== false, v => E.ajustar('sons', v)),
+    caixa(L('Sons do jogo', 'Game sounds'), somLigado(), v => { E.ajustar('somBicho', vozLigada()); E.ajustar('sons', v); }),
+    caixa(L('Som do bicho', 'Animal sounds'), vozLigada(), v => { E.ajustar('somBicho', v); ligarVoz(v); vozDoBicho(); }),
     caixa(t('textoMaior'), !!a.textoMaior, v => E.ajustar('textoMaior', v)),
     caixa(t('contraste'), !!a.contraste, v => E.ajustar('contraste', v)),
     caixa(t('animacoes'), !document.documentElement.classList.contains('sem-movimento'), v => E.ajustar('animacoes', v)),
@@ -130,7 +138,7 @@ function telaInicio() {
   const conq = calcularConquistas(C, st);
   const guia = bicho('armadillo', 'capa-armadillo');
   guia.addEventListener('pointerenter', () => reagir(guia, 'feliz'));
-  guia.addEventListener('click', () => { reagir(guia, 'festa'); som('ok'); });
+  guia.addEventListener('click', () => { reagir(guia, 'festa'); });
 
   const rosacea = vitral('rosacea', { classe: 'capa-rosacea', aoAbrir: el => { const placas = s('g', {}); el.querySelector('svg').append(placas); C.mundos.forEach((x, i) => {
     const p = el.querySelector(`.p${i + 1}`), n = Math.round(luzDe(x) * 10);
@@ -177,6 +185,7 @@ function telaInicio() {
       cursoCompleto(C) ? h('a', { class: 'faixa-cert', href: '#/certificado' }, icone('estrela'), L('Você acendeu as dez janelas. Ver e emitir o certificado', 'You lit all ten windows. View and issue the certificate')) : null,
       paineis, h('div', { class: 'nave' }, vaos)),
     rodape());
+  andarNoMapa(raiz.querySelector('.marco-anda'), [...raiz.querySelectorAll('.janela[data-mundo]')].map(el => ({ id: el.dataset.mundo, el: el.querySelector('.jan-vitral') })), String(m?.numero ?? ''));
 }
 
 // Um mundo é uma janela gótica: o vitral em cima, que acende conforme as lições, e embaixo as vidraças das lições
@@ -184,8 +193,8 @@ function janela(m, prox) {
   const ids = idsMundo(m), n = ids.filter(feita).length, nn = m.numero;
   const aberta = ids.some(liberada), aqui = ids.includes(prox), fim = completo(m);
   const meio = aberta && !fim;
-  const li = h('li', { id: `mundo-${nn}`, class: `janela jan-${nn} ${aberta ? 'aberta' : 'fechada'} ${aqui ? 'aqui expandida' : ''} ${fim ? 'completa' : ''}` },
-    h('div', { class: 'jan-vitral' }, meio ? vitral(m.lugar, { luz: Math.max(.2, luzDe(m)) }) : h('img', { src: `img/cenas/${m.lugar}.svg`, alt: '', width: 480, height: 560, loading: 'lazy' })),
+  const li = h('li', { id: `mundo-${nn}`, 'data-mundo': nn, class: `janela jan-${nn} ${aberta ? 'aberta' : 'fechada'} ${aqui ? 'aqui expandida' : ''} ${fim ? 'completa' : ''}` },
+    h('div', { class: 'jan-vitral' }, meio ? vitral(m.lugar, { luz: Math.max(.2, luzDe(m)) }) : h('img', { src: `img/cenas/${m.lugar}.svg`, alt: '', width: 480, height: 560, loading: 'lazy' }), aqui ? viajante() : null),
     h('div', { class: 'jan-soleira' },
       h('h3', {}, h('span', { class: 'jan-n' }, t('mundo', { n: nn }), ` · ${n}/${ids.length}`), h('b', {}, tx(m.titulo))),
       h('p', { class: 'jan-txt' }, tx(m.abertura)),

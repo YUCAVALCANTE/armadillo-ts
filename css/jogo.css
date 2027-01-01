@@ -352,3 +352,9 @@ code, pre, .ed-area, .ed-cores, .ed-marcas { font-variant-ligatures: none !impor
 @media (max-width: 900px) { .capa .capa-cartela { order: 2; margin: .8rem 0 1.2rem; } .capa .capa-obra { order: 3; margin-bottom: 1.6rem; } }
 /* no fim da barra, a bola que rola não empurra a página para o lado */
 .foco-topo { overflow-x: clip; }
+
+/* o Armadillo anda pela nave até a janela da vez; clicar nele faz ele falar */
+.vivo-armadillo { cursor: pointer; }
+.janela.aqui .jan-vitral { z-index: 3; }
+.marco-anda { position: absolute; z-index: 5; pointer-events: none; right: -4%; bottom: -14px; width: 104px; } .marco-anda img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) { .marco-anda { right: -12px; bottom: -10px; width: 62px; } }
