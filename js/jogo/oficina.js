@@ -1,6 +1,7 @@
 // Armadillo.ts: conversa com a oficina: o compilador (js/ts/trabalhador.js), o executor (código sem tela) e a prévia (React).
 // oficina({ ... }) devolve { ok, etapa, ... }: a etapa diz onde a missão parou (compila, forca, tipo, roda, prova, testes, mutantes).
 import { L } from './i18n.js';
+import { trabalhando } from './espera.js';
 let W = null, n = 0;
 const espera = new Map();
 function compilador() {
@@ -50,7 +51,8 @@ function previa(p, quadro, titulo) {
 // ex: o exercício já no idioma certo { arquivos, editaveis, principal, provas, react, mostra, ... }
 // arquivos que não são código (README.md) não passam pelo compilador, só pelas provas de texto
 const soCodigo = o => Object.fromEntries(Object.entries(o).filter(([k]) => /\.tsx?$/.test(k)));
-export async function oficina(ex, { quadro, titulo, aoCompilar } = {}) {
+export const oficina = (...a) => trabalhando(rodarOficina(...a));
+async function rodarOficina(ex, { quadro, titulo, aoCompilar } = {}) {
   const c = await pedir('compilar', { arquivos: soCodigo(ex.arquivos), editaveis: ex.editaveis.filter(a => /\.tsx?$/.test(a)), principal: ex.principal, provas: ex.provas, provaImporta: ex.provaImporta, opcoes: ex.opcoes, mutantes: ex.mutantes, react: ex.react });
   if (c.falha) return { falha: c.falha };
   aoCompilar?.(c);

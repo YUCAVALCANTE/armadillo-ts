@@ -358,3 +358,11 @@ code, pre, .ed-area, .ed-cores, .ed-marcas { font-variant-ligatures: none !impor
 .janela.aqui .jan-vitral { z-index: 3; }
 .marco-anda { position: absolute; z-index: 5; pointer-events: none; right: -4%; bottom: -14px; width: 104px; } .marco-anda img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) { .marco-anda { right: -12px; bottom: -10px; width: 62px; } }
+
+/* conquista nova: o vidro apagado encaixa no aro de chumbo e a luz passa por ele; uma vez só */
+.conq-nova-item > :first-child { animation: vidro-encaixa 1.1s ease-out 0.35s both; }
+.conq-nova-item:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.conq-nova-item:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes vidro-encaixa { 0% { opacity: 0; transform: rotate(45deg) scale(1.12); } 40% { opacity: .35; transform: rotate(0) scale(1); } 60% { opacity: .35; transform: none; } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .conq-nova-item > :first-child { animation: none; } }
+.sem-movimento .conq-nova-item > :first-child { animation: none; }
