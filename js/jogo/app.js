@@ -2,7 +2,7 @@
 // andaime e, na nave, as dez janelas dos mundos. Cada lição concluída acende um pedaço do vitral.
 // Telas: #/, #/licao/<id>, #/revisao, #/caderno, #/colecao, #/diagnostico, #/certificado.
 import { t, tx, L, setLang, getLang } from './i18n.js';
-import { h, s, anunciar, limpar, rico, icone, bicho, cena, vitral, reagir } from './ui.js';
+import { h, s, anunciar, limpar, rico, icone, bicho, cena, vitral, reagir, cliqueSeparado } from './ui.js';
 import * as E from './estado.js';
 import { abrirLicao, nomeNivel } from './licao.js';
 import { nivelPorXP, calibracao } from './logica.js';
@@ -95,8 +95,9 @@ function abrirAjustes() {
   const voltar = document.activeElement;
   const caixa = (rotulo, valor, aoMudar) => h('label', { class: 'ajuste' },
     h('input', { type: 'checkbox', checked: valor, onchange: e => { aoMudar(e.target.checked); aplicarAjustes(); montarTopo(); } }), h('span', {}, rotulo));
-  let confirmar = false;
-  const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: () => {
+  let confirmar = false; const separado = cliqueSeparado();
+  const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: e => {
+    if (!separado(e)) return;
     if (!confirmar) { confirmar = true; apagar.textContent = t('apagarQ'); return; }
     E.limparProgresso(usuario()?.id); anunciar(t('apagado')); fechar(); montarTopo(); rota();
   } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : t('apagarProgresso'));
